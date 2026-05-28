@@ -21,7 +21,7 @@ public class ItemVillageBook extends ItemEditableBook {
 	public ItemVillageBook(String unlocalizedName) { // As of version 3, you can just register all the book variations through this class.
 		super();
 		setUnlocalizedName(unlocalizedName);//"villagebook"
-		setTextureName(Reference.MOD_ID.toLowerCase() + ":" + unlocalizedName);//"villagebook"
+		setTextureName(Reference.MOD_ID.toLowerCase() + Reference.COLON + unlocalizedName);//"villagebook"
 		this.setCreativeTab(CreativeTabs.tabMisc);
 		this.setMaxStackSize(1);
 	}
@@ -29,13 +29,13 @@ public class ItemVillageBook extends ItemEditableBook {
 	@Override
     public String getUnlocalizedName()
     {
-        return String.format("item.%s%s", Reference.MOD_ID.toLowerCase() + ":", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
+        return String.format("item.%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
     }
 	
     @Override
     public String getUnlocalizedName(ItemStack itemStack)
     {
-        return String.format("item.%s%s", Reference.MOD_ID.toLowerCase() + ":", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
+        return String.format("item.%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
     }
     
     @Override

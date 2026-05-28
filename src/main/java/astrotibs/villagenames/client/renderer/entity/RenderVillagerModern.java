@@ -227,7 +227,7 @@ public class RenderVillagerModern extends RenderVillager {
     {
     	final ExtendedVillager ev = ExtendedVillager.get(villager);
     	
-        StringBuilder skinComboHashKey = (new StringBuilder()).append("villager/");
+        StringBuilder skinComboHashKey = (new StringBuilder()).append(Reference.RESOURCE_VILLAGER);
         
         String[] layeredTextureAddressArray = new String[4]; 
         
@@ -267,7 +267,7 @@ public class RenderVillagerModern extends RenderVillager {
         else
         {
         	layeredTextureAddressArray[0] = VILLAGER_SKIN_TIBS.toString();
-            skinComboHashKey.append("tibs");
+            skinComboHashKey.append(Reference.RESOURCE_TIBS_LOWERCASE);
         }
         
         
@@ -290,15 +290,15 @@ public class RenderVillagerModern extends RenderVillager {
 	        if ( 
 	        		extended_profession > (GeneralConfig.enableNitwit ? 5 : 4) // Is non-vanilla
 	        		& indexofmodprof > -1 // Has a skin asset mapping
-	        		&& !((String) GeneralConfig.careerAsset_a.get(indexofmodprof)).equals("") ) // That mapping isn't blank
+	        		&& !((String) GeneralConfig.careerAsset_a.get(indexofmodprof)).equals(Reference.EMPTYSTRING) ) // That mapping isn't blank
 	        {
 	        	// This is a modded profession ID with a supported skin
 	        	
 	        	final String profRootName = (String) (GeneralConfig.careerAsset_a.get(indexofmodprof));
-	        	final ResourceLocation modCareerSkin = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("profession/").append(profRootName).append(".png").toString());
+	        	final ResourceLocation modCareerSkin = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("profession/").append(profRootName).append(Reference.RESOURCE_DOTPNG).toString());
 	        	
 	            layeredTextureAddressArray[2] = modCareerSkin.toString();
-	            skinComboHashKey.append("_").append(profRootName);
+	            skinComboHashKey.append(Reference.UNDERSCORE).append(profRootName);
 	        }
 	        else if (extended_profession >= 0 & extended_profession <= (GeneralConfig.enableNitwit ? 5 : 4)) // This is vanilla skin or is otherwise unsupported
 	        {
@@ -366,11 +366,11 @@ public class RenderVillagerModern extends RenderVillager {
 	            
 	            // Set the career
 	            layeredTextureAddressArray[2] = careerTextures[careerIndex][0];
-	            skinComboHashKey.append("_").append(careerTextures[careerIndex][1]);
+	            skinComboHashKey.append(Reference.UNDERSCORE).append(careerTextures[careerIndex][1]);
 	        }
 	        else
 	        {
-	        	skinComboHashKey.append("_non");
+	        	skinComboHashKey.append(Reference.RESOURCE__NON);
 	        }
         }
         
@@ -379,7 +379,7 @@ public class RenderVillagerModern extends RenderVillager {
         // ---------------------------------------- //
         
         layeredTextureAddressArray[3] = profLevelTextures[proflevel][0];
-        skinComboHashKey.append("_").append(profLevelTextures[proflevel][1]);
+        skinComboHashKey.append(Reference.UNDERSCORE).append(profLevelTextures[proflevel][1]);
         
         //return skinComboHashKey;
         return new Object[] {layeredTextureAddressArray, skinComboHashKey.toString()};

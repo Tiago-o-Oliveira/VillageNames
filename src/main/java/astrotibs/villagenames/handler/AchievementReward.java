@@ -51,10 +51,10 @@ public class AchievementReward {
 			// achievement give villagenames.achievement.ghosttown
 			// achievement take villagenames.achievement.ghosttown
 			
-			playerMP.addChatComponentMessage(new ChatComponentText(""));
+			playerMP.addChatComponentMessage(new ChatComponentText(Reference.EMPTYSTRING));
 			playerMP.addChatComponentMessage(new ChatComponentText(
 					EnumChatFormatting.GOLD + 
-					congratsStart[new Random().nextInt(congratsStart.length)]+" "+congratsEnd[new Random().nextInt(congratsEnd.length)]
+					congratsStart[new Random().nextInt(congratsStart.length)]+Reference.SPACE_1+congratsEnd[new Random().nextInt(congratsEnd.length)]
 							+EnumChatFormatting.RESET
 					) );
 			playerMP.addChatComponentMessage(new ChatComponentText(

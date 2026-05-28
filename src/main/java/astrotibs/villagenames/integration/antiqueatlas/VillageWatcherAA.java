@@ -57,10 +57,10 @@ public class VillageWatcherAA
 	public static void setCustomTileTexture(String tileName, String printedName, String aaTileFileRoot)
 	{
 		TileAPI tileAPI = AtlasAPI.getTileAPI();
-		tileAPI.setCustomTileTexture(tileName, tileAPI.registerTextureSet(printedName, new ResourceLocation(Reference.ANTIQUE_ATLAS_MODID, "textures/gui/tiles/"+aaTileFileRoot+".png")));
+		tileAPI.setCustomTileTexture(tileName, tileAPI.registerTextureSet(printedName, new ResourceLocation(Reference.ANTIQUE_ATLAS_MODID, "textures/gui/tiles/"+aaTileFileRoot+Reference.RESOURCE_DOTPNG)));
 	}
 	
-	public static final String VILLAGE_MARKER = "village";
+	public static final String VILLAGE_MARKER = Reference.KEY_village;
 	
 	/** Set of tag names for every village, in the format "[x, y]" */
 	//TODO: list of visited villages must be reset when changing worlds!
@@ -744,7 +744,7 @@ public class VillageWatcherAA
 	
 	public void visitAllUnvisitedVillages(World world)
 	{
-		MapGenStructureData data = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, "Village");
+		MapGenStructureData data = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Village);
 		
 		if (data == null) return;
 		
@@ -779,8 +779,8 @@ public class VillageWatcherAA
 			return;
 		}
 		
-		int startChunkX = tag.getInteger("ChunkX");
-		int startChunkZ = tag.getInteger("ChunkZ");
+		int startChunkX = tag.getInteger(Reference.KEY_ChunkX);
+		int startChunkZ = tag.getInteger(Reference.KEY_ChunkZ);
 		
 		if (GeneralConfig.debugMessages)
 		{
@@ -790,13 +790,13 @@ public class VillageWatcherAA
 					);
 		}
 		
-		NBTTagList children = tag.getTagList("Children", 10);
+		NBTTagList children = tag.getTagList(Reference.KEY_Children, 10);
 		for (int i = 0; i < children.tagCount(); i++)
 		{
 			NBTTagCompound child = children.getCompoundTagAt(i);
-			String childID = child.getString("id");
+			String childID = child.getString(Reference.KEY_id);
 			
-			StructureBoundingBox boundingBox = new StructureBoundingBox(child.getIntArray("BB"));
+			StructureBoundingBox boundingBox = new StructureBoundingBox(child.getIntArray(Reference.KEY_BB));
 			int x = boundingBox.getCenterX();
 			int y = boundingBox.getCenterY();
 			int z = boundingBox.getCenterZ();
@@ -838,13 +838,13 @@ public class VillageWatcherAA
 						// Get the name of the village
 						NBTTagCompound villageNBTtag = StructureVillageVN.getOrMakeVNInfo(world, x, y, z);
 						
-						String namePrefix = villageNBTtag.getString("namePrefix");
-						String nameRoot = villageNBTtag.getString("nameRoot");
-						String nameSuffix = villageNBTtag.getString("nameSuffix");
+						String namePrefix = villageNBTtag.getString(Reference.KEY_namePrefix);
+						String nameRoot = villageNBTtag.getString(Reference.KEY_nameRoot);
+						String nameSuffix = villageNBTtag.getString(Reference.KEY_nameSuffix);
 						
-						aaMArkerName = (namePrefix + " "+  nameRoot +" "+  nameSuffix).trim();
+						aaMArkerName = (namePrefix + Reference.SPACE_1+  nameRoot +Reference.SPACE_1+  nameSuffix).trim();
 					}
-					else // Use the unlocalized word "Village"
+					else // Use the unlocalized word Reference.KEY_Village
 					{
 						aaMArkerName = "gui.antiqueatlas.marker.village";
 					}
@@ -897,14 +897,14 @@ public class VillageWatcherAA
 	/** Delete the marker and custom tile data about the village. */
 	private static void removeVillage(World world, NBTTagCompound tag)
 	{
-		NBTTagList children = tag.getTagList("Children", 10);
+		NBTTagList children = tag.getTagList(Reference.KEY_Children, 10);
 		
 		for (int i = 0; i < children.tagCount(); i++)
 		{
 			NBTTagCompound child = children.getCompoundTagAt(i);
-			String childID = child.getString("id");
+			String childID = child.getString(Reference.KEY_id);
 			
-			StructureBoundingBox boundingBox = new StructureBoundingBox(child.getIntArray("BB"));
+			StructureBoundingBox boundingBox = new StructureBoundingBox(child.getIntArray(Reference.KEY_BB));
 			int x = boundingBox.getCenterX();
 			int z = boundingBox.getCenterZ();
 			int chunkX = x >> 4;

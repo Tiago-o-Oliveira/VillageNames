@@ -2,6 +2,7 @@ package astrotibs.villagenames.prismarine.render;
 
 import java.lang.reflect.Field;
 
+import astrotibs.villagenames.utility.Reference;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -17,7 +18,7 @@ public class PrismarineIcon extends TextureAtlasSprite {
 
 	public PrismarineIcon(String name) {
 		super(name);
-		fanimationMetadata = ReflectionHelper.findField(TextureAtlasSprite.class, "animationMetadata", "field_110982_k");
+		fanimationMetadata = ReflectionHelper.findField(TextureAtlasSprite.class, Reference.REFL_animationMetadata, Reference.REFL_animationMetadata_OBF);
 		fanimationMetadata.setAccessible(true);
 	}
 	

@@ -150,7 +150,7 @@ public class BlockSpongeVN extends BlockGeneric {
 	
 	@Override
 	public String getUnlocalizedName() {
-		//return String.format("tile.%s%s", Reference.MOD_ID.toLowerCase() + ":", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
+		//return String.format("tile.%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
 		return String.format("tile.%s", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
 	}
 	
@@ -161,14 +161,14 @@ public class BlockSpongeVN extends BlockGeneric {
 	public void registerBlockIcons(IIconRegister reg) {
 		icons = new IIcon[types.length];
 		for (int i = 0; i < types.length; i++)
-			if ( types[i].equals("") ) {
-				icons[i] = reg.registerIcon("minecraft" + ":" + getTextureName() ); //reg.registerIcon(Reference.MOD_ID + ":" + getTextureName());
+			if ( types[i].equals(Reference.EMPTYSTRING) ) {
+				icons[i] = reg.registerIcon("minecraft" + Reference.COLON + getTextureName() ); //reg.registerIcon(Reference.MOD_ID + Reference.COLON + getTextureName());
 			}
 			else if ( types[i].equals("dry") ) {
-				icons[i] = reg.registerIcon("minecraft" + ":" + getTextureName() ); //reg.registerIcon(Reference.MOD_ID + ":" + getTextureName());
+				icons[i] = reg.registerIcon("minecraft" + Reference.COLON + getTextureName() ); //reg.registerIcon(Reference.MOD_ID + Reference.COLON + getTextureName());
 			}
 			else {
-				icons[i] = reg.registerIcon("minecraft" + ":" + getTextureName() + "_" + types[i] ); //reg.registerIcon(Reference.MOD_ID + ":" + getTextureName() + "_" + types[i] );
+				icons[i] = reg.registerIcon("minecraft" + Reference.COLON + getTextureName() + Reference.UNDERSCORE + types[i] ); //reg.registerIcon(Reference.MOD_ID + Reference.COLON + getTextureName() + Reference.UNDERSCORE + types[i] );
 			}
 				
 	}

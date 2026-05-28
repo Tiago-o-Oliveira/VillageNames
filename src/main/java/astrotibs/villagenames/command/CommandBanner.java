@@ -5,6 +5,9 @@ import java.util.List;
 
 import astrotibs.villagenames.banner.BannerGenerator;
 import astrotibs.villagenames.integration.ModObjects;
+import astrotibs.villagenames.utility.FunctionsVN;
+import astrotibs.villagenames.utility.LogHelper;
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommandSender;
@@ -13,6 +16,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.EnumChatFormatting;
 
 public class CommandBanner extends CommandBase {
 
@@ -23,7 +27,31 @@ public class CommandBanner extends CommandBase {
 
 	@Override
 	public String getCommandUsage(ICommandSender sender) {
-		return "\u00a7c/"+getCommandName()+" <color1 OR \"village\"> (optional), <color2> (optional)";
+		
+		String[] colors = new String[] {
+				"Black",
+				"Red",
+				"Green",
+				"Brown",
+				"Blue",
+				"Purple",
+				"Cyan",
+				"Light Gray",
+				"Gray",
+				"Pink",
+				"Lime",
+				"Yellow",
+				"Light Blue",
+				"Magenta",
+				"Orange",
+				"White",
+				};
+//		LogHelper.info("COLOR_WEIGHTS");
+//		for (int i : BannerGenerator.COLOR_METAS) {
+//			LogHelper.info((BannerGenerator.COLOR_WEIGHTS[i] + BannerGenerator.SWAMP_COLOR_WEIGHTS_APPENDABLE[i]) + ", # " + colors[i]);
+//		}
+		
+		return EnumChatFormatting.RED+"/"+getCommandName()+" <\"village\" OR villageType OR color1> (opt), " + EnumChatFormatting.RED + "<color2> (opt)>";
 	}
 	
 	@Override
@@ -39,7 +67,7 @@ public class CommandBanner extends CommandBase {
 			
 			EntityPlayer entity = getCommandSenderAsPlayer(sender);
 			
-			String[] arguments = new String[]{"", ""};
+			String[] arguments = new String[]{Reference.EMPTYSTRING, Reference.EMPTYSTRING};
 			
 			if (args.length==1)
 			{
@@ -57,16 +85,16 @@ public class CommandBanner extends CommandBase {
 			}
 			
 			// Player wants to retrieve the banner for the current village
-			if (arguments[0].toLowerCase().equals("village") && getCommandSenderAsPlayer(sender) != null)
+			if (arguments[0].toLowerCase().equals(Reference.KEY_village) && getCommandSenderAsPlayer(sender) != null)
 			{
 				Object[] villageBannerData = BannerGenerator.getVillageBannerData(entity);
 				NBTTagCompound bannerNBT = new NBTTagCompound();
-				String villageNameForBanner = "";
+				String villageNameForBanner = Reference.EMPTYSTRING;
 				if (villageBannerData!=null) {
 					bannerNBT = (NBTTagCompound) villageBannerData[0];
 					villageNameForBanner = (String) villageBannerData[1];}
 				
-				if (!(villageNameForBanner.equals("")))
+				if (!(villageNameForBanner.equals(Reference.EMPTYSTRING)))
 				{
 					// Successfully generate a village banner and give it to the player
 					EntityItem eitem = entity.entityDropItem(BannerGenerator.makeBanner(bannerNBT), 1);
@@ -80,46 +108,57 @@ public class CommandBanner extends CommandBase {
 				}
 			}
 			
-			for (int i=0; i<arguments.length; i++)
-			{
-				// Player wants to create a random banner with a specific base color
-				if (arguments[i].equals("-1"))
+			// Player wants to create a random banner with a color pool weighted by village type
+			FunctionsVN.VillageType villageType = null;
+			if(arguments[0].toLowerCase().equals("plains")) {villageType = FunctionsVN.VillageType.PLAINS; arguments = new String[]{Reference.EMPTYSTRING, Reference.EMPTYSTRING};}
+			else if(arguments[0].toLowerCase().equals("desert")) {villageType = FunctionsVN.VillageType.DESERT; arguments = new String[]{Reference.EMPTYSTRING, Reference.EMPTYSTRING};}
+			else if(arguments[0].toLowerCase().equals("taiga")) {villageType = FunctionsVN.VillageType.TAIGA; arguments = new String[]{Reference.EMPTYSTRING, Reference.EMPTYSTRING};}
+			else if(arguments[0].toLowerCase().equals("savanna")) {villageType = FunctionsVN.VillageType.SAVANNA; arguments = new String[]{Reference.EMPTYSTRING, Reference.EMPTYSTRING};}
+			else if(arguments[0].toLowerCase().equals("snowy")) {villageType = FunctionsVN.VillageType.SNOWY; arguments = new String[]{Reference.EMPTYSTRING, Reference.EMPTYSTRING};}
+			else if(arguments[0].toLowerCase().equals("jungle")) {villageType = FunctionsVN.VillageType.JUNGLE; arguments = new String[]{Reference.EMPTYSTRING, Reference.EMPTYSTRING};}
+			else if(arguments[0].toLowerCase().equals("swamp")) {villageType = FunctionsVN.VillageType.SWAMP; arguments = new String[]{Reference.EMPTYSTRING, Reference.EMPTYSTRING};}
+			else {
+				for (int i=0; i<arguments.length; i++)
 				{
-					sender.addChatMessage( new ChatComponentText("Unknown color: -1") );
-					return;
-				} 
-				else if (arguments[i].toLowerCase().equals("black")) {arguments[i] = "0";}
-				else if (arguments[i].toLowerCase().equals("red")) {arguments[i] = "1";}
-				else if (arguments[i].toLowerCase().equals("green")) {arguments[i] = "2";}
-				else if (arguments[i].toLowerCase().equals("brown")) {arguments[i] = "3";}
-				else if (arguments[i].toLowerCase().equals("blue")) {arguments[i] = "4";}
-				else if (arguments[i].toLowerCase().equals("purple")) {arguments[i] = "5";}
-				else if (arguments[i].toLowerCase().equals("cyan")) {arguments[i] = "6";}
-				else if (arguments[i].toLowerCase().equals("light_gray")
-						||arguments[i].toLowerCase().equals("lightgray")
-						||arguments[i].toLowerCase().equals("silver")) {arguments[i] = "7";}
-				else if (arguments[i].toLowerCase().equals("gray")) {arguments[i] = "8";}
-				else if (arguments[i].toLowerCase().equals("pink")) {arguments[i] = "9";}
-				else if (arguments[i].toLowerCase().equals("lime")) {arguments[i] = "10";}
-				else if (arguments[i].toLowerCase().equals("yellow")) {arguments[i] = "11";}
-				else if (arguments[i].toLowerCase().equals("light_blue")
-						||arguments[i].toLowerCase().equals("lightblue")) {arguments[i] = "12";}
-				else if (arguments[i].toLowerCase().equals("magenta")) {arguments[i] = "13";}
-				else if (arguments[i].toLowerCase().equals("orange")) {arguments[i] = "14";}
-				else if (arguments[i].toLowerCase().equals("white")) {arguments[i] = "15";}
+					// Player wants to create a random banner with a specific base color
+					if (arguments[i].equals("-1"))
+					{
+						sender.addChatMessage( new ChatComponentText("Unknown color: -1") );
+						return;
+					} 
+					else if (arguments[i].toLowerCase().equals("black")) {arguments[i] = "0";}
+					else if (arguments[i].toLowerCase().equals("red")) {arguments[i] = "1";}
+					else if (arguments[i].toLowerCase().equals("green")) {arguments[i] = "2";}
+					else if (arguments[i].toLowerCase().equals("brown")) {arguments[i] = "3";}
+					else if (arguments[i].toLowerCase().equals("blue")) {arguments[i] = "4";}
+					else if (arguments[i].toLowerCase().equals("purple")) {arguments[i] = "5";}
+					else if (arguments[i].toLowerCase().equals("cyan")) {arguments[i] = "6";}
+					else if (arguments[i].toLowerCase().equals("light_gray")
+							||arguments[i].toLowerCase().equals("lightgray")
+							||arguments[i].toLowerCase().equals("silver")) {arguments[i] = "7";}
+					else if (arguments[i].toLowerCase().equals("gray")) {arguments[i] = "8";}
+					else if (arguments[i].toLowerCase().equals("pink")) {arguments[i] = "9";}
+					else if (arguments[i].toLowerCase().equals("lime")) {arguments[i] = "10";}
+					else if (arguments[i].toLowerCase().equals("yellow")) {arguments[i] = "11";}
+					else if (arguments[i].toLowerCase().equals("light_blue")
+							||arguments[i].toLowerCase().equals("lightblue")) {arguments[i] = "12";}
+					else if (arguments[i].toLowerCase().equals("magenta")) {arguments[i] = "13";}
+					else if (arguments[i].toLowerCase().equals("orange")) {arguments[i] = "14";}
+					else if (arguments[i].toLowerCase().equals("white")) {arguments[i] = "15";}
+				}
 			}
 			
 			// Convert number argument to an actual integer
 			int forcedmeta = -1;
 			int forcedmeta2 = -1;
 			
-			try {forcedmeta = arguments[0].equals("") ? -1 : Integer.parseInt(arguments[0]);}
+			try {forcedmeta = arguments[0].equals(Reference.EMPTYSTRING) ? -1 : Integer.parseInt(arguments[0]);}
 			catch (Exception e)
 			{
 				sender.addChatMessage( new ChatComponentText("Unknown color: " + arguments[0]) );
 				return;
 			}
-			try {forcedmeta2 = arguments[1].equals("") ? -1 : Integer.parseInt(arguments[1]);}
+			try {forcedmeta2 = arguments[1].equals(Reference.EMPTYSTRING) ? -1 : Integer.parseInt(arguments[1]);}
 			catch (Exception e)
 			{
 				sender.addChatMessage( new ChatComponentText("Unknown color: " + arguments[1]) );
@@ -142,7 +181,7 @@ public class CommandBanner extends CommandBase {
 			// Generate a random banner, perhaps using argument as a forced base color
 			if (getCommandSenderAsPlayer(sender) != null && getCommandSenderAsPlayer(sender) instanceof EntityPlayer)
 			{
-				Object[] newRandomBanner = BannerGenerator.randomBannerArrays(entity.worldObj.rand, forcedmeta, forcedmeta2);
+				Object[] newRandomBanner = BannerGenerator.randomBannerArrays(entity.worldObj.rand, villageType, forcedmeta, forcedmeta2);
 				ArrayList<String> patternArray = (ArrayList<String>) newRandomBanner[0];
 				ArrayList<Integer> colorArray = (ArrayList<Integer>) newRandomBanner[1];
 				
@@ -174,7 +213,7 @@ public class CommandBanner extends CommandBase {
     {
         if (strings.length == 1) {
         	return getListOfStringsMatchingLastWord(strings, new String[]{
-        			"village",
+        			Reference.KEY_village,
         			"black",
         			"red",
         			"green",

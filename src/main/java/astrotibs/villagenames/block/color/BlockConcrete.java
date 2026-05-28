@@ -44,7 +44,7 @@ public class BlockConcrete extends Block
     {
         super(Material.rock);
         this.setBlockName(
-        		String.format("%s%s", Reference.MOD_ID.toLowerCase() + ":", unlocalizedName.substring(unlocalizedName.lastIndexOf(".") + 1)
+        		String.format("%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, unlocalizedName.substring(unlocalizedName.lastIndexOf(".") + 1)
         				));
         this.setCreativeTab(CreativeTabs.tabBlock);
         this.setHardness(1.8F);

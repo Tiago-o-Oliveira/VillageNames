@@ -61,7 +61,7 @@ public class EntityMonitorHandler
 
                 if (GeneralConfig.debugMessages) {
                     LogHelper.info("EntityMonitorHandler > A zombie just killed villager " 
-                    		+ ( villager.getCustomNameTag().equals("")||villager.getCustomNameTag().equals(null) ? "(None)" : villager.getCustomNameTag() ) 
+                    		+ ( villager.getCustomNameTag().equals(Reference.EMPTYSTRING)||villager.getCustomNameTag().equals(null) ? "(None)" : villager.getCustomNameTag() ) 
                     		+ " [" + villager.getEntityId() + "] "
                     		+ "at [" + 
                     		//villager.getPosition(1.0F)
@@ -333,19 +333,19 @@ public class EntityMonitorHandler
                                     for ( int blocki=0 ; blocki < GeneralConfig.zombieCureCatalysts_map.get("Groups").size(); blocki++ ) { // Go through all the custom block entries
                                     	
                                     	String catalystGroup = (String) GeneralConfig.zombieCureCatalysts_map.get("Groups").get(blocki);
-                                    	String catalystClassPath = (String) GeneralConfig.zombieCureCatalysts_map.get("ClassPaths").get(blocki);
+                                    	String catalystClassPath = (String) GeneralConfig.zombieCureCatalysts_map.get(Reference.KEY_ClassPaths).get(blocki);
                                     	String catalystUnlocName = (String) GeneralConfig.zombieCureCatalysts_map.get("UnlocNames").get(blocki);
                                     	int catalystMeta = (Integer) GeneralConfig.zombieCureCatalysts_map.get("Metas").get(blocki);
                                     	
                                     	if (
                                     			catalystGroup.equals(group)
                                     			&& catalystClassPath.equals(blockClassPath)
-                                    			&& (catalystUnlocName.equals("") || catalystUnlocName.equals(blockUnlocName))
+                                    			&& (catalystUnlocName.equals(Reference.EMPTYSTRING) || catalystUnlocName.equals(blockUnlocName))
                                     			&& (catalystMeta==-1 || blockmeta==catalystMeta)
                                     			) {
                                     		
                                     		//if (GeneralConfigHandler.debugMessages) {
-                                        	//	LogHelper.info("Ticked match at " + k + " " + l + " " + i1);
+                                        	//	LogHelper.info("Ticked match at " + k + Reference.SPACE_1 + l + Reference.SPACE_1 + i1);
                                         	//	}
                                     		
                                     		for (int i=1; i<groupSpeedup; i++) {
@@ -384,20 +384,20 @@ public class EntityMonitorHandler
             	int conversionTime=0;
             	
             	try{
-            		conversionTime = ReflectionHelper.getPrivateValue(EntityZombie.class, (EntityZombie)event.entity, new String[]{"conversionTime", "field_82234_d"}); // The MCP mapping for this field name
+            		conversionTime = ReflectionHelper.getPrivateValue(EntityZombie.class, (EntityZombie)event.entity, Reference.REFL_conversionTime, Reference.REFL_conversionTime_OBF); // The MCP mapping for this field name
             		// Increment conversion time
             		conversionTime -= (vanillaRollbackTicks+modTickAdjustment);
             		// Cap at 5 minutes
             		conversionTime = MathHelper.clamp_int(conversionTime, 1, 6000);
             		// Set the conversion value to this modified value
-            		ReflectionHelper.setPrivateValue(EntityZombie.class, (EntityZombie)event.entity, conversionTime, new String[]{"conversionTime", "field_82234_d"});
+            		ReflectionHelper.setPrivateValue(EntityZombie.class, (EntityZombie)event.entity, conversionTime, Reference.REFL_conversionTime, Reference.REFL_conversionTime_OBF);
             		//if (GeneralConfigHandler.debugMessages) {LogHelper.warn("Setting conversion timer to "+conversionTime);}
     			}
             	catch (Exception e) {
     				//if (GeneralConfigHandler.debugMessages) LogHelper.warn("EntityMonitorHandler > Could not reflect/modify conversionTime field");
     			}
             	
-            	Method getConversionTimeBoost_m = ReflectionHelper.findMethod(EntityZombie.class, (EntityZombie)event.entity, new String[]{"getConversionTimeBoost", "func_82233_q"}); // The MCP mapping for this method name
+            	Method getConversionTimeBoost_m = ReflectionHelper.findMethod(EntityZombie.class, (EntityZombie)event.entity, new String[]{Reference.REFL_getConversionTimeBoost, Reference.REFL_getConversionTimeBoost_OBF}); // The MCP mapping for this method name
             	
             	int getConversionTimeBoost=0;
             	
@@ -547,12 +547,12 @@ public class EntityMonitorHandler
 		    	}
 				
     			// Initialize the buying list so that the badge displays
-    			MerchantRecipeList buyingList = ReflectionHelper.getPrivateValue( EntityVillager.class, villager, new String[]{"buyingList", "field_70963_i"} );
+    			MerchantRecipeList buyingList = ReflectionHelper.getPrivateValue( EntityVillager.class, villager, Reference.REFL_buyingList, Reference.REFL_buyingList_OBF );
     			if (buyingList == null)
     			{
     				try {
     					Method addDefaultEquipmentAndRecipies_m = ReflectionHelper.findMethod(
-    							EntityVillager.class, villager, new String[]{"addDefaultEquipmentAndRecipies", "func_70950_c"},
+    							EntityVillager.class, villager, new String[]{Reference.REFL_addDefaultEquipmentAndRecipies, Reference.REFL_addDefaultEquipmentAndRecipies_OBF},
     							Integer.TYPE
     							);
     					addDefaultEquipmentAndRecipies_m.invoke(villager, 1);
@@ -586,7 +586,7 @@ public class EntityMonitorHandler
         		Village villageObjPlayerIsIn = world.villageCollectionObj.findNearestVillage((int)player.posX, (int)player.posY, (int)player.posZ, EntityInteractHandler.villageRadiusBuffer);
             	
             	if (
-            			!villageTopTagPlayerIsIn.equals("none")
+            			!villageTopTagPlayerIsIn.equals(Reference.KEY_none)
             			|| villageObjPlayerIsIn!=null
             			) { // Player is in a valid Village.dat village.
             		

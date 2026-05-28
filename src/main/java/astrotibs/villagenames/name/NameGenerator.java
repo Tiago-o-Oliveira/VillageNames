@@ -2,10 +2,14 @@ package astrotibs.villagenames.name;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Random;
 
 import org.apache.commons.lang3.ArrayUtils;
 
+import astrotibs.villagenames.config.ConfigurationVN;
 import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.config.pieces.AlienConfigHandler;
 import astrotibs.villagenames.config.pieces.AlienVillageConfigHandler;
@@ -26,6 +30,7 @@ import astrotibs.villagenames.config.pieces.TempleConfigHandler;
 import astrotibs.villagenames.config.pieces.VillageConfigHandler;
 import astrotibs.villagenames.config.pieces.VillagerConfigHandler;
 import astrotibs.villagenames.integration.ModObjects;
+import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 
@@ -34,600 +39,424 @@ import astrotibs.villagenames.utility.Reference;
 public class NameGenerator {
 	
 	/**
-	 * Enter in a name type to generate (e.g. "village"), and this will return a string list containing:
+	 * Enter in a name type to generate (e.g. Reference.KEY_village), and this will return a string list containing:
 	 * [0] a header tag (for village colors; unused so far)
 	 * [1] prefix
 	 * [2] root name -- this is the CORE NAME of interest
 	 * [3] suffix
 	 */
-	private static final String CAROT = "^"; 
+	
+	private static LinkedHashMap<String, Float> master_prefix_weight_map = new LinkedHashMap<String, Float>();
+	private static LinkedHashMap<String, Float> master_root_initial_weight_map = new LinkedHashMap<String, Float>();
+	private static LinkedHashMap<String, Float> master_root_middle_weight_map = new LinkedHashMap<String, Float>();
+	private static LinkedHashMap<String, Float> master_root_terminal_weight_map = new LinkedHashMap<String, Float>();
+	private static LinkedHashMap<String, Float> master_suffix_weight_map = new LinkedHashMap<String, Float>();
+	private static LinkedHashMap<Integer, Float> master_middle_syllable_count_weight_map = new LinkedHashMap<Integer, Float>();
+	
+	private static float master_prefix_chance_weighted_sum = 0F;
+	private static float master_suffix_chance_weighted_sum = 0F;
+	private static float master_root_initial_sum_of_weights = 0F;
+	
+	public static void prepareSyllablePool(
+			LinkedHashMap<String, Float> prefix_weight_map,
+			LinkedHashMap<String, Float> root_initial_weight_map,
+			LinkedHashMap<String, Float> root_middle_weight_map,
+			LinkedHashMap<String, Float> root_terminal_weight_map,
+			LinkedHashMap<String, Float> suffix_weight_map,
+			float prefix_chance,
+			float suffix_chance,
+			float[] syllable_count_weighting
+			)
+	{
+		float weight=0;
+		
+		// Add syllables to the master maps
+		for (String entry : prefix_weight_map.keySet())
+		{
+			weight = prefix_weight_map.get(entry);
+			master_prefix_weight_map.put(entry, weight + (master_prefix_weight_map.keySet().contains(entry) ? master_prefix_weight_map.get(entry) : 0));
+		}
+		
+		int root_initial_sum_of_weights = 0;
+		for (String entry : root_initial_weight_map.keySet())
+		{
+			weight = root_initial_weight_map.get(entry);
+			master_root_initial_weight_map.put(entry, weight + (master_root_initial_weight_map.keySet().contains(entry) ? master_root_initial_weight_map.get(entry) : 0));
+			root_initial_sum_of_weights += weight;
+		}
+		master_prefix_chance_weighted_sum += root_initial_sum_of_weights * prefix_chance;
+		master_suffix_chance_weighted_sum += root_initial_sum_of_weights * suffix_chance;
+		master_root_initial_sum_of_weights += root_initial_sum_of_weights;
+		
+		for (String entry : root_middle_weight_map.keySet())
+		{
+			weight = root_middle_weight_map.get(entry);
+			master_root_middle_weight_map.put(entry, weight + (master_root_middle_weight_map.keySet().contains(entry) ? master_root_middle_weight_map.get(entry) : 0));
+		}
+		
+		for (String entry : root_terminal_weight_map.keySet())
+		{
+			weight = root_terminal_weight_map.get(entry);
+			master_root_terminal_weight_map.put(entry, weight + (master_root_terminal_weight_map.keySet().contains(entry) ? master_root_terminal_weight_map.get(entry) : 0));
+		}
+		
+		for (String entry : suffix_weight_map.keySet())
+		{
+			weight = suffix_weight_map.get(entry);
+			master_suffix_weight_map.put(entry, weight + (master_suffix_weight_map.keySet().contains(entry) ? master_suffix_weight_map.get(entry) : 0));
+		}
+		
+		// Update the distribution of syllables
+		for (int i=0; i < syllable_count_weighting.length; i++)
+		{
+			float syllableWeight = syllable_count_weighting[i] * root_initial_sum_of_weights;
+			master_middle_syllable_count_weight_map.put(i, syllableWeight + (master_middle_syllable_count_weight_map.keySet().contains(i) ? master_middle_syllable_count_weight_map.get(i) : 0));
+		}
+	}
 	
 	public static String[] newRandomName(String nameType, Random random)
 	{
 		// Unpack nameType into multiple possible name pools
 		
 		// Split input string by hyphen
-		String[] nameType_raw = nameType.trim().split("\\s*-\\s*"); // Using regular expression \s* to optional remove leading and tailing spaces
+		String[] nameType_raw = nameType.trim().split(Reference.KEY_SPLIT_BY_HYPHEN_AND_REMOVE_LEADING_AND_TRAILING_SPACES); // Using regular expression \s* to optional remove leading and tailing spaces
 		
 		// Cast all elements as lowercase for easier comparison
 		String[] nameType_a = new String[nameType_raw.length];
 		for (int input_i=0; input_i < nameType_raw.length; input_i++) {nameType_a[input_i] = nameType_raw[input_i].toLowerCase().trim();}
 		
 		// Step 0: initialize empty syllable pools, into which will be added specific source pools
-		String[] prefix = new String[]{};
-		String[] root_initial = new String[]{};
-		String[] root_sylBegin = new String[]{};
-		String[] root_terminal = new String[]{};
-		String[] suffix = new String[]{};
+		master_prefix_weight_map.clear();
+		master_root_initial_weight_map.clear();
+		master_root_middle_weight_map.clear();
+		master_root_terminal_weight_map.clear();
+		master_suffix_weight_map.clear();
+		master_middle_syllable_count_weight_map.clear();
 		
-		float prefix_chance = 0F;
-		float suffix_chance = 0F;
-		int numnames;
-		int normalization = 0;
-		ArrayList<Integer> pooled_length_weights = new ArrayList<Integer>();
-		ArrayList<Integer> pooled_terminal_blank_counts = new ArrayList<Integer>();
-		
+		master_prefix_chance_weighted_sum = 0F;
+		master_suffix_chance_weighted_sum = 0F;
+		master_root_initial_sum_of_weights = 0F;
 		
 	    // Load in syllable pieces
-		
-		if ( Arrays.asList(nameType_a).contains("village") )
+
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_village))
 		{
-			prefix =        ArrayUtils.addAll(prefix, VillageConfigHandler.village_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, VillageConfigHandler.village_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, VillageConfigHandler.village_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, VillageConfigHandler.village_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, VillageConfigHandler.village_suffix);
-			
-			numnames = VillageConfigHandler.village_root_initial.length;
-			prefix_chance += (VillageConfigHandler.prefix_chance * numnames);
-			suffix_chance += (VillageConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<VillageConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+VillageConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(VillageConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<VillageConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+VillageConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(VillageConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					VillageConfigHandler.prefix_weight_map,
+					VillageConfigHandler.root_initial_weight_map,
+					VillageConfigHandler.root_middle_weight_map,
+					VillageConfigHandler.root_terminal_weight_map,
+					VillageConfigHandler.suffix_weight_map,
+					VillageConfigHandler.prefix_chance,
+					VillageConfigHandler.suffix_chance,
+					VillageConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("temple") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_temple))
 		{
-			prefix =        ArrayUtils.addAll(prefix, TempleConfigHandler.temple_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, TempleConfigHandler.temple_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, TempleConfigHandler.temple_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, TempleConfigHandler.temple_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, TempleConfigHandler.temple_suffix);
-			
-			numnames = TempleConfigHandler.temple_root_initial.length;
-			prefix_chance += (TempleConfigHandler.prefix_chance * numnames);
-			suffix_chance += (TempleConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<TempleConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+TempleConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(TempleConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<TempleConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+TempleConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(TempleConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					TempleConfigHandler.prefix_weight_map,
+					TempleConfigHandler.root_initial_weight_map,
+					TempleConfigHandler.root_middle_weight_map,
+					TempleConfigHandler.root_terminal_weight_map,
+					TempleConfigHandler.suffix_weight_map,
+					TempleConfigHandler.prefix_chance,
+					TempleConfigHandler.suffix_chance,
+					TempleConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("mineshaft") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_mineshaft))
 		{
-			prefix =        ArrayUtils.addAll(prefix, MineshaftConfigHandler.mineshaft_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, MineshaftConfigHandler.mineshaft_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, MineshaftConfigHandler.mineshaft_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, MineshaftConfigHandler.mineshaft_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, MineshaftConfigHandler.mineshaft_suffix);
-			
-			numnames = MineshaftConfigHandler.mineshaft_root_initial.length;
-			prefix_chance += (MineshaftConfigHandler.prefix_chance * numnames);
-			suffix_chance += (MineshaftConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<MineshaftConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+MineshaftConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(MineshaftConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<MineshaftConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+MineshaftConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(MineshaftConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					MineshaftConfigHandler.prefix_weight_map,
+					MineshaftConfigHandler.root_initial_weight_map,
+					MineshaftConfigHandler.root_middle_weight_map,
+					MineshaftConfigHandler.root_terminal_weight_map,
+					MineshaftConfigHandler.suffix_weight_map,
+					MineshaftConfigHandler.prefix_chance,
+					MineshaftConfigHandler.suffix_chance,
+					MineshaftConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("fortress") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_fortress))
 		{
-			prefix =        ArrayUtils.addAll(prefix, FortressConfigHandler.fortress_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, FortressConfigHandler.fortress_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, FortressConfigHandler.fortress_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, FortressConfigHandler.fortress_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, FortressConfigHandler.fortress_suffix);
-			
-			numnames = FortressConfigHandler.fortress_root_initial.length;
-			prefix_chance += (FortressConfigHandler.prefix_chance * numnames);
-			suffix_chance += (FortressConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<FortressConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+FortressConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(FortressConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<FortressConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+FortressConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(FortressConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					FortressConfigHandler.prefix_weight_map,
+					FortressConfigHandler.root_initial_weight_map,
+					FortressConfigHandler.root_middle_weight_map,
+					FortressConfigHandler.root_terminal_weight_map,
+					FortressConfigHandler.suffix_weight_map,
+					FortressConfigHandler.prefix_chance,
+					FortressConfigHandler.suffix_chance,
+					FortressConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("stronghold") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_stronghold))
 		{
-			prefix =        ArrayUtils.addAll(prefix, StrongholdConfigHandler.stronghold_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, StrongholdConfigHandler.stronghold_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, StrongholdConfigHandler.stronghold_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, StrongholdConfigHandler.stronghold_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, StrongholdConfigHandler.stronghold_suffix);
-			
-			numnames = StrongholdConfigHandler.stronghold_root_initial.length;
-			prefix_chance += (StrongholdConfigHandler.prefix_chance * numnames);
-			suffix_chance += (StrongholdConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<StrongholdConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+StrongholdConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(StrongholdConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<StrongholdConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+StrongholdConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(StrongholdConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					StrongholdConfigHandler.prefix_weight_map,
+					StrongholdConfigHandler.root_initial_weight_map,
+					StrongholdConfigHandler.root_middle_weight_map,
+					StrongholdConfigHandler.root_terminal_weight_map,
+					StrongholdConfigHandler.suffix_weight_map,
+					StrongholdConfigHandler.prefix_chance,
+					StrongholdConfigHandler.suffix_chance,
+					StrongholdConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("monument") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_monument))
 		{
-			prefix =        ArrayUtils.addAll(prefix, MonumentConfigHandler.monument_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, MonumentConfigHandler.monument_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, MonumentConfigHandler.monument_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, MonumentConfigHandler.monument_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, MonumentConfigHandler.monument_suffix);
-			
-			numnames = MonumentConfigHandler.monument_root_initial.length;
-			prefix_chance += (MonumentConfigHandler.prefix_chance * numnames);
-			suffix_chance += (MonumentConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<MonumentConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+MonumentConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(MonumentConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<MonumentConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+MonumentConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(MonumentConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					MonumentConfigHandler.prefix_weight_map,
+					MonumentConfigHandler.root_initial_weight_map,
+					MonumentConfigHandler.root_middle_weight_map,
+					MonumentConfigHandler.root_terminal_weight_map,
+					MonumentConfigHandler.suffix_weight_map,
+					MonumentConfigHandler.prefix_chance,
+					MonumentConfigHandler.suffix_chance,
+					MonumentConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("endcity") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_endcity))
 		{
-			prefix =        ArrayUtils.addAll(prefix, EndCityConfigHandler.endcity_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, EndCityConfigHandler.endcity_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, EndCityConfigHandler.endcity_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, EndCityConfigHandler.endcity_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, EndCityConfigHandler.endcity_suffix);
-			
-			numnames = EndCityConfigHandler.endcity_root_initial.length;
-			prefix_chance += (EndCityConfigHandler.prefix_chance * numnames);
-			suffix_chance += (EndCityConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<EndCityConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+EndCityConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(EndCityConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<EndCityConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+EndCityConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(EndCityConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					EndCityConfigHandler.prefix_weight_map,
+					EndCityConfigHandler.root_initial_weight_map,
+					EndCityConfigHandler.root_middle_weight_map,
+					EndCityConfigHandler.root_terminal_weight_map,
+					EndCityConfigHandler.suffix_weight_map,
+					EndCityConfigHandler.prefix_chance,
+					EndCityConfigHandler.suffix_chance,
+					EndCityConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("mansion") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_mansion))
 		{
-			prefix =        ArrayUtils.addAll(prefix, MansionConfigHandler.mansion_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, MansionConfigHandler.mansion_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, MansionConfigHandler.mansion_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, MansionConfigHandler.mansion_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, MansionConfigHandler.mansion_suffix);
-			
-			numnames = MansionConfigHandler.mansion_root_initial.length;
-			prefix_chance += (MansionConfigHandler.prefix_chance * numnames);
-			suffix_chance += (MansionConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<MansionConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+MansionConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(MansionConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<MansionConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+MansionConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(MansionConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					MansionConfigHandler.prefix_weight_map,
+					MansionConfigHandler.root_initial_weight_map,
+					MansionConfigHandler.root_middle_weight_map,
+					MansionConfigHandler.root_terminal_weight_map,
+					MansionConfigHandler.suffix_weight_map,
+					MansionConfigHandler.prefix_chance,
+					MansionConfigHandler.suffix_chance,
+					MansionConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("alien") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_alien))
 		{
-			prefix =        ArrayUtils.addAll(prefix, AlienConfigHandler.alien_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, AlienConfigHandler.alien_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, AlienConfigHandler.alien_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, AlienConfigHandler.alien_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, AlienConfigHandler.alien_suffix);
-			
-			numnames = AlienConfigHandler.alien_root_initial.length;
-			prefix_chance += (AlienConfigHandler.prefix_chance * numnames);
-			suffix_chance += (AlienConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<AlienConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+AlienConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(AlienConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<AlienConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+AlienConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(AlienConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					AlienConfigHandler.prefix_weight_map,
+					AlienConfigHandler.root_initial_weight_map,
+					AlienConfigHandler.root_middle_weight_map,
+					AlienConfigHandler.root_terminal_weight_map,
+					AlienConfigHandler.suffix_weight_map,
+					AlienConfigHandler.prefix_chance,
+					AlienConfigHandler.suffix_chance,
+					AlienConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("alienvillage") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_alienvillage))
 		{
-			prefix =        ArrayUtils.addAll(prefix, AlienVillageConfigHandler.alienvillage_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, AlienVillageConfigHandler.alienvillage_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, AlienVillageConfigHandler.alienvillage_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, AlienVillageConfigHandler.alienvillage_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, AlienVillageConfigHandler.alienvillage_suffix);
-			
-			numnames = AlienVillageConfigHandler.alienvillage_root_initial.length;
-			prefix_chance += (AlienVillageConfigHandler.prefix_chance * numnames);
-			suffix_chance += (AlienVillageConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<AlienVillageConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+AlienVillageConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(AlienVillageConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<AlienVillageConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+AlienVillageConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(AlienVillageConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					AlienVillageConfigHandler.prefix_weight_map,
+					AlienVillageConfigHandler.root_initial_weight_map,
+					AlienVillageConfigHandler.root_middle_weight_map,
+					AlienVillageConfigHandler.root_terminal_weight_map,
+					AlienVillageConfigHandler.suffix_weight_map,
+					AlienVillageConfigHandler.prefix_chance,
+					AlienVillageConfigHandler.suffix_chance,
+					AlienVillageConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("goblin") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_goblin))
 		{
-			prefix =        ArrayUtils.addAll(prefix, GoblinConfigHandler.goblin_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, GoblinConfigHandler.goblin_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, GoblinConfigHandler.goblin_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, GoblinConfigHandler.goblin_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, GoblinConfigHandler.goblin_suffix);
-			
-			numnames = GoblinConfigHandler.goblin_root_initial.length;
-			prefix_chance += (GoblinConfigHandler.prefix_chance * numnames);
-			suffix_chance += (GoblinConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<GoblinConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+GoblinConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(GoblinConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<GoblinConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+GoblinConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(GoblinConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					GoblinConfigHandler.prefix_weight_map,
+					GoblinConfigHandler.root_initial_weight_map,
+					GoblinConfigHandler.root_middle_weight_map,
+					GoblinConfigHandler.root_terminal_weight_map,
+					GoblinConfigHandler.suffix_weight_map,
+					GoblinConfigHandler.prefix_chance,
+					GoblinConfigHandler.suffix_chance,
+					GoblinConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("golem") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_golem))
 		{
-			prefix =        ArrayUtils.addAll(prefix, GolemConfigHandler.golem_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, GolemConfigHandler.golem_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, GolemConfigHandler.golem_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, GolemConfigHandler.golem_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, GolemConfigHandler.golem_suffix);
-			
-			numnames = GolemConfigHandler.golem_root_initial.length;
-			prefix_chance += (GolemConfigHandler.prefix_chance * numnames);
-			suffix_chance += (GolemConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<GolemConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+GolemConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(GolemConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<GolemConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+GolemConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(GolemConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					GolemConfigHandler.prefix_weight_map,
+					GolemConfigHandler.root_initial_weight_map,
+					GolemConfigHandler.root_middle_weight_map,
+					GolemConfigHandler.root_terminal_weight_map,
+					GolemConfigHandler.suffix_weight_map,
+					GolemConfigHandler.prefix_chance,
+					GolemConfigHandler.suffix_chance,
+					GolemConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("demon") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_demon))
 		{
-			prefix =        ArrayUtils.addAll(prefix, DemonConfigHandler.demon_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, DemonConfigHandler.demon_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, DemonConfigHandler.demon_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, DemonConfigHandler.demon_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, DemonConfigHandler.demon_suffix);
-			
-			numnames = DemonConfigHandler.demon_root_initial.length;
-			prefix_chance += (DemonConfigHandler.prefix_chance * numnames);
-			suffix_chance += (DemonConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<DemonConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+DemonConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(DemonConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<DemonConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+DemonConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(DemonConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					DemonConfigHandler.prefix_weight_map,
+					DemonConfigHandler.root_initial_weight_map,
+					DemonConfigHandler.root_middle_weight_map,
+					DemonConfigHandler.root_terminal_weight_map,
+					DemonConfigHandler.suffix_weight_map,
+					DemonConfigHandler.prefix_chance,
+					DemonConfigHandler.suffix_chance,
+					DemonConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("angel") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_angel))
 		{
-			prefix =        ArrayUtils.addAll(prefix, AngelConfigHandler.angel_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, AngelConfigHandler.angel_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, AngelConfigHandler.angel_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, AngelConfigHandler.angel_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, AngelConfigHandler.angel_suffix);
-			
-			numnames = AngelConfigHandler.angel_root_initial.length;
-			prefix_chance += (AngelConfigHandler.prefix_chance * numnames);
-			suffix_chance += (AngelConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<AngelConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+AngelConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(AngelConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<AngelConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+AngelConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(AngelConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					AngelConfigHandler.prefix_weight_map,
+					AngelConfigHandler.root_initial_weight_map,
+					AngelConfigHandler.root_middle_weight_map,
+					AngelConfigHandler.root_terminal_weight_map,
+					AngelConfigHandler.suffix_weight_map,
+					AngelConfigHandler.prefix_chance,
+					AngelConfigHandler.suffix_chance,
+					AngelConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("dragon") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_dragon))
 		{
-			prefix =        ArrayUtils.addAll(prefix, DragonConfigHandler.dragon_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, DragonConfigHandler.dragon_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, DragonConfigHandler.dragon_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, DragonConfigHandler.dragon_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, DragonConfigHandler.dragon_suffix);
-			
-			numnames = DragonConfigHandler.dragon_root_initial.length;
-			prefix_chance += (DragonConfigHandler.prefix_chance * numnames);
-			suffix_chance += (DragonConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<DragonConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+DragonConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(DragonConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<DragonConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+DragonConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(DragonConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					DragonConfigHandler.prefix_weight_map,
+					DragonConfigHandler.root_initial_weight_map,
+					DragonConfigHandler.root_middle_weight_map,
+					DragonConfigHandler.root_terminal_weight_map,
+					DragonConfigHandler.suffix_weight_map,
+					DragonConfigHandler.prefix_chance,
+					DragonConfigHandler.suffix_chance,
+					DragonConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("pet") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_pet))
 		{
-			prefix =        ArrayUtils.addAll(prefix, PetConfigHandler.pet_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, PetConfigHandler.pet_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, PetConfigHandler.pet_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, PetConfigHandler.pet_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, PetConfigHandler.pet_suffix);
-			
-			numnames = PetConfigHandler.pet_root_initial.length;
-			prefix_chance += (PetConfigHandler.prefix_chance * numnames);
-			suffix_chance += (PetConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<PetConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+PetConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(PetConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<PetConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+PetConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(PetConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					PetConfigHandler.prefix_weight_map,
+					PetConfigHandler.root_initial_weight_map,
+					PetConfigHandler.root_middle_weight_map,
+					PetConfigHandler.root_terminal_weight_map,
+					PetConfigHandler.suffix_weight_map,
+					PetConfigHandler.prefix_chance,
+					PetConfigHandler.suffix_chance,
+					PetConfigHandler.syllable_count_weighting
+					);
 		}
-		if ( Arrays.asList(nameType_a).contains("custom") )
+		if (Arrays.asList(nameType_a).contains(Reference.KEY_custom))
 		{
-			prefix =        ArrayUtils.addAll(prefix, CustomConfigHandler.custom_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, CustomConfigHandler.custom_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, CustomConfigHandler.custom_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, CustomConfigHandler.custom_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, CustomConfigHandler.custom_suffix);
-			
-			numnames = CustomConfigHandler.custom_root_initial.length;
-			prefix_chance += (CustomConfigHandler.prefix_chance * numnames);
-			suffix_chance += (CustomConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<CustomConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+CustomConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(CustomConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<CustomConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+CustomConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(CustomConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					CustomConfigHandler.prefix_weight_map,
+					CustomConfigHandler.root_initial_weight_map,
+					CustomConfigHandler.root_middle_weight_map,
+					CustomConfigHandler.root_terminal_weight_map,
+					CustomConfigHandler.suffix_weight_map,
+					CustomConfigHandler.prefix_chance,
+					CustomConfigHandler.suffix_chance,
+					CustomConfigHandler.syllable_count_weighting
+					);
 		}
-		// It's possible the player made a mistake and no name pieces were correctly entered. If so, default to "villager"
+		// It's possible the player made a mistake and no name pieces were correctly entered. If so, default to Reference.KEY_villager
 		if ( 
-				Arrays.asList(nameType_a).contains("villager") // OR, the user deliberately chose "villager"
-				|| root_initial.length <= 0  // No previous entries were chosen
+				Arrays.asList(nameType_a).contains(Reference.KEY_villager) // OR, the user deliberately chose Reference.KEY_villager
+				|| master_root_initial_sum_of_weights <= 0  // No previous entries were chosen
 				)
 		{
-			if (!Arrays.asList(nameType_a).contains("villager") && (root_initial.length <= 0))
-			{if (GeneralConfig.debugMessages) LogHelper.error("Submitted nameType contained no valid entries! Defaulting to Villager name pool.");}
-			
-			prefix =        ArrayUtils.addAll(prefix, VillagerConfigHandler.villager_prefix);
-			root_initial =  ArrayUtils.addAll(root_initial, VillagerConfigHandler.villager_root_initial);
-			root_sylBegin = ArrayUtils.addAll(root_sylBegin, VillagerConfigHandler.villager_root_syllables);
-			root_terminal = ArrayUtils.addAll(root_terminal, VillagerConfigHandler.villager_root_terminal);
-			suffix =        ArrayUtils.addAll(suffix, VillagerConfigHandler.villager_suffix);
-			
-			numnames = VillagerConfigHandler.villager_root_initial.length;
-			prefix_chance += (VillagerConfigHandler.prefix_chance * numnames);
-			suffix_chance += (VillagerConfigHandler.suffix_chance * numnames);
-			normalization += numnames;
-			
-			// Update the distribution of syllables
-			for (int i=0; i<VillagerConfigHandler.syllable_count_weighting.length; i++)
-			{
-				if (pooled_length_weights.size() > i) // Add weights of this name length to the master weight array
-				{pooled_length_weights.set(i, pooled_length_weights.get(i)+VillagerConfigHandler.syllable_count_weighting[i]);}
-				else // Weights of this name length don't exist in the master array. Expand the array.
-				{pooled_length_weights.add(VillagerConfigHandler.syllable_count_weighting[i]);}
-			}
-			// Update the distribution of blank terminal entries
-			for (int i=0; i<VillagerConfigHandler.terminal_blank_counts.length; i++)
-			{
-				if (pooled_terminal_blank_counts.size() > i) // Add blanks terminal entries for this name length to the master weight array
-				{pooled_terminal_blank_counts.set(i, pooled_terminal_blank_counts.get(i)+VillagerConfigHandler.terminal_blank_counts[i]);}
-				else // Blank terminal entries for this name length don't exist in the master array. Expand the array.
-				{pooled_terminal_blank_counts.add(VillagerConfigHandler.terminal_blank_counts[i]);}
-			}
+			prepareSyllablePool(
+					VillagerConfigHandler.prefix_weight_map,
+					VillagerConfigHandler.root_initial_weight_map,
+					VillagerConfigHandler.root_middle_weight_map,
+					VillagerConfigHandler.root_terminal_weight_map,
+					VillagerConfigHandler.suffix_weight_map,
+					VillagerConfigHandler.prefix_chance,
+					VillagerConfigHandler.suffix_chance,
+					VillagerConfigHandler.syllable_count_weighting
+					);
 		}
-		// Normalize prefix/suffix probabilities based on the pools provided
-		if (normalization > 0)
+
+//		// Normalize prefix/suffix probabilities based on the pools provided
+//		if (normalization > 0)
+//		{
+//			prefix_chance /= normalization;
+//			suffix_chance /= normalization;
+//		}
+		
+		float prefix_chance = master_prefix_chance_weighted_sum / master_root_initial_sum_of_weights;
+		float suffix_chance = master_suffix_chance_weighted_sum / master_root_initial_sum_of_weights;
+		
+		float master_prefix_weight_map_total = 0F;					for (float f : master_prefix_weight_map.values()) {master_prefix_weight_map_total += f;}
+		float master_root_initial_weight_map_total = 0F;		 	for (float f : master_root_initial_weight_map.values()) {master_root_initial_weight_map_total += f;}
+		float master_root_middle_weight_map_total = 0F; 			for (float f : master_root_middle_weight_map.values()) {master_root_middle_weight_map_total += f;}
+		float master_root_terminal_weight_map_total = 0F;			for (float f : master_root_terminal_weight_map.values()) {master_root_terminal_weight_map_total += f;}
+		float master_suffix_weight_map_total = 0F;					for (float f : master_suffix_weight_map.values()) {master_suffix_weight_map_total += f;}
+		float master_middle_syllable_count_weight_map_total = 0F;	for (float f : master_middle_syllable_count_weight_map.values()) {master_middle_syllable_count_weight_map_total += f;}
+		
+
+		// Convert the linked hashmaps into weight double[]s for use in the weighted random selector
+		
+		int master_prefix_weight_map_size = master_prefix_weight_map.values().size();
+		String[] master_prefix_keyset = new String[master_prefix_weight_map_size];
+		double[] master_prefix_weights = new double[master_prefix_weight_map_size];
+		for (int i=0; i<master_prefix_weight_map_size; i++)
 		{
-			prefix_chance /= normalization;
-			suffix_chance /= normalization;
+			master_prefix_keyset[i] = (String) master_prefix_weight_map.keySet().toArray()[i];
+			master_prefix_weights[i] = master_prefix_weight_map.get(master_prefix_keyset[i]);
+		}
+
+		int master_root_initial_weight_map_size = master_root_initial_weight_map.values().size();
+		String[] master_root_initial_keyset = new String[master_root_initial_weight_map_size];
+		double[] master_root_initial_weights = new double[master_root_initial_weight_map_size];
+		for (int i=0; i<master_root_initial_weight_map_size; i++)
+		{
+			master_root_initial_keyset[i] = (String) master_root_initial_weight_map.keySet().toArray()[i];
+			master_root_initial_weights[i] = master_root_initial_weight_map.get(master_root_initial_keyset[i]);
+		}
+
+		int master_root_middle_weight_map_size = master_root_middle_weight_map.values().size();
+		String[] master_root_middle_keyset = new String[master_root_middle_weight_map_size];
+		double[] master_root_middle_weights = new double[master_root_middle_weight_map_size];
+		for (int i=0; i<master_root_middle_weight_map_size; i++)
+		{
+			master_root_middle_keyset[i] = (String) master_root_middle_weight_map.keySet().toArray()[i];
+			master_root_middle_weights[i] = master_root_middle_weight_map.get(master_root_middle_keyset[i]);
+		}
+
+		int master_root_terminal_weight_map_size = master_root_terminal_weight_map.values().size();
+		String[] master_root_terminal_keyset = new String[master_root_terminal_weight_map_size];
+		double[] master_root_terminal_weights = new double[master_root_terminal_weight_map_size];
+		for (int i=0; i<master_root_terminal_weight_map_size; i++)
+		{
+			master_root_terminal_keyset[i] = (String) master_root_terminal_weight_map.keySet().toArray()[i];
+			master_root_terminal_weights[i] = master_root_terminal_weight_map.get(master_root_terminal_keyset[i]);
 		}
 		
+		int master_suffix_weight_map_size = master_suffix_weight_map.values().size();
+		String[] master_suffix_keyset = new String[master_suffix_weight_map_size];
+		double[] master_suffix_weights = new double[master_suffix_weight_map_size];
+		for (int i=0; i<master_suffix_weight_map_size; i++)
+		{
+			master_suffix_keyset[i] = (String) master_suffix_weight_map.keySet().toArray()[i];
+			master_suffix_weights[i] = master_suffix_weight_map.get(master_suffix_keyset[i]);
+		}
+		
+		int master_middle_syllable_count_weight_map_size = master_middle_syllable_count_weight_map.values().size();
+		int[] master_middle_syllable_count_keyset = new int[master_middle_syllable_count_weight_map_size];
+		double[] master_middle_syllable_count_weights = new double[master_middle_syllable_count_weight_map_size];
+		for (int i=0; i<master_middle_syllable_count_weight_map_size; i++)
+		{
+			master_middle_syllable_count_keyset[i] = (Integer) master_middle_syllable_count_weight_map.keySet().toArray()[i];
+			master_middle_syllable_count_weights[i] = master_middle_syllable_count_weight_map.get(master_middle_syllable_count_keyset[i]);
+		}
+		
+		
 		// The three pieces of interest
-		String r_prefix = "";
-		String r_suffix = "";
-		String rootName = "";
+		String r_prefix = Reference.EMPTYSTRING;
+		String r_suffix = Reference.EMPTYSTRING;
+		String rootName = Reference.EMPTYSTRING;
 		StringBuilder sb = new StringBuilder();
 		
 		int rootname_syllable_inserts = 1; // How many syllables are inserted between the name's starting and ending half-syllables
@@ -646,38 +475,38 @@ public class NameGenerator {
 		while (true)
 		{
 			// Step 1: Generate a prefix.
-			r_prefix="";
+			r_prefix=Reference.EMPTYSTRING;
 			if (
 					random.nextFloat() < prefix_chance
-					&& normalization > 0
-					&& prefix.length > 0
+					&& master_prefix_weight_map_total > 0
 					)
 			{
-				r_prefix = (prefix[random.nextInt(prefix.length)]).trim();
+				r_prefix = ((String)FunctionsVN.weightedRandom(master_prefix_keyset, master_prefix_weights, random)).trim();
 			}
 			
 			// Step 3: Generate a suffix.
-			r_suffix="";
+			r_suffix=Reference.EMPTYSTRING;
 			if (
 					random.nextFloat() < suffix_chance
-					&& normalization > 0
-					&& suffix.length > 0
+					&& master_suffix_weight_map_total > 0
 					)
 			{
-				r_suffix = (suffix[random.nextInt(suffix.length)]).trim();
+				r_suffix = ((String)FunctionsVN.weightedRandom(master_suffix_keyset, master_suffix_weights, random)).trim();
 			}
 			
 			if (
-					r_prefix.equals("")
-					|| r_suffix.equals("")
+					r_prefix.equals(Reference.EMPTYSTRING)
+					|| r_suffix.equals(Reference.EMPTYSTRING)
 					|| !r_prefix.equals(r_suffix)
 					)
-			{break;}
+			{
+				break;
+			}
 			else
 			{
-				if (++prefixsuffixFail>=tooManyFailures)
+				if (++prefixsuffixFail >= tooManyFailures)
 				{
-					String errorMessage = "Name type " + nameType +" Matched too many prefixes and suffixes! Check your syllable configs.";
+					String errorMessage = "Name type " + nameType + " Matched too many prefixes and suffixes! Check your syllable configs.";
 					LogHelper.fatal(errorMessage);
 					throw new RuntimeException(errorMessage);
 				}
@@ -686,38 +515,21 @@ public class NameGenerator {
 		
 		
 		// Step 2: Generate a proper (root) name.
-		
+		if (master_middle_syllable_count_weight_map_total <= 0)
+		{
+			String errorMessage = "Name type " + nameType + " total middle syllable weighting was non-positive! Check your configs.";
+			LogHelper.fatal(errorMessage);
+			throw new RuntimeException(errorMessage);
+		}
+				
 		// The while loop continues until a valid name is generated or an exception is thrown
 		while (true)
 		{
 			// Determine how long this name will be
+			rootname_syllable_inserts = (Integer) FunctionsVN.weightedRandom(master_middle_syllable_count_keyset, master_middle_syllable_count_weights, random);
 			
-    		// Compute the total weight of all items together
-    		int totalWeight = 0;
-    		
-    		for (int i=0; i<pooled_length_weights.size(); i++) {totalWeight += pooled_length_weights.get(i);}
-    		
-    		if (totalWeight <= 0)
-			{
-				String errorMessage = "Name type " + nameType +" total syllable weighting was non-positive! Check the weighting values in your configs.";
-				LogHelper.fatal(errorMessage);
-				throw new RuntimeException(errorMessage);
-			}
-    		
-    		// Now choose a random index
-    		int randomObject = random.nextInt(totalWeight);
-    		for (int i = 0; i < pooled_length_weights.size(); ++i)
-    		{
-    			randomObject -= pooled_length_weights.get(i);
-    		    if (randomObject <= 0)
-    		    {
-    		    	rootname_syllable_inserts = i; // We've determined the length of the name.
-    		        break;
-    		    }
-    		}
-    		
     		// Step 2.1: Generate the beginning sound of the name
-			if (root_initial.length <= 0)
+			if (master_root_initial_weight_map_total <= 0)
 			{
 				String errorMessage = "Name type " + nameType + " has no root-initial entries! No name can be constructed!";
 				LogHelper.fatal(errorMessage);
@@ -726,102 +538,34 @@ public class NameGenerator {
 			else
 			{
 				sb.delete(0, sb.length());
-				sb.append(root_initial[random.nextInt(root_initial.length)]);
+				sb.append(((String)FunctionsVN.weightedRandom(master_root_initial_keyset, master_root_initial_weights, random)).trim());
 			}
 			
 			// Step 2.2: Generate some number of inserted syllables
 			for (int i=0; i<rootname_syllable_inserts; i++)
 			{
-				if (root_sylBegin.length <= 0)
+				if (master_root_middle_weight_map_total <= 0)
 				{
-					String errorMessage = "Name type " + nameType + " has no root-syllable entries! You need at least one, even if it's the blank entry character: ^";
+					String errorMessage = "Name type " + nameType + " has no root-middle entries! You need at least one, even if it's the blank entry character: ^";
 					LogHelper.error(errorMessage);
-					sb.append(CAROT);
+					sb.append(Reference.CARET);
 				}
 				else
 				{
-					sb.append(root_sylBegin[random.nextInt(root_sylBegin.length)]);
+					sb.append(((String)FunctionsVN.weightedRandom(master_root_middle_keyset, master_root_middle_weights, random)).trim());
 				}
 			}
 			
 			// Step 2.3: Generate the ending sound of the name, if any
-			if (root_terminal.length <= 0)
+			if (master_root_terminal_weight_map_total <= 0)
 			{
 				String errorMessage = "Name type " + nameType + " has no root-terminal entries! You need at least one, even if it's the blank entry character: ^";
 				LogHelper.error(errorMessage);
-				sb.append(CAROT);
+				sb.append(Reference.CARET);
 			}
 			else
 			{
-				String random_root_terminal = root_terminal[random.nextInt(root_terminal.length)];
-				String error_using_carot_as_terminal_weighting = "Using the raw number of ^ characters to determine the chances of a blank root terminal character instead.";
-				boolean terminal_character_accepted = false;
-
-				// Determine if the end sound is supposed to be blank or not
-				if (pooled_terminal_blank_counts.size() < rootname_syllable_inserts+1)
-				{
-					LogHelper.error("You're missing the the corresponding value in your \"" + Reference.NAME_TERMINAL_BLANK_COUNTS + "\" config entry. Did you change something?");
-				}
-				else
-				{
-					// Determine the chance that the terminal character will be blank
-					int name_weight = pooled_length_weights.get(rootname_syllable_inserts);
-					int terminal_blank_weight = pooled_terminal_blank_counts.get(rootname_syllable_inserts);
-					
-					if (name_weight < terminal_blank_weight)
-					{
-						LogHelper.error("Your \"" + Reference.NAME_TERMINAL_BLANK_COUNTS + "\" config entry is higher than the corresponding \"" + Reference.NAME_SYLLABLE_COUNT_WEIGHTING + "\", implying there are more blank endings than names. Please check your configs.");
-					}
-					else if (name_weight < 0)
-					{
-						LogHelper.error("Your \"" + Reference.NAME_SYLLABLE_COUNT_WEIGHTING + "\" is less than zero. Please check your configs.");
-					}
-					else if (terminal_blank_weight < 0)
-					{
-						LogHelper.error("Your \"" + Reference.NAME_TERMINAL_BLANK_COUNTS + "\" is less than zero. Please check your configs.");
-					}
-					else
-					{
-						// Determine at this stage whether to use a blank terminal character or not
-						boolean root_terminal_is_blank = random.nextInt(name_weight) < terminal_blank_weight;
-						
-						if (root_terminal_is_blank)
-						{
-							terminal_character_accepted = true;
-							sb.append(CAROT);
-						}
-						else
-						{
-							// Try for some number of times to generate an end character
-							for (int i=0; i<tooManyFailures*2; i++)
-							{
-								String try_terminal_character = root_terminal[random.nextInt(root_terminal.length)];
-								if (
-										(try_terminal_character.trim().equals(CAROT) && root_terminal_is_blank)
-										||
-										(!try_terminal_character.trim().equals(CAROT) && !root_terminal_is_blank)
-										)
-								{
-									// Terminal character agrees with our choice (blank vs non-blank)
-									terminal_character_accepted = true;
-									sb.append(try_terminal_character);
-									break;
-								}
-							}
-						}
-						
-						if (!terminal_character_accepted)
-						{
-							LogHelper.error("Failed to generate an appropriate terminal character.");
-						}
-					}
-				}
-				
-				if (!terminal_character_accepted)
-				{
-					LogHelper.error(error_using_carot_as_terminal_weighting);
-					sb.append(random_root_terminal);						
-				}				
+				sb.append(((String)FunctionsVN.weightedRandom(master_root_terminal_keyset, master_root_terminal_weights, random)).trim());
 			}
 			
 			
@@ -830,11 +574,11 @@ public class NameGenerator {
 			rootName = sb.toString().trim();
 						
 			// Remove any spaces
-			rootName = rootName.replace(" ", "");
+			rootName = rootName.replace(Reference.SPACE_1, Reference.EMPTYSTRING);
 			// Replace underscores here with INTENTIONAL spaces.
-			rootName = rootName.replaceAll("\\_", " ");
+			rootName = rootName.replaceAll("\\_", Reference.SPACE_1);
 			// Replace carots with nothing, because they were used as blank placeholders
-			rootName = rootName.replace(CAROT, "");
+			rootName = rootName.replace(Reference.CARET, Reference.EMPTYSTRING);
 			
 			// I have to reject this (root) name if it's not within the allotted size threshold.
 			// Also I should ensure the last three characters are not all the same.
@@ -977,11 +721,11 @@ public class NameGenerator {
 		StringBuilder careerTag = (new StringBuilder()).append("(");
 		
 		// The entity is identified in the "clickable" or "automatic" config entry
-		if ( GeneralConfig.modNameMappingClickable_map.get("ClassPaths").contains(entityClasspath) ) {
-			careerTag.append(((String) ((GeneralConfig.modNameMappingClickable_map.get("Professions")).get( GeneralConfig.modNameMappingClickable_map.get("ClassPaths").indexOf(entityClasspath) ))).trim());
+		if ( GeneralConfig.modNameMappingClickable_map.get(Reference.KEY_ClassPaths).contains(entityClasspath) ) {
+			careerTag.append(((String) ((GeneralConfig.modNameMappingClickable_map.get(Reference.KEY_Professions)).get( GeneralConfig.modNameMappingClickable_map.get(Reference.KEY_ClassPaths).indexOf(entityClasspath) ))).trim());
 		}
-		else if ( GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").contains(entityClasspath) ) {
-			careerTag.append(((String) ((GeneralConfig.modNameMappingAutomatic_map.get("Professions")).get( GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").indexOf(entityClasspath) ))).trim());
+		else if ( GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).contains(entityClasspath) ) {
+			careerTag.append(((String) ((GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_Professions)).get( GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).indexOf(entityClasspath) ))).trim());
 		}
 		
 		// Handle More Planets's Nibiru Villager
@@ -990,13 +734,13 @@ public class NameGenerator {
 				) {
 			switch (villagerProfession%3) {
 			case 0: // Farmer profession
-				careerTag.append("Farmer");
+				careerTag.append(Reference.PROFESSION_Farmer);
 				break;
 			case 1: // Librarian profession
-				careerTag.append("Librarian");
+				careerTag.append(Reference.PROFESSION_Librarian);
 				break;
 			case 2: // Priest profession
-				careerTag.append("Medic");
+				careerTag.append(Reference.PROFESSION_Medic);
 				break;
 			}
 		}
@@ -1011,83 +755,83 @@ public class NameGenerator {
 				case 0: // Farmer profession
 					switch(villagerCareer) {
 					case 1:
-						careerTag.append("Farmer");
+						careerTag.append(Reference.PROFESSION_Farmer);
 						break;
 					case 2:
-						careerTag.append("Fisherman");
+						careerTag.append(Reference.PROFESSION_Fisherman);
 						break;
 					case 3:
-						careerTag.append("Shepherd");
+						careerTag.append(Reference.PROFESSION_Shepherd);
 						break;
 					case 4:
-						careerTag.append("Fletcher");
+						careerTag.append(Reference.PROFESSION_Fletcher);
 						break;
 					default:
-						careerTag.append("Farmer");
+						careerTag.append(Reference.PROFESSION_Farmer);
 						break;
 					}
 					break;
 				case 1: // Librarian profession
 					switch(villagerCareer) {
 					case 1:
-						careerTag.append("Librarian");
+						careerTag.append(Reference.PROFESSION_Librarian);
 						break;
 					case 2:
-						careerTag.append("Cartographer");
+						careerTag.append(Reference.PROFESSION_Cartographer);
 						break;
 					default:
-						careerTag.append("Librarian");
+						careerTag.append(Reference.PROFESSION_Librarian);
 						break;
 					}
 					break;
 				case 2: // Priest profession
 					switch(villagerCareer) {
 					case 1:
-						careerTag.append("Cleric");
+						careerTag.append(Reference.PROFESSION_Cleric);
 						break;
 					default:
-						careerTag.append("Priest");
+						careerTag.append(Reference.PROFESSION_Priest);
 						break;
 					}
 					break;
 				case 3: // Blacksmith profession
 					switch(villagerCareer) {
 					case 1:
-						careerTag.append("Armorer");
+						careerTag.append(Reference.PROFESSION_Armorer);
 						break;
 					case 2:
-						careerTag.append("Weaponsmith");
+						careerTag.append(Reference.PROFESSION_Weaponsmith);
 						break;
 					case 3:
-						careerTag.append("Toolsmith");
+						careerTag.append(Reference.PROFESSION_Toolsmith);
 						break;
 					case 4:
-						careerTag.append("Mason");
+						careerTag.append(Reference.PROFESSION_Mason);
 						break;
 					default:
-						careerTag.append("Blacksmith");
+						careerTag.append(Reference.PROFESSION_Blacksmith);
 						break;
 					}
 					break;
 				case 4: // Butcher profession
 					switch(villagerCareer) {
 					case 1:
-						careerTag.append("Butcher");
+						careerTag.append(Reference.PROFESSION_Butcher);
 						break;
 					case 2:
-						careerTag.append("Leatherworker");
+						careerTag.append(Reference.PROFESSION_Leatherworker);
 						break;
 					default:
-						careerTag.append("Butcher");
+						careerTag.append(Reference.PROFESSION_Butcher);
 						break;
 					}
 					break;
 				case 5: // Nitwit profession
 					if (GeneralConfig.enableNitwit) {break;}
 					String nitwitCareer = (
-							(GeneralConfig.nitwitProfession.trim()).equals("")
-							|| (GeneralConfig.nitwitProfession.toLowerCase().trim()).equals("null")
-							) ? "" :  GeneralConfig.nitwitProfession;
+							(GeneralConfig.nitwitProfession.trim()).equals(Reference.EMPTYSTRING)
+							|| (GeneralConfig.nitwitProfession.toLowerCase().trim()).equals(Reference.KEY_null)
+							) ? Reference.EMPTYSTRING :  GeneralConfig.nitwitProfession;
 					switch(villagerCareer) {
 					case 1:
 						careerTag.append(nitwitCareer);
@@ -1103,11 +847,11 @@ public class NameGenerator {
 			{
 				try
 				{
-					String otherModProfString = (String) ((GeneralConfig.modProfessionMapping_map.get("Professions")).get( GeneralConfig.modProfessionMapping_map.get("IDs").indexOf(villagerProfession) ));
-					otherModProfString = otherModProfString.replaceAll("\\(", "");
-					otherModProfString = otherModProfString.replaceAll("\\)", "");
+					String otherModProfString = (String) ((GeneralConfig.modProfessionMapping_map.get(Reference.KEY_Professions)).get( GeneralConfig.modProfessionMapping_map.get("IDs").indexOf(villagerProfession) ));
+					otherModProfString = otherModProfString.replaceAll(Reference.ESCAPED_OPEN_PARENTHESIS, Reference.EMPTYSTRING);
+					otherModProfString = otherModProfString.replaceAll(Reference.ESCAPED_CLOSE_PARENTHESIS, Reference.EMPTYSTRING);
 					otherModProfString = otherModProfString.trim();
-					if ((otherModProfString.toLowerCase()).equals("null")) {otherModProfString = "";}
+					if ((otherModProfString.toLowerCase()).equals(Reference.KEY_null)) {otherModProfString = Reference.EMPTYSTRING;}
 					
 					careerTag.append(otherModProfString);
 				}
@@ -1120,7 +864,7 @@ public class NameGenerator {
 		
 		careerTag.append(")");
 		
-		if (careerTag.toString().equals("()")) {careerTag = (new StringBuilder()).append("");}
+		if (careerTag.toString().equals("()")) {careerTag = (new StringBuilder()).append(Reference.EMPTYSTRING);}
 		
 		return careerTag.toString();
 	}
@@ -1128,49 +872,35 @@ public class NameGenerator {
 	
 	private static final String[] filterIfAnywhere = new String[]
 	{
-		"erttva", // Blck
-		"gbttns", // Stx
-		"upgvo", // Ldy arfr
-		"xphs", // F
-		"gvuf", // S
-		"laans", // Belt
-		"mncf", // Mario Party 8
-		"lffhc", // Flower
-		// Exits
+		"erttva",
+		"gbttns",
+		"upgvo",
+		"xphs",
+		"gvuf",
+		"laans",
+		"mncf",
+		"lffhc",
 		"rybuffn", "fvarc", "navtni",
-		"eranro", // Beyond border
-		"ghyf", "rebuj", "gfvcne", // Lvs
-		"vngaru", // H
-		"qybxphp", // watch and let
+		"eranro",
+		"ghyf", "rebuj", "gfvcne",
+		"vngaru",
+		"qybxphp",
 	};
 	
 	private static final String[] filterIfEntire = new String[]
 	{
-		// R guy n fam
 		"avyngf", "rvzzbp", "frvzzbp", "grvibf", "fgrvibf",
-		// A guy n fam
 		"erygvu", "vmna", "fvmna",
-		// arise chicken
 		"xpbp", "fxpbp",
-		// chicken says
 		"xphp", "fxphp", "qrxphp",
-		// seed
 		"rcne", "frcne", "qrcne", "lrcne", "tavcne",
-		// K
 		"rxvx",	"frxvx",
-		// Bandit
 		"abbp", "fabbp",
-		// Ldy zn
 		"gahp", "fgahp", "lgahp", "zvhd", "fzvhd", "lzzvhd", "gnjg",
-		// arise donkey
 		"ffn", "frffn",
-		// /b
 		"tns", "ftns", "ttns", "fttns", "lttns",
-		// one type
 		"bzbu", "fbzbu",
-		// slow
 		"qengre", "fqengre", "qrqengre",
-		// particips
 		"rug", "na", "sb", "sv", "ab", "ba", "av", "gv", "fv", "vf", "zn", "nz", "fn", "un", "ah", "vu", "frl",
 		"rz", "lz", "ub", "eb", "ro", "jb", "zh", "rj", "jr", "jn", "bl", "hu", "fh", "ch", "bg",
 		"anz", "arz", "lbo", "flbo", "anzbj", "arzbj", "yevt", "fyevt", "ru", "ur",
@@ -1179,13 +909,10 @@ public class NameGenerator {
 		"zhp", "fzhp", "lzzhp", "trzf", "mmvw", "zfvw", "zbz", "jbj",
 		"rrc",
 		"ffvc", "lffvc", "qrffvc", "erffvc", "frffvc",
-		// any haha
 		"lan", "nunu",
 		"rynz", "rynzrs",
 		"rvq",
-		// lqd
 		"arzrf",
-		// make copies
 		"krf", "lkrf",
 	};
 	
@@ -1215,6 +942,17 @@ public class NameGenerator {
 	 * Rot13 codec
 	 * Adapted from: http://introcs.cs.princeton.edu/java/31datatype/Rot13.java.html
 	 */
+	private static final char
+	a = 'a',
+	m = 'm',
+	A = 'A',
+	M = 'M',
+	n = 'n',
+	z = 'z',
+	N = 'N',
+	Z = 'Z'
+	;
+	
 	public static String rot13(String s)
 	{
 		StringBuilder out = new StringBuilder();
@@ -1222,10 +960,10 @@ public class NameGenerator {
         for (int i = 0; i < s.length(); i++)
         {
             char c = s.charAt(i);
-            if       (c >= 'a' && c <= 'm') c += 13;
-            else if  (c >= 'A' && c <= 'M') c += 13;
-            else if  (c >= 'n' && c <= 'z') c -= 13;
-            else if  (c >= 'N' && c <= 'Z') c -= 13;
+            if       (c >= a && c <= m) c += 13;
+            else if  (c >= A && c <= M) c += 13;
+            else if  (c >= n && c <= z) c -= 13;
+            else if  (c >= N && c <= Z) c -= 13;
             
             out.append(c);
         }

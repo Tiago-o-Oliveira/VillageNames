@@ -4,6 +4,7 @@ import java.util.Iterator;
 
 import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.utility.LogHelper;
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
@@ -30,14 +31,14 @@ public class ReputationHandler {
 		
 		try
 		{
-			structureData = (MapGenStructureData)player.worldObj.perWorldStorage.loadData(MapGenStructureData.class, "Village");
+			structureData = (MapGenStructureData)player.worldObj.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Village);
 			nbttagcompound = structureData.func_143041_a();
 		}
 		catch (Exception e) // Village.dat does not exist
 		{
 			try
     		{
-    			structureData = (MapGenStructureData)player.worldObj.perWorldStorage.loadData(MapGenStructureData.class, "OTGVillage");
+    			structureData = (MapGenStructureData)player.worldObj.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_OTGVillage);
     			nbttagcompound = structureData.func_143041_a();
     		}
     		catch (Exception e1) {} // OTGVillage.dat does not exist
@@ -167,14 +168,14 @@ public class ReputationHandler {
 
 		try
 		{
-			structureData = (MapGenStructureData)player.worldObj.perWorldStorage.loadData(MapGenStructureData.class, "Village");
+			structureData = (MapGenStructureData)player.worldObj.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Village);
 			nbttagcompound = structureData.func_143041_a();
 		}
 		catch (Exception e) // Village.dat does not exist
 		{
 			try
     		{
-    			structureData = (MapGenStructureData)player.worldObj.perWorldStorage.loadData(MapGenStructureData.class, "OTGVillage");
+    			structureData = (MapGenStructureData)player.worldObj.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_OTGVillage);
     			nbttagcompound = structureData.func_143041_a();
     		}
     		catch (Exception e1) {} // OTGVillage.dat does not exist
@@ -191,7 +192,7 @@ public class ReputationHandler {
 				NBTTagCompound villageTag = (NBTTagCompound)nbtbase;
 				
 				if (villageTag.getBoolean("Valid")) { // Was not generated as a junk entry
-					int[] boundingBox = villageTag.getIntArray("BB");
+					int[] boundingBox = villageTag.getIntArray(Reference.KEY_BB);
 					
 					int posX = (int) player.posX;
 					int posY = (int) player.posY;
@@ -214,7 +215,7 @@ public class ReputationHandler {
 			}
 		}
 		
-		return "none"; // Player is not inside a village as defined by Village.dat
+		return Reference.KEY_none; // Player is not inside a village as defined by Village.dat
 	}
 	
 }

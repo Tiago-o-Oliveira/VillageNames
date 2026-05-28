@@ -12,6 +12,7 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 
 import astrotibs.villagenames.utility.LogHelper;
+import astrotibs.villagenames.utility.Reference;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import cpw.mods.fml.relauncher.ReflectionHelper.UnableToAccessFieldException;
 import net.minecraft.world.ChunkPosition;
@@ -47,10 +48,10 @@ public class StructureRegistry {
 			public Collection<MapGenStructure> listProviders(IChunkProvider provider) {
 				ChunkProviderGenerate cp = (ChunkProviderGenerate)provider;
 				List<MapGenStructure> result = Lists.newArrayList();
-				addMapGen(result, ChunkProviderGenerate.class, cp, "strongholdGenerator", "field_73225_u");
-				addMapGen(result, ChunkProviderGenerate.class, cp, "villageGenerator", "field_73224_v");
-				addMapGen(result, ChunkProviderGenerate.class, cp, "mineshaftGenerator", "field_73223_w");
-				addMapGen(result, ChunkProviderGenerate.class, cp, "scatteredFeatureGenerator", "field_73233_x");
+				addMapGen(result, ChunkProviderGenerate.class, cp, Reference.REFL_strongholdGenerator, Reference.REFL_strongholdGenerator_OBF);
+				addMapGen(result, ChunkProviderGenerate.class, cp, Reference.REFL_villageGenerator, Reference.REFL_villageGenerator_OBF);
+				addMapGen(result, ChunkProviderGenerate.class, cp, Reference.REFL_mineshaftGenerator, Reference.REFL_mineshaftGenerator_OBF);
+				addMapGen(result, ChunkProviderGenerate.class, cp, Reference.REFL_scatteredFeatureGenerator, Reference.REFL_scatteredFeatureGenerator_OBF);
 				return result;
 			}
 		});
@@ -66,7 +67,7 @@ public class StructureRegistry {
 				ChunkProviderFlat cp = (ChunkProviderFlat)provider;
 				List<MapGenStructure> result = Lists.newArrayList();
 				try {
-					List<MapGenStructure> gen = ReflectionHelper.getPrivateValue(ChunkProviderFlat.class, cp, "structureGenerators", "field_82696_f");
+					List<MapGenStructure> gen = ReflectionHelper.getPrivateValue(ChunkProviderFlat.class, cp, Reference.REFL_structureGenerators, Reference.REFL_structureGenerators_OBF);
 					if (gen != null) result.addAll(gen);
 				} catch (UnableToAccessFieldException e) {
 					LogHelper.warn("Can't access map gen list from provider %s. Some structures may not be detected");
@@ -85,7 +86,7 @@ public class StructureRegistry {
 			public Collection<MapGenStructure> listProviders(IChunkProvider provider) {
 				ChunkProviderHell cp = (ChunkProviderHell)provider;
 				List<MapGenStructure> result = Lists.newArrayList();
-				addMapGen(result, ChunkProviderHell.class, cp, "genNetherBridge", "field_73172_c");
+				addMapGen(result, ChunkProviderHell.class, cp, Reference.REFL_genNetherBridge, Reference.REFL_genNetherBridge_OBF);
 				return result;
 			}
 		});

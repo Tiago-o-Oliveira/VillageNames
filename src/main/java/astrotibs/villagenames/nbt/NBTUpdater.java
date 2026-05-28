@@ -21,6 +21,8 @@ import net.minecraftforge.event.world.WorldEvent;
 
 public class NBTUpdater {
 	
+	private static final String KEY_villagenames3_ = "villagenames3_";
+	
 	/**
 	 * The point of this event is to update the old villagenames.nbt files to the new format
 	 * so that they will be compatible with the new config which allows users to enter in
@@ -58,79 +60,111 @@ public class NBTUpdater {
 		     * Nibiru Villages:	villagenames_mpnv	NibiruVillages
 		     */
 			
-			// Make hashmap linking old vn filename with its top-level tag name
-			Map<String,String> old_dataname_map =new HashMap();
-			old_dataname_map.put("villagenames",   "Villages");
-			old_dataname_map.put("villagenames_te","Temples");
-			old_dataname_map.put("villagenames_mi","Mineshafts");
-			old_dataname_map.put("villagenames_st","Strongholds");
-			old_dataname_map.put("villagenames_mo","Monuments");
-			old_dataname_map.put("villagenames_ma","Mansions");
-			old_dataname_map.put("villagenames_fo","Fortresses");
-			old_dataname_map.put("villagenames_ec","EndCities");
-			
-			old_dataname_map.put("villagenames_gcab","AbandonedBases");
-			old_dataname_map.put("villagenames_heei","hardcoreenderdragon_EndIsland");
-			old_dataname_map.put("villagenames_heet","hardcoreenderdragon_EndTower");
-			old_dataname_map.put("villagenames_mpfv","FronosVillages");
-			old_dataname_map.put("villagenames_mpkv","KoentusVillages");
-			old_dataname_map.put("villagenames_gcmv","MoonVillages");
-			old_dataname_map.put("villagenames_mpnv","NibiruVillages");
-			
 			String[] new_titleTags = new String[]{
-					"Village",
-					"Temple",
-					"Mineshaft",
-					"Stronghold",
-					"Monument",
-					"Mansion",
-					"Fortress",
-					"EndCity",
-					"GC_AbandonedBase",
-					"hardcoreenderdragon_EndIsland",
-					"hardcoreenderdragon_EndTower",
-					"FronosVillage",
-					"KoentusVillage",
-					"MoonVillage",
-					"NibiruVillage",
-					"DUMMY"
+					Reference.KEY_Village,
+					Reference.KEY_Temple,
+					Reference.KEY_Mineshaft,
+					Reference.KEY_Stronghold,
+					Reference.KEY_Monument,
+					Reference.KEY_Mansion,
+					Reference.KEY_Fortress,
+					Reference.KEY_EndCity,
+					Reference.KEY_GC_AbandonedBase,
+					Reference.KEY_hardcoreenderdragon_EndIsland,
+					Reference.KEY_hardcoreenderdragon_EndTower,
+					Reference.KEY_FronosVillage,
+					Reference.KEY_KoentusVillage,
+					Reference.KEY_MoonVillage,
+					Reference.KEY_NibiruVillage,
+					Reference.KEY_DUMMY,
+					// Updated as of VN5
+					Reference.KEY_Village,
+					Reference.KEY_Temple,
+					Reference.KEY_Mineshaft,
+					Reference.KEY_Stronghold,
+					Reference.KEY_Monument,
+					Reference.KEY_Mansion,
+					Reference.KEY_Fortress,
+					Reference.KEY_EndCity,
+					Reference.KEY_GC_AbandonedBase,
+					Reference.KEY_hardcoreenderdragon_EndIsland,
+					Reference.KEY_hardcoreenderdragon_EndTower,
+					Reference.KEY_FronosVillage,
+					Reference.KEY_KoentusVillage,
+					Reference.KEY_MoonVillage,
+					Reference.KEY_NibiruVillage,
+					Reference.KEY_DUMMY,
 					};
 			
 			String[] old_topTags = new String[]{
-					"Villages",
-					"Temples",
-					"Mineshafts",
-					"Strongholds",
-					"Monuments",
-					"Mansions",
-					"Fortresses",
-					"EndCities",
-					"AbandonedBases",
-					"hardcoreenderdragon_EndIsland",
-					"hardcoreenderdragon_EndTower",
-					"FronosVillages",
-					"KoentusVillages",
-					"MoonVillages",
-					"NibiruVillages",
-					"NamedStructures"
+					Reference.KEY_Villages,
+					Reference.KEY_Temples,
+					Reference.KEY_Mineshafts,
+					Reference.KEY_Strongholds,
+					Reference.KEY_Monuments,
+					Reference.KEY_Mansions,
+					Reference.KEY_Fortresses,
+					Reference.KEY_EndCities,
+					Reference.KEY_AbandonedBases,
+					Reference.KEY_hardcoreenderdragon_EndIsland,
+					Reference.KEY_hardcoreenderdragon_EndTower,
+					Reference.KEY_FronosVillages,
+					Reference.KEY_KoentusVillages,
+					Reference.KEY_MoonVillages,
+					Reference.KEY_NibiruVillages,
+					Reference.KEY_NamedStructures,
+					// Updated as of VN5
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
+					Reference.KEY_NamedStructures,
 					};
 			String[] old_filenames = new String[]{
-					"villagenames",
-					"villagenames_te",
-					"villagenames_mi",
-					"villagenames_st",
-					"villagenames_mo",
-					"villagenames_ma",
-					"villagenames_fo",
-					"villagenames_ec",
-					"villagenames_gcab",
-					"villagenames_heei",
-					"villagenames_heet",
-					"villagenames_mpfv",
-					"villagenames_mpkv",
-					"villagenames_gcmv",
-					"villagenames_mpnv",
-					"villagenames_DUMMY"
+					Reference.KEY_villagenames,
+					Reference.KEY_villagenames_te,
+					Reference.KEY_villagenames_mi,
+					Reference.KEY_villagenames_st,
+					Reference.KEY_villagenames_mo,
+					Reference.KEY_villagenames_ma,
+					Reference.KEY_villagenames_fo,
+					Reference.KEY_villagenames_ec,
+					Reference.KEY_villagenames_gcab,
+					Reference.KEY_villagenames_heei,
+					Reference.KEY_villagenames_heet,
+					Reference.KEY_villagenames_mpfv,
+					Reference.KEY_villagenames_mpkv,
+					Reference.KEY_villagenames_gcmv,
+					Reference.KEY_villagenames_mpnv,
+					Reference.KEY_villagenames_DUMMY,
+					// Updated as of VN5
+					KEY_villagenames3_ + Reference.KEY_Village,
+					KEY_villagenames3_ + Reference.KEY_Temple,
+					KEY_villagenames3_ + Reference.KEY_Mineshaft,
+					KEY_villagenames3_ + Reference.KEY_Stronghold,
+					KEY_villagenames3_ + Reference.KEY_Monument,
+					KEY_villagenames3_ + Reference.KEY_Mansion,
+					KEY_villagenames3_ + Reference.KEY_Fortress,
+					KEY_villagenames3_ + Reference.KEY_EndCity,
+					KEY_villagenames3_ + Reference.KEY_GC_AbandonedBase,
+					KEY_villagenames3_ + Reference.KEY_hardcoreenderdragon_EndIsland,
+					KEY_villagenames3_ + Reference.KEY_hardcoreenderdragon_EndTower,
+					KEY_villagenames3_ + Reference.KEY_FronosVillage,
+					KEY_villagenames3_ + Reference.KEY_KoentusVillage,
+					KEY_villagenames3_ + Reference.KEY_MoonVillage,
+					KEY_villagenames3_ + Reference.KEY_NibiruVillage,
+					KEY_villagenames3_ + Reference.KEY_DUMMY,
 					};
 			
 			for (int i=0 ; i < old_filenames.length ; i++) {
@@ -140,7 +174,7 @@ public class NBTUpdater {
     			NBTTagCompound tagCompound_old = data_old.getData();
     			Set tagmapKeyset_old = tagCompound_old.func_150296_c(); //Gets the town key list: "coordinates"
 				
-    			VNWorldDataStructure data_new = VNWorldDataStructure.forWorld(world, "villagenames3_" + new_titleTags[i], "NamedStructures");
+    			VNWorldDataStructure data_new = VNWorldDataStructure.forWorld(world, Reference.KEY_villagenames_ + new_titleTags[i], Reference.KEY_NamedStructures);
     			NBTTagCompound tagCompound_new = data_new.getData();
 				Set tagmapKeyset_new = tagCompound_new.func_150296_c(); //Gets the town key list: "coordinates"
 				
@@ -154,7 +188,7 @@ public class NBTUpdater {
 						String townSignEntry_old;
 				        
 						LogHelper.warn("ATTENTION! The old data file " + old_filenames[i] + ".nat will no longer be used. "
-								+ "Its data has been moved into the new file villagenames3_" + new_titleTags[i] + ".dat");
+								+ "Its data has been moved into the new file " + Reference.KEY_villagenames_ + new_titleTags[i] + ".dat");
 						
 						while(itr.hasNext()) { // Going through the list of VN villages
 				        	Object element = itr.next();
@@ -171,21 +205,21 @@ public class NBTUpdater {
 	                		NBTTagCompound nbttagcompound1 = tagList_old;//new NBTTagCompound();
 	                        
 	                		// Check to see if certain entry tag strings exist
-	                		if (townSignEntry_old.indexOf("_nosign")!=-1) { nbttagcompound1.setBoolean("preVN", true); }
-	                		if (townSignEntry_old.indexOf("_fromvillager")!=-1) { nbttagcompound1.setBoolean("fromEntity", true); }
-	                		if (townSignEntry_old.indexOf("_fromcodex")!=-1) { nbttagcompound1.setBoolean("fromCodex", true); }
+	                		if (townSignEntry_old.indexOf(Reference.KEY__nosign)!=-1) { nbttagcompound1.setBoolean(Reference.KEY_preVN, true); }
+	                		if (townSignEntry_old.indexOf(Reference.KEY__fromvillager)!=-1) { nbttagcompound1.setBoolean(Reference.KEY_fromEntity, true); }
+	                		if (townSignEntry_old.indexOf(Reference.KEY__fromcodex)!=-1) { nbttagcompound1.setBoolean(Reference.KEY_fromCodex, true); }
 	                		
 	                        nbttaglist_new.appendTag(nbttagcompound1);
 				            
 				            // Retrieve the structure name
-				            String namePrefix = tagList_old.getString("namePrefix");
-				            String nameRoot = tagList_old.getString("nameRoot");
-				            String nameSuffix = tagList_old.getString("nameSuffix");
-				            String signX = tagList_old.getString("signX");
-				            String signY = tagList_old.getString("signY");
-				            String signZ = tagList_old.getString("signZ");
+				            String namePrefix = tagList_old.getString(Reference.KEY_namePrefix);
+				            String nameRoot = tagList_old.getString(Reference.KEY_nameRoot);
+				            String nameSuffix = tagList_old.getString(Reference.KEY_nameSuffix);
+				            String signX = tagList_old.getString(Reference.KEY_signX);
+				            String signY = tagList_old.getString(Reference.KEY_signY);
+				            String signZ = tagList_old.getString(Reference.KEY_signZ);
 				            
-				            data_new.getData().setTag((namePrefix + " " + nameRoot + " " + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist_new);
+				            data_new.getData().setTag((namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist_new);
 				        }
 						data_new.markDirty();
 					}
@@ -219,14 +253,14 @@ public class NBTUpdater {
 
 	        		try
 	        		{
-	        			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, "Temple");
+	        			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Temple);
 	        			nbttagcompound = structureData.func_143041_a();
 	        		}
 	        		catch (Exception e)
 	        		{
 	        			try
 	            		{
-	            			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, "OTGTemple");
+	            			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_OTGTemple);
 	            			nbttagcompound = structureData.func_143041_a();
 	            		}
 	            		catch (Exception e1) {}
@@ -243,19 +277,19 @@ public class NBTUpdater {
 							if (nbtbase.getId() == 10) { //10 is NBT tag compound, I think
 								NBTTagCompound nbttagcompound2 = (NBTTagCompound)nbtbase;
 								
-								int[] boundingBoxIA = nbttagcompound2.getIntArray("BB");
+								int[] boundingBoxIA = nbttagcompound2.getIntArray(Reference.KEY_BB);
 								StructureBoundingBox boundingBox = new StructureBoundingBox(boundingBoxIA);
 								
 								
 								
-								boolean hasHadWoolReplaced = nbttagcompound2.getBoolean("VNWoolReplaced");
+								boolean hasHadWoolReplaced = nbttagcompound2.getBoolean(Reference.KEY_VNWoolReplaced);
 								
-								String templeType = nbttagcompound2.getTagList("Children", 10).getCompoundTagAt(0).getString("id");
+								String templeType = nbttagcompound2.getTagList(Reference.KEY_Children, 10).getCompoundTagAt(0).getString(Reference.KEY_id);
 								
-								if (templeType.equals("TeDP") && !hasHadWoolReplaced) { //This Pyramid was generated before the 2.1 update, so here's our chance to shove some clay into it
+								if (templeType.equals(Reference.KEY_TeDP) && !hasHadWoolReplaced) { //This Pyramid was generated before the 2.1 update, so here's our chance to shove some clay into it
 									
-									int ChunkX = nbttagcompound2.getInteger("ChunkX");
-									int ChunkZ = nbttagcompound2.getInteger("ChunkZ");
+									int ChunkX = nbttagcompound2.getInteger(Reference.KEY_ChunkX);
+									int ChunkZ = nbttagcompound2.getInteger(Reference.KEY_ChunkZ);
 									
 							        //Calculate the center position of the pyramid
 							        double pyramidXCenter = (boundingBox.maxX+boundingBox.minX)/2.0D;
@@ -287,11 +321,11 @@ public class NBTUpdater {
 										}
 									}
 									
-									if (GeneralConfig.debugMessages) LogHelper.info("Replacing desert pyramid wool at " + (int)pyramidXCenter + " " + (int)pyramidZCenter);
+									if (GeneralConfig.debugMessages) LogHelper.info("Replacing desert pyramid wool at " + (int)pyramidXCenter + Reference.SPACE_1 + (int)pyramidZCenter);
 									
 									// Set a new temple tag to indicate that the wool has been replaced
 									
-									nbttagcompound2.setBoolean("VNWoolReplaced", true);
+									nbttagcompound2.setBoolean(Reference.KEY_VNWoolReplaced, true);
 									structureData.setDirty(true);
 								}
 							}

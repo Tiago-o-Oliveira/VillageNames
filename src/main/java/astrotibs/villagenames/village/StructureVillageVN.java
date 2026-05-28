@@ -2,6 +2,7 @@ package astrotibs.villagenames.village;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -10,11 +11,13 @@ import java.util.Set;
 
 import astrotibs.villagenames.banner.BannerGenerator;
 import astrotibs.villagenames.config.GeneralConfig;
+import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.ieep.ExtendedVillager;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.name.NameGenerator;
 import astrotibs.villagenames.nbt.VNWorldDataStructure;
+import astrotibs.villagenames.utility.CropState;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.FunctionsVN.MaterialType;
 import astrotibs.villagenames.utility.FunctionsVN.VillageType;
@@ -28,6 +31,7 @@ import astrotibs.villagenames.village.biomestructures.SavannaStructures;
 import astrotibs.villagenames.village.biomestructures.SnowyStructures;
 import astrotibs.villagenames.village.biomestructures.SwampStructures;
 import astrotibs.villagenames.village.biomestructures.TaigaStructures;
+import astrotibs.villagenames.village.biomestructures.TaigaStructures.DecorType;
 import cpw.mods.fml.common.eventhandler.Event.Result;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import cpw.mods.fml.relauncher.ReflectionHelper;
@@ -39,9 +43,11 @@ import net.minecraft.block.BlockIce;
 import net.minecraft.block.BlockPackedIce;
 import net.minecraft.block.BlockSand;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityMooshroom;
@@ -69,8 +75,10 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureVillagePieces;
 import net.minecraft.world.gen.structure.StructureVillagePieces.PieceWeight;
+import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeManager;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.event.terraingen.BiomeEvent;
 
 /**
@@ -80,6 +88,11 @@ import net.minecraftforge.event.terraingen.BiomeEvent;
 public class StructureVillageVN
 {
 	public static final int VILLAGE_RADIUS_BUFFER = 112;
+	public static final int X = 0; // Dummy value
+	
+	// Default values used to restrict modern vanilla components to specific village biome types
+	// This gets populated when the configs load
+	public static ArrayList<String> MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS = new ArrayList();
 	
 	// Indexed by [orientation][horizIndex]
 	// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
@@ -156,14 +169,6 @@ public class StructureVillageVN
 		{0,1,0,1},
 		{3,0,1,2},
 		{2,3,2,3},
-	};
-	
-	// Indexed by [orientation][horizIndex]
-	public static final int[][] GLAZED_TERRACOTTA_META_ARRAY = new int[][]{
-		{1,2,2,3},
-		{0,1,3,0},
-		{3,0,0,1},
-		{2,3,1,2},
 	};
 	
 	// Indexed by [isLower][isRightHanded][isShut][orientation][horizIndex]
@@ -310,9 +315,9 @@ public class StructureVillageVN
         VillagerRegistry.addExtraVillageComponents(arraylist, random, Math.floor(villageSize)+villageSize%1<random.nextFloat()?1:0); // Round to integer stochastically
         
         
-        // keys: "ClassPaths", "VillageTypes"
+        // keys: Reference.KEY_ClassPaths, Reference.KEY_VillageTypes
 		Map<String, ArrayList> mappedComponentVillageTypes = VillageGeneratorConfigHandler.unpackComponentVillageTypes(VillageGeneratorConfigHandler.componentVillageTypes);
-		Map<String, ArrayList> mappedComponentVillageTypesNonModDefaults = VillageGeneratorConfigHandler.unpackComponentVillageTypes(VillageGeneratorConfigHandler.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS);
+		Map<String, ArrayList> mappedComponentVillageTypesNonModDefaults = VillageGeneratorConfigHandler.unpackComponentVillageTypes(MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.toArray(new String[0]));
         
         Iterator iterator = arraylist.iterator();
         
@@ -321,53 +326,56 @@ public class StructureVillageVN
         while (iterator.hasNext())
         {
         	PieceWeight pw = (StructureVillagePieces.PieceWeight)iterator.next();
+        	String componentClassPath = pw.villagePieceClass.toString().substring(6);
         	
         	// Remove all buildings that rolled 0 for number or which have a weight of 0
             if (pw.villagePiecesLimit == 0 || pw.villagePieceWeight <=0) {iterator.remove(); continue;}
             
             // Remove vanilla buildings re-added by other mods (?)
-            if (VillageGeneratorConfigHandler.componentLegacyHouse4Garden_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.House4Garden_CLASS)) {iterator.remove(); continue;}
-            if (VillageGeneratorConfigHandler.componentLegacyChurch_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.Church_CLASS)) {iterator.remove(); continue;}
-            if (VillageGeneratorConfigHandler.componentLegacyHouse1_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.House1_CLASS)) {iterator.remove(); continue;}
-            if (VillageGeneratorConfigHandler.componentLegacyWoodHut_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.WoodHut_CLASS)) {iterator.remove(); continue;}
-            if (VillageGeneratorConfigHandler.componentLegacyHall_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.Hall_CLASS)) {iterator.remove(); continue;}
-            if (VillageGeneratorConfigHandler.componentLegacyField1_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.Field1_CLASS)) {iterator.remove(); continue;}
-            if (VillageGeneratorConfigHandler.componentLegacyField2_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.Field2_CLASS)) {iterator.remove(); continue;}
-            if (VillageGeneratorConfigHandler.componentLegacyHouse2_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.House2_CLASS)) {iterator.remove(); continue;}
-            if (VillageGeneratorConfigHandler.componentLegacyHouse3_vals.get(0)<=0 && pw.villagePieceClass.toString().substring(6).equals(Reference.House3_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyHouse4Garden_vals.get(0)<=0 && componentClassPath.equals(Reference.House4Garden_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyChurch_vals.get(0)<=0 && componentClassPath.equals(Reference.Church_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyHouse1_vals.get(0)<=0 && componentClassPath.equals(Reference.House1_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyWoodHut_vals.get(0)<=0 && componentClassPath.equals(Reference.WoodHut_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyHall_vals.get(0)<=0 && componentClassPath.equals(Reference.Hall_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyField1_vals.get(0)<=0 && componentClassPath.equals(Reference.Field1_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyField2_vals.get(0)<=0 && componentClassPath.equals(Reference.Field2_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyHouse2_vals.get(0)<=0 && componentClassPath.equals(Reference.House2_CLASS)) {iterator.remove(); continue;}
+            if (VillageGeneratorConfigHandler.componentLegacyHouse3_vals.get(0)<=0 && componentClassPath.equals(Reference.House3_CLASS)) {iterator.remove(); continue;}
             
             // Remove buildings that aren't appropriate for the current biome
-			int classPathListIndex = mappedComponentVillageTypes.get("ClassPaths").indexOf(pw.villagePieceClass.toString().substring(6));
+			int classPathListIndex = mappedComponentVillageTypes.get(Reference.KEY_ClassPaths).indexOf(componentClassPath);
+			
+			// Remove mod buildings explicitly excluded in the mod_components config by "Disallow original ..."
+			if (ModComponentConfigHandler.disallowedModComponents.contains(componentClassPath)) {iterator.remove(); continue;}
 			
 			if (classPathListIndex==-1) // It's not in the "Component Village Types" config entries
 			{
-				int classPathListIndexNonModDefaults = mappedComponentVillageTypesNonModDefaults.get("ClassPaths").indexOf(pw.villagePieceClass.toString().substring(6));
+				int classPathListIndexNonModDefaults = mappedComponentVillageTypesNonModDefaults.get(Reference.KEY_ClassPaths).indexOf(componentClassPath);
 				
 				if (classPathListIndexNonModDefaults!=-1) // It is in the "Component Village Types" default values
 				{
-					if (
-							!((String) ((mappedComponentVillageTypesNonModDefaults.get("VillageTypes")).get(classPathListIndexNonModDefaults))).trim().toLowerCase().equals("any")
-							&& !((String) ((mappedComponentVillageTypesNonModDefaults.get("VillageTypes")).get(classPathListIndexNonModDefaults))).trim().toLowerCase().equals("all")
-							&& (!((String) ((mappedComponentVillageTypesNonModDefaults.get("VillageTypes")).get(classPathListIndexNonModDefaults))).trim().toLowerCase().contains(villageTypeToCompare)
-							|| ((String) ((mappedComponentVillageTypesNonModDefaults.get("VillageTypes")).get(classPathListIndexNonModDefaults))).trim().toLowerCase().equals(""))
-							)
+					if (shouldComponentBeRemoved(mappedComponentVillageTypesNonModDefaults, classPathListIndexNonModDefaults, villageTypeToCompare))
 					{
 						iterator.remove(); continue;
 					}
 				}
 			}
-			else if (
-						!((String) ((mappedComponentVillageTypes.get("VillageTypes")).get(classPathListIndex))).trim().toLowerCase().equals("any")
-						&& !((String) ((mappedComponentVillageTypes.get("VillageTypes")).get(classPathListIndex))).trim().toLowerCase().equals("all")
-						&& (!((String) ((mappedComponentVillageTypes.get("VillageTypes")).get(classPathListIndex))).trim().toLowerCase().contains(villageTypeToCompare)
-						|| ((String) ((mappedComponentVillageTypes.get("VillageTypes")).get(classPathListIndex))).trim().toLowerCase().equals(""))
-						)
+			else if (shouldComponentBeRemoved(mappedComponentVillageTypes, classPathListIndex, villageTypeToCompare))
             {
             	iterator.remove(); continue;
             }
         }
         
         return arraylist;
+    }
+    
+    
+    public static boolean shouldComponentBeRemoved(Map<String, ArrayList> mappedComponentVillageTypes, int classPathListIndex, String villageTypeToCompare)
+    {
+    	return !((String) ((mappedComponentVillageTypes.get(Reference.KEY_VillageTypes)).get(classPathListIndex))).trim().toLowerCase().equals(Reference.KEY_any)
+		&& !((String) ((mappedComponentVillageTypes.get(Reference.KEY_VillageTypes)).get(classPathListIndex))).trim().toLowerCase().equals(Reference.KEY_all)
+		&& (!((String) ((mappedComponentVillageTypes.get(Reference.KEY_VillageTypes)).get(classPathListIndex))).trim().toLowerCase().contains(villageTypeToCompare)
+		|| ((String) ((mappedComponentVillageTypes.get(Reference.KEY_VillageTypes)).get(classPathListIndex))).trim().toLowerCase().equals(Reference.EMPTYSTRING));
     }
     
     
@@ -383,7 +391,7 @@ public class StructureVillageVN
         {
 			// Attach another structure
 			Method getNextVillageComponent_reflected = ReflectionHelper.findMethod(
-					StructureVillagePieces.class, null, new String[]{"getNextVillageComponent", "func_75081_c"},
+					StructureVillagePieces.class, null, new String[]{Reference.REFL_getNextVillageComponent, Reference.REFL_getNextVillageComponent_OBF},
 					StructureVillagePieces.Start.class, List.class, Random.class, Integer.TYPE, Integer.TYPE, Integer.TYPE, Integer.TYPE, Integer.TYPE
 					);
 			
@@ -415,9 +423,9 @@ public class StructureVillageVN
         		{
             		Map<String, ArrayList<String>> mappedBiomes = VillageGeneratorConfigHandler.unpackBiomes(VillageGeneratorConfigHandler.spawnBiomesNames);
             		
-        			for (int i = 0; i < mappedBiomes.get("BiomeNames").size(); i++)
+        			for (int i = 0; i < mappedBiomes.get(Reference.KEY_BiomeNames).size(); i++)
         			{
-        				if (mappedBiomes.get("BiomeNames").get(i).equals(biome.biomeName))
+        				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(biome.biomeName))
         				{
         					BiomeManager.addVillageBiome(biome, true); // Set biome to be able to spawn villages
         					
@@ -551,9 +559,9 @@ public class StructureVillageVN
         		{
             		Map<String, ArrayList<String>> mappedBiomes = VillageGeneratorConfigHandler.unpackBiomes(VillageGeneratorConfigHandler.spawnBiomesNames);
             		
-        			for (int i = 0; i < mappedBiomes.get("BiomeNames").size(); i++)
+        			for (int i = 0; i < mappedBiomes.get(Reference.KEY_BiomeNames).size(); i++)
         			{
-        				if (mappedBiomes.get("BiomeNames").get(i).equals(biome.biomeName))
+        				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(biome.biomeName))
         				{
         					BiomeManager.addVillageBiome(biome, true); // Set biome to be able to spawn villages
         					
@@ -580,11 +588,15 @@ public class StructureVillageVN
      */
     public static int getAboveTopmostSolidOrLiquidBlockVN(World world, int posX, int posZ)
     {
+    	return getAboveTopmostSolidOrLiquidBlockVN(world, posX, posZ, null);
+    }
+    public static int getAboveTopmostSolidOrLiquidBlockVN(World world, int posX, int posZ, Block[] groundLevelIgnoreList)
+    {
         Chunk chunk = world.getChunkFromBlockCoords(posX, posZ);
         int posXwithinChunk = posX & 15;
         int posZwithinChunk = posZ & 15;
         
-        for (int y=chunk.getTopFilledSegment() + 15; y > 0; --y)
+        for (int y=chunk.getTopFilledSegment() + 15; y > 5; --y)
         {
         	Block block = chunk.getBlock(posXwithinChunk, y, posZwithinChunk);
         	Material material = block.getMaterial();
@@ -602,6 +614,30 @@ public class StructureVillageVN
         					)
         			)
         	{
+        		if (groundLevelIgnoreList != null)
+				{
+					boolean matchedBlockOnList = false;
+					for (Block ignorableBlock : groundLevelIgnoreList)
+					{
+						if (block == ignorableBlock)
+						{
+							matchedBlockOnList = true;
+						}
+						else if (block == Blocks.bedrock)
+						{
+							return -1;
+						} 
+					}
+					if (!matchedBlockOnList)
+					{
+						return y + 1;
+					}
+					else
+					{
+						continue;
+					}
+				}
+        		
                 return y + 1;
             }
         }
@@ -626,6 +662,15 @@ public class StructureVillageVN
      */
     public static int getMedianGroundLevel(World world, StructureBoundingBox boundingBox, boolean outlineOnly, byte sideFlag, int horizIndex)
     {
+    	return getMedianGroundLevel(world, boundingBox, outlineOnly, sideFlag, horizIndex, 1);
+    }
+    public static int getMedianGroundLevel(World world, StructureBoundingBox boundingBox, boolean outlineOnly, byte sideFlag, int horizIndex, int expandBBOutward)
+    {
+    	if (expandBBOutward != 0)
+    	{
+    		boundingBox = new StructureBoundingBox(boundingBox.minX-expandBBOutward, boundingBox.minZ-expandBBOutward, boundingBox.maxX+expandBBOutward, boundingBox.maxZ+expandBBOutward);
+    	}
+    	
     	ArrayList<Integer> i = new ArrayList<Integer>();
     	
         for (int k = boundingBox.minZ; k <= boundingBox.maxZ; ++k)
@@ -650,6 +695,7 @@ public class StructureVillageVN
                 }
             }
         }
+        
         return FunctionsVN.medianIntArray(i, true);
     }
     
@@ -660,36 +706,41 @@ public class StructureVillageVN
     public static Object[] getBiomeSpecificBlockObject(Block block, int meta, MaterialType materialType, BiomeGenBase biome, boolean disallowModSubs)
     {
     	if (materialType==null || biome==null) {return new Object[]{block, meta};}
-    	int woodMeta = 0;
+    	int woodMeta = materialType.woodMeta;
+    	Object[] modobject;
     	
     	switch (materialType)
     	{
     	default:
     	case OAK:
-    		woodMeta = 0; // Oak
-    		
     		if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.log; meta=(meta/4)*4 + woodMeta%4; break;}
-        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=woodMeta+4; break;}
-        	if (block == Blocks.fence)                         {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=0; break;}
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;}
-        	if (block == Blocks.wooden_button)                 {block=chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
         	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
-        	if (block == Blocks.crafting_table)                {Object[] modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block == Blocks.bookshelf)                     {Object[] modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
         	// Other stuff
-    		if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
+    		if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
         	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}
         	if (block == Blocks.stone_slab)                    {block=Blocks.stone_slab; meta=meta==1? 3: meta==9? 11 : meta; break;}
         	if (block == Blocks.double_stone_slab && meta==9)  {block=Blocks.planks; meta=woodMeta; break;} // Smooth sandstone into planks
         	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
         	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD)) {block=Blocks.oak_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD)) {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.sandstoneWallUTD)) {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.wallRC) && meta==11) {block=Blocks.cobblestone_wall; meta=0; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+        	                                                   {block=Blocks.oak_stairs; break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+        	                                                   {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {block=Blocks.planks; meta=woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+        	                                                   {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+        	                                                   {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
         	if (block == Blocks.sapling)                       {block=Blocks.sapling; meta=woodMeta; break;}
         	if (block == Blocks.snow)                          {block=Blocks.dirt; meta=0; break;}
         	if (block == Blocks.snow_layer)                    {block=Blocks.air; meta=0; break;}
@@ -700,29 +751,24 @@ public class StructureVillageVN
         	break;
         	
     	case SPRUCE:
-    		woodMeta = 1; // Spruce
-    		
         	if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.log; meta=(meta/4)*4 + woodMeta%4; break;}
-        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=woodMeta+4; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=1; break;}
         	if (block == Blocks.planks)                        {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block == Blocks.fence)                         {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;}
         	if (block == Blocks.oak_stairs)                    {block=Blocks.spruce_stairs; break;}
         	if (block == Blocks.wooden_slab)                   {block=Blocks.wooden_slab; meta=meta==0? 0 +woodMeta: meta==8? 8 +woodMeta : meta; break;}
-        	if (block == Blocks.double_wooden_slab)            {block=Blocks.double_wooden_slab; meta=woodMeta; break;}
-        	if (block == Blocks.wooden_door)                   {block=chooseWoodenDoor(woodMeta); break;}
-        	if (block == Blocks.wooden_button)                 {block=chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseWoodenDoor(woodMeta); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
         	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
         	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModWoodenTrapdoor(woodMeta); break;}
         	if (block == Blocks.ladder)                        {block=ModObjects.chooseModLadderBlock(woodMeta); break;}
-        	if (block == Blocks.crafting_table)                {Object[] modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block == Blocks.bookshelf)                     {Object[] modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
         	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModWoodenSignBlock(woodMeta, true); meta=meta/4; break;}
         	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModWoodenSignBlock(woodMeta, false); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.barkEF)) {meta=woodMeta%4; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLogOakUTD)) {block=Block.getBlockFromName(ModObjects.strippedLogSpruceUTD); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLog1EF)) {block=Block.getBlockFromName(ModObjects.strippedLog1EF); meta=4*meta + woodMeta%4; break;}
         	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
         	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}
@@ -730,11 +776,16 @@ public class StructureVillageVN
         	if (block == Blocks.double_stone_slab && meta==9)  {block=Blocks.planks; meta=woodMeta; break;} // Smooth sandstone into planks
         	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
         	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD)) {block=Blocks.spruce_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD)) {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.sandstoneWallUTD)) {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.wallRC) && meta==11) {block=Blocks.cobblestone_wall; meta=0; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=Blocks.spruce_stairs; break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                                                               {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {block=Blocks.planks; meta=woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+        	                                                   {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
         	if (block == Blocks.sapling)                       {block=Blocks.sapling; meta=woodMeta; break;}
         	// No snow conversion because snow is okay in spruce biomes
         	if (block == Blocks.ice)                           {block=Blocks.planks; meta=woodMeta; break;}
@@ -744,29 +795,24 @@ public class StructureVillageVN
         	break;
         	
         case BIRCH:
-    		woodMeta = 2; // Birch
-    		
         	if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.log; meta=(meta/4)*4 + woodMeta%4; break;}
-        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=woodMeta+4; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=2; break;}
         	if (block == Blocks.planks)                        {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block == Blocks.fence)                         {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;}
         	if (block == Blocks.oak_stairs)                    {block=Blocks.birch_stairs; break;}
         	if (block == Blocks.wooden_slab)                   {block=Blocks.wooden_slab; meta=meta==0? 0 +woodMeta: meta==8? 8 +woodMeta : meta; break;}
-        	if (block == Blocks.double_wooden_slab)            {block=Blocks.double_wooden_slab; meta=woodMeta; break;}
-        	if (block == Blocks.wooden_door)                   {block=chooseWoodenDoor(woodMeta); break;}
-        	if (block == Blocks.wooden_button)                 {block=chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseWoodenDoor(woodMeta); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
         	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
         	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModWoodenTrapdoor(woodMeta); break;}
         	if (block == Blocks.ladder)                        {block=ModObjects.chooseModLadderBlock(woodMeta); break;}
-        	if (block == Blocks.crafting_table)                {Object[] modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block == Blocks.bookshelf)                     {Object[] modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
         	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModWoodenSignBlock(woodMeta, true); meta=meta/4; break;}
         	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModWoodenSignBlock(woodMeta, false); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.barkEF)) {meta=woodMeta%4; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLogOakUTD)) {block=Block.getBlockFromName(ModObjects.strippedLogBirchUTD); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLog1EF)) {block=Block.getBlockFromName(ModObjects.strippedLog1EF); meta=4*meta + woodMeta%4; break;}
         	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
         	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}
@@ -774,11 +820,16 @@ public class StructureVillageVN
         	if (block == Blocks.double_stone_slab && meta==9)  {block=Blocks.planks; meta=woodMeta; break;} // Smooth sandstone into planks
         	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
         	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD)) {block=Blocks.birch_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD)) {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.sandstoneWallUTD)) {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.wallRC) && meta==11) {block=Blocks.cobblestone_wall; meta=0; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=Blocks.birch_stairs; break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                                                               {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {block=Blocks.planks; meta=woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+                                                               {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
         	if (block == Blocks.sapling)                       {block=Blocks.sapling; meta=woodMeta; break;}
         	if (block == Blocks.snow)                          {block=Blocks.dirt; meta=0; break;}
         	if (block == Blocks.snow_layer)                    {block=Blocks.air; meta=0; break;}
@@ -789,98 +840,69 @@ public class StructureVillageVN
         	break;
         	
         case JUNGLE:
-    		woodMeta = 3; // Jungle
-    		
         	if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.log; meta=(meta/4)*4 + woodMeta%4; break;}
-        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=woodMeta+4; break;}
-        	
-        	if (block == Blocks.cobblestone)                   {block=Blocks.mossy_cobblestone; meta=0; break;} // Mossy cobblestone
-        	if (block == Blocks.stonebrick && meta==0)         {meta=1;} // Mossy stone brick
-        	if (block == Blocks.stone_stairs)                  {
-													        		block = ModObjects.chooseModMossyCobblestoneStairsBlock();
-													        		if (block==null) {block = Blocks.stone_stairs;}
-													        		break;
-        													   } // Mossy cobblestone stairs
-        	if (block == Blocks.stone_brick_stairs)            {
-													        		block = ModObjects.chooseModMossyStoneBrickStairsBlock();
-													        		if (block==null) {block = Blocks.stone_brick_stairs;}
-													        		break;
-        													   } // Mossy stone brick stairs
-        	if (block == Blocks.cobblestone_wall)              {meta=1; break;} // Mossy cobblestone wall
-        	if (block != null && ModObjects.chooseModStoneBrickWallBlock() != null && block == (Block)ModObjects.chooseModStoneBrickWallBlock()[0])
-															   {
-        															Object[] modobject = ModObjects.chooseModMossyStoneBrickWallBlock();
-														    		if (modobject!=null) {block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-														       } // Mossy stone brick wall
-        	
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=3; break;}
         	if (block == Blocks.planks)                        {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block == Blocks.fence)                         {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;}
         	if (block == Blocks.oak_stairs)                    {block=Blocks.jungle_stairs; break;}
         	if (block == Blocks.wooden_slab)                   {block=Blocks.wooden_slab; meta=meta==0? 0 +woodMeta: meta==8? 8 +woodMeta : meta; break;}
-        	if (block == Blocks.double_wooden_slab)            {block=Blocks.double_wooden_slab; meta=woodMeta; break;}
-        	if (block == Blocks.wooden_door)                   {block=chooseWoodenDoor(woodMeta); break;}
-        	if (block == Blocks.wooden_button)                 {block=chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseWoodenDoor(woodMeta); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
         	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
         	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModWoodenTrapdoor(woodMeta); break;}
         	if (block == Blocks.ladder)                        {block=ModObjects.chooseModLadderBlock(woodMeta); break;}
-        	if (block == Blocks.crafting_table)                {Object[] modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block == Blocks.bookshelf)                     {Object[] modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
         	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModWoodenSignBlock(woodMeta, true); meta=meta/4; break;}
         	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModWoodenSignBlock(woodMeta, false); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.barkEF)) {meta=woodMeta%4; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLogOakUTD)) {block=Block.getBlockFromName(ModObjects.strippedLogJungleUTD); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLog1EF)) {block=Block.getBlockFromName(ModObjects.strippedLog1EF); meta=4*meta + woodMeta%4; break;}
-        	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=1; break;} // Cut sandstone into mossy stone brick
+        	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
-        	if (block == Blocks.sandstone)                     {block=Blocks.mossy_cobblestone; meta=0; break;}
-        	if (block == Blocks.stone_slab && (meta==1||meta==9)) {block=Blocks.stone_slab; meta=meta==1? 3: meta==9? 11 : meta; break;} // Sandstone slab into mossy stone brick slab
-        	if (block == Blocks.stone_slab && (meta==5||meta==13)) // Stone brick slab into mossy stone brick slab
-        													   {Object[] modobject = ModObjects.chooseModMossyStoneBrickSlabBlockObject(meta==13);
-        														if (modobject!=null) {block=(Block)modobject[0]; meta=(Integer)modobject[1];}
-        														break;}
+        	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}
+        	if (block == Blocks.stone_slab && (meta==1||meta==9)) {block=Blocks.stone_slab; meta=meta==1? 3: meta==9? 11 : meta; break;} // Sandstone slab into stone brick slab
         	if (block == Blocks.double_stone_slab && meta==9)  {block=Blocks.planks; meta=woodMeta; break;} // Smooth sandstone into planks
         	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
         	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD)) {block=Blocks.jungle_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD)) {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.sandstoneWallUTD)) {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.wallRC) && meta==11) {block=Blocks.cobblestone_wall; meta=0; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=Blocks.jungle_stairs; break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                                                               {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {block=Blocks.planks; meta=woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+                                                               {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
         	if (block == Blocks.sapling)                       {block=Blocks.sapling; meta=woodMeta; break;}
         	if (block == Blocks.snow)                          {block=Blocks.dirt; meta=0; break;}
         	if (block == Blocks.snow_layer)                    {block=Blocks.air; meta=0; break;}
         	if (block == Blocks.ice)                           {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block == Blocks.packed_ice)                    {block=Blocks.mossy_cobblestone; meta=0; break;}
+        	if (block == Blocks.packed_ice)                    {block=Blocks.cobblestone; meta=0; break;}
         	if (block != null && block == (Block)ModObjects.chooseModBlueIceBlock()[0]) {block = Blocks.stonebrick; meta=1; break;} // Have to place below packed_ice because this defaults to packed_ice
         	
         	break;
         	
         case ACACIA:
-    		woodMeta = 4; // Acacia
-    		
         	if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.log2; meta=(meta/4)*4 + woodMeta%4; break;}
-        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves2; meta=12; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves2; meta=0; break;}
         	if (block == Blocks.planks)                        {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block == Blocks.fence)                         {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;}
         	if (block == Blocks.oak_stairs)                    {block=Blocks.acacia_stairs; break;}
         	if (block == Blocks.wooden_slab)                   {block=Blocks.wooden_slab; meta=meta==0? 0 +woodMeta: meta==8? 8 +woodMeta : meta; break;}
-        	if (block == Blocks.double_wooden_slab)            {block=Blocks.double_wooden_slab; meta=woodMeta; break;}
-        	if (block == Blocks.wooden_door)                   {block=chooseWoodenDoor(woodMeta); break;}
-        	if (block == Blocks.wooden_button)                 {block=chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseWoodenDoor(woodMeta); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
         	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
         	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModWoodenTrapdoor(woodMeta); break;}
         	if (block == Blocks.ladder)                        {block=ModObjects.chooseModLadderBlock(woodMeta); break;}
-        	if (block == Blocks.crafting_table)                {Object[] modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block == Blocks.bookshelf)                     {Object[] modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
         	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModWoodenSignBlock(woodMeta, true); meta=meta/4; break;}
         	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModWoodenSignBlock(woodMeta, false); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.bark2EF)) {meta=woodMeta%4; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLogOakUTD)) {block=Block.getBlockFromName(ModObjects.strippedLogAcaciaUTD); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLog1EF)) {block=Block.getBlockFromName(ModObjects.strippedLog2EF); meta=4*meta + woodMeta%4; break;}
         	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
         	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}
@@ -888,11 +910,16 @@ public class StructureVillageVN
         	if (block == Blocks.double_stone_slab && meta==9)  {block=Blocks.planks; meta=woodMeta; break;} // Smooth sandstone into planks
         	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
         	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD)) {block=Blocks.acacia_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD)) {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.sandstoneWallUTD)) {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.wallRC) && meta==11) {block=Blocks.cobblestone_wall; meta=0; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=Blocks.acacia_stairs; break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                                                               {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {block=Blocks.planks; meta=woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+                                                               {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
         	if (block == Blocks.sapling)                       {block=Blocks.sapling; meta=woodMeta; break;}
         	if (block == Blocks.snow)                          {block=Blocks.dirt; meta=0; break;}
         	if (block == Blocks.snow_layer)                    {block=Blocks.air; meta=0; break;}
@@ -903,29 +930,24 @@ public class StructureVillageVN
         	break;
         	
         case DARK_OAK:
-    		woodMeta = 5; // Dark Oak
-    		
         	if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.log2; meta=(meta/4)*4 + woodMeta%4; break;}
-        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves2; meta=5; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves2; meta=1; break;}
         	if (block == Blocks.planks)                        {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block == Blocks.fence)                         {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;}
         	if (block == Blocks.oak_stairs)                    {block=Blocks.dark_oak_stairs; break;}
         	if (block == Blocks.wooden_slab)                   {block=Blocks.wooden_slab; meta=meta==0? 0 +woodMeta: meta==8? 8 +woodMeta : meta; break;}
-        	if (block == Blocks.double_wooden_slab)            {block=Blocks.double_wooden_slab; meta=woodMeta; break;}
-        	if (block == Blocks.wooden_door)                   {block=chooseWoodenDoor(woodMeta); break;}
-        	if (block == Blocks.wooden_button)                 {block=chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseWoodenDoor(woodMeta); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
         	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
         	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModWoodenTrapdoor(woodMeta); break;}
         	if (block == Blocks.ladder)                        {block=ModObjects.chooseModLadderBlock(woodMeta); break;}
-        	if (block == Blocks.crafting_table)                {Object[] modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block == Blocks.bookshelf)                     {Object[] modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
         	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModWoodenSignBlock(woodMeta, true); meta=meta/4; break;}
         	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModWoodenSignBlock(woodMeta, false); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.bark2EF)) {meta=woodMeta%4; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLogOakUTD)) {block=Block.getBlockFromName(ModObjects.strippedLogDarkOakUTD); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLog1EF)) {block=Block.getBlockFromName(ModObjects.strippedLog2EF); meta=4*meta + woodMeta%4; break;}
         	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
         	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}
@@ -933,11 +955,16 @@ public class StructureVillageVN
         	if (block == Blocks.double_stone_slab && meta==9)  {block=Blocks.planks; meta=woodMeta; break;} // Smooth sandstone into planks
         	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
         	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD)) {block=Blocks.dark_oak_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD)) {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.sandstoneWallUTD)) {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.wallRC) && meta==11) {block=Blocks.cobblestone_wall; meta=0; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=Blocks.dark_oak_stairs; break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                                                               {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {block=Blocks.planks; meta=woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+                                                               {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
         	if (block == Blocks.sapling)                       {block=Blocks.sapling; meta=woodMeta; break;}
         	if (block == Blocks.snow)                          {block=Blocks.dirt; meta=0; break;}
         	if (block == Blocks.snow_layer)                    {block=Blocks.air; meta=0; break;}
@@ -948,22 +975,22 @@ public class StructureVillageVN
         	break;
         	
         case SAND:
-    		woodMeta = 3; // Jungle
-
-        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=woodMeta+4; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=3; break;}
         	if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.sandstone; meta=2; break;} // Cut sandstone
-        	if (block == Blocks.stonebrick && meta==0)         {block=Blocks.sandstone; meta=2; break;} // Stone brick into cut sandstone
-        	if (block == Blocks.cobblestone && meta==3)        {block=Blocks.sandstone; meta=1; break;} // Chiseled sandstone
+        	if (block == Blocks.stonebrick && meta==3)        {block=Blocks.sandstone; meta=1; break;} // Chiseled stone into chiseled sandstone
+        	if (block == Blocks.stonebrick)                    {block=Blocks.sandstone; meta=2; break;} // Stone brick into cut sandstone
         	if (block == Blocks.cobblestone)                   {block=Blocks.sandstone; meta=0; break;} // Regular sandstone
         	if (block == Blocks.stone && meta == 0)            {block=Blocks.sandstone; meta=0; break;} // Regular stone into regular sandstone
         	if (block == Blocks.mossy_cobblestone)             {block=Blocks.sandstone; meta=0; break;} // Regular sandstone
         	if (block == Blocks.planks)                        {block=Blocks.planks; meta=woodMeta; break;} // Jungle planks
-        	if (block == Blocks.fence)                         {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;} // Jungle fence
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;} // Jungle fence
         	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;} // Jungle fence gate
         	if (block == Blocks.oak_stairs)                    {block=Blocks.jungle_stairs; break;}
         	if (block == Blocks.stone_stairs)                  {block=Blocks.sandstone_stairs; break;}
-        	if (block == Blocks.cobblestone_wall)              {
-        															Object[] modobject = ModObjects.chooseModSandstoneWall(false);
+        	if (block == Blocks.cobblestone_wall || 
+        			(ModObjects.chooseModStoneBrickWallBlock() != null && block == (Block)(ModObjects.chooseModStoneBrickWallBlock()[0])))
+        													   {
+        															modobject = ModObjects.chooseModSandstoneWall(false);
 													        		if (modobject!=null) {block=(Block)modobject[0]; meta = (Integer)modobject[1];}
 													        		break;
 															   } // Sandstone wall
@@ -971,25 +998,19 @@ public class StructureVillageVN
         	if (block == Blocks.dirt)                          {block=Blocks.sand; meta=0; break;}
         	if (block == Blocks.grass)                         {block=Blocks.sand; meta=0; break;}
         	if (block == Blocks.wooden_slab)                   {block=Blocks.wooden_slab; meta=meta==0? 0 +woodMeta: meta==8? 8 +woodMeta : meta; break;} // Jungle slab
-        	if (block == Blocks.double_wooden_slab)            {block=Blocks.double_wooden_slab; meta=woodMeta; break;} // Jungle double slab
-        	if (block == Blocks.wooden_door)                   {block=chooseWoodenDoor(woodMeta); break;} // Jungle door
-        	if (block == Blocks.wooden_button)                 {block=chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseWoodenDoor(woodMeta); break;} // Jungle door
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
         	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
         	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModWoodenTrapdoor(woodMeta); break;} // Jungle trapdoor
         	if (block == Blocks.ladder)                        {block=ModObjects.chooseModLadderBlock(woodMeta); break;}
-        	if (block == Blocks.crafting_table)                {Object[] modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block == Blocks.bookshelf)                     {Object[] modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
         	if (block == Blocks.stone_slab)                    {block=Blocks.stone_slab; meta=meta==3? 1: meta==11? 9 : meta; break;} // Sandstone slab
         	//if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=4; break;} // Brick double slab
         	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModWoodenSignBlock(woodMeta, true); meta=meta/4; break;}
         	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModWoodenSignBlock(woodMeta, false); break;}
-        	//if (block != null && block == Block.getBlockFromName(ModObjects.barkEF)) {meta=3; break;} // Jungle bark
-        	//if (block != null && block == Block.getBlockFromName(ModObjects.strippedLogOakUTD)) {block=Block.getBlockFromName(ModObjects.strippedLogJungleUTD); break;}
-        	//if (block != null && block == Block.getBlockFromName(ModObjects.strippedLog1EF)) {block=Block.getBlockFromName(ModObjects.strippedLog1EF); meta=4*meta + 3; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.barkEF)) {block=Blocks.sandstone; meta=2; break;} // Cut sandstone
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLogOakUTD)) {block=Blocks.sandstone; meta=2; break;} // Cut sandstone
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLog1EF)) {block=Blocks.sandstone; meta=2; break;} // Cut sandstone
         	if (block == Blocks.sapling)                       {block=Blocks.deadbush; meta=0; break;}
         	if (block == Blocks.snow)                          {block=Blocks.sand; meta=0; break;}
         	if (block == Blocks.snow_layer)                    {block=Blocks.air; meta=0; break;}
@@ -1000,7 +1021,6 @@ public class StructureVillageVN
         	break;
         	
         case MESA:
-        	
         	if (block == Blocks.cobblestone)                   {block=Blocks.hardened_clay; meta=0; break;}
         	if (block == Blocks.stone && meta==0)              {block=Blocks.hardened_clay; meta=0; break;} // Regular stone into terracotta
         	if (block == Blocks.mossy_cobblestone)             {block=Blocks.hardened_clay; meta=0; break;}
@@ -1008,18 +1028,31 @@ public class StructureVillageVN
         	if (block == Blocks.gravel)                        {block=Blocks.hardened_clay; meta=0; break;}
         	//if (block == Blocks.stone_slab)                    {block=Blocks.stone_slab; meta=meta==3? 4: meta==11? 12 : meta; break;} // Brick slab
         	if (block == Blocks.sand)                          {block=Blocks.sand; meta=1; break;} // Red Sand
-        	if (block == Blocks.cobblestone_wall)              {
-																	Object[] modobject = ModObjects.chooseModSandstoneWall(true);
+        	if (block == Blocks.cobblestone_wall
+        			|| block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]))
+        	                                                   {
+																	modobject = ModObjects.chooseModSandstoneWall(true);
 													        		if (modobject!=null) {block=(Block)modobject[0]; meta = (Integer)modobject[1];}
 													        		break;
 															   } // Brick wall
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseWoodenDoor(woodMeta); break;} // Jungle door
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
         	if (block == Blocks.sandstone)                     {
         															block = ModObjects.chooseModRedSandstone();
         															if (block == null) {block=Blocks.sandstone; break;}
         															else {meta=0; break;}
 												        	   }
         	if (block == Blocks.stone_slab)                    {
-																	Object[] modobject = ModObjects.chooseModRedSandstoneSlab(meta>=8);
+																	modobject = ModObjects.chooseModRedSandstoneSlab(meta>=8);
 																	if (modobject == null) {block=Blocks.stone_slab; meta=meta<8? 1: 9;}
 																	else {block=(Block)modobject[0]; meta = (Integer)modobject[1];}
 																	break;
@@ -1029,21 +1062,25 @@ public class StructureVillageVN
 																	if (block == null) {block=Blocks.sandstone_stairs; break;}
 																	else {break;}
 													    	   }
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD))
+        	if (block != null && ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false))
 													           {
 																	block = ModObjects.chooseModSmoothSandstoneStairs(true);
-																	if (block == null) {block=Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD); break;}
+																	if (block == null) {
+																		block = ModObjects.chooseModRedSandstoneStairs();
+																		if (block == null) {
+																			block = Blocks.sandstone_stairs;
+																		}
+																		break;}
 																	else {break;}
 													    	   }
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD))
-													           {
-																	Object[] modobject = ModObjects.chooseModSmoothSandstoneSlab(meta==8, true);
-																	if (modobject == null) {block=Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD); break;}
-																	else {block=(Block)modobject[0]; meta = (Integer)modobject[1];}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                									           {
+																	modobject = ModObjects.chooseModSmoothSandstoneSlab(meta>=8, true);
+																	block=(Block)modobject[0]; meta = (Integer)modobject[1];
 																	break;
 													    	   }
         	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {
-																					        		Object[] modobject=ModObjects.chooseModSmoothSandstoneBlock(true);
+																					        		modobject=ModObjects.chooseModSmoothSandstoneBlock(true);
 																					        		block=(Block)modobject[0]; meta=(Integer)modobject[1];
 																					        		}
         	if (block == Blocks.sapling)                       {block=Blocks.tallgrass; meta=0; break;} // Shrub
@@ -1056,24 +1093,22 @@ public class StructureVillageVN
         	break;
         	
         case SNOW:
-    		woodMeta = 1; // Spruce
-
-        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=woodMeta+4; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.leaves; meta=1; break;}
         	if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.log; meta=(meta/4)*4 + woodMeta%4; break;}
         	if (block == Blocks.planks)                        {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block == Blocks.fence)                         {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence)                         {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModFenceGate(woodMeta); meta=0; break;}
         	if (block == Blocks.oak_stairs)                    {block=Blocks.spruce_stairs; break;}
         	if (block == Blocks.wooden_slab)                   {block=Blocks.wooden_slab; meta=meta==0? 0 +woodMeta: meta==8? 8 +woodMeta : meta; break;}
-        	if (block == Blocks.double_wooden_slab)            {block=Blocks.double_wooden_slab; meta=woodMeta; break;}
-        	if (block == Blocks.wooden_door)                   {block=chooseWoodenDoor(woodMeta); break;}
-        	if (block == Blocks.wooden_button)                 {block=chooseWoodenButton(woodMeta); break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseWoodenDoor(woodMeta); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseWoodenButton(woodMeta); break;}
         	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModPressurePlate(woodMeta); meta=0; break;}
         	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModWoodenTrapdoor(woodMeta); break;}
         	if (block == Blocks.ladder)                        {block=ModObjects.chooseModLadderBlock(woodMeta); break;}
-        	if (block == Blocks.crafting_table)                {Object[] modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block == Blocks.bookshelf)                     {Object[] modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCraftingTable(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBookshelf(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
         	if (block == Blocks.chest)                         {block=ModObjects.chooseModChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
         	if (block == Blocks.mossy_cobblestone)             {block=Blocks.cobblestone; meta=0; break;}
         	if (block == Blocks.stonebrick && meta==1)         {meta=0;} // Mossy stone brick to regular
         	if (block != null && block == ModObjects.chooseModMossyCobblestoneStairsBlock()) {block = Blocks.stone_stairs; break; } // Mossy cobblestone stairs
@@ -1081,15 +1116,12 @@ public class StructureVillageVN
         	if (block == Blocks.cobblestone_wall && meta==1)   {meta=0;} // Mossy cobblestone wall to regular
         	if (block != null && ModObjects.chooseModMossyStoneBrickWallBlock() != null && block == (Block)ModObjects.chooseModMossyStoneBrickWallBlock()[0])
 			   												   {
-        															Object[] modobject = ModObjects.chooseModStoneBrickWallBlock();
+        															modobject = ModObjects.chooseModStoneBrickWallBlock();
 																	if (modobject!=null) {block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
 			   												   }
         	if (block != null && block == ModObjects.chooseModMossyCobblestoneStairsBlock()) {block = Blocks.stone_stairs; break;} // Mossy cobblestone stairs
         	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModWoodenSignBlock(woodMeta, true); meta=meta/4; break;}
         	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModWoodenSignBlock(woodMeta, false); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.barkEF)) {meta=woodMeta%4; break;} // Spruce bark
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLogOakUTD)) {block=Block.getBlockFromName(ModObjects.strippedLogSpruceUTD); break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.strippedLog1EF)) {block=Block.getBlockFromName(ModObjects.strippedLog1EF); meta=4*meta + woodMeta%4; break;}
         	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
         	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}        	
@@ -1101,23 +1133,26 @@ public class StructureVillageVN
         	if (block == Blocks.double_stone_slab && meta==9)  {block=Blocks.planks; meta=woodMeta; break;} // Smooth sandstone into planks
         	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
         	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD)) {block=Blocks.spruce_stairs; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=Blocks.spruce_stairs; break;}
         	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD)) {block=Blocks.wooden_slab; meta=meta+woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {block=Blocks.planks; meta=woodMeta; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.sandstoneWallUTD)) {Object[] modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.wallRC) && meta==11) {block=Blocks.cobblestone_wall; meta=0; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {block=Blocks.planks; meta=woodMeta; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+                                                               {modobject = ModObjects.chooseModFence(woodMeta); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
         	if (block == Blocks.sapling)                       {block=Blocks.sapling; meta=woodMeta; break;}
         	
         	break;
         	
     	case MUSHROOM:
-    		
         	if (block == Blocks.log || block == Blocks.log2)   {block=Blocks.brown_mushroom_block; meta=15; break;} // Stem on all six sides
         	if (block == Blocks.leaves || block == Blocks.leaves2) {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.cobblestone)                   {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.mossy_cobblestone)             {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.planks)                        {block=Blocks.brown_mushroom_block; meta=0; break;} // Pores on all six sides
-        	if (block == Blocks.cobblestone && meta==3)        {block=Blocks.brown_mushroom_block; meta=14; break;} // Chiseled stone brick into cap on all sides
+        	if (block == Blocks.stonebrick && meta==3)        {block=Blocks.brown_mushroom_block; meta=14; break;} // Chiseled stone brick into cap on all sides
         	if (block == Blocks.stonebrick)                    {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.sandstone && meta==2)          {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.brown_mushroom_block; meta=14; break;} // Chiseled sandstone into cap on all sides
@@ -1125,12 +1160,18 @@ public class StructureVillageVN
         	if (block == Blocks.stone_slab)                    {block=Blocks.stone_slab; meta=meta==1? 3: meta==9? 11 : meta; break;}
         	if (block == Blocks.double_stone_slab && meta==9)  {block=Blocks.brown_mushroom_block; meta=0; break;} // Smooth sandstone into pores on all six sides
         	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
-        	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
-        	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneStairsUTD)) {block=Blocks.stone_stairs; break;}
+        	if (block == Blocks.sandstone_stairs || block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=Blocks.stone_stairs; break;}
         	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneSlabUTD)) {block=Blocks.stone_slab; meta=meta==8 ? 11: meta==0? 3:meta; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+			                                                   {block=Blocks.planks; meta=woodMeta; break;}
         	if (block != null && block == Block.getBlockFromName(ModObjects.smoothSandstoneUTD)) {block=Blocks.brown_mushroom_block; meta=0; break;}
         	if (block != null && block == Block.getBlockFromName(ModObjects.sandstoneWallUTD)) {block=Blocks.cobblestone_wall; meta=0; break;}
         	if (block != null && block == Block.getBlockFromName(ModObjects.wallRC) && meta==11) {block=Blocks.cobblestone_wall; meta=0; break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                                                               {block=Blocks.stone_slab; meta=meta<8? 3 : 11; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
         	if (block == Blocks.sapling)                       {block=Blocks.brown_mushroom; meta=0; break;}
         	if (block == Blocks.grass)                         {block=Blocks.mycelium; meta=0; break;}
         	if (block == Blocks.snow)                          {block=Blocks.dirt; meta=0; break;}
@@ -1141,6 +1182,97 @@ public class StructureVillageVN
         	
         	break;
         	
+        case BAMBOO:
+        	if (block == Blocks.log || block == Blocks.log2)   {modobject=ModObjects.chooseModBambooLog(meta=(meta/4)*4, false); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {modobject=ModObjects.chooseModBambooLeaves(true); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.planks)                        {modobject=ModObjects.chooseModBambooPlank(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence)                         {modobject=ModObjects.chooseModBambooFence(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModBambooFenceGate(); meta=0; break;}
+        	if (block == Blocks.oak_stairs)                    {block=ModObjects.chooseModBambooStairs(); meta=0; break;}
+        	if (block == Blocks.wooden_slab)                   {modobject=ModObjects.chooseModBambooSlab(meta>=8); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseModBambooDoor(); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseModBambooButton(); break;}
+        	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModBambooPressurePlate(); meta=0; break;}
+        	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModBambooTrapdoor(); break;}
+        	if (block == Blocks.ladder)                        {block=ModObjects.chooseModBambooLadderBlock(); break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModBambooCraftingTable(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModBambooBookshelf(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.chest)                         {block=ModObjects.chooseModBambooChest(); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModBambooSignBlock(true); meta=meta/4; break;}
+        	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModBambooSignBlock(false); break;}
+        	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
+        	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
+        	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}
+        	if (block == Blocks.stone_slab)                    {block=Blocks.stone_slab; meta=meta==1? 3: meta==9? 11 : meta; break;}
+        	if (block == Blocks.double_stone_slab && meta==9)  {modobject=ModObjects.chooseModBambooPlank(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;} // Smooth sandstone into planks
+        	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
+        	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=ModObjects.chooseModBambooStairs(); break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                                                               {modobject=ModObjects.chooseModBambooSlab(meta>=8); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {modobject=ModObjects.chooseModBambooPlank(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+                                                               {modobject=ModObjects.chooseModBambooFence(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
+        	if (block == Blocks.sapling)                       {ItemStack moditemstack=ModObjects.chooseModBambooSapling();
+        														if (moditemstack!=null) {block=Block.getBlockFromItem(moditemstack.getItem()); meta=moditemstack.getItemDamage(); break;}}
+        	if (block == Blocks.snow)                          {block=Blocks.dirt; meta=0; break;}
+        	if (block == Blocks.snow_layer)                    {block=Blocks.air; meta=0; break;}
+        	if (block == Blocks.ice)                           {modobject=ModObjects.chooseModBambooPlank(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.packed_ice)                    {block=Blocks.cobblestone; meta=0; break;}
+        	if (block != null && block == (Block)ModObjects.chooseModBlueIceBlock()[0]) {block = Blocks.stonebrick; break;} // Have to place below packed_ice because this defaults to packed_ice
+        	
+        	break;
+        	
+        case CHERRY:
+        	if (block == Blocks.log || block == Blocks.log2)   {modobject=ModObjects.chooseModCherryLog(meta=(meta/4)*4, false); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.leaves || block == Blocks.leaves2) {modobject=ModObjects.chooseModCherryLeaves(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.planks)                        {modobject=ModObjects.chooseModCherryPlank(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence)                         {modobject=ModObjects.chooseModCherryFence(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.fence_gate)                    {block=ModObjects.chooseModCherryFenceGate(); meta=0; break;}
+        	if (block == Blocks.oak_stairs)                    {block=ModObjects.chooseModCherryStairs(); meta=0; break;}
+        	if (block == Blocks.wooden_slab)                   {modobject=ModObjects.chooseModCherrySlab(meta>=8); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.wooden_door)                   {block=ModObjects.chooseModCherryDoor(); break;}
+        	if (block == Blocks.wooden_button)                 {block=ModObjects.chooseModCherryButton(); break;}
+        	if (block == Blocks.wooden_pressure_plate)         {block=ModObjects.chooseModCherryPressurePlate(); meta=0; break;}
+        	if (block == Blocks.trapdoor)                      {block=ModObjects.chooseModCherryTrapdoor(); break;}
+        	if (block == Blocks.ladder)                        {block=ModObjects.chooseModCherryLadderBlock(); break;}
+        	if (block == Blocks.crafting_table)                {modobject = ModObjects.chooseModCherryCraftingTable(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.bookshelf)                     {modobject = ModObjects.chooseModCherryBookshelf(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.chest)                         {block=ModObjects.chooseModCherryChest(); meta=0; break;}
+        	if (block == Blocks.trapped_chest)                 {block=ModObjects.chooseModTrappedChest(woodMeta); meta=0; break;}
+        	if (block == Blocks.standing_sign)                 {block=ModObjects.chooseModCherrySignBlock(true); meta=meta/4; break;}
+        	if (block == Blocks.wall_sign)                     {block=ModObjects.chooseModCherrySignBlock(false); break;}
+        	if (block == Blocks.sandstone && meta==2)          {block=Blocks.stonebrick; meta=0; break;} // Cut sandstone into stone brick
+        	if (block == Blocks.sandstone && meta==1)          {block=Blocks.stonebrick; meta=3; break;} // Chiseled sandstone into chiseled stone
+        	if (block == Blocks.sandstone)                     {block=Blocks.cobblestone; meta=0; break;}
+        	if (block == Blocks.stone_slab)                    {block=Blocks.stone_slab; meta=meta==1? 3: meta==9? 11 : meta; break;}
+        	if (block == Blocks.double_stone_slab && meta==9)  {modobject=ModObjects.chooseModCherryPlank(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;} // Smooth sandstone into planks
+        	if (block == Blocks.double_stone_slab)             {block=Blocks.double_stone_slab; meta=meta==1? 0 : meta; break;}
+        	if (block == Blocks.sandstone_stairs)              {block=Blocks.stone_stairs; break;}
+        	if (block != null && (ModObjects.chooseModSmoothSandstoneStairs(false) != null && block == ModObjects.chooseModSmoothSandstoneStairs(false)))
+                                                               {block=ModObjects.chooseModCherryStairs(); break;}
+        	if (block != null && block == (Block)(ModObjects.chooseModSmoothSandstoneSlab(false, false)[0]))
+                                                               {modobject=ModObjects.chooseModCherrySlab(meta>=8); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && ModObjects.chooseModSmoothSandstoneBlock(false) != null && block == (Block)(ModObjects.chooseModSmoothSandstoneBlock(false)[0]))
+        													   {modobject=ModObjects.chooseModCherryPlank(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]) && meta == (Integer)(ModObjects.chooseModSandstoneWall(false)[1]))
+                                                               {modobject=ModObjects.chooseModCherryFence(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block != null && (ModObjects.chooseModCutSandstoneSlab(false, false) != null && block == (Block)(ModObjects.chooseModCutSandstoneSlab(false, false)[0])))
+                                                               {block=Blocks.stone_slab; meta=meta>=8 ? 13 : 5;}
+        	if (block == Blocks.sapling)                       {ItemStack moditemstack=ModObjects.chooseModCherrySapling();
+																if (moditemstack!=null) {block=Block.getBlockFromItem(moditemstack.getItem()); meta=moditemstack.getItemDamage(); break;}}
+        	if (block == Blocks.snow)                          {block=Blocks.dirt; meta=0; break;}
+        	if (block == Blocks.snow_layer)                    {block=Blocks.air; meta=0; break;}
+        	if (block == Blocks.ice)                           {modobject=ModObjects.chooseModCherryPlank(); block=(Block)modobject[0]; meta=(Integer)modobject[1]; break;}
+        	if (block == Blocks.packed_ice)                    {block=Blocks.cobblestone; meta=0; break;}
+        	if (block != null && block == (Block)ModObjects.chooseModBlueIceBlock()[0]) {block = Blocks.stonebrick; break;} // Have to place below packed_ice because this defaults to packed_ice
+        	
+        	break;
     	}
     	
     	// Post Forge event
@@ -1370,11 +1502,12 @@ public class StructureVillageVN
     {
     	int townColorMeta;
     	
-    	String townSignEntry="";
+    	String townSignEntry=Reference.EMPTYSTRING;
     	String namePrefix; String nameRoot; String nameSuffix;
     	NBTTagCompound bannerNBT;
         int townX; int townY; int townZ;
 		NBTTagCompound villagetagcompound = new NBTTagCompound();
+		FunctionsVN.VillageType villageType;
 		
     	// Set random seed
     	Random randomFromXYZ = new Random();
@@ -1383,6 +1516,8 @@ public class StructureVillageVN
 					FunctionsVN.getUniqueLongForXYZ(posX, posY, posZ)
     			);
 		
+    	BiomeGenBase biome = world.getBiomeGenForCoords(posX, posZ);
+    	
 		// First, search through all previously generated VN villages and see if this is inside
     	// the bounding box of one of them.
     	
@@ -1402,7 +1537,7 @@ public class StructureVillageVN
 				int centerZ = villageNearTarget.getCenter().posZ; // Village Z position
 				
 				// Let's see if we can find a sign near that located village center!
-				VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, "villagenames3_Village", "NamedStructures");
+				VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, Reference.KEY_villagenames_Village, Reference.KEY_NamedStructures);
 				// .getTagList() will return all the entries under the specific village name.
 				NBTTagCompound tagCompound = data.getData();
 				Set tagmapKeyset = tagCompound.func_150296_c(); // Gets the town key list: "coordinates"
@@ -1422,23 +1557,27 @@ public class StructureVillageVN
 		            villagetagcompound = nbttaglist.getCompoundTagAt(0);
 					
 					// Retrieve the "sign" coordinates
-					townColorMeta = villagetagcompound.getInteger("townColor");
-					townX = villagetagcompound.getInteger("signX");
-					townY = villagetagcompound.getInteger("signY");
-					townZ = villagetagcompound.getInteger("signZ");
-					namePrefix = villagetagcompound.getString("namePrefix");
-					nameRoot = villagetagcompound.getString("nameRoot");
-					nameSuffix = villagetagcompound.getString("nameSuffix");
+					townColorMeta = villagetagcompound.getInteger(Reference.KEY_townColor);
+					townX = villagetagcompound.getInteger(Reference.KEY_signX);
+					townY = villagetagcompound.getInteger(Reference.KEY_signY);
+					townZ = villagetagcompound.getInteger(Reference.KEY_signZ);
+					namePrefix = villagetagcompound.getString(Reference.KEY_namePrefix);
+					nameRoot = villagetagcompound.getString(Reference.KEY_nameRoot);
+					nameSuffix = villagetagcompound.getString(Reference.KEY_nameSuffix);
+					villageType = villagetagcompound.hasKey(Reference.KEY_villageType) ? FunctionsVN.VillageType.getVillageTypeFromName(villagetagcompound.getString(Reference.KEY_villageType), VillageType.PLAINS) : FunctionsVN.VillageType.getVillageTypeFromBiome(world, townX, townZ);
+			        villageType = FunctionsVN.VillageType.changeVillageTypeToNullIfDefaultedPlains(villageType, world, townX, townZ); // Resets to default color pool if this is a "default" Plains type
+					
+					double[] colorWeightsPlusVillageTypeWeighting = BannerGenerator.getColorWeightsBasedOnVillageType(villageType);
 					
 					// Obtain the array of banner colors from the banner tag, if there is one
 					boolean updateTownNBT=false;
 					int[] townColorArray = new int[]{townColorMeta,-1,-1,-1,-1,-1,-1};
-					if (villagetagcompound.hasKey("BlockEntityTag", 10))
+					if (villagetagcompound.hasKey(Reference.KEY_BlockEntityTag, 10))
 	        		{
-	        			bannerNBT = villagetagcompound.getCompoundTag("BlockEntityTag");
-	        			if (bannerNBT.hasKey("Patterns", 9)) // 9 is Tag List
+	        			bannerNBT = villagetagcompound.getCompoundTag(Reference.KEY_BlockEntityTag);
+	        			if (bannerNBT.hasKey(Reference.KEY_Patterns, 9)) // 9 is Tag List
 	        	        {
-	        				NBTTagList nbttaglistPattern = bannerNBT.getTagList("Patterns", 9);
+	        				NBTTagList nbttaglistPattern = bannerNBT.getTagList(Reference.KEY_Patterns, 9);
 	        				
 	        				// The banner color array has repeat values. Create a version that does not. 
 	        				ArrayList<Integer> colorSet = new ArrayList();
@@ -1448,9 +1587,9 @@ public class StructureVillageVN
 	        				for (int i=0; i < nbttaglistPattern.tagCount(); i++)
 	        				{
 	        					NBTTagCompound patterntag = nbttaglistPattern.getCompoundTagAt(i);
-	        					if (patterntag.hasKey("Color"))
+	        					if (patterntag.hasKey(Reference.KEY_Color))
 	        					{
-	        						int candidateColor = patterntag.getInteger("Color");
+	        						int candidateColor = patterntag.getInteger(Reference.KEY_Color);
 	        						
 	        						boolean matchFound = false;
 	            					// Go through colors already in the set and seee if this matches any of them
@@ -1464,18 +1603,19 @@ public class StructureVillageVN
 	        				{
 	        					townColorArray[i] = 15-colorSet.get(i);
 	        				}
+	        				// List<Integer> integerList = new ArrayList<Integer>(); for (int i = 0; i < townColorArray.length; i++) {integerList.add(townColorArray[i]);} LogHelper.info("townColorArray (Diagnostic A): " + integerList);
 	        	        }
 	        		}
 					// Change each entry that's -1 to a unique color
 					for (int c=1; c<(townColorArray.length); c++)
 					{
 						// The color
-		        		if (villagetagcompound.hasKey("townColor"+(c+1))) {townColorArray[c] = villagetagcompound.getInteger("townColor"+(c+1));} // is already registered as its own NBT flag
+		        		if (villagetagcompound.hasKey(Reference.KEY_townColor+(c+1))) {townColorArray[c] = villagetagcompound.getInteger(Reference.KEY_townColor+(c+1));} // is already registered as its own NBT flag
 		        		else if (townColorArray[c]==-1) // must be generated
 		        		{
 		        			while(true)
 		        			{
-		        				townColorArray[c] = (Integer) FunctionsVN.weightedRandom(BannerGenerator.COLOR_METAS, BannerGenerator.COLOR_WEIGHTS, randomFromXYZ);
+		        				townColorArray[c] = 15 - (Integer) FunctionsVN.weightedRandom(BannerGenerator.COLOR_METAS, colorWeightsPlusVillageTypeWeighting, randomFromXYZ);
 		        				// Compare to all previous colors to ensure it's unique
 		        				boolean isRedundant=false;
 		        				for (int i=0; i<c; i++) {if (townColorArray[c]==townColorArray[i]) {isRedundant=true; break;}}
@@ -1484,12 +1624,14 @@ public class StructureVillageVN
 		        		}
 		        		
 		        		// Now that the townColorArray is populated, assign the colors to the town
-						if (!villagetagcompound.hasKey("townColor"+(c+1))) {updateTownNBT=true; villagetagcompound.setInteger("townColor"+(c+1), townColorArray[c]);}
+						if (!villagetagcompound.hasKey(Reference.KEY_townColor+(c+1))) {updateTownNBT=true; villagetagcompound.setInteger(Reference.KEY_townColor+(c+1), townColorArray[c]);}
 					}
+					// List<Integer> integerList = new ArrayList<Integer>(); for (int i = 0; i < townColorArray.length; i++) {integerList.add(townColorArray[i]);} LogHelper.info("townColorArray (Diagnostic B): " + integerList);
 					
 					// Add tags for village and biome types
-					if (!villagetagcompound.hasKey("villageType")) {villagetagcompound.setString("villageType", FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());}
-					if (!villagetagcompound.hasKey("materialType")) {villagetagcompound.setString("materialType", FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());}
+					if (!villagetagcompound.hasKey(Reference.KEY_villageType)) {villagetagcompound.setString(Reference.KEY_villageType, FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());}
+					if (!villagetagcompound.hasKey(Reference.KEY_materialType)) {villagetagcompound.setString(Reference.KEY_materialType, FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());}
+					if (!villagetagcompound.hasKey(Reference.KEY_biomeName)) {villagetagcompound.setString(Reference.KEY_biomeName, biome.biomeName);}
 					
 					// Replace the old tag
 					if (updateTownNBT)
@@ -1502,7 +1644,7 @@ public class StructureVillageVN
 					// Now find the nearest Village to that sign's coordinate, within villageRadiusBuffer blocks outside the radius.
 					Village villageNearSign = world.villageCollectionObj.findNearestVillage(townX, townY, townZ, VILLAGE_RADIUS_BUFFER);
 					
-					isColony = villagetagcompound.getBoolean("isColony");
+					isColony = villagetagcompound.getBoolean(Reference.KEY_isColony);
 					
 					if (villageNearSign == villageNearTarget) // There is a match between the nearest village to this villager and the nearest village to the sign
 					{
@@ -1519,7 +1661,7 @@ public class StructureVillageVN
 		
 		// --- TRY 2: compare this sign position with stored VN sign positions and see if you're within range of one of them --- // 
 		
-		VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, "villagenames3_Village", "NamedStructures");
+		VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, Reference.KEY_villagenames_Village, Reference.KEY_NamedStructures);
 		NBTTagCompound tagCompound = data.getData();
 		Set tagmapKeyset = tagCompound.func_150296_c(); //Gets the town key list: "coordinates"
 		//Iterator itr = tagmapKeyset.iterator();
@@ -1543,9 +1685,9 @@ public class StructureVillageVN
 			nbttaglist = tagCompound.getTagList(townSignEntry, tagCompound.getId());
 			villageToCompare = nbttaglist.getCompoundTagAt(0);
             
-			townX = villageToCompare.hasKey("signX") ? villageToCompare.getInteger("signX") : 0;
-			townY = villageToCompare.hasKey("signY") ? villageToCompare.getInteger("signY") : 0;
-			townZ = villageToCompare.hasKey("signZ") ? villageToCompare.getInteger("signZ") : 0;
+			townX = villageToCompare.hasKey(Reference.KEY_signX) ? villageToCompare.getInteger(Reference.KEY_signX) : 0;
+			townY = villageToCompare.hasKey(Reference.KEY_signY) ? villageToCompare.getInteger(Reference.KEY_signY) : 0;
+			townZ = villageToCompare.hasKey(Reference.KEY_signZ) ? villageToCompare.getInteger(Reference.KEY_signZ) : 0;
 			
             // Set f1 to distance squared between this position and the well sign position
             float squareDistanceToVNVillage = ((posX-townX)*(posX-townX)) + ((posY-townY)*(posY-townY)) + ((posZ-townZ)*(posZ-townZ));
@@ -1565,20 +1707,32 @@ public class StructureVillageVN
 		if (villagetagcompound!=null)
 		{
 			// This village already has a name.
-			townColorMeta = villagetagcompound.getInteger("townColor");
-			namePrefix = villagetagcompound.getString("namePrefix");
-			nameRoot = villagetagcompound.getString("nameRoot");
-			nameSuffix = villagetagcompound.getString("nameSuffix");
+			townColorMeta = villagetagcompound.getInteger(Reference.KEY_townColor);
+			namePrefix = villagetagcompound.getString(Reference.KEY_namePrefix);
+			nameRoot = villagetagcompound.getString(Reference.KEY_nameRoot);
+			nameSuffix = villagetagcompound.getString(Reference.KEY_nameSuffix);
+			villageType = villagetagcompound.hasKey(Reference.KEY_villageType) ? FunctionsVN.VillageType.getVillageTypeFromName(villagetagcompound.getString(Reference.KEY_villageType), VillageType.PLAINS) :
+				FunctionsVN.VillageType.getVillageTypeFromBiome(
+						world,
+						villageToCompare.hasKey(Reference.KEY_signX) ? villageToCompare.getInteger(Reference.KEY_signX) : posX,
+						villageToCompare.hasKey(Reference.KEY_signZ) ? villageToCompare.getInteger(Reference.KEY_signZ) : posZ);
+			villageType = FunctionsVN.VillageType.changeVillageTypeToNullIfDefaultedPlains(
+					villageType,
+					world,
+					villageToCompare.hasKey(Reference.KEY_signX) ? villageToCompare.getInteger(Reference.KEY_signX) : posX,
+					villageToCompare.hasKey(Reference.KEY_signZ) ? villageToCompare.getInteger(Reference.KEY_signZ) : posZ); // Resets to default color pool if this is a "default" Plains type
+			
+			double[] colorWeightsPlusVillageTypeWeighting = BannerGenerator.getColorWeightsBasedOnVillageType(villageType);
 			
 			// Obtain the array of banner colors from the banner tag, if there is one
 			boolean updateTownNBT=false;
 			int[] townColorArray = new int[]{townColorMeta,-1,-1,-1,-1,-1,-1};
-			if (villagetagcompound.hasKey("BlockEntityTag", 10))
+			if (villagetagcompound.hasKey(Reference.KEY_BlockEntityTag, 10))
     		{
-    			bannerNBT = villagetagcompound.getCompoundTag("BlockEntityTag");
-    			if (bannerNBT.hasKey("Patterns", 9)) // 9 is Tag List
+    			bannerNBT = villagetagcompound.getCompoundTag(Reference.KEY_BlockEntityTag);
+    			if (bannerNBT.hasKey(Reference.KEY_Patterns, 9)) // 9 is Tag List
     	        {
-    				NBTTagList nbttaglistPattern = bannerNBT.getTagList("Patterns", 9);
+    				NBTTagList nbttaglistPattern = bannerNBT.getTagList(Reference.KEY_Patterns, 9);
     				
     				// The banner color array has repeat values. Create a version that does not. 
     				ArrayList<Integer> colorSet = new ArrayList();
@@ -1588,9 +1742,9 @@ public class StructureVillageVN
     				for (int i=0; i < nbttaglistPattern.tagCount(); i++)
     				{
     					NBTTagCompound patterntag = nbttaglistPattern.getCompoundTagAt(i);
-    					if (patterntag.hasKey("Color"))
+    					if (patterntag.hasKey(Reference.KEY_Color))
     					{
-    						int candidateColor = patterntag.getInteger("Color");
+    						int candidateColor = patterntag.getInteger(Reference.KEY_Color);
     						
     						boolean matchFound = false;
         					// Go through colors already in the set and seee if this matches any of them
@@ -1604,18 +1758,19 @@ public class StructureVillageVN
     				{
     					townColorArray[i] = 15-colorSet.get(i);
     				}
+    				// List<Integer> integerList = new ArrayList<Integer>(); for (int i = 0; i < townColorArray.length; i++) {integerList.add(townColorArray[i]);} LogHelper.info("townColorArray (Diagnostic C): " + integerList);
     	        }
     		}
 			// Change each entry that's -1 to a unique color
 			for (int c=1; c<(townColorArray.length); c++)
 			{
 				// The color
-        		if (villagetagcompound.hasKey("townColor"+(c+1))) {townColorArray[c] = villagetagcompound.getInteger("townColor"+(c+1));} // is already registered as its own NBT flag
+        		if (villagetagcompound.hasKey(Reference.KEY_townColor+(c+1))) {townColorArray[c] = villagetagcompound.getInteger(Reference.KEY_townColor+(c+1));} // is already registered as its own NBT flag
         		else if (townColorArray[c]==-1) // must be generated
         		{
         			while(true)
         			{
-        				townColorArray[c] = (Integer) FunctionsVN.weightedRandom(BannerGenerator.COLOR_METAS, BannerGenerator.COLOR_WEIGHTS, randomFromXYZ);
+        				townColorArray[c] = 15 - (Integer) FunctionsVN.weightedRandom(BannerGenerator.COLOR_METAS, colorWeightsPlusVillageTypeWeighting, randomFromXYZ);
         				// Compare to all previous colors to ensure it's unique
         				boolean isRedundant=false;
         				for (int i=0; i<c; i++) {if (townColorArray[c]==townColorArray[i]) {isRedundant=true; break;}}
@@ -1624,13 +1779,14 @@ public class StructureVillageVN
         		}
         		
         		// Now that the townColorArray is populated, assign the colors to the town
-				if (!villagetagcompound.hasKey("townColor"+(c+1))) {updateTownNBT=true; villagetagcompound.setInteger("townColor"+(c+1), townColorArray[c]);}
+				if (!villagetagcompound.hasKey(Reference.KEY_townColor+(c+1))) {updateTownNBT=true; villagetagcompound.setInteger(Reference.KEY_townColor+(c+1), townColorArray[c]);}
 			}
-			
+			// List<Integer> integerList = new ArrayList<Integer>(); for (int i = 0; i < townColorArray.length; i++) {integerList.add(townColorArray[i]);} LogHelper.info("townColorArray (Diagnostic D): " + integerList);
 			// Add tags for village and biome types
-			if (!villagetagcompound.hasKey("villageType")) {villagetagcompound.setString("villageType", FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());}
-			if (!villagetagcompound.hasKey("materialType")) {villagetagcompound.setString("materialType", FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());}
-			
+			if (!villagetagcompound.hasKey(Reference.KEY_villageType)) {villagetagcompound.setString(Reference.KEY_villageType, FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());}
+			if (!villagetagcompound.hasKey(Reference.KEY_materialType)) {villagetagcompound.setString(Reference.KEY_materialType, FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());}
+			if (!villagetagcompound.hasKey(Reference.KEY_biomeName)) {villagetagcompound.setString(Reference.KEY_biomeName, biome.biomeName);}
+
 			// Replace the old tag
 			if (updateTownNBT)
 			{
@@ -1655,14 +1811,14 @@ public class StructureVillageVN
 		
 		try
 		{
-			structureData = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, "Village");
+			structureData = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Village);
 			nbttagcompound = structureData.func_143041_a();
 		}
 		catch (Exception e) // Village.dat does not exist
 		{
 			try // Open Terrain Generation version
     		{
-    			structureData = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, "OTGVillage");
+    			structureData = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_OTGVillage);
     			nbttagcompound = structureData.func_143041_a();
     		}
     		catch (Exception e1) {} // OTGVillage.dat does not exist
@@ -1672,27 +1828,32 @@ public class StructureVillageVN
 		int topLineRand = randomFromXYZ.nextInt(4);
 		
 		// Call the name generator here
-		String[] newVillageName = NameGenerator.newRandomName("Village", randomFromXYZ);
+		String[] newVillageName = NameGenerator.newRandomName(Reference.KEY_Village, randomFromXYZ);
 		String headerTags = newVillageName[0];
 		namePrefix = newVillageName[1];
 		nameRoot = newVillageName[2];
 		nameSuffix = newVillageName[3];
 		
-        villagetagcompound.setString("namePrefix", namePrefix);
-        villagetagcompound.setString("nameRoot", nameRoot);
-        villagetagcompound.setString("nameSuffix", nameSuffix);
+        villagetagcompound.setString(Reference.KEY_namePrefix, namePrefix);
+        villagetagcompound.setString(Reference.KEY_nameRoot, nameRoot);
+        villagetagcompound.setString(Reference.KEY_nameSuffix, nameSuffix);
         
 		// Generate banner info, regardless of if we make a banner.
-		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(randomFromXYZ, -1, -1);
+        villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(world.getWorldChunkManager(), posX, posZ);
+        villageType = FunctionsVN.VillageType.changeVillageTypeToNullIfDefaultedPlains(villageType, world, posX, posZ); // Resets to default color pool if this is a "default" Plains type
+        
+		double[] colorWeightsPlusVillageTypeWeighting = BannerGenerator.getColorWeightsBasedOnVillageType(villageType);
+		
+		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(randomFromXYZ, villageType, -1, -1);
 		ArrayList<String> patternArray = (ArrayList<String>) newRandomBanner[0];
 		ArrayList<Integer> colorArray = (ArrayList<Integer>) newRandomBanner[1];
 		ItemStack villageBanner = BannerGenerator.makeBanner(patternArray, colorArray);
 		townColorMeta = 15-colorArray.get(0);
 
-        villagetagcompound.setInteger("signX", posX);
-        villagetagcompound.setInteger("signY", posY);
-        villagetagcompound.setInteger("signZ", posZ);
-        villagetagcompound.setInteger("townColor", townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
+        villagetagcompound.setInteger(Reference.KEY_signX, posX);
+        villagetagcompound.setInteger(Reference.KEY_signY, posY);
+        villagetagcompound.setInteger(Reference.KEY_signZ, posZ);
+        villagetagcompound.setInteger(Reference.KEY_townColor, townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
         
 		boolean updateTownNBT=false;
 		int[] townColorArray = new int[]{townColorMeta,-1,-1,-1,-1,-1,-1};
@@ -1715,16 +1876,17 @@ public class StructureVillageVN
 		{
 			townColorArray[i] = 15-colorSet.get(i);
 		}
+		// List<Integer> integerList = new ArrayList<Integer>(); for (int i = 0; i < townColorArray.length; i++) {integerList.add(townColorArray[i]);} LogHelper.info("townColorArray (Diagnostic E): " + integerList);
 		// Change each entry that's -1 to a unique color
 		for (int c=1; c<(townColorArray.length); c++)
 		{
 			// The color
-    		if (villagetagcompound.hasKey("townColor"+(c+1))) {townColorArray[c] = villagetagcompound.getInteger("townColor"+(c+1));} // is already registered as its own NBT flag
+    		if (villagetagcompound.hasKey(Reference.KEY_townColor+(c+1))) {townColorArray[c] = villagetagcompound.getInteger(Reference.KEY_townColor+(c+1));} // is already registered as its own NBT flag
     		else if (townColorArray[c]==-1) // must be generated
     		{
     			while(true)
     			{
-    				townColorArray[c] = (Integer) FunctionsVN.weightedRandom(BannerGenerator.COLOR_METAS, BannerGenerator.COLOR_WEIGHTS, randomFromXYZ);
+    				townColorArray[c] = 15 - (Integer) FunctionsVN.weightedRandom(BannerGenerator.COLOR_METAS, colorWeightsPlusVillageTypeWeighting, randomFromXYZ);
     				// Compare to all previous colors to ensure it's unique
     				boolean isRedundant=false;
     				for (int i=0; i<c; i++) {if (townColorArray[c]==townColorArray[i]) {isRedundant=true; break;}}
@@ -1733,24 +1895,25 @@ public class StructureVillageVN
     		}
     		
     		// Now that the townColorArray is populated, assign the colors to the town
-			if (!villagetagcompound.hasKey("townColor"+(c+1))) {updateTownNBT=true; villagetagcompound.setInteger("townColor"+(c+1), townColorArray[c]);}
+			if (!villagetagcompound.hasKey(Reference.KEY_townColor+(c+1))) {updateTownNBT=true; villagetagcompound.setInteger(Reference.KEY_townColor+(c+1), townColorArray[c]);}
 		}
-		
+		// integerList = new ArrayList<Integer>(); for (int i = 0; i < townColorArray.length; i++) {integerList.add(townColorArray[i]);} LogHelper.info("townColorArray (Diagnostic F): " + integerList);
 		// Add tags for village and biome types
-		villagetagcompound.setString("villageType", FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());
-		villagetagcompound.setString("materialType", FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());
+		villagetagcompound.setString(Reference.KEY_villageType, FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());
+		villagetagcompound.setString(Reference.KEY_materialType, FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());
+		villagetagcompound.setString(Reference.KEY_biomeName, biome.biomeName);
 		
 		// Make the data bundle to save to NBT
 		nbttaglist = new NBTTagList();
 		
         // Form and append banner info
         // If you don't have a mod banner, this will not be added (bc crash). It will be generated once you do.
-        if (villageBanner!=null) {villagetagcompound.setTag("BlockEntityTag", BannerGenerator.getNBTFromBanner(villageBanner));}
+        if (villageBanner!=null) {villagetagcompound.setTag(Reference.KEY_BlockEntityTag, BannerGenerator.getNBTFromBanner(villageBanner));}
 
         nbttaglist.appendTag(villagetagcompound);
         
-        // Save the data under a "Villages" entry with unique name based on sign coords
-        data.getData().setTag((namePrefix + " " + nameRoot + " " + nameSuffix).trim() + ", x" + posX + " y" + posY + " z" + posZ, nbttaglist);
+        // Save the data under a Reference.KEY_Villages entry with unique name based on sign coords
+        data.getData().setTag((namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim() + ", x" + posX + " y" + posY + " z" + posZ, nbttaglist);
 		data.markDirty();
 		
 		return villagetagcompound;
@@ -1766,10 +1929,10 @@ public class StructureVillageVN
     	
     	TileEntitySign signContents = new TileEntitySign();
 		
-    	String[] villageOrTown = new String[]{"Village"+(random.nextBoolean()?" of":":"), "Town"+(random.nextBoolean()?" of":":")};
-    	if (namePrefix.toLowerCase().trim().contains("village") || nameSuffix.toLowerCase().trim().contains("village")) {villageOrTown[0]="Town"+(random.nextBoolean()?" of":":");}
-    	if (namePrefix.toLowerCase().trim().contains("town") || nameSuffix.toLowerCase().trim().contains("town")) {villageOrTown[0]="Village"+(random.nextBoolean()?" of":":");}
-    	if (villageOrTown[0].toLowerCase().trim().contains("town") && villageOrTown[1].toLowerCase().trim().contains("village")) {villageOrTown[0]=""; villageOrTown[1]="";}
+    	String[] villageOrTown = new String[]{Reference.KEY_Village+(random.nextBoolean()?" of":":"), Reference.KEY_Town+(random.nextBoolean()?" of":":")};
+    	if (namePrefix.toLowerCase().trim().contains(Reference.KEY_village) || nameSuffix.toLowerCase().trim().contains(Reference.KEY_village)) {villageOrTown[0]=Reference.KEY_Town+(random.nextBoolean()?" of":":");}
+    	if (namePrefix.toLowerCase().trim().contains(Reference.KEY_town) || nameSuffix.toLowerCase().trim().contains(Reference.KEY_town)) {villageOrTown[0]=Reference.KEY_Village+(random.nextBoolean()?" of":":");}
+    	if (villageOrTown[0].toLowerCase().trim().contains(Reference.KEY_town) && villageOrTown[1].toLowerCase().trim().contains(Reference.KEY_village)) {villageOrTown[0]=Reference.EMPTYSTRING; villageOrTown[1]=Reference.EMPTYSTRING;}
     	String topLine = random.nextBoolean() ? "Welcome to" : villageOrTown[random.nextInt(2)];
 		topLine = topLine.trim();
 		
@@ -1787,30 +1950,30 @@ public class StructureVillageVN
 			else
 			{
 				// Fit Root+Suffix onto line 2
-				signContents.signText[2] = (nameRoot+" "+nameSuffix).trim();
+				signContents.signText[2] = (nameRoot+Reference.SPACE_1+nameSuffix).trim();
 			}
 		}
 		else if ( (namePrefix.length() + 1 + nameRoot.length() + 1 + nameSuffix.length()) <= 15 )
 		{
 			// Whole name fits on one line! Put it all on line 2.
 			signContents.signText[1] = GeneralConfig.headerTags.trim() + topLine;
-			signContents.signText[2] = (namePrefix+" "+nameRoot+" "+nameSuffix).trim();
+			signContents.signText[2] = (namePrefix+Reference.SPACE_1+nameRoot+Reference.SPACE_1+nameSuffix).trim();
 		}
 		else
 		{
 			// Only Prefix and Root can fit together on line 2.
 			signContents.signText[1] = GeneralConfig.headerTags.trim() + topLine.trim();
-			signContents.signText[2] = (namePrefix+" "+nameRoot).trim();
+			signContents.signText[2] = (namePrefix+Reference.SPACE_1+nameRoot).trim();
 			signContents.signText[3] = nameSuffix.trim();
 		}
 		// If top line is blank, roll everything up one line:
-		if (topLine.equals(""))
+		if (topLine.equals(Reference.EMPTYSTRING))
 		{
 			for (int isign=0; isign <3; isign++)
 			{
 				signContents.signText[isign] = signContents.signText[isign+1];	
 			}
-			signContents.signText[3] = "";
+			signContents.signText[3] = Reference.EMPTYSTRING;
 		}
 		
 		return signContents;
@@ -1916,14 +2079,25 @@ public class StructureVillageVN
     	public int townColor5=-1;
     	public int townColor6=-1;
     	public int townColor7=-1;
-    	public String namePrefix="";
-    	public String nameRoot="";
-    	public String nameSuffix="";
+    	public String namePrefix=Reference.EMPTYSTRING;
+    	public String nameRoot=Reference.EMPTYSTRING;
+    	public String nameSuffix=Reference.EMPTYSTRING;
     	
     	// For use with the town center only. These should not be needed on a partial world load.
     	public boolean villagersGenerated = false;
     	public int bannerY = 0;
     	public ArrayList<Integer> decorHeightY = new ArrayList();
+    	// Convertible blocks
+    	public List<int[]> coordsCobblestone = new ArrayList();
+    	public List<int[]> coordsCobblestoneStairs = new ArrayList();
+    	public List<int[]> coordsCobblestoneSlabTop = new ArrayList();
+    	public List<int[]> coordsCobblestoneSlabBottom = new ArrayList();
+    	public List<int[]> coordsCobblestoneWall = new ArrayList();
+    	public List<int[]> coordsStoneBrick = new ArrayList();
+    	public List<int[]> coordsStoneBrickStairs = new ArrayList();
+    	public List<int[]> coordsStoneBrickSlabTop = new ArrayList();
+    	public List<int[]> coordsStoneBrickSlabBottom = new ArrayList();
+    	public List<int[]> coordsStoneBrickWall = new ArrayList();
     	
         public StartVN() {}
 
@@ -1935,31 +2109,34 @@ public class StructureVillageVN
 			Map<String, ArrayList<String>> mappedBiomes = VillageGeneratorConfigHandler.unpackBiomes(VillageGeneratorConfigHandler.spawnBiomesNames);
             
 			try {
-            	String mappedVillageType = (String) (mappedBiomes.get("VillageTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-            	if (mappedVillageType.equals("")) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
+            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
             	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
             	}
 			catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 			
 			try {
-            	String mappedMaterialType = (String) (mappedBiomes.get("MaterialTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-            	if (mappedMaterialType.equals("")) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
+            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
             	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
             	}
 			catch (Exception e) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 			
 			try {
-            	String mappeddisallowModSubs = (String) (mappedBiomes.get("DisallowModSubs")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-            	if (mappeddisallowModSubs.toLowerCase().trim().equals("nosub")) {this.disallowModSubs = true;}
+            	String mappeddisallowModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+            	if (mappeddisallowModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
             	else {this.disallowModSubs = false;}
             	}
 			catch (Exception e) {this.disallowModSubs = false;}
         }
     	
+        // StructureBB's y coordinates range from 0 to 512, so it always clears to the sky.
+        @Deprecated
     	public void clearSpaceAbove(World world, StructureBoundingBox structureBB, int STRUCTURE_WIDTH, int STRUCTURE_DEPTH, int GROUND_LEVEL) {
-    		for (int u = 0; u < STRUCTURE_WIDTH; ++u) {for (int w = 0; w < STRUCTURE_DEPTH; ++w) {
-    	    	this.clearCurrentPositionBlocksUpwards(world, u, GROUND_LEVEL, w, structureBB);
-    	    }}
+    		this.fillWithAir(world, structureBB, 0, GROUND_LEVEL, 0, STRUCTURE_WIDTH-1, 511, STRUCTURE_DEPTH-1);
+    	}
+    	public void clearSpaceAbove(World world, StructureBoundingBox structureBB, int STRUCTURE_WIDTH, int STRUCTURE_HEIGHT, int STRUCTURE_DEPTH, int GROUND_LEVEL) {
+    		this.fillWithAir(world, structureBB, 0, GROUND_LEVEL, 0, STRUCTURE_WIDTH-1, STRUCTURE_HEIGHT-1, STRUCTURE_DEPTH-1);
     	}
 		
 		/**
@@ -1979,12 +2156,12 @@ public class StructureVillageVN
 	    			int posY = this.getYWithOffset(GROUND_LEVEL-1);
 	    			int posZ = this.getZWithOffset(u, w);
 	    					
-	        		if (unitLetter.equals("F"))
+	        		if (unitLetter.equals(Reference.LETTER_F))
 	        		{
 	        			// If marked with F: fill with dirt foundation
 	        			this.func_151554_b(world, biomeFillerBlock, biomeFillerMeta, u, GROUND_LEVEL-1, w, structureBB);
 	        		}
-	        		else if (unitLetter.equals("P"))
+	        		else if (unitLetter.equals(Reference.LETTER_P))
 	        		{
 	        			// If marked with P: fill with dirt foundation and top with block-and-biome-appropriate path
 	        			this.func_151554_b(world, biomeFillerBlock, biomeFillerMeta, u, GROUND_LEVEL-1+(world.isAirBlock(posX, posY, posZ)?0:-1), w, structureBB);
@@ -2008,6 +2185,222 @@ public class StructureVillageVN
 	            }
 			}
 		}
+		
+		// There is also a copy in VNComponent
+		public void generateDecor(World world, StructureBoundingBox structureBB, Random randomFromXYZ, int[] uvw, int decorHeightY, ArrayList<BlueprintData> decorBlueprint)
+		{
+			for (BlueprintData b : decorBlueprint)
+	    	{
+            	int V;
+            	
+				// Place at ground level if flagged
+				if ((b.getfillFlag()&4)!=0)
+				{
+					// Determine ground level
+					int posx = this.getXWithOffset(uvw[0]+b.getUPos(), uvw[2]+b.getWPos());
+					int posz = this.getZWithOffset(uvw[0]+b.getUPos(), uvw[2]+b.getWPos());
+					int groundY = StructureVillageVN.getAboveTopmostSolidOrLiquidBlockVN(world, posx, posz, b.getGroundLevelIgnoreList())-1;
+					// Scan downward until you find a block that's not in the skip list
+//					if (b.getGroundLevelIgnoreList() != null)
+//					{
+//						boolean emergencySkip = false; 
+//						while (groundY > 5)
+//						{
+//							Block worldBlock = world.getBlock(posx, groundY, posz);
+//							boolean matchedBlockOnList = false;
+//							for (Block ignorableBlock : b.getGroundLevelIgnoreList())
+//							{
+//								if (worldBlock == Blocks.bedrock)
+//								{
+//									emergencySkip = true;
+//									break;
+//								}
+//								else if (ignorableBlock==worldBlock)
+//								{
+//									matchedBlockOnList = true;
+//								}
+//							}
+//							if (emergencySkip) {break;}
+//							if (!matchedBlockOnList) // The searched block is not skippable, so this is good to represent ground level.
+//							{
+//								break;
+//							}
+//							groundY--;
+//						}
+//						if (emergencySkip || groundY <= 1) {continue;}
+//					}
+					
+	            	V = groundY-this.boundingBox.minY+b.getVPos();
+				}
+				else
+				{
+					V = decorHeightY+b.getVPos();
+				}
+				
+	    		// Place block indicated by blueprint
+	    		this.placeBlockAtCurrentPosition(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), V, uvw[2]+b.getWPos(), structureBB);
+
+	    		// Detect all possible mossifiable replacements
+				int meta = b.getMeta();
+				int[] placement_uvw = new int[] {uvw[0]+b.getUPos(), V, uvw[2]+b.getWPos()};
+	    		this.coordsCobblestone = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, placement_uvw);
+	    		this.coordsCobblestoneStairs = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_stairs, null, this.coordsCobblestoneStairs, placement_uvw, meta);
+	    		if (meta==11) {this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, placement_uvw);}
+	    		else if (meta==3) {this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, placement_uvw);}
+	    		this.coordsCobblestoneWall = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, placement_uvw);
+	    		this.coordsStoneBrick = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stonebrick, null, this.coordsStoneBrick, placement_uvw);
+	    		this.coordsStoneBrickStairs = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_brick_stairs, null, this.coordsStoneBrickStairs, placement_uvw, meta);
+	    		if (meta==13) {this.coordsStoneBrickSlabTop = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, placement_uvw);}
+	    		else if (meta==5) {this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, placement_uvw);}
+//	    		this.coordsStoneBrickWall = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_brick_wall, null, this.coordsStoneBrickWall, placement_uvw);
+	    		
+	    		// Fill below if flagged
+	    		if ((b.getfillFlag()&1)!=0)
+	    		{
+	    			this.func_151554_b(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), V-1, uvw[2]+b.getWPos(), structureBB);
+	    		}
+	    		
+	    		// Clear above if flagged
+	    		if ((b.getfillFlag()&2)!=0)
+	    		{
+	    			this.clearCurrentPositionBlocksUpwards(world, uvw[0]+b.getUPos(), V+1, uvw[2]+b.getWPos(), structureBB);
+	    		}            		
+	    	}
+		}
+
+		// There is also a copy in StartVN
+		public void mossify(World world, double fraction, StructureBoundingBox structureBB)
+		{
+			if (fraction==0) {return;} // Do no mossification
+			
+			// Set random seed
+        	Random randomFromXYZ = new Random();
+        	randomFromXYZ.setSeed(
+					world.getSeed() +
+					FunctionsVN.getUniqueLongForXYZ(structureBB.minX, structureBB.minY, structureBB.minZ)
+        			);
+			
+			Object[] modobject;
+			
+			// Cobblestone into Mossy Cobblestone
+			for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestone, fraction, randomFromXYZ))
+			{
+				this.placeBlockAtCurrentPosition(world, Blocks.mossy_cobblestone, uvw[3], uvw[0], uvw[1], uvw[2], structureBB);
+			}
+			this.coordsCobblestone.clear();
+			// Cobblestone Stairs into Mossy Cobblestone Stairs
+			Block mossyCobblestoneStairsBlock = ModObjects.chooseModMossyCobblestoneStairsBlock();
+			if (mossyCobblestoneStairsBlock!=null)
+			{
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestoneStairs, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyCobblestoneStairsBlock, uvw[3], uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsCobblestoneStairs.clear();
+			// Cobblestone Slab into Mossy Cobblestone Slab (Top)
+			modobject = ModObjects.chooseModMossyCobblestoneSlabBlock(true);
+			if (modobject!=null)
+			{
+				Block mossyCobblestoneSlabTopBlock = (Block)modobject[0]; int mossyCobblestoneSlabTopMeta = (Integer)modobject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestoneSlabTop, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyCobblestoneSlabTopBlock, mossyCobblestoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsCobblestoneSlabTop.clear();
+			// Cobblestone Slab into Mossy Cobblestone Slab (Bottom)
+			modobject = ModObjects.chooseModMossyCobblestoneSlabBlock(false);
+			if (modobject!=null)
+			{
+				Block mossyCobblestoneSlabBottomBlock = (Block)modobject[0]; int mossyCobblestoneSlabBottomMeta = (Integer)modobject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestoneSlabBottom, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyCobblestoneSlabBottomBlock, mossyCobblestoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsCobblestoneSlabBottom.clear();
+			// Cobblestone Wall into Mossy Cobblestone Wall
+			for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestoneWall, fraction, randomFromXYZ))
+			{
+				this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 1, uvw[0], uvw[1], uvw[2], structureBB);
+			}
+			this.coordsCobblestoneWall.clear();
+
+			// Stone Brick into Mossy Stone Brick
+			for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrick, fraction, randomFromXYZ))
+			{
+				this.placeBlockAtCurrentPosition(world, Blocks.stonebrick, 1, uvw[0], uvw[1], uvw[2], structureBB);
+			}
+			this.coordsStoneBrick.clear();
+			// Stone Brick Stairs into Mossy Stone Brick Stairs
+			Block mossyStoneBrickStairsBlock = ModObjects.chooseModMossyStoneBrickStairsBlock();
+			if (mossyStoneBrickStairsBlock!=null)
+			{
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrickStairs, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyStoneBrickStairsBlock, uvw[3], uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsStoneBrickStairs.clear();
+			// Stone Brick Slab into Mossy Stone Brick Slab (Top)
+			modobject = ModObjects.chooseModMossyStoneBrickSlabBlockObject(true);
+			if (modobject!=null)
+			{
+				Block mossyStoneBrickSlabTopBlock = (Block)modobject[0]; int mossyStoneBrickSlabTopMeta = (Integer)modobject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrickSlabTop, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyStoneBrickSlabTopBlock, mossyStoneBrickSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsStoneBrickSlabTop.clear();
+			// Stone Brick Slab into Mossy Stone Brick Slab (Bottom)
+			modobject = ModObjects.chooseModMossyStoneBrickSlabBlockObject(false);
+			if (modobject!=null)
+			{
+				Block mossyStoneBrickSlabBottomBlock = (Block)modobject[0]; int mossyStoneBrickSlabBottomMeta = (Integer)modobject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrickSlabBottom, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyStoneBrickSlabBottomBlock, mossyStoneBrickSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsStoneBrickSlabBottom.clear();
+			// Stone Brick Wall into Mossy Stone Brick Wall
+			Object[] mossyStoneBrickWallObject = ModObjects.chooseModMossyStoneBrickWallBlock();
+			if (mossyStoneBrickWallObject!=null)
+			{
+				Block mossyStoneBrickWallBlock = (Block)mossyStoneBrickWallObject[0]; int mossyStoneBrickWallMeta = (Integer)mossyStoneBrickWallObject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrickWall, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyStoneBrickWallBlock, mossyStoneBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsStoneBrickWall.clear();
+		}
+		
+		public void mossify_low(World world)
+		{
+			mossify(world, 
+    				(this.villageType == FunctionsVN.VillageType.PLAINS
+    				|| this.villageType == FunctionsVN.VillageType.TAIGA
+    				|| this.villageType == FunctionsVN.VillageType.GROVE) ? 0.1 :
+        			this.villageType == FunctionsVN.VillageType.SWAMP ? 0.3 :
+    				this.villageType == FunctionsVN.VillageType.JUNGLE ? 0.5 : 
+        			0.0,
+        			this.boundingBox);
+		}
+		
+		public void mossify_high(World world)
+		{
+			mossify(world, 
+    				(this.villageType == FunctionsVN.VillageType.PLAINS
+    				|| this.villageType == FunctionsVN.VillageType.TAIGA
+    				|| this.villageType == FunctionsVN.VillageType.GROVE) ? 0.7 :
+        			this.villageType == FunctionsVN.VillageType.SWAMP ? 0.75 :
+    				this.villageType == FunctionsVN.VillageType.JUNGLE ? 0.85 : 
+        			0.0,
+        			this.boundingBox);
+		}
     }
     
 
@@ -2015,9 +2408,12 @@ public class StructureVillageVN
     
 	public static class VNComponent extends StructureVillagePieces.Village
 	{
+		public static boolean checkVillagerSpawningLegality = true;
+		
 		// Stuff to be used in the construction
     	public boolean entitiesGenerated = false;
-    	public ArrayList<Integer> decorHeightY = new ArrayList();
+    	public boolean decorGenerated = false;
+    	public ArrayList<Integer> decorHeightY = new ArrayList<Integer>();
     	public FunctionsVN.VillageType villageType=null;
     	public FunctionsVN.MaterialType materialType=null;
     	public boolean disallowModSubs=false;
@@ -2028,22 +2424,37 @@ public class StructureVillageVN
     	public int townColor5=-1;
     	public int townColor6=-1;
     	public int townColor7=-1;
-    	public String namePrefix="";
-    	public String nameRoot="";
-    	public String nameSuffix="";
+    	public String namePrefix=Reference.EMPTYSTRING;
+    	public String nameRoot=Reference.EMPTYSTRING;
+    	public String nameSuffix=Reference.EMPTYSTRING;
     	public BiomeGenBase biome=null;
+    	public boolean isDecoration=false;
     	public int averageGroundLevel = -1;
+    	// Convertible blocks
+    	public List<int[]> coordsCobblestone = new ArrayList<int[]>();
+    	public List<int[]> coordsCobblestoneStairs = new ArrayList<int[]>();
+    	public List<int[]> coordsCobblestoneSlabTop = new ArrayList<int[]>();
+    	public List<int[]> coordsCobblestoneSlabBottom = new ArrayList<int[]>();
+    	public List<int[]> coordsCobblestoneWall = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrick = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrickStairs = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrickSlabTop = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrickSlabBottom = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrickWall = new ArrayList<int[]>();
     	
 		@Override
 		public boolean addComponentParts(World world, Random random, StructureBoundingBox structureBB) {
 			return false;
 		}
-		
-		public void clearSpaceAbove(World world, StructureBoundingBox structureBB, int STRUCTURE_WIDTH, int STRUCTURE_DEPTH, int GROUND_LEVEL) {
-			for (int u = 0; u < STRUCTURE_WIDTH; ++u) {for (int w = 0; w < STRUCTURE_DEPTH; ++w) {
-		    	this.clearCurrentPositionBlocksUpwards(world, u, GROUND_LEVEL, w, structureBB);
-		    }}
-		}
+    	
+        // StructureBB's y coordinates range from 0 to 512, so it always clears to the sky.
+        @Deprecated
+    	public void clearSpaceAbove(World world, StructureBoundingBox structureBB, int STRUCTURE_WIDTH, int STRUCTURE_DEPTH, int GROUND_LEVEL) {
+    		this.fillWithAir(world, structureBB, 0, GROUND_LEVEL, 0, STRUCTURE_WIDTH-1, 511, STRUCTURE_DEPTH-1);
+    	}
+    	public void clearSpaceAbove(World world, StructureBoundingBox structureBB, int STRUCTURE_WIDTH, int STRUCTURE_HEIGHT, int STRUCTURE_DEPTH, int GROUND_LEVEL) {
+    		this.fillWithAir(world, structureBB, 0, GROUND_LEVEL, 0, STRUCTURE_WIDTH-1, STRUCTURE_HEIGHT-1, STRUCTURE_DEPTH-1);
+    	}
 		
 		/**
     	 * Polymorphism because SignPosts can't have you land on a non-full cube block (grass path) for some stupid reason
@@ -2060,20 +2471,20 @@ public class StructureVillageVN
     			int posX = this.getXWithOffset(u, w);
     			int posY = this.getYWithOffset(GROUND_LEVEL-1);
     			int posZ = this.getZWithOffset(u, w);
-    					
-        		if (unitLetter.equals("F"))
+    			
+        		if (unitLetter.equals(Reference.LETTER_F))
         		{
         			// If marked with F: fill with dirt foundation
         			this.func_151554_b(world, biomeFillerBlock, biomeFillerMeta, u, GROUND_LEVEL-1, w, structureBB);
         		}
-        		else if (unitLetter.equals("P"))
+        		else if (unitLetter.equals(Reference.LETTER_P))
         		{
         			// If marked with P: fill with dirt foundation and top with block-and-biome-appropriate path
         			this.func_151554_b(world, biomeFillerBlock, biomeFillerMeta, u, GROUND_LEVEL-1+(world.isAirBlock(posX, posY, posZ)?0:-1), w, structureBB);
         			StructureVillageVN.setPathSpecificBlock(world, materialType, biome, disallowModSubs, posX, posY, posZ, false, allowGrassPath);
         		}
         		else if (
-        				world.getBlock(posX, posY, posZ)==biomeFillerBlock
+        				world.getBlock(posX, posY, posZ)==biomeFillerBlock // TODO - net.minecraft.util.ReportedException: Exception getting block type in world
         				|| world.getBlock(posX, posY, posZ)==biomeTopBlock
         				)
         		{
@@ -2125,7 +2536,7 @@ public class StructureVillageVN
                 	|| this.townColor5==-1
                 	|| this.townColor6==-1
                 	|| this.townColor7==-1
-                	|| this.nameRoot.equals("")
+                	|| this.nameRoot.equals(Reference.EMPTYSTRING)
             		)
             {
             	NBTTagCompound villageNBTtag = StructureVillageVN.getOrMakeVNInfo(world, 
@@ -2134,16 +2545,16 @@ public class StructureVillageVN
             			(this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             	
             	// Load the values of interest into memory
-            	this.townColor = villageNBTtag.getInteger("townColor");
-            	this.townColor2 = villageNBTtag.getInteger("townColor2");
-            	this.townColor3 = villageNBTtag.getInteger("townColor3");
-            	this.townColor4 = villageNBTtag.getInteger("townColor4");
-            	this.townColor5 = villageNBTtag.getInteger("townColor5");
-            	this.townColor6 = villageNBTtag.getInteger("townColor6");
-            	this.townColor7 = villageNBTtag.getInteger("townColor7");
-            	this.namePrefix = villageNBTtag.getString("namePrefix");
-            	this.nameRoot = villageNBTtag.getString("nameRoot");
-            	this.nameSuffix = villageNBTtag.getString("nameSuffix");
+            	this.townColor = villageNBTtag.getInteger(Reference.KEY_townColor);
+            	this.townColor2 = villageNBTtag.getInteger(Reference.KEY_townColor2);
+            	this.townColor3 = villageNBTtag.getInteger(Reference.KEY_townColor3);
+            	this.townColor4 = villageNBTtag.getInteger(Reference.KEY_townColor4);
+            	this.townColor5 = villageNBTtag.getInteger(Reference.KEY_townColor5);
+            	this.townColor6 = villageNBTtag.getInteger(Reference.KEY_townColor6);
+            	this.townColor7 = villageNBTtag.getInteger(Reference.KEY_townColor7);
+            	this.namePrefix = villageNBTtag.getString(Reference.KEY_namePrefix);
+            	this.nameRoot = villageNBTtag.getString(Reference.KEY_nameRoot);
+            	this.nameSuffix = villageNBTtag.getString(Reference.KEY_nameSuffix);
             }
             
         	WorldChunkManager chunkManager= world.getWorldChunkManager();
@@ -2154,8 +2565,8 @@ public class StructureVillageVN
 			if (this.villageType==null)
 			{
     			try {
-                	String mappedVillageType = (String) (mappedBiomes.get("VillageTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-                	if (mappedVillageType.equals("")) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, bbCenterX, bbCenterZ);}
+                	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+                	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, bbCenterX, bbCenterZ);}
                 	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
                 	}
     			catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, bbCenterX, bbCenterZ);}
@@ -2164,24 +2575,309 @@ public class StructureVillageVN
 			if (this.materialType==null)
 			{
     			try {
-                	String mappedMaterialType = (String) (mappedBiomes.get("MaterialTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-                	if (mappedMaterialType.equals("")) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, bbCenterX, bbCenterZ);}
+                	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+                	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, bbCenterX, bbCenterZ);}
                 	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
                 	}
     			catch (Exception e) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, bbCenterX, bbCenterZ);}
 			}
 			
+			// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 			if (!this.disallowModSubs)
 			{
     			try {
-                	String mappedBlockModSubs = (String) (mappedBiomes.get("DisallowModSubs")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-                	if (mappedBlockModSubs.toLowerCase().trim().equals("nosub")) {this.disallowModSubs = true;}
+                	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+                	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
                 	else {this.disallowModSubs = false;}
                 	}
     			catch (Exception e) {this.disallowModSubs = false;}
 			}
+			// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+			if (!this.disallowModSubs)
+			{
+				boolean breakLoop = false;
+    			try {
+    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
+    				{
+    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
+        				{
+        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
+        					{
+        						this.disallowModSubs = true;
+        						breakLoop = true;
+        						break;
+        					}
+        				}
+    					if (breakLoop) {break;}
+    				}
+            	}
+    			catch (Exception e) {this.disallowModSubs = false;}
+			}
+			
         	// Reestablish biome if start was null or something
             if (this.biome==null) {this.biome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);}
+		}
+		
+		// There is also a copy in StartVN
+		public enum PillarOrientation
+		{
+			VERTICAL,
+			ALONG,
+			ACROSS;
+			
+			public int getValue(VNComponent component)
+			{
+				switch(this)
+				{
+				case VERTICAL: return 0;
+				case ALONG:    return 1+(component.coordBaseMode%2==0? 1:0);
+				case ACROSS:   return 1+(component.coordBaseMode%2==0? 0:1);
+				}
+				
+				return component.coordBaseMode;
+			}
+		}
+		
+		// There is also a copy in StartVN
+		public void generateDecor(World world, StructureBoundingBox structureBB, Random randomFromXYZ, int[] uvw, int decorHeightY, ArrayList<BlueprintData> decorBlueprint)
+		{
+			for (BlueprintData b : decorBlueprint)
+	    	{
+            	int V;
+            	
+				// Place at ground level if flagged
+				if ((b.getfillFlag()&4)!=0)
+				{
+					// Determine ground level
+					int posx = this.getXWithOffset(uvw[0]+b.getUPos(), uvw[2]+b.getWPos());
+					int posz = this.getZWithOffset(uvw[0]+b.getUPos(), uvw[2]+b.getWPos());
+					int groundY = StructureVillageVN.getAboveTopmostSolidOrLiquidBlockVN(world, posx, posz, b.getGroundLevelIgnoreList())-1;
+					// Scan downward until you find a block that's not in the skip list
+//					if (b.getGroundLevelIgnoreList() != null)
+//					{
+//						boolean emergencySkip = false; 
+//						while (groundY > 5)
+//						{
+//							Block worldBlock = world.getBlock(posx, groundY, posz);
+//							boolean matchedBlockOnList = false;
+//							for (Block ignorableBlock : b.getGroundLevelIgnoreList())
+//							{
+//								if (worldBlock == Blocks.bedrock)
+//								{
+//									emergencySkip = true;
+//									break;
+//								}
+//								else if (ignorableBlock==worldBlock)
+//								{
+//									matchedBlockOnList = true;
+//								}
+//							}
+//							if (emergencySkip) {break;}
+//							if (!matchedBlockOnList) // The searched block is not skippable, so this is good to represent ground level.
+//							{
+//								break;
+//							}
+//							groundY--;
+//						}
+//						if (emergencySkip || groundY <= 1) {continue;}
+//					}
+					
+	            	V = groundY-this.boundingBox.minY+b.getVPos();
+				}
+				else
+				{
+					V = decorHeightY+b.getVPos();
+				}
+
+	    		// Place block indicated by blueprint
+	    		this.placeBlockAtCurrentPosition(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), V, uvw[2]+b.getWPos(), structureBB);
+
+	    		// Detect all possible mossifiable replacements
+				int meta = b.getMeta();
+				int[] placement_uvw = new int[] {uvw[0]+b.getUPos(), V, uvw[2]+b.getWPos()};
+				this.coordsCobblestone = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, placement_uvw);
+	    		this.coordsCobblestoneStairs = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_stairs, null, this.coordsCobblestoneStairs, placement_uvw, meta);
+	    		if (meta==11) {this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, placement_uvw);}
+	    		else if (meta==3) {this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, placement_uvw);}
+	    		this.coordsCobblestoneWall = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, placement_uvw);
+	    		this.coordsStoneBrick = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stonebrick, null, this.coordsStoneBrick, placement_uvw);
+	    		this.coordsStoneBrickStairs = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_brick_stairs, null, this.coordsStoneBrickStairs, placement_uvw, meta);
+	    		if (meta==13) {this.coordsStoneBrickSlabTop = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, placement_uvw);}
+	    		else if (meta==5) {this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, placement_uvw);}
+//	    		this.coordsStoneBrickWall = FunctionsVN.addSingleCoordinate(b.getBlock(), Blocks.stone_brick_wall, null, this.coordsStoneBrickWall, placement_uvw);
+	    		
+	    		// Fill below if flagged
+	    		if ((b.getfillFlag()&1)!=0)
+	    		{
+	    			this.func_151554_b(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), V-1, uvw[2]+b.getWPos(), structureBB);
+	    		}
+	    		
+	    		// Clear above if flagged
+	    		if ((b.getfillFlag()&2)!=0)
+	    		{
+	    			this.clearCurrentPositionBlocksUpwards(world, uvw[0]+b.getUPos(), V+1, uvw[2]+b.getWPos(), structureBB);
+	    		}            		
+	    	}
+		}
+
+		// There is also a copy in StartVN
+		public void mossify(World world, double fraction, StructureBoundingBox structureBB)
+		{
+			if (fraction==0) {return;} // Do no mossification
+			
+			// Set random seed
+        	Random randomFromXYZ = new Random();
+        	randomFromXYZ.setSeed(
+					world.getSeed() +
+					FunctionsVN.getUniqueLongForXYZ(structureBB.minX, structureBB.minY, structureBB.minZ)
+        			);
+			
+			Object[] modobject;
+			
+			// Cobblestone into Mossy Cobblestone
+			for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestone, fraction, randomFromXYZ))
+			{
+				this.placeBlockAtCurrentPosition(world, Blocks.mossy_cobblestone, uvw[3], uvw[0], uvw[1], uvw[2], structureBB);
+			}
+			this.coordsCobblestone.clear();
+			// Cobblestone Stairs into Mossy Cobblestone Stairs
+			Block mossyCobblestoneStairsBlock = ModObjects.chooseModMossyCobblestoneStairsBlock();
+			if (mossyCobblestoneStairsBlock!=null)
+			{
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestoneStairs, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyCobblestoneStairsBlock, uvw[3], uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsCobblestoneStairs.clear();
+			// Cobblestone Slab into Mossy Cobblestone Slab (Top)
+			modobject = ModObjects.chooseModMossyCobblestoneSlabBlock(true);
+			if (modobject!=null)
+			{
+				Block mossyCobblestoneSlabTopBlock = (Block)modobject[0]; int mossyCobblestoneSlabTopMeta = (Integer)modobject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestoneSlabTop, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyCobblestoneSlabTopBlock, mossyCobblestoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsCobblestoneSlabTop.clear();
+			// Cobblestone Slab into Mossy Cobblestone Slab (Bottom)
+			modobject = ModObjects.chooseModMossyCobblestoneSlabBlock(false);
+			if (modobject!=null)
+			{
+				Block mossyCobblestoneSlabBottomBlock = (Block)modobject[0]; int mossyCobblestoneSlabBottomMeta = (Integer)modobject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestoneSlabBottom, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyCobblestoneSlabBottomBlock, mossyCobblestoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsCobblestoneSlabBottom.clear();
+			// Cobblestone Wall into Mossy Cobblestone Wall
+			for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsCobblestoneWall, fraction, randomFromXYZ))
+			{
+				this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 1, uvw[0], uvw[1], uvw[2], structureBB);
+			}
+			this.coordsCobblestoneWall.clear();
+
+			// Stone Brick into Mossy Stone Brick
+			for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrick, fraction, randomFromXYZ))
+			{
+				this.placeBlockAtCurrentPosition(world, Blocks.stonebrick, 1, uvw[0], uvw[1], uvw[2], structureBB);
+			}
+			this.coordsStoneBrick.clear();
+			// Stone Brick Stairs into Mossy Stone Brick Stairs
+			Block mossyStoneBrickStairsBlock = ModObjects.chooseModMossyStoneBrickStairsBlock();
+			if (mossyStoneBrickStairsBlock!=null)
+			{
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrickStairs, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyStoneBrickStairsBlock, uvw[3], uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsStoneBrickStairs.clear();
+			// Stone Brick Slab into Mossy Stone Brick Slab (Top)
+			modobject = ModObjects.chooseModMossyStoneBrickSlabBlockObject(true);
+			if (modobject!=null)
+			{
+				Block mossyStoneBrickSlabTopBlock = (Block)modobject[0]; int mossyStoneBrickSlabTopMeta = (Integer)modobject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrickSlabTop, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyStoneBrickSlabTopBlock, mossyStoneBrickSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsStoneBrickSlabTop.clear();
+			// Stone Brick Slab into Mossy Stone Brick Slab (Bottom)
+			modobject = ModObjects.chooseModMossyStoneBrickSlabBlockObject(false);
+			if (modobject!=null)
+			{
+				Block mossyStoneBrickSlabBottomBlock = (Block)modobject[0]; int mossyStoneBrickSlabBottomMeta = (Integer)modobject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrickSlabBottom, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyStoneBrickSlabBottomBlock, mossyStoneBrickSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsStoneBrickSlabBottom.clear();
+			// Stone Brick Wall into Mossy Stone Brick Wall
+			Object[] mossyStoneBrickWallObject = ModObjects.chooseModMossyStoneBrickWallBlock();
+			if (mossyStoneBrickWallObject!=null)
+			{
+				Block mossyStoneBrickWallBlock = (Block)mossyStoneBrickWallObject[0]; int mossyStoneBrickWallMeta = (Integer)mossyStoneBrickWallObject[1];
+				for (int[] uvw : FunctionsVN.shuffleListAndTakeSubset(this.coordsStoneBrickWall, fraction, randomFromXYZ))
+				{
+					this.placeBlockAtCurrentPosition(world, mossyStoneBrickWallBlock, mossyStoneBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
+				}
+			}
+			this.coordsStoneBrickWall.clear();
+		}
+		
+		public void mossify_low(World world)
+		{
+			mossify(world, 
+    				(this.villageType == FunctionsVN.VillageType.PLAINS
+    				|| this.villageType == FunctionsVN.VillageType.TAIGA
+    				|| this.villageType == FunctionsVN.VillageType.GROVE) ? 0.1 :
+        			this.villageType == FunctionsVN.VillageType.SWAMP ? 0.3 :
+    				this.villageType == FunctionsVN.VillageType.JUNGLE ? 0.5 : 
+        			0.0,
+        			this.boundingBox);
+		}
+		
+		public void mossify_high(World world)
+		{
+			mossify(world, 
+    				(this.villageType == FunctionsVN.VillageType.PLAINS
+    				|| this.villageType == FunctionsVN.VillageType.TAIGA
+    				|| this.villageType == FunctionsVN.VillageType.GROVE) ? 0.7 :
+        			this.villageType == FunctionsVN.VillageType.SWAMP ? 0.75 :
+    				this.villageType == FunctionsVN.VillageType.JUNGLE ? 0.85 : 
+        			0.0,
+        			this.boundingBox);
+		}
+		
+		/*
+		 * Figure out if the villager (or equivalent) might spawn inside a problematic block
+		 * and print it to console
+		 */
+		public void reportPotentialEntityLivingObstructions(int[][] entityLiving_pos, World world)
+		{
+			if (StructureVillageVN.VNComponent.checkVillagerSpawningLegality)
+			{
+				for (int[] pos : entityLiving_pos)
+	        	{
+	        		int x = this.getXWithOffset(pos[0], pos[2]);
+	            	int y = this.getYWithOffset(pos[1]);
+	            	int z = this.getZWithOffset(pos[0], pos[2]);
+	            	
+	            	for (int y1 = y; y1<=y+1; y1++)
+	            	{
+	            		Block block = world.getBlock(x, y1, z);
+	                	if (block != null && block != Blocks.air && block.isBlockNormalCube())
+	                	{
+	                		LogHelper.warn(this + " villager might spawn inside " + block + " at (" + pos[0] + " " + pos[1] + " " + pos[2] + ") -> (" + x + " " + y1 + " " + z + ")");
+	                	}
+	            	}
+	        	}
+			}
 		}
 	}
     
@@ -2283,8 +2979,8 @@ public class StructureVillageVN
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Make dirt foundation
 			this.func_151554_b(world, biomeFillerBlock, biomeFillerMeta, 1, -2, 1, structureBB);
@@ -2300,6 +2996,7 @@ public class StructureVillageVN
             {
             	// Get coordinates
             	int[] uvw = decorUVW[j];
+//            	LogHelper.info("DecorTorch spawned at " + this.getXWithOffset(uvw[0], uvw[2]) + Reference.SPACE_1 + this.getYWithOffset(uvw[1]) + Reference.SPACE_1 + this.getZWithOffset(uvw[0], uvw[2]));
             	
             	// Set random seed
             	Random randomFromXYZ = new Random();
@@ -2333,46 +3030,55 @@ public class StructureVillageVN
             	ArrayList<BlueprintData> decorBlueprint = null;
             	
             	switch (this.villageType) {
+            	case PLAINS:
+            		decorBlueprint = PlainsStructures.getPlainsDecorBlueprint(PlainsStructures.DecorType.LAMP, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
+            		break;
             	case DESERT:
-            		decorBlueprint = DesertStructures.getDesertDecorBlueprint(0, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
+            		decorBlueprint = DesertStructures.getDesertDecorBlueprint(DesertStructures.DecorType.LAMP, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
             		break;
             	case TAIGA:
-            		decorBlueprint = TaigaStructures.getTaigaDecorBlueprint(6, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
+            		decorBlueprint = TaigaStructures.getTaigaDecorBlueprint(TaigaStructures.DecorType.TORCH_POST, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
             		break;
             	case SAVANNA:
-            		decorBlueprint = SavannaStructures.getSavannaDecorBlueprint(0, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
+            		decorBlueprint = SavannaStructures.getSavannaDecorBlueprint(SavannaStructures.DecorType.TORCH, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
             		break;
             	case SNOWY:
-            		decorBlueprint = SnowyStructures.getSnowyDecorBlueprint(randomFromXYZ.nextInt(3), this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
+            		decorBlueprint = SnowyStructures.getSnowyDecorBlueprint((SnowyStructures.DecorType) FunctionsVN.weightedRandom(
+                			new SnowyStructures.DecorType[] {SnowyStructures.DecorType.POST_1_LANTERN, SnowyStructures.DecorType.POST_2_LANTERNS, SnowyStructures.DecorType.POST_4_LANTERNS},
+                			new double[] {
+                					4, // Single lantern
+                					4, // Second lantern opposite
+                					1 // Four lanterns
+                					},
+                			randomFromXYZ), this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
             		break;
             	case JUNGLE:
-            		decorBlueprint = JungleStructures.getJungleDecorBlueprint(2+randomFromXYZ.nextInt(6), this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
+            		decorBlueprint = JungleStructures.getJungleDecorBlueprint((JungleStructures.DecorType) FunctionsVN.weightedRandom(
+                			new JungleStructures.DecorType[] {JungleStructures.DecorType.LANTERN_HANGING_FROM_WOOD, JungleStructures.DecorType.LANTERN_ON_STONE_POST, JungleStructures.DecorType.LANTERN_HANGING_FROM_STONE, JungleStructures.DecorType.LANTERN_ON_STUMP, JungleStructures.DecorType.LANTERN_ON_LOG, JungleStructures.DecorType.LANTERN_BETWEEN_POSTS},
+                			new double[] {
+                					6,  // Fence post hanging lantern on stone brick foundation by jss2a98aj
+                					18, // Lantern on stone brick post by jss2a98aj
+                					6,  // Stone post with lanterns hanging from walls by jss2a98aj
+                					12, // Lantern on a stump by jss2a98aj
+                					12, // Lantern on a log by jss2a98aj
+                					6   // Lantern between two posts by jss2a98aj
+                					},
+                			randomFromXYZ), this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
             		break;
             	case SWAMP:
-            		decorBlueprint = SwampStructures.getSwampDecorBlueprint(randomFromXYZ.nextInt(7), this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
-            		break;
-            	default:
-            		decorBlueprint = PlainsStructures.getPlainsDecorBlueprint(0, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
+            		decorBlueprint = SwampStructures.getSwampDecorBlueprint((SwampStructures.DecorType) FunctionsVN.weightedRandom(
+                			new SwampStructures.DecorType[] {SwampStructures.DecorType.TALL_LAMP, SwampStructures.DecorType.MEDIUM_LAMP, SwampStructures.DecorType.SHORT_LAMP, SwampStructures.DecorType.TOPPLED_LAMP},
+                			new double[] {
+                					22490, // Tall lantern post by AstroTibs
+                					44980, // Medium lantern post by AstroTibs
+                					33735, // Short lantern post by AstroTibs
+                					21420  // Toppled lantern post by AstroTibs
+                					},
+                			randomFromXYZ), this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
             		break;
             	}
             	
-            	for (BlueprintData b : decorBlueprint)
-            	{
-            		// Place block indicated by blueprint
-            		this.placeBlockAtCurrentPosition(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos(), uvw[2]+b.getWPos(), structureBB);
-            		
-            		// Fill below if flagged
-            		if ((b.getfillFlag()&1)!=0)
-            		{
-            			this.func_151554_b(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos()-1, uvw[2]+b.getWPos(), structureBB);
-            		}
-            		
-            		// Clear above if flagged
-            		if ((b.getfillFlag()&2)!=0)
-            		{
-            			this.clearCurrentPositionBlocksUpwards(world, uvw[0]+b.getUPos(), decorHeightY+b.getVPos()+1, uvw[2]+b.getWPos(), structureBB);
-            		}            		
-            	}
+            	if (decorBlueprint != null) {this.generateDecor(world, structureBB, randomFromXYZ, uvw, decorHeightY, decorBlueprint);}
             }
             
             // Clean items
@@ -2402,14 +3108,14 @@ public class StructureVillageVN
         protected void func_143012_a(NBTTagCompound tagCompound)
         {
             super.func_143012_a(tagCompound);
-            tagCompound.setInteger("Length", this.length);
+            tagCompound.setInteger(Reference.KEY_Length, this.length);
         }
         
         @Override
         protected void func_143011_b(NBTTagCompound tagCompound)
         {
             super.func_143011_b(tagCompound);
-            this.length = tagCompound.getInteger("Length");
+            this.length = tagCompound.getInteger(Reference.KEY_Length);
         }
 
         /**
@@ -2430,7 +3136,7 @@ public class StructureVillageVN
                 if (structurecomponent1 != null)
                 {
                 	i += Math.max(structurecomponent1.getBoundingBox().getXSize(), structurecomponent1.getBoundingBox().getZSize());
-                    structureWasGenerated = true;
+                    structureWasGenerated = !(structurecomponent1 instanceof StructureVillageVN.VNComponent && ((StructureVillageVN.VNComponent)structurecomponent1).isDecoration);
                 }
             }
             
@@ -2442,7 +3148,7 @@ public class StructureVillageVN
                 if (structurecomponent1 != null)
                 {
                     i += Math.max(structurecomponent1.getBoundingBox().getXSize(), structurecomponent1.getBoundingBox().getZSize());
-                    structureWasGenerated = true;
+                    structureWasGenerated = !(structurecomponent1 instanceof StructureVillageVN.VNComponent && ((StructureVillageVN.VNComponent)structurecomponent1).isDecoration);
                 }
             }
             
@@ -2494,7 +3200,7 @@ public class StructureVillageVN
         @Override
         public boolean addComponentParts(World world, Random random, StructureBoundingBox structureBB)
         {
-        	StructureVillagePieces.Start startPiece_reflected = ReflectionHelper.getPrivateValue(StructureVillagePieces.Village.class, this, new String[]{"startPiece", "startPiece"});
+        	StructureVillagePieces.Start startPiece_reflected = ReflectionHelper.getPrivateValue(StructureVillagePieces.Village.class, this, Reference.REFL_startPiece, Reference.REFL_startPiece);
         	
         	// Scans X, Z inside bounding box and finds the ground layer
         	for (int u = 0; u <= (this.boundingBox.maxX-this.boundingBox.minX); ++u)
@@ -2738,9 +3444,19 @@ public class StructureVillageVN
 	 */
 	public static int chooseHangingMeta(int orientation, int horizIndex)
 	{
-		if (orientation<0) {return -orientation;}
 		return HANGING_META_ARRAY[orientation][horizIndex];
 	}
+    
+    /**
+	 * hangingOrientation:
+	 * 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+	 * -X: returns the value X - used for things like upright barrels
+	 */
+	public static int chooseBellMeta(int orientation, int horizIndex, boolean isHanging)
+	{
+		return BED_META_ARRAY[orientation][horizIndex] + (isHanging ? 4:0);
+	}
+	
     /**
 	 * vineOrientation:
 	 * 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
@@ -2799,10 +3515,13 @@ public class StructureVillageVN
     /**
 	 * terracottaOrientation:
 	 * 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+	 * 
+	 * horizIndex:
+	 * 0=north-facing; 1=east-facing; 2=south-facing; 3=west-facing
 	 */
 	public static int chooseGlazedTerracottaMeta(int orientation, int horizIndex)
 	{
-		return GLAZED_TERRACOTTA_META_ARRAY[orientation][horizIndex];
+		return HANGING_META_ARRAY[orientation][horizIndex];
 	}
 	
     /**
@@ -2826,6 +3545,7 @@ public class StructureVillageVN
 	/**
 	 * Returns a random animal from the /structures/village/common/animals folder, not including cats
 	 */
+	@Deprecated
 	public static EntityLiving getVillageAnimal(World world, Random random, boolean includeHorses, boolean mooshroomsInsteadOfCows)
 	{
 		EntityLiving animal;
@@ -2837,6 +3557,135 @@ public class StructureVillageVN
 		else                     {animal = new EntityHorse(world);}
 		
 		IEntityLivingData ientitylivingdata = animal.onSpawnWithEgg(null); // To give the animal random spawning properties (horse pattern, sheep color, etc)
+		
+		return animal;
+	}
+	
+	
+	/**
+	 * Returns an animal selected from the /structures/village/common/animals folder
+	 */
+    public static enum AnimalType {COW, PIG, HORSE, SHEEP, GOAT, CHICKEN, BISON, FROG, NOTHING;}
+    public static EntityLiving getAnimalForVillage(World world, Random random, boolean isButcherAnimal, boolean mooshroomsInsteadOfCows)
+    {
+    	return getAnimalForVillage(world, random, null, isButcherAnimal, mooshroomsInsteadOfCows);
+    }
+    public static EntityLiving getAnimalForVillage(World world, Random random, AnimalType forceAnimal, boolean mooshroomsInsteadOfCows)
+    {
+    	return getAnimalForVillage(world, random, forceAnimal, false, mooshroomsInsteadOfCows);
+    }
+	public static EntityLiving getAnimalForVillage(World world, Random random, AnimalType forceAnimal, boolean isButcherAnimal, boolean mooshroomsInsteadOfCows)
+	{
+		EntityLiving animal = null;
+		
+		AnimalType animalType = forceAnimal!=null ? forceAnimal : (AnimalType) FunctionsVN.weightedRandom(
+    			new AnimalType[] {
+    					AnimalType.COW, 
+    					AnimalType.PIG, 
+    					AnimalType.HORSE, 
+    					AnimalType.SHEEP, 
+    					AnimalType.GOAT, 
+    					AnimalType.CHICKEN, 
+    					AnimalType.BISON, 
+    					AnimalType.FROG, 
+    					AnimalType.NOTHING
+    					},
+    			new double[] {
+    					isButcherAnimal ? 3 : 7, // Cow
+						isButcherAnimal ? 3 : 7, // Pig
+						isButcherAnimal ? 0 : 5, // Horse
+						isButcherAnimal ? 2 : 2, // Sheep
+						isButcherAnimal ? 0 : 0, // Goat
+						isButcherAnimal ? 0 : 0, // Chicken
+						isButcherAnimal ? 0 : 0, // Bison
+						isButcherAnimal ? 0 : 0, // Frog
+						isButcherAnimal ? 0 : 5  // Nothing
+    					},
+    			random);
+		
+		if (VillageGeneratorConfigHandler.villageAnimalRestrictionLevel < 2) // Modded animals are allowed, but vanilla may not be
+		{
+			switch (animalType)
+			{
+			case COW:
+				if (VillageGeneratorConfigHandler.villageAnimalRestrictionLevel < 1) {animal = mooshroomsInsteadOfCows ? new EntityMooshroom(world) : new EntityCow(world);}
+				break;
+				
+			case PIG:
+				if (VillageGeneratorConfigHandler.villageAnimalRestrictionLevel < 1) {animal = new EntityPig(world);}
+				break;
+				
+			case HORSE:
+				if (VillageGeneratorConfigHandler.villageAnimalRestrictionLevel < 1) {animal = new EntityHorse(world);}
+				break;
+				
+			case SHEEP:
+				if (VillageGeneratorConfigHandler.villageAnimalRestrictionLevel < 1) {animal = new EntitySheep(world);}
+				break;
+				
+			case GOAT:
+				break;
+				
+			case CHICKEN:
+				if (VillageGeneratorConfigHandler.villageAnimalRestrictionLevel < 1) {animal = new EntityChicken(world);}
+				break;
+				
+			case BISON:
+				break;
+
+			case FROG:
+				String[] modprioritylist = GeneralConfig.modFrog;
+				for (String mod : modprioritylist)
+				{
+					EntityLiving testEntity = null;
+					
+					if (mod.toLowerCase().trim().equals(ModObjects.MOD_KEY_WITCHERY))
+					{
+						try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.toad_Wtc, world);}
+		    			catch (Exception e) {}
+		    			
+		    			if (testEntity != null) {return testEntity;}
+					}
+					else if (mod.toLowerCase().trim().equals(ModObjects.MOD_KEY_BETWEENLANDS))
+					{
+						try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.frog_TBL, world);}
+		    			catch (Exception e) {}
+		    			
+		    			if (testEntity != null) {return testEntity;}
+					}
+					else if (mod.toLowerCase().trim().equals(ModObjects.MOD_KEY_ZOOCRAFTDISCOVERIES))
+					{
+						try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.frog_ZCD, world);}
+		    			catch (Exception e) {}
+		    			
+		    			if (testEntity != null) {return testEntity;}
+					}
+				}
+				break;
+				
+			default:
+			case NOTHING:
+				break;
+			}
+		}
+		
+		if (animal!=null) {IEntityLivingData ientitylivingdata = animal.onSpawnWithEgg(null);} // To give the animal random spawning properties (horse pattern, sheep color, etc)
+		
+		return nameVillageAnimal(animal, animalType, random);
+	}
+	
+	/*
+	 * Takes in a village animal, and gives it a name under certain circumstances
+	 */
+	public static EntityLiving nameVillageAnimal(EntityLiving animal, AnimalType animalType, Random random)
+	{
+		if (animal!=null && VillageGeneratorConfigHandler.nameVillageHorses && GeneralConfig.nameEntities && animalType == AnimalType.HORSE)
+    	{
+    		String[] petname_a = NameGenerator.newRandomName(Reference.KEY_pet, random);
+    		animal.setCustomNameTag(
+    				(new StringBuilder()).append(petname_a[1]).append(Reference.SPACE_1).append(petname_a[2]).append(Reference.SPACE_1).append(petname_a[3]).toString().trim()
+    				);
+    	}
 		
 		return animal;
 	}
@@ -2860,6 +3709,17 @@ public class StructureVillageVN
 	public static int getCocoaPodOrientationMeta(int relativeOrientation, int coordBaseMode, int stage)
 	{
 		return BED_META_ARRAY[relativeOrientation][coordBaseMode] + (stage*4);
+	}
+	
+	
+	/**
+	 * relativeOrientation
+	 * 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+	 * stage is growth stage: 0-2. This results in an additional meta of +0/+4/+8
+	 */
+	public static int getFenceGateOrientationMeta(int relativeOrientation, int coordBaseMode, boolean isOpen)
+	{
+		return HANGING_META_ARRAY[relativeOrientation][coordBaseMode] + (isOpen ? 4 : 0);
 	}
 	
 	
@@ -2891,291 +3751,243 @@ public class StructureVillageVN
 	}
 	
 
-	/*
-	 * Used to select wooden door types.
-	 */
-	public static Block chooseWoodenDoor(int materialMeta)
+	@Deprecated
+	public static Block chooseWoodenDoor(int woodMeta)
 	{
-		if (!VillageGeneratorConfigHandler.useModdedWoodenDoors) {return Blocks.wooden_door;} // Returns the default oak door always
-		
-		if (materialMeta==0) {return Blocks.wooden_door;}
-		
-		String[] modprioritylist = GeneralConfig.modDoor;
-		
-		for (String mod : modprioritylist)
-		{
-			Block modblock=null;
-			
-			if (mod.toLowerCase().equals("uptodate"))
-			{
-				switch (materialMeta)
-				{
-					case 1: modblock = Block.getBlockFromName(ModObjects.doorSpruceUTD); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.doorBirchUTD); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.doorJungleUTD); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.doorAcaciaUTD); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.doorDarkOakUTD); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-			else if (mod.toLowerCase().equals("etfuturum"))
-			{
-				switch (materialMeta)
-				{
-					case 1: modblock = Block.getBlockFromName(ModObjects.doorSpruceEF); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.doorBirchEF); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.doorJungleEF); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.doorAcaciaEF); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.doorDarkOakEF); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-			else if (mod.toLowerCase().equals("ganyssurface"))
-			{
-				switch (materialMeta)
-				{
-					case 1: modblock = Block.getBlockFromName(ModObjects.doorSpruceGS); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.doorBirchGS); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.doorJungleGS); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.doorAcaciaGS); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.doorDarkOakGS); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-			else if (mod.toLowerCase().equals("malisisdoors"))
-			{
-				switch (materialMeta)
-				{
-					case 1: modblock = Block.getBlockFromName(ModObjects.doorSpruceMD); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.doorBirchMD); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.doorJungleMD); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.doorAcaciaMD); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.doorDarkOakMD); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-			else if (mod.toLowerCase().equals("manametal"))
-			{
-				switch (materialMeta)
-				{
-					case 1: modblock = Block.getBlockFromName(ModObjects.doorSpruceMM); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.doorBirchMM); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.doorJungleMM); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.doorAcaciaMM); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.doorDarkOakMM); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-		}
-		// If all else fails, grab the vanilla version
-		return Blocks.wooden_door;
+		return ModObjects.chooseWoodenDoor(woodMeta);
+	}
+	@Deprecated
+	public static Block chooseWoodenButton(int woodMeta)
+	{
+		return ModObjects.chooseWoodenButton(woodMeta);
 	}
 	
 	
-	/*
-	 * Used to select wooden button types.
-	 */
-	public static Block chooseWoodenButton(int materialMeta)
+	public static ArrayList<Block> chocoCraftCrops = new ArrayList();
+	public static ArrayList<Block> dragonQuestCrops = new ArrayList();
+	public static ArrayList<Block> harvestcraftCrops_plains = new ArrayList();
+	public static ArrayList<Block> harvestcraftCrops_desert = new ArrayList();
+	public static ArrayList<Block> harvestcraftCrops_taiga = new ArrayList();
+	public static ArrayList<Block> harvestcraftCrops_savanna = new ArrayList();
+	public static ArrayList<Block> harvestcraftCrops_snowy = new ArrayList();
+	public static ArrayList<Block> harvestcraftCrops_jungle = new ArrayList();
+	public static ArrayList<Block> harvestcraftCrops_swamp = new ArrayList();
+	public static Block tryBeetroot = ModObjects.chooseModBeetrootCrop();
+	
+	static
 	{
-		if (materialMeta==0) {return Blocks.wooden_button;}
+		Block tryModCrop;
 		
-		String[] modprioritylist = GeneralConfig.modButton;
+		// Add ChocoCraft crops
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGysahlGardenCCP); if (tryModCrop != null) {chocoCraftCrops.add(tryModCrop);}
 		
-		for (String mod : modprioritylist)
-		{
-			Block modblock=null;
-			
-			if (mod.toLowerCase().equals("uptodate"))
-			{
-				switch (materialMeta)
-				{
-					case 1: modblock = Block.getBlockFromName(ModObjects.buttonSpruceUTD); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.buttonBirchUTD); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.buttonJungleUTD); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.buttonAcaciaUTD); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.buttonDarkOakUTD); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-			else if (mod.toLowerCase().equals("etfuturum"))
-			{
-				switch (materialMeta)
-				{
-					case 1: modblock = Block.getBlockFromName(ModObjects.buttonSpruceEF); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.buttonBirchEF); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.buttonJungleEF); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.buttonAcaciaEF); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.buttonDarkOakEF); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-			else if (mod.toLowerCase().equals("ganyssurface"))
-			{
-				switch (materialMeta)
-				{
-					case 1: modblock = Block.getBlockFromName(ModObjects.buttonSpruceGS); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.buttonBirchGS); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.buttonJungleGS); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.buttonAcaciaGS); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.buttonDarkOakGS); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-			else if (mod.toLowerCase().equals("woodstuff"))
-			{
-				switch (materialMeta)
-				{
-					case 0: modblock = Block.getBlockFromName(ModObjects.buttonOakWS); break;
-					case 1: modblock = Block.getBlockFromName(ModObjects.buttonSpruceWS); break;
-					case 2: modblock = Block.getBlockFromName(ModObjects.buttonBirchWS); break;
-					case 3: modblock = Block.getBlockFromName(ModObjects.buttonJungleWS); break;
-					case 4: modblock = Block.getBlockFromName(ModObjects.buttonAcaciaWS); break;
-					case 5: modblock = Block.getBlockFromName(ModObjects.buttonDarkOakWS); break;
-				}
-				if (modblock != null) {return modblock;}
-			}
-		}
-		// If all else fails, grab the vanilla version
-		return Blocks.wooden_button;
+		// Add Dragon Quest crops
+		tryModCrop = Block.getBlockFromName(ModObjects.cropHerbDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropAntidoteHerbDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropStrengthSeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropDefenceSeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropAgilitySeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
+		
+		// Add Harvestcraft crops
+		tryModCrop = Block.getBlockFromName(ModObjects.cropArtichokeHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropAsparagusHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBambooHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBarleyHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBeanHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBeetHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBellpepperHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBlackberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBlueberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBroccoliHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBrusselsproutHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCabbageHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCantaloupeHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCauliflowerHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropCactusfruitHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); } // These only grow on sand in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCeleryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropChilipepperHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCoffeebeanHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCornHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCottonHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); harvestcraftCrops_jungle.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropCranberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); } // These only grow on water in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCucumberHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCurryleafHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropEggplantHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGarlicHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGingerHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGrapeHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropKaleJAFFA); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropKiwiHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropLeekHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropLettuceHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropMustardseedHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropOatsHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropOkraHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropOnionHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropParsnipHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropPeanutHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropPeasHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropPineappleHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRadishHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRaspberryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRhubarbHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropRiceHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); } // These only grow on water in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRutabegaHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRyeHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropScallionHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropSeaweedHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); } // These only grow on water in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSesameseedHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSoybeanHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSpiceleafHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSpinachHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropStrawberryHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSweetpotatoHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropTealeafHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropTomatoHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropTurnipHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropWaterchestnutHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); } // These only grow on water in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropWhitemushroomHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropWintersquashHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropZucchiniHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		// Unique to 1.12
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropAgaveHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropAmaranthHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropArrowrootHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropCassavaHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropChickpeaHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropElderberryHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropFlaxHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropGigapickleHC); if (tryModCrop != null) {}
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropGreengrapeHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropHuckleberryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropJicamaHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropJuniperHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropJuteHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropKaleHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropKenafHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropKohlrabiHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropLentilHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropMilletHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropMulberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropQuinoaHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropSisalHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropTaroHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
+//		tryModCrop = Block.getBlockFromName(ModObjects.cropTomatilloHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
 	}
 	
+	
+	public static enum CropType {
+		MINECRAFT, CHOCOCRAFT, DRAGONQUEST, HARVESTCRAFT
+	}
+		
 	
 	/**
-	 * Used to select crops. Returns a two-element array that are either two different harvestcraft/JAFFA crops, or the same vanilla/beetroot crop twice.
+	 * New crop selector, so that crops can be picked on a per-tile basis
 	 */
-	public static Block[] chooseCropPair(Random random)
+	public static CropState chooseRandomCrop(FunctionsVN.VillageType villageType, int growthMeta, Random random)
 	{
-		Block[] cropblocks = new Block[]{Blocks.wheat, Blocks.wheat}; // What ultimately to return
-		ArrayList<Block> cropArray = new ArrayList(); // The array from which to choose crops
-		
-		// TODO - Substitute with other mod versions
-		
-		if (random.nextDouble() < GeneralConfig.harvestcraftCropFarmRate)
+		// First, determine what fraction of crops should be vanilla.
+		float chocoCraftWeighting = chocoCraftCrops.size() > 0 ? GeneralConfig.chococraftCropFarmRate : 0;
+		float dragonQuestWeighting = dragonQuestCrops.size() > 0 ? GeneralConfig.dragonQuestCropFarmRate : 0;
+		float harvestcraftWeighting = harvestcraftCrops_plains.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+		switch (villageType)
 		{
-			Block tryModCrop;
-			
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBambooHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropSesameseedHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBlackberryHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropOnionHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropTealeafHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCucumberHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropScallionHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCornHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropRhubarbHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropTomatoHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCottonHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropPeanutHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropSweetpotatoHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBeetHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropPineappleHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropStrawberryHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropArtichokeHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropOkraHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropRutabegaHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropParsnipHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCandleberryHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCantaloupeHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropWintersquashHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropRaspberryHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCoffeebeanHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropSoybeanHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropSpiceleafHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCeleryHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBellpepperHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBeanHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCabbageHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropZucchiniHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropLeekHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropLettuceHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBrusselsproutHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCauliflowerHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropPeasHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropKiwiHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropRyeHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropChilipepperHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropRadishHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropCurryleafHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropGrapeHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropMustardseedHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropEggplantHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropGarlicHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBarleyHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBroccoliHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropSpinachHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropAsparagusHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropGingerHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropOatsHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropBlueberryHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropTurnipHC); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropKaleJAFFA); if (tryModCrop != null) {cropArray.add(tryModCrop);}
+		case DESERT: harvestcraftWeighting = harvestcraftCrops_desert.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
+		case TAIGA: harvestcraftWeighting = harvestcraftCrops_taiga.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
+		case SAVANNA: harvestcraftWeighting = harvestcraftCrops_savanna.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
+		case SNOWY: harvestcraftWeighting = harvestcraftCrops_snowy.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
+		case JUNGLE: harvestcraftWeighting = harvestcraftCrops_jungle.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
+		case SWAMP: harvestcraftWeighting = harvestcraftCrops_swamp.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
 		}
-
-		if (random.nextDouble() < GeneralConfig.dragonQuestCropFarmRate)
+		float vanillaWeighting = Math.max(1 - (chocoCraftWeighting + dragonQuestWeighting + harvestcraftWeighting), 0);
+		
+		// Then, choose which mod you're selecting the crop from
+		CropType cropType = (CropType) FunctionsVN.weightedRandom(
+				new CropType[] {CropType.MINECRAFT, CropType.CHOCOCRAFT, CropType.DRAGONQUEST, CropType.HARVESTCRAFT},
+				new double[] {vanillaWeighting, chocoCraftWeighting, dragonQuestWeighting, harvestcraftWeighting},
+				random);
+		
+		// Finally, actually select the crop and export it
+		switch (cropType)
 		{
-			Block tryModCrop;
-			
-			tryModCrop = Block.getBlockFromName(ModObjects.cropHerbDRQ); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropAntidoteHerbDRQ); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropStrengthSeedDRQ); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropDefenceSeedDRQ); if (tryModCrop != null) {cropArray.add(tryModCrop);}
-			tryModCrop = Block.getBlockFromName(ModObjects.cropAgilitySeedDRQ); if (tryModCrop != null) {cropArray.add(tryModCrop);}
+		case MINECRAFT:
+			// Pick vanilla crop based on biome type
+			Block vanillaCrop = Blocks.wheat;
+			switch (villageType)
+			{
+			case PLAINS:
+				vanillaCrop = (Block) FunctionsVN.weightedRandom(
+						new Block[] {Blocks.wheat, Blocks.carrots, Blocks.potatoes, tryBeetroot==null ? Blocks.wheat : tryBeetroot},
+						new double[] {0.4, 0.3, 0.2, tryBeetroot==null ? 0 : 0.1},
+						random);
+				break;
+			case DESERT:
+				vanillaCrop = (Block) FunctionsVN.weightedRandom(
+						new Block[] {Blocks.wheat, Blocks.melon_stem, tryBeetroot==null ? Blocks.wheat : tryBeetroot},
+						new double[] {0.7, 0.1, tryBeetroot==null ? 0 : 0.2},
+						random);
+				break;
+			case TAIGA:
+				vanillaCrop = (Block) FunctionsVN.weightedRandom(
+						new Block[] {Blocks.wheat, Blocks.pumpkin_stem, Blocks.potatoes},
+						new double[] {0.5, 0.3, 0.2},
+						random);
+				break;
+			case SAVANNA:
+				vanillaCrop = (Block) FunctionsVN.weightedRandom(
+						new Block[] {Blocks.wheat, Blocks.melon_stem},
+						new double[] {0.9, 0.1},
+						random);
+				break;
+			case SNOWY:
+				vanillaCrop = (Block) FunctionsVN.weightedRandom(
+						new Block[] {Blocks.wheat, Blocks.carrots, Blocks.potatoes},
+						new double[] {0.1, 0.1, 0.8},
+						random);
+				break;
+			case JUNGLE:
+				vanillaCrop = (Block) FunctionsVN.weightedRandom(
+						new Block[] {Blocks.wheat, Blocks.melon_stem},
+						new double[] {0.9, 0.1},
+						random);
+				break;
+			case SWAMP:
+				vanillaCrop = (Block) FunctionsVN.weightedRandom(
+						new Block[] {Blocks.wheat, Blocks.pumpkin_stem},
+						new double[] {0.7, 0.3},
+						random);
+				break;
+			}
+			return new CropState(vanillaCrop, growthMeta);
+		
+		case CHOCOCRAFT:
+			return new CropState(chocoCraftCrops.get(random.nextInt(chocoCraftCrops.size())), growthMeta, 5, random);
+		
+		case DRAGONQUEST:
+			return new CropState(dragonQuestCrops.get(random.nextInt(dragonQuestCrops.size())), growthMeta);
+		
+		case HARVESTCRAFT:
+			switch (villageType) {
+			case PLAINS:  return new CropState(harvestcraftCrops_plains.get(random.nextInt(harvestcraftCrops_plains.size())), growthMeta);
+			case DESERT:  return new CropState(harvestcraftCrops_desert.get(random.nextInt(harvestcraftCrops_desert.size())), growthMeta);
+			case TAIGA:   return new CropState(harvestcraftCrops_taiga.get(random.nextInt(harvestcraftCrops_taiga.size())), growthMeta);
+			case SAVANNA: return new CropState(harvestcraftCrops_savanna.get(random.nextInt(harvestcraftCrops_savanna.size())), growthMeta);
+			case SNOWY:   return new CropState(harvestcraftCrops_snowy.get(random.nextInt(harvestcraftCrops_snowy.size())), growthMeta);
+			case JUNGLE:  return new CropState(harvestcraftCrops_jungle.get(random.nextInt(harvestcraftCrops_jungle.size())), growthMeta);
+			case SWAMP:   return new CropState(harvestcraftCrops_swamp.get(random.nextInt(harvestcraftCrops_swamp.size())), growthMeta);
+			}
 		}
 		
-		// If there are any modded crops added, return them.
-		if (cropArray.size()>0)
-		{
-			for (int i=0; i<2; i++) {cropblocks[i] = cropArray.get(random.nextInt(cropArray.size()));}
-			return cropblocks;
-		}
-		
-		// If you've reached this stage, you will be returning vanilla crops
-		cropArray.add(Blocks.wheat); cropArray.add(Blocks.wheat); cropArray.add(Blocks.wheat); cropArray.add(Blocks.wheat); cropArray.add(Blocks.wheat);
-		cropArray.add(Blocks.carrots); cropArray.add(Blocks.carrots);
-		cropArray.add(Blocks.potatoes); cropArray.add(Blocks.potatoes);
-		
-		// Add backported blocks
-		Block tryBeetroot = ModObjects.chooseModBeetrootCrop();
-		if (tryBeetroot != null) {cropArray.add(tryBeetroot);}
-		
-		// If the array is empty, either because harvestcraft crops were not used or were not selected, then choose a vanilla crop
-		Block cropblock = cropArray.get(random.nextInt(cropArray.size()));
-		cropblocks[0] = cropblock;
-		cropblocks[1] = cropblock;
-		
-		return cropblocks;
+		// If all else fails, return good old reliable wheat
+		return new CropState(Blocks.wheat, growthMeta);
 	}
 	
-	/**
-	 * Inputs an int array of colors being used in a village, and returns one that is not in use
-	 * useWeighted uses the banner color weighting. Set to false for uniform. 
-	 */
-	public static int generateUnusedColor(int[] colorArray, Random random, boolean useWeighted)
-	{
-		int candidateColor = (useWeighted ? (Integer) FunctionsVN.weightedRandom(BannerGenerator.COLOR_METAS, BannerGenerator.COLOR_WEIGHTS, random) : random.nextInt(16));
-		if (colorArray.length>=16) {return candidateColor;} // If it's not possible to return a unique color (pigeonhole principle), just return a random one
-		boolean matchFound=false;
-		
-		// Then check the color against the provided array
-		while (true)
-		{
-			candidateColor = (useWeighted ? (Integer) FunctionsVN.weightedRandom(BannerGenerator.COLOR_METAS, BannerGenerator.COLOR_WEIGHTS, random) : random.nextInt(16));
-			
-			for (int color : colorArray)
-			{
-				if (color==candidateColor) {matchFound=true;}
-			}
-			
-			if (matchFound) {matchFound=false; continue;}
-			else {return candidateColor;}
-		}
-	}
 	
 	/**
 	 * Pick a random decor component based off of village type
 	 * The decor will be randomly selected based on the village type, except you can specify whether to allow troughs for Taiga types
 	 */
-	public static ArrayList<BlueprintData> getRandomDecorBlueprint(VillageType villageType, MaterialType materialType, boolean disallowModSubs, BiomeGenBase biome, int horizIndex, Random random, boolean allowTaigaTroughs)
+	public static ArrayList<BlueprintData> getRandomDecorBlueprint(VillageType villageType, MaterialType materialType, boolean disallowModSubs, BiomeGenBase biome, int horizIndex, Random random, boolean allowPiles, boolean allowTaigaTroughs)
 	{
 		// Last-second null check and default assignment so that the switch doesn't fail
 		if (villageType==null) {villageType=VillageType.PLAINS;}
@@ -3186,21 +3998,19 @@ public class StructureVillageVN
 		{
 		default:
 		case PLAINS:
-			return PlainsStructures.getRandomPlainsDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random);
+			return PlainsStructures.getRandomPlainsDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
 		case DESERT:
-			return DesertStructures.getRandomDesertDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random);
+			return DesertStructures.getRandomDesertDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
 		case TAIGA:
-			return allowTaigaTroughs ? 
-					TaigaStructures.getRandomTaigaDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random)
-					:TaigaStructures.getTaigaDecorBlueprint(1+random.nextInt(6), materialType, disallowModSubs, biome, horizIndex, random);
+			return TaigaStructures.getRandomTaigaDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random, allowPiles, allowTaigaTroughs);
 		case SAVANNA:
-			return SavannaStructures.getRandomSavannaDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random);
+			return SavannaStructures.getRandomSavannaDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
 		case SNOWY:
-			return SnowyStructures.getRandomSnowyDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random);
+			return SnowyStructures.getRandomSnowyDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
 		case JUNGLE:
-			return JungleStructures.getRandomJungleDecorBlueprint(villageType, materialType, disallowModSubs, biome, horizIndex, random);
+			return JungleStructures.getRandomJungleDecorBlueprint(villageType, materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
 		case SWAMP:
-			return SwampStructures.getRandomSwampDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random);
+			return SwampStructures.getRandomSwampDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
 		}
 	}
 	

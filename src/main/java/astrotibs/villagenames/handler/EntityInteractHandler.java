@@ -1,4 +1,5 @@
 package astrotibs.villagenames.handler;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -7,9 +8,11 @@ import java.util.Set;
 
 import astrotibs.villagenames.VillageNames;
 import astrotibs.villagenames.banner.BannerGenerator;
+import astrotibs.villagenames.banner.TileEntityBanner;
 import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.ieep.ExtendedVillager;
 import astrotibs.villagenames.ieep.ExtendedZombieVillager;
+import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.item.ModItems;
 import astrotibs.villagenames.name.NameGenerator;
@@ -20,6 +23,7 @@ import astrotibs.villagenames.tracker.ServerInfoTracker;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
+import astrotibs.villagenames.village.StructureVillageVN;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
@@ -42,12 +46,16 @@ import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.potion.Potion;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntitySkull;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.MathHelper;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.village.Village;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.structure.MapGenStructureData;
+import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -75,14 +83,29 @@ public class EntityInteractHandler {
 			event.entityPlayer.addChatComponentMessage(new ChatComponentText( "Class path of this block: " + targetBlock.getClass().toString().substring(6) ));
 			event.entityPlayer.addChatComponentMessage(new ChatComponentText( "Unlocalized name: " + targetBlockUnlocName ));
 			event.entityPlayer.addChatComponentMessage(new ChatComponentText( "Meta value: " + targetBlockMeta ));
-			event.entityPlayer.addChatComponentMessage(new ChatComponentText( "" ));
+			event.entityPlayer.addChatComponentMessage(new ChatComponentText( Reference.EMPTYSTRING));
 			
-			// For setting blocks into the world
-//			Block blockToSet = Block.getBlockFromName(ModObjects.doorAcaciaMM);
-//			if (blockToSet!=null) {event.world.setBlock((int)event.entityPlayer.posX+2, (int)event.entityPlayer.posY, (int)event.entityPlayer.posZ, blockToSet,
-//					0, // Meta
+//			// Biome information
+//			BiomeGenBase biome = event.world.getBiomeGenForCoords(event.x, event.z);
+//			LogHelper.info("Biome is " + biome);
+//			LogHelper.info("topBlock is " + biome.topBlock);
+//			LogHelper.info("fillerBlock is " + biome.fillerBlock);
+			
+//			// Config inspection
+//			LogHelper.info("VillageNames.growthcraftCellarLoaded: " + VillageNames.growthcraftCellarLoaded);
+//			LogHelper.info("ModConfigs.growthcraftBrewerID: " + ModConfigs.growthcraftBrewerID);
+//			LogHelper.info("ModConfigs.growthcraft_cellar_config: " + ModConfigs.growthcraft_cellar_config);
+//			File file = new File(VillageNames.configDirectory.getParentFile(), "growthcraft" + File.separator + "bees.conf");
+//			LogHelper.info("file.exists(): " + file.exists());
+//			LogHelper.info("ModConfigs.growthcraftApiariastID: " + ModConfigs.growthcraftApiariastID);
+			
+//			// For setting blocks into the world
+//			Block blockToSet = Block.getBlockFromName(ModObjects.cherryDesk_BoP);
+//			if (blockToSet!=null) {event.world.setBlock((int)event.x, (int)event.y, (int)event.z, blockToSet,
+//					1, // Meta
 //					2);}
 			
+//			Block block = ModObjects.choose
 			
 			// Get the NBT list of marker data
 //        	MarkerToTileMap signposts_MarkerToTileMap = (MarkerToTileMap) event.world.loadItemData(MarkerToTileMap.class, "signposts_MarkerToTileMap");
@@ -95,11 +118,7 @@ public class EntityInteractHandler {
 //				
 //				LogHelper.info("Compound index " + ind + " has markerId " + markerId);
 //			}
-			
-			
-			//LogHelper.info("ArrayList<Integer> " + GeneralConfig.structureModernPlainsAccessory1_vals);
 		}
-		
 	}
 	
 	
@@ -127,7 +146,7 @@ public class EntityInteractHandler {
 
             if (GeneralConfig.debugMessages) {
                 LogHelper.info("EntityMonitorHandler > A player just attempted to recruit villager " 
-                		+ ( villager.getCustomNameTag().equals("")||villager.getCustomNameTag().equals(null) ? "(None)" : villager.getCustomNameTag() ) 
+                		+ ( villager.getCustomNameTag().equals(Reference.EMPTYSTRING)||villager.getCustomNameTag().equals(null) ? "(None)" : villager.getCustomNameTag() ) 
                 		+ " [" + villager.getEntityId() + "] "
                 		+ "at [" + 
                 		new Vec3i(villager.posX, villager.posY + 0.5D, villager.posZ)
@@ -167,7 +186,7 @@ public class EntityInteractHandler {
     		double targetY = target.posY;
     		double targetZ = target.posZ;
 			
-			String customName = "";
+			String customName = Reference.EMPTYSTRING;
 			int targetAge = 0;
 			int targetProfession = 0;
 			int targetCareer = 0;
@@ -260,21 +279,21 @@ public class EntityInteractHandler {
 							
 			if (!world.isRemote && GeneralConfig.debugMessages) {
 				player.addChatComponentMessage(new ChatComponentText("Class path of this entity: " + targetClassPath));
-				player.addChatComponentMessage(new ChatComponentText(""));
+				player.addChatComponentMessage(new ChatComponentText(Reference.EMPTYSTRING));
 				
 				
 				if (target instanceof EntityVillager) {
 					try {
 						LogHelper.info("Profession: " + targetProfession 
 								+ (GeneralConfig.villagerCareers ? ", Career: " + (ExtendedVillager.get((EntityVillager) target)).getCareer()
-										: "")
+										: Reference.EMPTYSTRING)
 								+ (GeneralConfig.modernVillagerSkins ? ", BiomeType: " + (ExtendedVillager.get((EntityVillager) target)).getBiomeType()
-										: "")
+										: Reference.EMPTYSTRING)
 								+ (GeneralConfig.modernVillagerSkins ? ", Profession Level: " + (ExtendedVillager.get((EntityVillager) target)).getProfessionLevel()
-										: "")
+										: Reference.EMPTYSTRING)
 								+ ", Mapped profession: " + villagerMappedProfession
 								+ (GeneralConfig.villagerSkinTones ? ", Skin Tone: " + (ExtendedVillager.get((EntityVillager) target)).getSkinTone()
-										: "")
+										: Reference.EMPTYSTRING)
 								);
 					}
 					catch (Exception e) {} // This is some kind of non-standard zombie
@@ -284,22 +303,22 @@ public class EntityInteractHandler {
 						try {
 						LogHelper.info(
 								  (GeneralConfig.modernZombieSkins ? "Zombie Profession: " + (ExtendedZombieVillager.get((EntityZombie) target)).getProfession()
-										: "") 
+										: Reference.EMPTYSTRING) 
 								+ ((GeneralConfig.villagerCareers && GeneralConfig.modernZombieSkins) ? ", Career: " + (ExtendedZombieVillager.get((EntityZombie) target)).getCareer()
-										: "")
+										: Reference.EMPTYSTRING)
 								+ (GeneralConfig.modernZombieSkins ? ", BiomeType: " + (ExtendedZombieVillager.get((EntityZombie) target)).getBiomeType()
-										: "")
+										: Reference.EMPTYSTRING)
 								+ (GeneralConfig.modernZombieSkins ? ", Profession Level: " + (ExtendedZombieVillager.get((EntityZombie) target)).getProfessionLevel()
-										: "")
+										: Reference.EMPTYSTRING)
 								+ (GeneralConfig.villagerSkinTones ? ", Skin Tone: " + (ExtendedZombieVillager.get((EntityZombie) target)).getSkinTone()
-										: "")
+										: Reference.EMPTYSTRING)
 								);
 						}
 						catch (Exception e) {} // This is some kind of non-standard zombie
 					}
 				
-				LogHelper.info("Entity CustomName: " + (customName.equals("")||customName.equals(null) ? "(None)" : customName) + ", Age: " + targetAge +
-						(target instanceof EntityIronGolem ? ", PlayerCreated: " + targetPlayerCreated : ""));
+				LogHelper.info("Entity CustomName: " + (customName.equals(Reference.EMPTYSTRING)||customName.equals(null) ? "(None)" : customName) + ", Age: " + targetAge +
+						(target instanceof EntityIronGolem ? ", PlayerCreated: " + targetPlayerCreated : Reference.EMPTYSTRING));
 				
 				try {
 					LogHelper.info(player.getDisplayName() + " reputation in this village: "
@@ -318,7 +337,7 @@ public class EntityInteractHandler {
 				// summon Villager ~ ~ ~ {Profession:5}
 				if (!world.isRemote) {
 					// Blank out the trade
-					MerchantRecipeList buyingList = ReflectionHelper.getPrivateValue(EntityVillager.class, (EntityVillager)target, new String[]{"buyingList", "field_70963_i"});
+					MerchantRecipeList buyingList = ReflectionHelper.getPrivateValue(EntityVillager.class, (EntityVillager)target, Reference.REFL_buyingList, Reference.REFL_buyingList_OBF);
 					if (	
 							buyingList!=null
 							) {
@@ -356,8 +375,8 @@ public class EntityInteractHandler {
 								
 								(target instanceof EntityVillager && GeneralConfig.nameEntities)
 								|| (target instanceof EntityIronGolem && GeneralConfig.nameGolems && !targetPlayerCreated)
-								|| (GeneralConfig.nameEntities && GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").contains(targetClassPath))
-								|| (GeneralConfig.nameEntities && GeneralConfig.modNameMappingClickable_map.get("ClassPaths").contains(targetClassPath))
+								|| (GeneralConfig.nameEntities && GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).contains(targetClassPath))
+								|| (GeneralConfig.nameEntities && GeneralConfig.modNameMappingClickable_map.get(Reference.KEY_ClassPaths).contains(targetClassPath))
 								) {
 							// If so, you should be prevented from naming the entity.
 							event.setCanceled(true);
@@ -369,7 +388,7 @@ public class EntityInteractHandler {
 					{
 						// Force-name the entity
 						target.setCustomNameTag(itemstack.getDisplayName());
-						event.setCanceled(true);
+//						event.setCanceled(true);
 						return;
 					}
 				}
@@ -397,14 +416,14 @@ public class EntityInteractHandler {
 								)
 							
 							&& !target.hasCustomNameTag()
-							&& (!itemstack.hasDisplayName() || (itemstack.hasDisplayName() && itemstack.getDisplayName().equals("")))
+							&& (!itemstack.hasDisplayName() || (itemstack.hasDisplayName() && itemstack.getDisplayName().equals(Reference.EMPTYSTRING)))
 							)
 					{
-						event.setCanceled(true);
+//						event.setCanceled(true);
 						
 						// Apply the name here
-						String[] petname_a = NameGenerator.newRandomName("pet", random);
-						target.setCustomNameTag((petname_a[1]+" "+petname_a[2]+" "+petname_a[3]).trim());
+						String[] petname_a = NameGenerator.newRandomName(Reference.KEY_pet, random);
+						target.setCustomNameTag((petname_a[1]+Reference.SPACE_1+petname_a[2]+Reference.SPACE_1+petname_a[3]).trim());
 						
 						// Consume the blank name tag if relevant
 						if (!player.capabilities.isCreativeMode) {itemstack.stackSize--;}
@@ -453,14 +472,14 @@ public class EntityInteractHandler {
 		    		
 		    		try
 		    		{
-		    			structureData = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, "Village");
+		    			structureData = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Village);
 		    			nbttagcompound = structureData.func_143041_a();
 		    		}
 		    		catch (Exception e) // Village.dat does not exist
 		    		{
 		    			try
 		        		{
-		        			structureData = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, "OTGVillage");
+		        			structureData = (MapGenStructureData)world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_OTGVillage);
 		        			nbttagcompound = structureData.func_143041_a();
 		        		}
 		        		catch (Exception e1) {} // OTGVillage.dat does not exist
@@ -478,7 +497,7 @@ public class EntityInteractHandler {
     						NBTTagCompound nbttagcompound2 = (NBTTagCompound)nbtbase;
     						
     						try {
-    							int[] boundingBox = nbttagcompound2.getIntArray("BB");
+    							int[] boundingBox = nbttagcompound2.getIntArray(Reference.KEY_BB);
     							// Now check to see if the player is inside the feature
     							if (
 									   player.posX >= boundingBox[0]
@@ -693,7 +712,7 @@ public class EntityInteractHandler {
 		            			int centerZ = villageNearTarget.getCenter().posZ; // Village Z position
 								
 		            			// Let's see if we can find a sign near that located village center!
-		            			VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, "villagenames3_Village", "NamedStructures");
+		            			VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, Reference.KEY_villagenames_Village, Reference.KEY_NamedStructures);
 		            			// .getTagList() will return all the entries under the specific village name.
 		    					NBTTagCompound tagCompound = data.getData();
 		    					Set tagmapKeyset = tagCompound.func_150296_c(); //Gets the town key list: "coordinates"
@@ -711,12 +730,12 @@ public class EntityInteractHandler {
 		    			        	//The only index that has data is 0:
 		    			            NBTTagCompound tagList = tagCompound.getTagList(townSignEntry, tagCompound.getId()).getCompoundTagAt(0);
 		    			            // Retrieve the "sign" coordinates
-		    			            int townX = tagList.getInteger("signX");
-		    			            int townY = tagList.getInteger("signY");
-		    			            int townZ = tagList.getInteger("signZ");
-		    			            String namePrefix = tagList.getString("namePrefix");
-		    			            String nameRoot = tagList.getString("nameRoot");
-		    			            String nameSuffix = tagList.getString("nameSuffix");
+		    			            int townX = tagList.getInteger(Reference.KEY_signX);
+		    			            int townY = tagList.getInteger(Reference.KEY_signY);
+		    			            int townZ = tagList.getInteger(Reference.KEY_signZ);
+		    			            String namePrefix = tagList.getString(Reference.KEY_namePrefix);
+		    			            String nameRoot = tagList.getString(Reference.KEY_nameRoot);
+		    			            String nameSuffix = tagList.getString(Reference.KEY_nameSuffix);
 		    			            // Now find the nearest Village to that sign's coordinate, within villageRadiusBuffer blocks outside the radius.
 		    			            Village villageNearSign = world.villageCollectionObj.findNearestVillage(townX, townY, townZ, villageRadiusBuffer);
 		    			            
@@ -725,18 +744,18 @@ public class EntityInteractHandler {
 		    						try{playerRepInVillageNearSign = ReputationHandler.getVNReputationForPlayer((EntityPlayerMP) player, ReputationHandler.getVillageTagPlayerIsIn((EntityPlayerMP) player), villageNearSign);}
 		    						catch (Exception e) {}
 		    			            
-		    			            isColony = tagList.getBoolean("isColony");
+		    			            isColony = tagList.getBoolean(Reference.KEY_isColony);
 		    			            
 		    			            if (villageNearSign == villageNearTarget) { // There is a match between the nearest village to this villager and the nearest village to the sign
 		    			            	signLocated = true;
 		    			            	if (!world.isRemote) {
 		    			            		// Generate a new Village Book with all the dressings!
 		    			            		WriteBookHandler.targetWriteNewVillageBook(
-		    			            				"village", target.getCustomNameTag(),
+		    			            				Reference.KEY_village, target.getCustomNameTag(),
 		    			            				townX, townY, townZ,
-		    			            				isColony ? "Colony" : "Village",
+		    			            				isColony ? "Colony" : Reference.KEY_Village,
 		    			            				// Explicit book dimension below
-		    			            				player.dimension==0 ? "" : player.dimension==-1 ? "The Nether" : player.dimension==1 ? "The End": "Dimension "+player.dimension,
+		    			            				player.dimension==0 ? Reference.EMPTYSTRING : player.dimension==-1 ? "The Nether" : player.dimension==1 ? "The End": "Dimension "+player.dimension,
 		    			            				namePrefix, nameRoot, nameSuffix,
 		    			            				true, villageNearSign, event,
 		    			            				targetProfession, targetCareer, 
@@ -753,14 +772,16 @@ public class EntityInteractHandler {
 		    			        	// We can assume this is a village WITHOUT a sign. So let's at least give it a name!
 		    			        	// Name type based on dimension
 		    			        	Random deterministic = new Random(); deterministic.setSeed(world.getSeed() + FunctionsVN.getUniqueLongForXYZ(centerX, centerY, centerZ));
-		    			        	String[] newVillageName = NameGenerator.newRandomName(player.dimension==-1 ? "Village-Fortress" : player.dimension==1 ? "Village-EndCity" : "Village", deterministic);
+		    			        	String[] newVillageName = NameGenerator.newRandomName(player.dimension==-1 ? "Village-Fortress" : player.dimension==1 ? "Village-EndCity" : Reference.KEY_Village, deterministic);
 		    			        	String headerTags = newVillageName[0];
 	                        		String namePrefix = newVillageName[1];
 	                        		String nameRoot = newVillageName[2];
 	                        		String nameSuffix = newVillageName[3];
 	                        		
                         			// Generate banner info, regardless of if we make a banner.
-                            		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(deterministic, -1, -1);
+	                        		FunctionsVN.VillageType villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(villager.worldObj, (int)villager.posX, (int)villager.posZ);
+    								villageType = FunctionsVN.VillageType.changeVillageTypeToNullIfDefaultedPlains(villageType, villager.worldObj, (int)villager.posX, (int)villager.posZ); // Resets to default color pool if this is a "default" Plains type
+                            		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(deterministic, villageType, -1, -1);
                     				ArrayList<String> patternArray = (ArrayList<String>) newRandomBanner[0];
                     				ArrayList<Integer> colorArray = (ArrayList<Integer>) newRandomBanner[1];
                     				ItemStack villageBanner = BannerGenerator.makeBanner(patternArray, colorArray);
@@ -771,35 +792,35 @@ public class EntityInteractHandler {
 	                        		NBTTagList nbttaglist = new NBTTagList();
 	                        		
 	                        		NBTTagCompound nbttagcompound1 = new NBTTagCompound();
-	                                nbttagcompound1.setInteger("signX", centerX);
-	                                nbttagcompound1.setInteger("signY", centerY);
-	                                nbttagcompound1.setInteger("signZ", centerZ);
-	                                nbttagcompound1.setInteger("townColor", townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
-	                                nbttagcompound1.setInteger("townColor2", townColorMeta2);
-	                                nbttagcompound1.setString("namePrefix", namePrefix);
-	                                nbttagcompound1.setString("nameRoot", nameRoot);
-	                                nbttagcompound1.setString("nameSuffix", nameSuffix);
-	                                nbttagcompound1.setBoolean("fromEntity", true); // Record whether this name was generated from interaction with an entity
+	                                nbttagcompound1.setInteger(Reference.KEY_signX, centerX);
+	                                nbttagcompound1.setInteger(Reference.KEY_signY, centerY);
+	                                nbttagcompound1.setInteger(Reference.KEY_signZ, centerZ);
+	                                nbttagcompound1.setInteger(Reference.KEY_townColor, townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
+	                                nbttagcompound1.setInteger(Reference.KEY_townColor2, townColorMeta2);
+	                                nbttagcompound1.setString(Reference.KEY_namePrefix, namePrefix);
+	                                nbttagcompound1.setString(Reference.KEY_nameRoot, nameRoot);
+	                                nbttagcompound1.setString(Reference.KEY_nameSuffix, nameSuffix);
+	                                nbttagcompound1.setBoolean(Reference.KEY_fromEntity, true); // Record whether this name was generated from interaction with an entity
 	                                
 	                                if (
 	                                		player.dimension == 0 && // Added to avoid a crash by loading a null list of villages
-	                                		!ReputationHandler.getVillageTagPlayerIsIn((EntityPlayerMP)player).equals("none")
+	                                		!ReputationHandler.getVillageTagPlayerIsIn((EntityPlayerMP)player).equals(Reference.KEY_none)
 	                                		) {
-		                                nbttagcompound1.setBoolean("preVN", true); // No Village Names entry was discovered, so presumably this village was generated before including VN
+		                                nbttagcompound1.setBoolean(Reference.KEY_preVN, true); // No Village Names entry was discovered, so presumably this village was generated before including VN
                                 	}
 	                                else {
-		                                nbttagcompound1.setBoolean("isColony", true); // The village is player-created
+		                                nbttagcompound1.setBoolean(Reference.KEY_isColony, true); // The village is player-created
 		                                isColony = true;
 	                                }
 
                                     // Form and append banner info
 	                                // If you don't have a mod banner, this will not be added. It will be generated once you do.
-                                    if (villageBanner!=null) {nbttagcompound1.setTag("BlockEntityTag", BannerGenerator.getNBTFromBanner(villageBanner));}
+                                    if (villageBanner!=null) {nbttagcompound1.setTag(Reference.KEY_BlockEntityTag, BannerGenerator.getNBTFromBanner(villageBanner));}
 	                                
 	                                nbttaglist.appendTag(nbttagcompound1);
 	                                
-	                                // Save the data under a "Villages" entry with unique name based on sign coords
-	                                data.getData().setTag((namePrefix + " " + nameRoot + " " + nameSuffix).trim() + ", x" + centerX + " y" + centerY + " z" + centerZ, nbttaglist);
+	                                // Save the data under a Reference.KEY_Villages entry with unique name based on sign coords
+	                                data.getData().setTag((namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim() + ", x" + centerX + " y" + centerY + " z" + centerZ, nbttaglist);
 	                                
 	                                data.markDirty();
 	                        		
@@ -810,11 +831,11 @@ public class EntityInteractHandler {
 				            		//villageNearVillager is the corresponding vanilla data
 	                                if (!world.isRemote) {
 	                                	WriteBookHandler.targetWriteNewVillageBook(
-	    			            				"village", target.getCustomNameTag(),
+	    			            				Reference.KEY_village, target.getCustomNameTag(),
 	    			            				centerX, centerY, centerZ,
-	    			            				isColony ? "Colony" : "Village",
+	    			            				isColony ? "Colony" : Reference.KEY_Village,
 			            						// Explicit book dimension below
-	    			            				player.dimension==0 ? "" : player.dimension==-1 ? "The Nether" : player.dimension==1 ? "The End": "Dimension "+player.dimension,
+	    			            				player.dimension==0 ? Reference.EMPTYSTRING : player.dimension==-1 ? "The Nether" : player.dimension==1 ? "The End": "Dimension "+player.dimension,
 	    			            				namePrefix, nameRoot, nameSuffix,
 	    			            				true, villageNearTarget, event,
 	    			            				targetProfession, targetCareer, 
@@ -857,28 +878,28 @@ public class EntityInteractHandler {
 					
 					// What kind of name to be generated
 					
-					String nameType = "alienvillage";
-					try {nameType = (String) (GeneralConfig.modStructureNames_map.get("NameTypes")).get( GeneralConfig.modStructureNames_map.get("ClassPaths").indexOf(targetClassPath) );}
+					String nameType = Reference.KEY_alienvillage;
+					try {nameType = (String) (GeneralConfig.modStructureNames_map.get("NameTypes")).get( GeneralConfig.modStructureNames_map.get(Reference.KEY_ClassPaths).indexOf(targetClassPath) );}
 					catch (Exception e) {}
 					
-					// The name of the NBT structure file generated by the mod (e.g. "FronosVillage")
-					String structureType = "";
-					try {structureType = (String) (GeneralConfig.modStructureNames_map.get("StructureTypes")).get( GeneralConfig.modStructureNames_map.get("ClassPaths").indexOf(targetClassPath) );}
-					catch (Exception e) {structureType = "";}
+					// The name of the NBT structure file generated by the mod (e.g. Reference.KEY_FronosVillage)
+					String structureType = Reference.EMPTYSTRING;
+					try {structureType = (String) (GeneralConfig.modStructureNames_map.get("StructureTypes")).get( GeneralConfig.modStructureNames_map.get(Reference.KEY_ClassPaths).indexOf(targetClassPath) );}
+					catch (Exception e) {structureType = Reference.EMPTYSTRING;}
 					
 					// The string name of the structure (e.g. "Fronos Village")
-					String structureTitle = "";
-					try {structureTitle = (String) (GeneralConfig.modStructureNames_map.get("StructureTitles")).get( GeneralConfig.modStructureNames_map.get("ClassPaths").indexOf(targetClassPath) );}
+					String structureTitle = Reference.EMPTYSTRING;
+					try {structureTitle = (String) (GeneralConfig.modStructureNames_map.get("StructureTitles")).get( GeneralConfig.modStructureNames_map.get(Reference.KEY_ClassPaths).indexOf(targetClassPath) );}
 					catch (Exception e) {}
 					
 					// The string name of the dimension the structure is in (e.g. "Fronos")
-					String dimensionName = "";
-					try {dimensionName = (String) (GeneralConfig.modStructureNames_map.get("DimensionNames")).get( GeneralConfig.modStructureNames_map.get("ClassPaths").indexOf(targetClassPath) );}
+					String dimensionName = Reference.EMPTYSTRING;
+					try {dimensionName = (String) (GeneralConfig.modStructureNames_map.get("DimensionNames")).get( GeneralConfig.modStructureNames_map.get(Reference.KEY_ClassPaths).indexOf(targetClassPath) );}
 					catch (Exception e) {}
 					
 					// The type of book to create: (e.g. "fronosvillage")
-					String bookType = "village";
-					try {bookType = (String) (GeneralConfig.modStructureNames_map.get("BookTypes")).get( GeneralConfig.modStructureNames_map.get("ClassPaths").indexOf(targetClassPath) );}
+					String bookType = Reference.KEY_village;
+					try {bookType = (String) (GeneralConfig.modStructureNames_map.get("BookTypes")).get( GeneralConfig.modStructureNames_map.get(Reference.KEY_ClassPaths).indexOf(targetClassPath) );}
 					catch (Exception e) {}
 					
 					// Now that the relevant info has been set, go through the motions
@@ -910,7 +931,7 @@ public class EntityInteractHandler {
 									NBTTagCompound nbttagcompound2 = (NBTTagCompound)nbtbase;
 									
 									try{
-										int[] boundingBox = nbttagcompound2.getIntArray("BB");
+										int[] boundingBox = nbttagcompound2.getIntArray(Reference.KEY_BB);
 										// Now check to see if the target is inside the feature
 										if (
 												   targetX >= boundingBox[0]
@@ -925,8 +946,8 @@ public class EntityInteractHandler {
 											
 											String structureName;
 											
-											int ChunkX = nbttagcompound2.getInteger("ChunkX");
-											int ChunkZ = nbttagcompound2.getInteger("ChunkZ");
+											int ChunkX = nbttagcompound2.getInteger(Reference.KEY_ChunkX);
+											int ChunkZ = nbttagcompound2.getInteger(Reference.KEY_ChunkZ);
 											
 											String[] structureInfoArray = WriteBookHandler.tryGetStructureInfo(structureType, boundingBox, world);
 
@@ -936,7 +957,7 @@ public class EntityInteractHandler {
 
 											int signX; int signY; int signZ;
 
-											// If none is found, these strings are "null" which parseInt does not like very much
+											// If none is found, these strings are Reference.KEY_null which parseInt does not like very much
 											try {
 												signX = Integer.parseInt(structureInfoArray[3]);
 												signY = Integer.parseInt(structureInfoArray[4]);
@@ -952,7 +973,7 @@ public class EntityInteractHandler {
     												(boundingBox[2]+boundingBox[5])/2,
     												};
 											
-											VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, "villagenames3_"+structureType, "NamedStructures");
+											VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, Reference.KEY_villagenames_+structureType, Reference.KEY_NamedStructures);
 											NBTTagCompound tagCompound = data.getData();
 											
 											if (structureInfoArray[0]==null && structureInfoArray[1]==null && structureInfoArray[2]==null) {
@@ -976,26 +997,26 @@ public class EntityInteractHandler {
 												NBTTagList nbttaglist = new NBTTagList();
 												
 												NBTTagCompound nbttagcompound1 = new NBTTagCompound();
-												nbttagcompound1.setInteger("signX", signX);
-												nbttagcompound1.setInteger("signY", signY);
-												nbttagcompound1.setInteger("signZ", signZ);
-												nbttagcompound1.setInteger("townColor", townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
-												nbttagcompound1.setInteger("townColor2", townColorMeta2);
-												nbttagcompound1.setString("namePrefix", namePrefix);
-												nbttagcompound1.setString("nameRoot", nameRoot);
-												nbttagcompound1.setString("nameSuffix", nameSuffix);
-												nbttagcompound1.setBoolean("fromEntity", true); // Record whether this name was generated from interaction with an entity
+												nbttagcompound1.setInteger(Reference.KEY_signX, signX);
+												nbttagcompound1.setInteger(Reference.KEY_signY, signY);
+												nbttagcompound1.setInteger(Reference.KEY_signZ, signZ);
+												nbttagcompound1.setInteger(Reference.KEY_townColor, townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
+												nbttagcompound1.setInteger(Reference.KEY_townColor2, townColorMeta2);
+												nbttagcompound1.setString(Reference.KEY_namePrefix, namePrefix);
+												nbttagcompound1.setString(Reference.KEY_nameRoot, nameRoot);
+												nbttagcompound1.setString(Reference.KEY_nameSuffix, nameSuffix);
+												nbttagcompound1.setBoolean(Reference.KEY_fromEntity, true); // Record whether this name was generated from interaction with an entity
 												nbttaglist.appendTag(nbttagcompound1);
 												
 												// .getTagList() will return all the entries under the specific village name.
 												
-												tagCompound.setTag((namePrefix + " " + nameRoot + " " + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist);
+												tagCompound.setTag((namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist);
 												data.markDirty();
 												
 											}
 											// Either the structure name already existed, or it was just generated right above.
 											
-											structureName = structureInfoArray[0]+" "+structureInfoArray[1]+" "+structureInfoArray[2];
+											structureName = structureInfoArray[0]+Reference.SPACE_1+structureInfoArray[1]+Reference.SPACE_1+structureInfoArray[2];
 											structureName = structureName.trim();
 											
 											signX = structureCoords[0];
@@ -1022,7 +1043,7 @@ public class EntityInteractHandler {
 			                                			signX, signY, signZ,
 			                                			structureTitle, dimensionName,
 			    			            				namePrefix, nameRoot, nameSuffix,
-			    			            				structureType.equals("Village"), null, event, 
+			    			            				structureType.equals(Reference.KEY_Village), null, event, 
 			    			            				targetProfession, targetCareer, // Also unused but there's no harm in leaving them
 			    			            				-1, -1, // Trade size and player rep are unused outside of vanilla villages
 			    			            				player, target
@@ -1088,7 +1109,7 @@ public class EntityInteractHandler {
 				if (event.target instanceof EntityVillager && GeneralConfig.modernVillagerTrades) {FunctionsVN.monitorVillagerTrades((EntityVillager) event.target);}
 				
 				// Entity is a custom clickable config entry.
-				if (GeneralConfig.nameEntities && GeneralConfig.modNameMappingClickable_map.get("ClassPaths").contains(targetClassPath))
+				if (GeneralConfig.nameEntities && GeneralConfig.modNameMappingClickable_map.get(Reference.KEY_ClassPaths).contains(targetClassPath))
 				{
 					String PMTMUnloc = "Traveling Merchant";
 					String PMTMUnlocModern = "Traveling Merchant";
@@ -1097,7 +1118,7 @@ public class EntityInteractHandler {
 					String PMSSUnloc = "Sheepman Smith";
 					
 					// Unfortunately, I18n are client-side only and will crash the server. So we're going to just have to deal with the English versions.
-					if ( (customName.trim()).equals("") || customName.equals(null)
+					if ( (customName.trim()).equals(Reference.EMPTYSTRING) || customName.equals(null)
 						||
 						 (targetClassPath.equals("net.daveyx0.primitivemobs.entity.passive.EntityTravelingMerchant")
 								 && 
@@ -1119,23 +1140,23 @@ public class EntityInteractHandler {
 						
 						// Generate a name type that's defined in the config entry
 						
-						String mappedNameType = "villager";
+						String mappedNameType = Reference.KEY_villager;
 						try {
 							// Get the index number where targetClassPath is located, and then pull the NameTypes of that same index
-							mappedNameType = (String) ((GeneralConfig.modNameMappingClickable_map.get("NameTypes")).get( GeneralConfig.modNameMappingClickable_map.get("ClassPaths").indexOf(targetClassPath) ));
+							mappedNameType = (String) ((GeneralConfig.modNameMappingClickable_map.get("NameTypes")).get( GeneralConfig.modNameMappingClickable_map.get(Reference.KEY_ClassPaths).indexOf(targetClassPath) ));
 						}
 						catch (Exception e) { // Your config file was poorly formatted
 							if(!world.isRemote) LogHelper.error("Your othermods.cfg > Clickable Names entries returned an error. Check to make sure they're formatted properly!");
 						}
 						
 						String[] newNameList = NameGenerator.newRandomName(mappedNameType, new Random());
-						String newCustomName = ( newNameList[1].trim() + " " + newNameList[2].trim() + " " + newNameList[3].trim() ).trim(); // Generate new name
+						String newCustomName = ( newNameList[1].trim() + Reference.SPACE_1 + newNameList[2].trim() + Reference.SPACE_1 + newNameList[3].trim() ).trim(); // Generate new name
 						// Generate profession tag
 						if (
 								GeneralConfig.addJobToName
 								&& ( !(target instanceof EntityVillager) || targetAge>=0 )
 								) {
-							newCustomName += " " + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
+							newCustomName += Reference.SPACE_1 + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
 						}
 						// Apply the name
 						target.setCustomNameTag( newCustomName.trim() );
@@ -1145,7 +1166,7 @@ public class EntityInteractHandler {
 							customName.indexOf("(")==-1 && GeneralConfig.addJobToName
 							&& ( !(target instanceof EntityVillager) || targetAge>=0 )
 							) { // Target is named but does not have job tag: add one!
-						String newCustomName = customName + " " + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
+						String newCustomName = customName + Reference.SPACE_1 + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
 						// Apply the name
 						target.setCustomNameTag( newCustomName.trim() );
 					}
@@ -1154,19 +1175,19 @@ public class EntityInteractHandler {
 					}
 				}
 				// Entity is a custom automatic config entry.
-				else if (GeneralConfig.nameEntities && GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").contains(targetClassPath))
+				else if (GeneralConfig.nameEntities && GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).contains(targetClassPath))
 				{
-					if ( ((customName.trim()).equals("") || customName.equals(null))
+					if ( ((customName.trim()).equals(Reference.EMPTYSTRING) || customName.equals(null))
 							&&
-							!((String) ((GeneralConfig.modNameMappingAutomatic_map.get("AddOrRemove")).get( GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").indexOf(targetClassPath) ))).trim().equals("remove")
+							!((String) ((GeneralConfig.modNameMappingAutomatic_map.get("AddOrRemove")).get( GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).indexOf(targetClassPath) ))).trim().equals("remove")
 							) {
 						
 						// Generate a name type that's defined in the config entry
 						
-						String mappedNameType = "villager";
+						String mappedNameType = Reference.KEY_villager;
 						try {
 							// Get the index number where targetClassPath is located, and then pull the NameTypes of that same index
-							mappedNameType = (String) ((GeneralConfig.modNameMappingAutomatic_map.get("NameTypes")).get( GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").indexOf(targetClassPath) ));
+							mappedNameType = (String) ((GeneralConfig.modNameMappingAutomatic_map.get("NameTypes")).get( GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).indexOf(targetClassPath) ));
 						}
 						catch (Exception e) { // Your config file was poorly formatted
 							if(!world.isRemote) LogHelper.error("Your othermods.cfg > Automatic Names entries returned an error. Check to make sure they're formatted properly!");
@@ -1174,13 +1195,13 @@ public class EntityInteractHandler {
 						
 						// Generate a name type that's defined in the config entry
 						String[] newNameList = NameGenerator.newRandomName(mappedNameType, new Random());
-						String newCustomName = ( newNameList[1].trim() + " " + newNameList[2].trim() + " " + newNameList[3].trim() ).trim(); // Generate new name
+						String newCustomName = ( newNameList[1].trim() + Reference.SPACE_1 + newNameList[2].trim() + Reference.SPACE_1 + newNameList[3].trim() ).trim(); // Generate new name
 						// Generate profession tag
 						if (
 								GeneralConfig.addJobToName
 								&& ( !(target instanceof EntityVillager) || targetAge>=0 )
 								) {
-							newCustomName += " " + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
+							newCustomName += Reference.SPACE_1 + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
 						}
 						// Apply the name
 						target.setCustomNameTag( newCustomName.trim() );
@@ -1190,7 +1211,7 @@ public class EntityInteractHandler {
 							customName.indexOf("(")==-1 && GeneralConfig.addJobToName
 							&& ( !(target instanceof EntityVillager) || targetAge>=0 )
 							) { // Target is named but does not have job tag: add one!
-						String newCustomName = customName + " " + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
+						String newCustomName = customName + Reference.SPACE_1 + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
 						// Apply the name
 						target.setCustomNameTag( newCustomName.trim() );
 					}
@@ -1203,17 +1224,17 @@ public class EntityInteractHandler {
 					EntityMonitorHandler.tickRate = 20; // Abruptly speed up the checker to help sync for achievements.
 					if (GeneralConfig.nameEntities) {
 						// This is a Villager. If it does not have a custom name, add one.
-						if ( (customName.trim()).equals("") || customName.equals(null) ) {
+						if ( (customName.trim()).equals(Reference.EMPTYSTRING) || customName.equals(null) ) {
 							// Generate root name
 							String[] newNameList = NameGenerator.newRandomName("Villager", new Random());
-							String newCustomName = ( newNameList[1].trim() + " " + newNameList[2].trim() + " " + newNameList[3].trim() ).trim(); // Generate new name
+							String newCustomName = ( newNameList[1].trim() + Reference.SPACE_1 + newNameList[2].trim() + Reference.SPACE_1 + newNameList[3].trim() ).trim(); // Generate new name
 							// Generate profession tag
-							String careerTag = "";
+							String careerTag = Reference.EMPTYSTRING;
 							if (
 									GeneralConfig.addJobToName
 									&& ( targetAge>=0 )
 									) {
-								newCustomName += " " + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
+								newCustomName += Reference.SPACE_1 + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
 							}
 							// Apply the name
 							target.setCustomNameTag( newCustomName.trim() );
@@ -1223,7 +1244,7 @@ public class EntityInteractHandler {
 								customName.indexOf("(")==-1 && GeneralConfig.addJobToName
 								&& ( targetAge>=0 )
 								) { // Villager is named but does not have job tag: add one!
-							String newCustomName = customName + " " + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
+							String newCustomName = customName + Reference.SPACE_1 + NameGenerator.getCareerTag(targetClassPath, targetProfession, targetCareer);
 							// Apply the name
 							target.setCustomNameTag( newCustomName.trim() );
 						}
@@ -1235,7 +1256,7 @@ public class EntityInteractHandler {
 				}
 				// Entity is a Village Golem
 				else if (target instanceof EntityIronGolem && GeneralConfig.nameGolems
-						&& ( (customName.trim()).equals("") || customName.equals(null)) ) {
+						&& ( (customName.trim()).equals(Reference.EMPTYSTRING) || customName.equals(null)) ) {
 					// This is a village Golem without a name. Determine whether it is player controlled.
 					if (targetPlayerCreated) {
 						// Send a message stating that it does not (yet) have a name.
@@ -1245,12 +1266,12 @@ public class EntityInteractHandler {
 						// Determine whether it's in/near a populated village.
 						Village villageNearGolem = world.villageCollectionObj==null ? null : world.villageCollectionObj.findNearestVillage((int)targetX, (int)targetY, (int)targetZ, villageRadiusBuffer);
 						if (villageNearGolem != null) { // The golem is in/near a village
-							if ( (customName.trim()).equals("") || customName.equals(null) ) {
+							if ( (customName.trim()).equals(Reference.EMPTYSTRING) || customName.equals(null) ) {
 								if (villageNearGolem.getNumVillagers() > 0) {
 									// and there is at least one resident
 									//If it does not have a custom name, add one.
 									String[] newNameList = NameGenerator.newRandomName("Golem", new Random());
-									String newCustomName = ( newNameList[1].trim() + " " + newNameList[2].trim() + " " + newNameList[3].trim() ).trim(); // Generate new name
+									String newCustomName = ( newNameList[1].trim() + Reference.SPACE_1 + newNameList[2].trim() + Reference.SPACE_1 + newNameList[3].trim() ).trim(); // Generate new name
 									// Does not get a profession tag
 									// Apply the name
 									target.setCustomNameTag( newCustomName.trim() );

@@ -1,26 +1,27 @@
 package astrotibs.villagenames.config.pieces;
 
 import java.io.File;
+import java.util.LinkedHashMap;
 
 import astrotibs.villagenames.config.ConfigurationVN;
 import astrotibs.villagenames.name.NamePieces;
+import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.Reference;
+import net.minecraft.util.MathHelper;
 
 public class StrongholdConfigHandler
 {
 	public static ConfigurationVN config;
 	
+	public static LinkedHashMap<String, Float> prefix_weight_map = new LinkedHashMap<String, Float>();
+	public static LinkedHashMap<String, Float> root_initial_weight_map = new LinkedHashMap<String, Float>();
+	public static LinkedHashMap<String, Float> root_middle_weight_map = new LinkedHashMap<String, Float>();
+	public static LinkedHashMap<String, Float> root_terminal_weight_map = new LinkedHashMap<String, Float>();
+	public static LinkedHashMap<String, Float> suffix_weight_map = new LinkedHashMap<String, Float>();
 	
-	public static String[] stronghold_prefix;
-	public static String[] stronghold_root_initial;
-	public static String[] stronghold_root_syllables;
-	public static String[] stronghold_root_terminal;
-	public static String[] stronghold_suffix;
-
 	public static float prefix_chance;
 	public static float suffix_chance;
-	public static int[] syllable_count_weighting;
-	public static int[] terminal_blank_counts;
+	public static float[] syllable_count_weighting;
 	
 	
 	public static void init(File configFile)
@@ -34,40 +35,47 @@ public class StrongholdConfigHandler
 	
 	public static void loadConfiguration()
 	{
-		stronghold_prefix = config.getStringWithoutDefaultsInComment(Reference.NAME_PREFIXES, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_PREFIX_DEFAULT,
-				Reference.DESCRIPTION_PREFIXES).trim().split("\\s*,\\s*");
+		prefix_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_PREFIXES, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_PREFIX_DEFAULT, Reference.DESCRIPTION_PREFIXES)
+				);
 		
-		stronghold_root_initial = config.getStringWithoutDefaultsInComment(Reference.NAME_ROOT_INITIAL, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_ROOT_INITIAL_DEFAULT,
-				Reference.DESCRIPTION_ROOT_INITIAL).trim().split("\\s*,\\s*");
+		root_initial_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_INITIAL_PIECES, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_ROOT_INITIAL_DEFAULT, Reference.DESCRIPTION_ROOT_INITIAL)
+				);
 		
-		stronghold_root_syllables = config.getStringWithoutDefaultsInComment(Reference.NAME_ROOT_SYLLABLES, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_ROOT_SYL_BEGIN_DEFAULT,
-				Reference.DESCRIPTION_ROOT_SYLLABLES).trim().split("\\s*,\\s*");
+		root_middle_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_MIDDLE_PIECES, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_ROOT_SYLLABLES_DEFAULT, Reference.DESCRIPTION_ROOT_SYLLABLES)
+				);
 		
-		stronghold_root_terminal = config.getStringWithoutDefaultsInComment(Reference.NAME_ROOT_TERMINAL, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_ROOT_TERMINAL_DEFAULT,
-				Reference.DESCRIPTION_ROOT_TERMINAL).trim().split("\\s*,\\s*");
+		root_terminal_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_TERMINAL_PIECES, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_ROOT_TERMINAL_DEFAULT, Reference.DESCRIPTION_ROOT_TERMINAL)
+				);
 		
-		stronghold_suffix = config.getStringWithoutDefaultsInComment("Suffixes", Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_SUFFIX_DEFAULT,
-				Reference.DESCRIPTION_SUFFIXES).trim().split("\\s*,\\s*");
-
+		suffix_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+				config.getStringListWithoutDefaultsInComment("Suffixes", Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_SUFFIX_DEFAULT, Reference.DESCRIPTION_SUFFIXES)
+				);
 		
+		String [] syllable_count_weighting_unparsed = config.getStringListWithoutDefaultsInComment(Reference.NAME_SYLLABLE_NUMBER_WEIGHTING, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, NamePieces.STRONGHOLD_SYLLABLE_COUNT_WEIGHTS, Reference.DESCRIPTION_SYLLABLE_COUNT_WEIGHTING);
+		syllable_count_weighting = new float[syllable_count_weighting_unparsed.length];
+		for (int i=0; i<syllable_count_weighting_unparsed.length; i++) {syllable_count_weighting[i] = Math.max(0, Float.parseFloat(syllable_count_weighting_unparsed[i].trim()));}
 		
-		syllable_count_weighting = config.get(Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, Reference.NAME_SYLLABLE_COUNT_WEIGHTING, NamePieces.STRONGHOLD_SYLLABLE_COUNT_WEIGHTS,
-				Reference.DESCRIPTION_SYLLABLE_COUNT_WEIGHTING).getIntList();
-
-		terminal_blank_counts = config.get(Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL, Reference.NAME_TERMINAL_BLANK_COUNTS, NamePieces.STRONGHOLD_BLANK_TERMINAL_COUNTS,
-				Reference.DESCRIPTION_TERMINAL_BLANK_COUNTS).getIntList();
+		float root_initial_weights_total = 0;
+		for (float weight : root_initial_weight_map.values()) {root_initial_weights_total += weight;}
+		
+		float prefix_weights_total = 0; 
+		for (float weight : prefix_weight_map.values()) {prefix_weights_total += weight;}
 		
 		prefix_chance = config.getFloat(Reference.NAME_PREFIX_CHANCE, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL,
-				(stronghold_root_initial.length-1) <= 0 ? 0 : ((float)stronghold_prefix.length-1)/(stronghold_root_initial.length-1), 0.0F, 1.0F,
+				MathHelper.clamp_float(root_initial_weights_total <= 0 ? 0 : (float) prefix_weights_total / root_initial_weights_total, 0F, 1F), 0.0F, 1.0F,
 				Reference.DESCRIPTION_PREFIX_CHANCE);
 		
+		float suffix_weights_total = 0; 
+		for (float weight : suffix_weight_map.values()) {suffix_weights_total += weight;}
+		
 		suffix_chance = config.getFloat(Reference.NAME_SUFFIX_CHANCE, Reference.CATEGORY_STRONGHOLD_SYLLABLE_POOL,
-				(stronghold_root_initial.length-1) <= 0 ? 0 : ((float)stronghold_suffix.length-1)/(stronghold_root_initial.length-1), 0.0F, 1.0F,
+				MathHelper.clamp_float(root_initial_weights_total <= 0 ? 0 : (float) suffix_weights_total / root_initial_weights_total, 0F, 1F), 0.0F, 1.0F,
 				Reference.DESCRIPTION_SUFFIX_CHANCE);
-		
-		
 		
 		if (config.hasChanged()) config.save();
 	}
-	
 }

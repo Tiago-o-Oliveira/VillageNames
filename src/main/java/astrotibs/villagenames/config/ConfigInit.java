@@ -20,7 +20,9 @@ import astrotibs.villagenames.config.pieces.StrongholdConfigHandler;
 import astrotibs.villagenames.config.pieces.TempleConfigHandler;
 import astrotibs.villagenames.config.pieces.VillageConfigHandler;
 import astrotibs.villagenames.config.pieces.VillagerConfigHandler;
+import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
+import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.utility.Reference;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -97,5 +99,15 @@ public class ConfigInit
 		VillageGeneratorConfigHandler.init(new File(configDirectory, Reference.FOLDER_NEWVILLAGES+"/village_gen.cfg"));
 		MinecraftForge.EVENT_BUS.register(new VillageGeneratorConfigHandler());
 		
+		// Configs for replacement mod buildings
+		ModComponentConfigHandler.init(new File(configDirectory, Reference.FOLDER_NEWVILLAGES+"/mod_components.cfg"));
+		MinecraftForge.EVENT_BUS.register(new ModComponentConfigHandler());
+	}
+	
+	public static void detectOtherModsConfigs(File configDirectory)
+	{
+		// For loading in other mods' configs
+		ModConfigs.init(configDirectory.getParentFile());
+		MinecraftForge.EVENT_BUS.register(new ModConfigs());
 	}
 }

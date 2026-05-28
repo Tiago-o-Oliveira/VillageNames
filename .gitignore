@@ -21,7 +21,9 @@ eclipse
 README.txt
 /api
 /libs
-.gitignore
+
+# Generate with: git log --oneline > "git-log-1.7.txt"
+git-log*
 
 # Junk added by AstroTibs
 NewZombieBiomes.png

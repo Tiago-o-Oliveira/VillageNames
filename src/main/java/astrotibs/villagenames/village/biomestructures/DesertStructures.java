@@ -1,6 +1,8 @@
 package astrotibs.villagenames.village.biomestructures;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -11,23 +13,25 @@ import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.handler.ChestLootHandler;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.utility.BlockPos;
+import astrotibs.villagenames.utility.CropState;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.FunctionsVN.MaterialType;
 import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.StructureVillageVN;
+import astrotibs.villagenames.village.StructureVillageVN.AnimalType;
 import astrotibs.villagenames.village.StructureVillageVN.StartVN;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLiving;
-import net.minecraft.entity.IEntityLivingData;
-import net.minecraft.entity.passive.EntitySheep;
+import net.minecraft.entity.item.EntityItemFrame;
+import net.minecraft.entity.item.EntityPainting;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
@@ -36,6 +40,7 @@ import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureVillagePieces;
+import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.ChestGenHooks;
 
 
@@ -49,7 +54,7 @@ public class DesertStructures
 	
 	public static class DesertMeetingPoint1 extends StructureVillageVN.StartVN
     {
-        // Make foundation with blanks as empty air and F as foundation spaces
+        // Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
             	"   PPPPPPP",
             	" PPPPPPPPP",
@@ -74,7 +79,8 @@ public class DesertStructures
     	
     	public DesertMeetingPoint1() {}
     	
-    	public DesertMeetingPoint1(WorldChunkManager chunkManager, int componentType, Random random, int posX, int posZ, List components, float villageSize)
+    	@SuppressWarnings("rawtypes")
+		public DesertMeetingPoint1(WorldChunkManager chunkManager, int componentType, Random random, int posX, int posZ, List components, float villageSize)
     	{
     		super(chunkManager, componentType, random, posX, posZ, components, villageSize);
     		
@@ -94,16 +100,17 @@ public class DesertStructures
 		/*
 		 * Add the paths that lead outward from this structure
 		 */
-    	@Override
+    	@SuppressWarnings("rawtypes")
+		@Override
 		public void buildComponent(StructureComponent start, List components, Random random)
 		{
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + " " +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
-    					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf("$")+1) + " and coordBaseMode: " + this.coordBaseMode
+    					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
     					);
     		}
     		
@@ -159,18 +166,19 @@ public class DesertStructures
         	blockObject = ModObjects.chooseModSmoothSandstoneBlock(this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneBlock = (Block) blockObject[0]; int biomeSmoothSandstoneMeta = (Integer) blockObject[1]; 
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
        		this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Generate or otherwise obtain village name and banner and colors
@@ -180,16 +188,16 @@ public class DesertStructures
         			this.getZWithOffset(6, 4));
         	
         	// Load the values of interest into memory
-        	if (this.townColor==-1) {this.townColor = villageNBTtag.getInteger("townColor");}
-        	if (this.townColor2==-1) {this.townColor2 = villageNBTtag.getInteger("townColor2");}
-        	if (this.townColor3==-1) {this.townColor3 = villageNBTtag.getInteger("townColor3");}
-        	if (this.townColor4==-1) {this.townColor4 = villageNBTtag.getInteger("townColor4");}
-        	if (this.townColor5==-1) {this.townColor5 = villageNBTtag.getInteger("townColor5");}
-        	if (this.townColor6==-1) {this.townColor6 = villageNBTtag.getInteger("townColor6");}
-        	if (this.townColor7==-1) {this.townColor7 = villageNBTtag.getInteger("townColor7");}
-        	if (this.namePrefix.equals("")) {this.namePrefix = villageNBTtag.getString("namePrefix");}
-        	if (this.nameRoot.equals("")) {this.nameRoot = villageNBTtag.getString("nameRoot");}
-        	if (this.nameSuffix.equals("")) {this.nameSuffix = villageNBTtag.getString("nameSuffix");}
+        	if (this.townColor==-1) {this.townColor = villageNBTtag.getInteger(Reference.KEY_townColor);}
+        	if (this.townColor2==-1) {this.townColor2 = villageNBTtag.getInteger(Reference.KEY_townColor2);}
+        	if (this.townColor3==-1) {this.townColor3 = villageNBTtag.getInteger(Reference.KEY_townColor3);}
+        	if (this.townColor4==-1) {this.townColor4 = villageNBTtag.getInteger(Reference.KEY_townColor4);}
+        	if (this.townColor5==-1) {this.townColor5 = villageNBTtag.getInteger(Reference.KEY_townColor5);}
+        	if (this.townColor6==-1) {this.townColor6 = villageNBTtag.getInteger(Reference.KEY_townColor6);}
+        	if (this.townColor7==-1) {this.townColor7 = villageNBTtag.getInteger(Reference.KEY_townColor7);}
+        	if (this.namePrefix.equals(Reference.EMPTYSTRING)) {this.namePrefix = villageNBTtag.getString(Reference.KEY_namePrefix);}
+        	if (this.nameRoot.equals(Reference.EMPTYSTRING)) {this.nameRoot = villageNBTtag.getString(Reference.KEY_nameRoot);}
+        	if (this.nameSuffix.equals(Reference.EMPTYSTRING)) {this.nameSuffix = villageNBTtag.getString(Reference.KEY_nameSuffix);}
 
         	WorldChunkManager chunkManager= world.getWorldChunkManager();
         	int posX = (this.boundingBox.minX+this.boundingBox.maxX)/2; int posZ = (this.boundingBox.minZ+this.boundingBox.maxZ)/2;
@@ -199,32 +207,67 @@ public class DesertStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get("VillageTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedVillageType.equals("")) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get("MaterialTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedMaterialType.equals("")) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
 				catch (Exception e) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 				
+				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get("DisallowModSubs")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedBlockModSubs.toLowerCase().trim().equals("nosub")) {this.disallowModSubs = true;}
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
+				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+				if (!this.disallowModSubs)
+				{
+					boolean breakLoop = false;
+	    			try {
+	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
+	    				{
+	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
+	        				{
+	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
+	        					{
+	        						this.disallowModSubs = true;
+	        						breakLoop = true;
+	        						break;
+	        					}
+	        				}
+	    					if (breakLoop) {break;}
+	    				}
+	            	}
+	    			catch (Exception e) {this.disallowModSubs = false;}
+				}
 			}
         	
-        	// Set sandstone ground and clear area above
-        	this.fillWithMetadataBlocks(world, structureBB, 3, 0, 0, 9, 0, 8, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 1, 0, 1, 2, 0, 7, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 0, 0, 3, 0, 0, 5, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	
+			
+        	// Basin bottom
+        	// Smooth Sandstone that defaults to Cut Sandstone
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(biomeLogVertBlock, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneIntoCutSandstoneBlock = (Block)blockObject[0]; int biomeSmoothSandstoneIntoCutSandstoneMeta = (Integer)blockObject[1];
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA))
+        	{
+        		biomeSmoothSandstoneIntoCutSandstoneBlock = biomeSmoothSandstoneBlock; biomeSmoothSandstoneIntoCutSandstoneMeta = biomeSmoothSandstoneMeta;
+        	}
+			for(int[] uvwuvw : new int[][]{
+            	{3,0,3, 5,0,3},
+            	{3,0,4, 3,0,4}, {5,0,4, 5,0,4},
+            	{3,0,5, 5,0,5},
+            	})
+            {
+				this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw [1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneIntoCutSandstoneBlock, biomeSmoothSandstoneIntoCutSandstoneMeta, biomeSmoothSandstoneIntoCutSandstoneBlock, biomeSmoothSandstoneIntoCutSandstoneMeta, false);
+            }
+
+			
         	// Set well rim
         	if (GeneralConfig.useVillageColors)
         	{
@@ -232,36 +275,36 @@ public class DesertStructures
             	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = townColor;
             	if (tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
             	
-            	this.fillWithMetadataBlocks(world, structureBB, 2, 1, 2, 6, 1, 6, concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);
+            	for(int[] uvwuvw : new int[][]{
+                	{3,1,2, 5,1,2},
+                	{2,1,3, 2,1,5},
+                	{3,1,6, 5,1,6},
+                	{6,1,3, 6,1,5},
+                	})
+                {
+            		this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw [1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);
+                }
         	}
         	else
         	{
-        		this.fillWithMetadataBlocks(world, structureBB, 2, 1, 2, 6, 1, 6, biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);
+            	for(int[] uvwuvw : new int[][]{
+                	{3,1,2, 5,1,2},
+                	{2,1,3, 2,1,5},
+                	{3,1,6, 5,1,6},
+                	{6,1,3, 6,1,5},
+                	})
+                {
+            		this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw [1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);
+                }
         	}
-        	// Air in the corners
-            this.placeBlockAtCurrentPosition(world, Blocks.air, 0, 2, 1, 2, structureBB);
-            this.placeBlockAtCurrentPosition(world, Blocks.air, 0, 2, 1, 6, structureBB);
-            this.placeBlockAtCurrentPosition(world, Blocks.air, 0, 6, 1, 6, structureBB);
-            this.placeBlockAtCurrentPosition(world, Blocks.air, 0, 6, 1, 2, structureBB);
-            
-            // Sand underneath the rim
-            this.fillWithMetadataBlocks(world, structureBB, 3, 0, 2, 5, 0, 2, biomeDirtBlock, biomeDirtMeta, biomeDirtBlock, biomeDirtMeta, false);
-            this.fillWithMetadataBlocks(world, structureBB, 3, 0, 6, 5, 0, 6, biomeDirtBlock, biomeDirtMeta, biomeDirtBlock, biomeDirtMeta, false);
-            this.fillWithMetadataBlocks(world, structureBB, 2, 0, 3, 2, 0, 5, biomeDirtBlock, biomeDirtMeta, biomeDirtBlock, biomeDirtMeta, false);
-            this.fillWithMetadataBlocks(world, structureBB, 6, 0, 3, 6, 0, 5, biomeDirtBlock, biomeDirtMeta, biomeDirtBlock, biomeDirtMeta, false);
-            
+        	
             // Water in the fountain
-            this.fillWithBlocks(world, structureBB, 3, 1, 3, 5, 1, 5, Blocks.flowing_water, Blocks.flowing_water, false);
+            this.fillWithBlocks(world, structureBB, 3, 1, 3, 5, 1, 5, Blocks.water, Blocks.water, false);
             
             // Spout
             this.fillWithMetadataBlocks(world, structureBB, 4, 1, 4, 4, 3, 4, biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);
             if (GeneralConfig.useVillageColors)
         	{
-        		/*Object[] tryConcrete = ModObjects.chooseModConcrete(townColor2);
-            	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = townColor2;
-            	if (tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
-            	
-            	this.placeBlockAtCurrentPosition(world, concreteBlock, concreteMeta, 4, 4, 4, structureBB);*/
             	this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, townColor2, 4, 4, 4, structureBB);
         	}
         	else
@@ -333,12 +376,12 @@ public class DesertStructures
     				if (bannerTileEntity==null) {bannerTileEntity = new TileEntityBanner();}
     				NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
     				bannerTileEntity.writeToNBT(bannerNBTTagCompound);
-    				bannerNBTTagCompound.setBoolean("IsStanding", true);
+    				bannerNBTTagCompound.setBoolean(Reference.KEY_IsStanding, true);
     				
     				ItemStack bannerItemStack = ModObjects.chooseModBannerItem();
-    				bannerItemStack.setTagInfo("BlockEntityTag", villageNBTtag.getCompoundTag("BlockEntityTag"));
+    				bannerItemStack.setTagInfo(Reference.KEY_BlockEntityTag, villageNBTtag.getCompoundTag(Reference.KEY_BlockEntityTag));
     				
-    				bannerNBTTagCompound = FunctionsVN.setItemValues(bannerItemStack, bannerNBTTagCompound);
+    				bannerNBTTagCompound = FunctionsVN.setBannerItemValues(bannerItemStack, bannerNBTTagCompound);
     				bannerTileEntity.readFromNBT(bannerNBTTagCompound);
     				
     				world.setTileEntity(bannerX, bannerY, bannerZ, bannerTileEntity);
@@ -372,6 +415,9 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -383,7 +429,7 @@ public class DesertStructures
 	
 	public static class DesertMeetingPoint2 extends StructureVillageVN.StartVN
     {
-        // Make foundation with blanks as empty air and F as foundation spaces
+        // Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
             	"     PPP    ",
             	" PPPPPPPPPP ",
@@ -411,7 +457,8 @@ public class DesertStructures
     	
     	public DesertMeetingPoint2() {}
     	
-    	public DesertMeetingPoint2(WorldChunkManager chunkManager, int componentType, Random random, int posX, int posZ, List components, float villageSize)
+    	@SuppressWarnings("rawtypes")
+		public DesertMeetingPoint2(WorldChunkManager chunkManager, int componentType, Random random, int posX, int posZ, List components, float villageSize)
     	{
     		super(chunkManager, componentType, random, posX, posZ, components, villageSize);
     		
@@ -431,16 +478,17 @@ public class DesertStructures
 		/*
 		 * Add the paths that lead outward from this structure
 		 */
-    	@Override
+    	@SuppressWarnings("rawtypes")
+		@Override
 		public void buildComponent(StructureComponent start, List components, Random random)
 		{
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + " " +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
-    					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf("$")+1) + " and coordBaseMode: " + this.coordBaseMode
+    					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
     					);
     		}
     		
@@ -483,18 +531,19 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	// Generate or otherwise obtain village name and banner and colors
         	NBTTagCompound villageNBTtag = StructureVillageVN.getOrMakeVNInfo(world,
@@ -503,16 +552,16 @@ public class DesertStructures
         			this.getZWithOffset(8, 1));
         	
         	// Load the values of interest into memory
-        	if (this.townColor==-1) {this.townColor = villageNBTtag.getInteger("townColor");}
-        	if (this.townColor2==-1) {this.townColor2 = villageNBTtag.getInteger("townColor2");}
-        	if (this.townColor3==-1) {this.townColor3 = villageNBTtag.getInteger("townColor3");}
-        	if (this.townColor4==-1) {this.townColor4 = villageNBTtag.getInteger("townColor4");}
-        	if (this.townColor5==-1) {this.townColor5 = villageNBTtag.getInteger("townColor5");}
-        	if (this.townColor6==-1) {this.townColor6 = villageNBTtag.getInteger("townColor6");}
-        	if (this.townColor7==-1) {this.townColor7 = villageNBTtag.getInteger("townColor7");}
-        	if (this.namePrefix.equals("")) {this.namePrefix = villageNBTtag.getString("namePrefix");}
-        	if (this.nameRoot.equals("")) {this.nameRoot = villageNBTtag.getString("nameRoot");}
-        	if (this.nameSuffix.equals("")) {this.nameSuffix = villageNBTtag.getString("nameSuffix");}
+        	if (this.townColor==-1) {this.townColor = villageNBTtag.getInteger(Reference.KEY_townColor);}
+        	if (this.townColor2==-1) {this.townColor2 = villageNBTtag.getInteger(Reference.KEY_townColor2);}
+        	if (this.townColor3==-1) {this.townColor3 = villageNBTtag.getInteger(Reference.KEY_townColor3);}
+        	if (this.townColor4==-1) {this.townColor4 = villageNBTtag.getInteger(Reference.KEY_townColor4);}
+        	if (this.townColor5==-1) {this.townColor5 = villageNBTtag.getInteger(Reference.KEY_townColor5);}
+        	if (this.townColor6==-1) {this.townColor6 = villageNBTtag.getInteger(Reference.KEY_townColor6);}
+        	if (this.townColor7==-1) {this.townColor7 = villageNBTtag.getInteger(Reference.KEY_townColor7);}
+        	if (this.namePrefix.equals(Reference.EMPTYSTRING)) {this.namePrefix = villageNBTtag.getString(Reference.KEY_namePrefix);}
+        	if (this.nameRoot.equals(Reference.EMPTYSTRING)) {this.nameRoot = villageNBTtag.getString(Reference.KEY_nameRoot);}
+        	if (this.nameSuffix.equals(Reference.EMPTYSTRING)) {this.nameSuffix = villageNBTtag.getString(Reference.KEY_nameSuffix);}
 
         	WorldChunkManager chunkManager= world.getWorldChunkManager();
         	int posX = (this.boundingBox.minX+this.boundingBox.maxX)/2; int posZ = (this.boundingBox.minZ+this.boundingBox.maxZ)/2;
@@ -522,33 +571,49 @@ public class DesertStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get("VillageTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedVillageType.equals("")) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get("MaterialTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedMaterialType.equals("")) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
 				catch (Exception e) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 				
+				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get("DisallowModSubs")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedBlockModSubs.toLowerCase().trim().equals("nosub")) {this.disallowModSubs = true;}
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
+				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+				if (!this.disallowModSubs)
+				{
+					boolean breakLoop = false;
+	    			try {
+	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
+	    				{
+	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
+	        				{
+	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
+	        					{
+	        						this.disallowModSubs = true;
+	        						breakLoop = true;
+	        						break;
+	        					}
+	        				}
+	    					if (breakLoop) {break;}
+	    				}
+	            	}
+	    			catch (Exception e) {this.disallowModSubs = false;}
+				}
 			}
-        	
-        	// Set sandstone ground
-        	this.fillWithMetadataBlocks(world, structureBB, 1, 0, 1, 10, 0, 10, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	
-        	// Set sand underneath the fountain
-        	this.fillWithMetadataBlocks(world, structureBB, 3, 0, 3, 8, 0, 8, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	
+			
         	// Set well rim
         	if (GeneralConfig.useVillageColors)
         	{
@@ -556,18 +621,43 @@ public class DesertStructures
             	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = townColor;
             	if (tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
             	
-            	this.fillWithMetadataBlocks(world, structureBB, 3, 1, 3, 8, 1, 8, concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);
+            	for(int[] uvwuvw : new int[][]{
+                	{3,1,3, 3,1,8}, 
+                	{4,1,3, 7,1,3}, 
+                	{8,1,3, 8,1,8}, 
+                	{4,1,8, 7,1,8}, 
+                	})
+                {
+            		this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);
+                }
         	}
         	else
         	{
-        		this.fillWithMetadataBlocks(world, structureBB, 3, 1, 3, 8, 1, 8, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
+            	for(int[] uvwuvw : new int[][]{
+                	{3,1,3, 3,1,8}, 
+                	{4,1,3, 7,1,3}, 
+                	{8,1,3, 8,1,8}, 
+                	{4,1,8, 7,1,8}, 
+                	})
+                {
+            		this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
+                }
         	}
         	
         	// Water in the fountain
-            this.fillWithBlocks(world, structureBB, 4, 1, 4, 7, 1, 7, Blocks.flowing_water, Blocks.flowing_water, false);
+            this.fillWithBlocks(world, structureBB, 4, 1, 4, 7, 1, 7, Blocks.water, Blocks.water, false);
             
             // Sandstone slab roof
-            this.fillWithMetadataBlocks(world, structureBB, 4, 4, 4, 7, 4, 7, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);
+            for(int[] uvwuvw : new int[][]{
+            	{5,4,4, 6,4,4}, 
+            	{5,4,7, 6,4,7}, 
+            	{4,4,5, 4,4,6}, 
+            	{7,4,5, 7,4,6}, 
+            	})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);
+            }
+            
             
         	// Columns
             this.fillWithMetadataBlocks(world, structureBB, 4, 1, 4, 4, 4, 4, biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);
@@ -675,12 +765,12 @@ public class DesertStructures
     				if (bannerTileEntity==null) {bannerTileEntity = new TileEntityBanner();}
     				NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
     				bannerTileEntity.writeToNBT(bannerNBTTagCompound);
-    				bannerNBTTagCompound.setBoolean("IsStanding", true);
+    				bannerNBTTagCompound.setBoolean(Reference.KEY_IsStanding, true);
     				
     				ItemStack bannerItemStack = ModObjects.chooseModBannerItem();
-    				bannerItemStack.setTagInfo("BlockEntityTag", villageNBTtag.getCompoundTag("BlockEntityTag"));
+    				bannerItemStack.setTagInfo(Reference.KEY_BlockEntityTag, villageNBTtag.getCompoundTag(Reference.KEY_BlockEntityTag));
     				
-    				bannerNBTTagCompound = FunctionsVN.setItemValues(bannerItemStack, bannerNBTTagCompound);
+    				bannerNBTTagCompound = FunctionsVN.setBannerItemValues(bannerItemStack, bannerNBTTagCompound);
     				bannerTileEntity.readFromNBT(bannerNBTTagCompound);
     				
     				world.setTileEntity(bannerX, bannerY, bannerZ, bannerTileEntity);
@@ -714,6 +804,9 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -725,7 +818,7 @@ public class DesertStructures
 
 	public static class DesertMeetingPoint3 extends StructureVillageVN.StartVN
     {
-        // Make foundation with blanks as empty air and F as foundation spaces
+        // Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
             	" FF FFFFFF     ",
             	"   FFFFFFFFFF  ",
@@ -734,14 +827,14 @@ public class DesertStructures
             	"FFFFFFFFFFFFFFF",
             	"FFFFFFFFPPPPPPF",
             	"FFFFFFFFPFFFFPP",
-            	"FFFFFFFFPFPPFPP",
-            	" FFFFFFFPFPPFPP",
+            	"FFFFFFFFPFFFFPP",
+            	" FFFFFFFPFFFFPP",
             	" FFFFFFFPFFFFPF",
             	" FFFFFFPPPPPPPF",
-            	"   FFFFPPPPFFFF",
-            	"   FFFFPFFPFFF ",
+            	"   FFFFPPPPFFF ",
+            	"   FFFFFFFFFFF ",
             	"   F FFPPPPFFF ",
-            	"     FFPFFPF F ",
+            	"     FFFFFFF   ",
         };
     	// Here are values to assign to the bounding box
     	public static final int STRUCTURE_WIDTH = foundationPattern[0].length();
@@ -756,7 +849,8 @@ public class DesertStructures
     	
     	public DesertMeetingPoint3() {}
     	
-    	public DesertMeetingPoint3(WorldChunkManager chunkManager, int componentType, Random random, int posX, int posZ, List components, float villageSize)
+    	@SuppressWarnings("rawtypes")
+		public DesertMeetingPoint3(WorldChunkManager chunkManager, int componentType, Random random, int posX, int posZ, List components, float villageSize)
     	{
     		super(chunkManager, componentType, random, posX, posZ, components, villageSize);
     		
@@ -776,16 +870,17 @@ public class DesertStructures
 		/*
 		 * Add the paths that lead outward from this structure
 		 */
-    	@Override
+    	@SuppressWarnings("rawtypes")
+		@Override
 		public void buildComponent(StructureComponent start, List components, Random random)
 		{
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + " " +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
-    					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf("$")+1) + " and coordBaseMode: " + this.coordBaseMode
+    					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
     					);
     		}
     		
@@ -830,21 +925,27 @@ public class DesertStructures
         	// Smooth Sandstone Stairs
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Sandstone wall that defaults to fence
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	}
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Generate or otherwise obtain village name and banner and colors
@@ -854,16 +955,16 @@ public class DesertStructures
         			this.getZWithOffset(8, 2));
         	
         	// Load the values of interest into memory
-        	if (this.townColor==-1) {this.townColor = villageNBTtag.getInteger("townColor");}
-        	if (this.townColor2==-1) {this.townColor2 = villageNBTtag.getInteger("townColor2");}
-        	if (this.townColor3==-1) {this.townColor3 = villageNBTtag.getInteger("townColor3");}
-        	if (this.townColor4==-1) {this.townColor4 = villageNBTtag.getInteger("townColor4");}
-        	if (this.townColor5==-1) {this.townColor5 = villageNBTtag.getInteger("townColor5");}
-        	if (this.townColor6==-1) {this.townColor6 = villageNBTtag.getInteger("townColor6");}
-        	if (this.townColor7==-1) {this.townColor7 = villageNBTtag.getInteger("townColor7");}
-        	if (this.namePrefix.equals("")) {this.namePrefix = villageNBTtag.getString("namePrefix");}
-        	if (this.nameRoot.equals("")) {this.nameRoot = villageNBTtag.getString("nameRoot");}
-        	if (this.nameSuffix.equals("")) {this.nameSuffix = villageNBTtag.getString("nameSuffix");}
+        	if (this.townColor==-1) {this.townColor = villageNBTtag.getInteger(Reference.KEY_townColor);}
+        	if (this.townColor2==-1) {this.townColor2 = villageNBTtag.getInteger(Reference.KEY_townColor2);}
+        	if (this.townColor3==-1) {this.townColor3 = villageNBTtag.getInteger(Reference.KEY_townColor3);}
+        	if (this.townColor4==-1) {this.townColor4 = villageNBTtag.getInteger(Reference.KEY_townColor4);}
+        	if (this.townColor5==-1) {this.townColor5 = villageNBTtag.getInteger(Reference.KEY_townColor5);}
+        	if (this.townColor6==-1) {this.townColor6 = villageNBTtag.getInteger(Reference.KEY_townColor6);}
+        	if (this.townColor7==-1) {this.townColor7 = villageNBTtag.getInteger(Reference.KEY_townColor7);}
+        	if (this.namePrefix.equals(Reference.EMPTYSTRING)) {this.namePrefix = villageNBTtag.getString(Reference.KEY_namePrefix);}
+        	if (this.nameRoot.equals(Reference.EMPTYSTRING)) {this.nameRoot = villageNBTtag.getString(Reference.KEY_nameRoot);}
+        	if (this.nameSuffix.equals(Reference.EMPTYSTRING)) {this.nameSuffix = villageNBTtag.getString(Reference.KEY_nameSuffix);}
 
         	WorldChunkManager chunkManager= world.getWorldChunkManager();
         	int posX = (this.boundingBox.minX+this.boundingBox.maxX)/2; int posZ = (this.boundingBox.minZ+this.boundingBox.maxZ)/2;
@@ -873,40 +974,61 @@ public class DesertStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get("VillageTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedVillageType.equals("")) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get("MaterialTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedMaterialType.equals("")) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
 				catch (Exception e) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 				
+				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get("DisallowModSubs")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-	            	if (mappedBlockModSubs.toLowerCase().trim().equals("nosub")) {this.disallowModSubs = true;}
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
+				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+				if (!this.disallowModSubs)
+				{
+					boolean breakLoop = false;
+	    			try {
+	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
+	    				{
+	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
+	        				{
+	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
+	        					{
+	        						this.disallowModSubs = true;
+	        						breakLoop = true;
+	        						break;
+	        					}
+	        				}
+	    					if (breakLoop) {break;}
+	    				}
+	            	}
+	    			catch (Exception e) {this.disallowModSubs = false;}
+				}
 			}
         	
         	// Set sandstone in certain places
-        	this.fillWithMetadataBlocks(world, structureBB, 7, 0, 0, 7, 0, 4, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 10, 0, 0, 10, 0, 3, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 8, 0, 1, 9, 0, 1, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 8, 0, 3, 9, 0, 3, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 8, 0, 4, 13, 0, 4, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 8, 0, 9, 13, 0, 9, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 8, 0, 5, 8, 0, 8, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 13, 0, 5, 13, 0, 8, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 10, 0, 6, 11, 0, 7, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
-        	this.fillWithMetadataBlocks(world, structureBB, 14, 0, 6, 14, 0, 8, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);
+			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        		{7, 0, 0},
+        		{7, 0, 2}, 
+        		{10, 0, 0}, 
+        		{10, 0, 2}, 
+           		})
+        	{
+            	this.placeBlockAtCurrentPosition(world, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        	}
         	
-        	
+			
         	// Fountain
         	
         	// Rim
@@ -930,13 +1052,19 @@ public class DesertStructures
     		this.placeBlockAtCurrentPosition(world, biomeLogVertBlock, biomeLogVertMeta, 12, 1, 8, structureBB);
     		this.placeBlockAtCurrentPosition(world, biomeLogVertBlock, biomeLogVertMeta, 12, 1, 5, structureBB);
         	// Top the corners
-    		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, 9, 2, 5, structureBB);
-    		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, 9, 2, 8, structureBB);
-    		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, 12, 2, 8, structureBB);
-    		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, 12, 2, 5, structureBB);
-        	
+    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        		{9, 2, 5},
+        		{9, 2, 8}, 
+        		{12, 2, 8}, 
+        		{12, 2, 5}, 
+           		})
+        	{
+    			this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        	}
+    		
     		// Fill with water
-    		this.fillWithBlocks(world, structureBB, 10, 1, 6, 11, 1, 7, Blocks.flowing_water, Blocks.flowing_water, false);
+    		this.fillWithBlocks(world, structureBB, 10, 1, 6, 11, 1, 7, Blocks.water, Blocks.water, false);
     		
     		
     		// Market stalls
@@ -966,43 +1094,43 @@ public class DesertStructures
     		// Stall contents
     		
     		// Glazed terracotta
-    		Object[] tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor : 0, StructureVillageVN.chooseGlazedTerracottaMeta(0, this.coordBaseMode));
+    		Object[] tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor : 0, StructureVillageVN.chooseGlazedTerracottaMeta(0, this.coordBaseMode)); // White if colorization is turned off
         	
         	if (tryGlazedTerracotta != null)
         	{
         		// Square under square awning
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 5, 1, 13, structureBB);
         		
-        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor : 0, StructureVillageVN.chooseGlazedTerracottaMeta(1, this.coordBaseMode));
+        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor : 0, StructureVillageVN.chooseGlazedTerracottaMeta(1, this.coordBaseMode)); // White if colorization is turned off
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 6, 1, 13, structureBB);
         		
-        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor : 0, StructureVillageVN.chooseGlazedTerracottaMeta(2, this.coordBaseMode));
+        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor : 0, StructureVillageVN.chooseGlazedTerracottaMeta(2, this.coordBaseMode)); // White if colorization is turned off
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 6, 1, 12, structureBB);
         		
-        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor : 0, StructureVillageVN.chooseGlazedTerracottaMeta(3, this.coordBaseMode));
+        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor : 0, StructureVillageVN.chooseGlazedTerracottaMeta(3, this.coordBaseMode)); // White if colorization is turned off
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 5, 1, 12, structureBB);
         		
         		// Halved square under strip awning
-        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor2 : 0, StructureVillageVN.chooseGlazedTerracottaMeta(0, this.coordBaseMode));
+        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor2 : 0, StructureVillageVN.chooseGlazedTerracottaMeta(0, this.coordBaseMode)); // White
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 8, 1, 2, structureBB);
         		
-        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor2 : 0, StructureVillageVN.chooseGlazedTerracottaMeta(1, this.coordBaseMode));
+        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor2 : 0, StructureVillageVN.chooseGlazedTerracottaMeta(1, this.coordBaseMode)); // White
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 9, 1, 2, structureBB);
         		
-        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor2 : 0, StructureVillageVN.chooseGlazedTerracottaMeta(2, this.coordBaseMode));
+        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor2 : 0, StructureVillageVN.chooseGlazedTerracottaMeta(2, this.coordBaseMode)); // White
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 9, 1, 0, structureBB);
         		
-        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor2 : 0, StructureVillageVN.chooseGlazedTerracottaMeta(3, this.coordBaseMode));
+        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? townColor2 : 0, StructureVillageVN.chooseGlazedTerracottaMeta(3, this.coordBaseMode)); // White
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 8, 1, 0, structureBB);
         	}
         	else
         	{
         		// Square under awning
-        		this.fillWithMetadataBlocks(world, structureBB, 5, 1, 12, 6, 1, 13, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor : 0, false);
+        		this.fillWithMetadataBlocks(world, structureBB, 5, 1, 12, 6, 1, 13, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor : 0, false); // White if colorization is turned off
         		
         		// Halved square under strip awning
-        		this.fillWithMetadataBlocks(world, structureBB, 8, 1, 0, 9, 1, 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor2 : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor2 : 0, false);
-        		this.fillWithMetadataBlocks(world, structureBB, 8, 1, 2, 9, 1, 2, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor2 : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor2 : 0, false);
+        		this.fillWithMetadataBlocks(world, structureBB, 8, 1, 0, 9, 1, 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor2 : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor2 : 0, false); // White
+        		this.fillWithMetadataBlocks(world, structureBB, 8, 1, 2, 9, 1, 2, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor2 : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? townColor2 : 0, false); // White
         	}
     		
         	// Cut stone and stairs
@@ -1032,7 +1160,7 @@ public class DesertStructures
         	this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, 10, 4, 1, 5, structureBB); // dead bush
         	
         	
-            // Lantern Decor
+            // Decor
             int[][] decorUVW = new int[][]{
     			{1, 1, 11},
     			{12, 1, 12},
@@ -1075,25 +1203,10 @@ public class DesertStructures
             	*/
             	
         		// Generate decor
-            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);//, townColor);
-            	
-            	for (BlueprintData b : decorBlueprint)
-            	{
-            		// Place block indicated by blueprint
-            		this.placeBlockAtCurrentPosition(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos(), uvw[2]+b.getWPos(), structureBB);
-            		
-            		// Fill below if flagged
-            		if ((b.getfillFlag()&1)!=0)
-            		{
-            			this.func_151554_b(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos()-1, uvw[2]+b.getWPos(), structureBB);
-            		}
-            		
-            		// Clear above if flagged
-            		if ((b.getfillFlag()&2)!=0)
-            		{
-            			this.clearCurrentPositionBlocksUpwards(world, uvw[0]+b.getUPos(), decorHeightY+b.getVPos()+1, uvw[2]+b.getWPos(), structureBB);
-            		}            		
-            	}
+            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, 
+            			VillageGeneratorConfigHandler.villagePileRestrictionLevel < 3,
+            			VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);//, townColor);
+            	this.generateDecor(world, structureBB, randomFromXYZ, uvw, decorHeightY, decorBlueprint);
             }
         	
         	
@@ -1150,12 +1263,12 @@ public class DesertStructures
     				if (bannerTileEntity==null) {bannerTileEntity = new TileEntityBanner();}
     				NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
     				bannerTileEntity.writeToNBT(bannerNBTTagCompound);
-    				bannerNBTTagCompound.setBoolean("IsStanding", true);
+    				bannerNBTTagCompound.setBoolean(Reference.KEY_IsStanding, true);
     				
     				ItemStack bannerItemStack = ModObjects.chooseModBannerItem();
-    				bannerItemStack.setTagInfo("BlockEntityTag", villageNBTtag.getCompoundTag("BlockEntityTag"));
+    				bannerItemStack.setTagInfo(Reference.KEY_BlockEntityTag, villageNBTtag.getCompoundTag(Reference.KEY_BlockEntityTag));
     				
-    				bannerNBTTagCompound = FunctionsVN.setItemValues(bannerItemStack, bannerNBTTagCompound);
+    				bannerNBTTagCompound = FunctionsVN.setBannerItemValues(bannerItemStack, bannerNBTTagCompound);
     				bannerTileEntity.readFromNBT(bannerNBTTagCompound);
     				
     				world.setTileEntity(bannerX, bannerY, bannerZ, bannerTileEntity);
@@ -1189,6 +1302,9 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -1206,7 +1322,7 @@ public class DesertStructures
     
     public static class DesertAnimalPen1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFFF",
         		"FFFFFFFFFF",
@@ -1240,7 +1356,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
 
-        public static DesertAnimalPen1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertAnimalPen1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -1276,7 +1392,12 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 2, this.materialType, this.biome, this.disallowModSubs); Block biomeCutSandstoneBlock = (Block)blockObject[0]; int biomeCutSandstoneMeta = (Integer)blockObject[1];
         	// Sandstone wall that defaults to fence
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	}
         	// Smooth Sandstone Block
         	blockObject = ModObjects.chooseModSmoothSandstoneBlock(this.materialType==MaterialType.MESA);
         	if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 0, this.materialType, this.biome, this.disallowModSubs);}
@@ -1285,45 +1406,47 @@ public class DesertStructures
         	// Smooth Sandstone Stairs
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence_gate, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceGateBlock = (Block)blockObject[0]; int biomeFenceGateMeta = (Integer)blockObject[1];
-        	Object[] tryObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryObject[0], (Integer)tryObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
+        	tryObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryObject[0], (Integer)tryObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Grass
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{1,0,2, 8,0,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.grass, 0, Blocks.grass, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.grass, 0, Blocks.grass, 0, false);	
             }
         	
         	
         	// Cut sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,0,1, 9,0,1}, 
             	{0,0,7, 9,0,7}, 
             	{0,0,2, 0,0,6}, 
             	{9,0,2, 9,0,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
         	
         	
         	// Sandstone Walls
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Perimeter
             	{0,1,1, 9,1,1}, 
             	{0,1,7, 9,1,7}, 
@@ -1333,44 +1456,44 @@ public class DesertStructures
             	{0,2,3, 0,3,3}, {2,1,3, 2,3,3}, {0,2,7, 0,3,7}, {2,2,7, 2,3,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
-        		//this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.glowstone, 0, Blocks.glowstone, 0, false);
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
+        		//this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.glowstone, 0, Blocks.glowstone, 0, false);
             }
         	
         	
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{4,0,3, 6,1,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,4,3, 2,4,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
             
         	
             // Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{4,0,0, 5,0,0, 3},  
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
             
         	
             // Fence Gates
-        	for (int[] uuvvww : new int[][]{
+        	for (int[] uvwuvw : new int[][]{
         		{4,1,1, 5,1,1},
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeFenceGateBlock, StructureVillageVN.getMetadataWithOffset(biomeFenceGateBlock, biomeFenceGateMeta, this.coordBaseMode), biomeFenceGateBlock, StructureVillageVN.getMetadataWithOffset(biomeFenceGateBlock, biomeFenceGateMeta, this.coordBaseMode), false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeFenceGateBlock, StructureVillageVN.getMetadataWithOffset(biomeFenceGateBlock, biomeFenceGateMeta, this.coordBaseMode), biomeFenceGateBlock, StructureVillageVN.getMetadataWithOffset(biomeFenceGateBlock, biomeFenceGateMeta, this.coordBaseMode), false);	
             }
         	
         	
@@ -1378,7 +1501,7 @@ public class DesertStructures
             for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
             	{5,1,4}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, Blocks.flowing_water, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, Blocks.water, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
             }
             
             
@@ -1396,8 +1519,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -1415,12 +1537,18 @@ public class DesertStructures
             			{7, 1, 3}, 
             			})
             		{
-                    	EntityLiving animal = StructureVillageVN.getVillageAnimal(world, random, false, this.materialType==MaterialType.MUSHROOM); // Because horses can escape the pen
-                        animal.setLocationAndAngles((double)this.getXWithOffset(uvw[0], uvw[2]) + 0.5D, (double)this.getYWithOffset(uvw[1]) + 0.5D, (double)this.getZWithOffset(uvw[0], uvw[2]) + 0.5D, random.nextFloat()*360F, 0.0F);
-                        world.spawnEntityInWorld(animal);
+	                	EntityLiving animal = StructureVillageVN.getAnimalForVillage(world, random, false, this.materialType==MaterialType.MUSHROOM);
+		            	if (animal != null)
+		            	{
+			            	animal.setLocationAndAngles((double)this.getXWithOffset(uvw[0], uvw[2]) + 0.5D, (double)this.getYWithOffset(uvw[1]) + 0.5D, (double)this.getZWithOffset(uvw[0], uvw[2]) + 0.5D, random.nextFloat()*360F, 0.0F);
+	                        world.spawnEntityInWorld(animal);	
+		            	}
             		}            		
             	}
             }
+            
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -1441,7 +1569,7 @@ public class DesertStructures
     
     public static class DesertAnimalPen2 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFFF",
         		"FFFFFFFFFF",
@@ -1475,7 +1603,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
 
-        public static DesertAnimalPen2 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertAnimalPen2 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -1510,7 +1638,12 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 2, this.materialType, this.biome, this.disallowModSubs); Block biomeCutSandstoneBlock = (Block)blockObject[0]; int biomeCutSandstoneMeta = (Integer)blockObject[1];
         	// Sandstone wall that defaults to fence
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	}
         	// Smooth Sandstone Block
         	blockObject = ModObjects.chooseModSmoothSandstoneBlock(this.materialType==MaterialType.MESA);
         	if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 0, this.materialType, this.biome, this.disallowModSubs);}
@@ -1519,45 +1652,47 @@ public class DesertStructures
         	// Smooth Sandstone Stairs
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence_gate, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceGateBlock = (Block)blockObject[0]; int biomeFenceGateMeta = (Integer)blockObject[1];
-        	Object[] tryObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryObject[0], (Integer)tryObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
+        	tryObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryObject[0], (Integer)tryObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Grass
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{1,0,2, 9,0,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.grass, 0, Blocks.grass, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.grass, 0, Blocks.grass, 0, false);	
             }
         	
         	
         	// Cut sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,0,1, 9,0,1}, 
             	{0,0,8, 9,0,8}, 
             	{0,0,2, 0,0,7}, 
             	{9,0,2, 9,0,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
         	
         	
         	// Sandstone Walls
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Perimeter
             	{0,1,1, 9,1,1}, 
             	{0,1,8, 9,1,8}, 
@@ -1567,52 +1702,52 @@ public class DesertStructures
             	{0,2,4, 0,3,4}, {9,2,4, 9,3,4}, {0,2,8, 0,3,8}, {9,2,8, 9,3,8}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
-        		//this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.glowstone, 0, Blocks.glowstone, 0, false);
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
+        		//this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.glowstone, 0, Blocks.glowstone, 0, false);
             }
         	
         	
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{4,0,4, 7,1,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,4,4, 9,4,8}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
             
         	
             // Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{4,0,0, 5,0,0, 3},  
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
             
         	
             // Fence Gates
-        	for (int[] uuvvww : new int[][]{
+        	for (int[] uvwuvw : new int[][]{
         		{4,1,1, 5,1,1},
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeFenceGateBlock, StructureVillageVN.getMetadataWithOffset(biomeFenceGateBlock, biomeFenceGateMeta, this.coordBaseMode), biomeFenceGateBlock, StructureVillageVN.getMetadataWithOffset(biomeFenceGateBlock, biomeFenceGateMeta, this.coordBaseMode), false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeFenceGateBlock, StructureVillageVN.getMetadataWithOffset(biomeFenceGateBlock, biomeFenceGateMeta, this.coordBaseMode), biomeFenceGateBlock, StructureVillageVN.getMetadataWithOffset(biomeFenceGateBlock, biomeFenceGateMeta, this.coordBaseMode), false);	
             }
         	
         	
             // Water in basin
-            for (int[] uuvvww : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvwuvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
             	{5,1,5, 6,1,5}, 
             	}) {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.flowing_water, 0, Blocks.flowing_water, 0, false);
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.water, 0, Blocks.water, 0, false);
             }
             
             
@@ -1630,8 +1765,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -1649,12 +1783,18 @@ public class DesertStructures
 	        			{3, 1, 3}, 
 	        			})
 	        		{
-	                	EntityLiving animal = StructureVillageVN.getVillageAnimal(world, random, false, this.materialType==MaterialType.MUSHROOM); // Because horses can escape the pen
-	                    animal.setLocationAndAngles((double)this.getXWithOffset(uvw[0], uvw[2]) + 0.5D, (double)this.getYWithOffset(uvw[1]) + 0.5D, (double)this.getZWithOffset(uvw[0], uvw[2]) + 0.5D, random.nextFloat()*360F, 0.0F);
-	                    world.spawnEntityInWorld(animal);
+	                	EntityLiving animal = StructureVillageVN.getAnimalForVillage(world, random, false, this.materialType==MaterialType.MUSHROOM);
+		            	if (animal != null)
+		            	{
+			            	animal.setLocationAndAngles((double)this.getXWithOffset(uvw[0], uvw[2]) + 0.5D, (double)this.getYWithOffset(uvw[1]) + 0.5D, (double)this.getZWithOffset(uvw[0], uvw[2]) + 0.5D, random.nextFloat()*360F, 0.0F);
+		                    world.spawnEntityInWorld(animal);	
+		            	}
 	        		}
             	}
             }
+            
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -1675,7 +1815,7 @@ public class DesertStructures
     
     public static class DesertArmorer1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFF",
         		"FFFFFFF",
@@ -1707,7 +1847,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
 
-        public static DesertArmorer1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertArmorer1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -1740,27 +1880,26 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 2, this.materialType, this.biome, this.disallowModSubs); Block biomeCutSandstoneBlock = (Block)blockObject[0]; int biomeCutSandstoneMeta = (Integer)blockObject[1];
         	blockObject = ModObjects.chooseModSmoothSandstoneBlock(this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneBlock = (Block) blockObject[0]; int biomeSmoothSandstoneMeta = (Integer) blockObject[1]; 
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence_gate, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceGateBlock = (Block)blockObject[0]; int biomeFenceGateMeta = (Integer)blockObject[1];
         	Object[] tryObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryObject[0], (Integer)tryObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0];
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0]; int biomeFenceMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Furnace first because we put the torches on it
@@ -1777,25 +1916,28 @@ public class DesertStructures
         	Block graniteWallBlock=(Block)graniteWallObject[0]; int graniteWallMeta=(Integer)graniteWallObject[1];
         	
         	// Granite block
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{2,1,5, 4,2,5}, {3,3,5, 3,4,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], graniteBlock, graniteMeta, graniteBlock, graniteMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], graniteBlock, graniteMeta, graniteBlock, graniteMeta, false);
+            	this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(graniteBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);
             }
         	// Granite stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{2,3,5, 2,3,5, 0}, {4,3,5, 4,3,5, 1}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], graniteStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, graniteStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], graniteStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, graniteStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
+            	this.coordsCobblestoneStairs = FunctionsVN.addRangeOfCoordinates(graniteStairsBlock, Blocks.stone_stairs, null, this.coordsCobblestoneStairs, Arrays.copyOfRange(uvwuvwo, 0, 6), this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4);
             }
         	// Granite wall
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{3,5,5, 3,6,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], graniteWallBlock, graniteWallMeta, graniteWallBlock, graniteWallMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], graniteWallBlock, graniteWallMeta, graniteWallBlock, graniteWallMeta, false);
+            	this.coordsCobblestoneWall = FunctionsVN.addRangeOfCoordinates(graniteWallBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, uvwuvw);
             }
         	
         	
@@ -1810,20 +1952,20 @@ public class DesertStructures
         	
         	// Stone buttons
         	// Granite wall
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{2,2,4, 4,2,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.stone_button, StructureVillageVN.chooseButtonMeta(2, this.coordBaseMode), Blocks.stone_button, StructureVillageVN.chooseButtonMeta(2, this.coordBaseMode), false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.stone_button, StructureVillageVN.chooseButtonMeta(2, this.coordBaseMode), Blocks.stone_button, StructureVillageVN.chooseButtonMeta(2, this.coordBaseMode), false);	
             }
         	
             
         	// Smooth Sandstone on the front wall specifically to place the torch
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{2,1,0, 4,3,0}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
             
@@ -1839,7 +1981,7 @@ public class DesertStructures
         	
         	
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Floor
         		{3,0,0, 3,0,0}, {2,0,1, 4,0,2}, {1,0,3, 5,0,4}, {1,0,5, 1,0,5}, {5,0,5, 5,0,5}, 
         		// Back wall
@@ -1854,21 +1996,21 @@ public class DesertStructures
             	{0,5,4, 0,5,4}, {6,5,4, 6,5,4}, {2,5,6, 2,5,6}, {4,5,6, 4,5,6}, {2,5,2, 2,5,2}, {4,5,2, 4,5,2}, {3,4,0, 3,4,0}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Cut sandstone - using logs
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,1,2, 0,5,2}, {0,1,6, 0,5,6}, {6,1,2, 6,5,2}, {6,1,6, 6,5,6}, {1,1,0, 1,4,0}, {5,1,0, 5,4,0}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Lower front roof
             	{1,4,1, 5,4,1}, 
             	// Larger back roof
@@ -1879,25 +2021,25 @@ public class DesertStructures
             	{0,5,3, 0,5,3}, {0,5,5, 0,5,5}, {6,5,3, 6,5,3}, {6,5,5, 6,5,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{1,1,3, 1,1,3, 1}, {5,1,3, 5,1,3, 0}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
             
         	
             // Fences
-        	for (int[] uuvvww : new int[][]{
+        	for (int[] uvwuvw : new int[][]{
         		{1,2,1, 1,2,1}, {5,2,1, 5,2,1}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeFenceBlock, 0, biomeFenceBlock, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeFenceBlock, biomeFenceMeta, biomeFenceBlock, biomeFenceMeta, false);	
             }
         	
             
@@ -1927,8 +2069,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -1949,6 +2090,8 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -1969,7 +2112,7 @@ public class DesertStructures
     
     public static class DesertButcherShop1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFF",
         		"FFFFFFFF",
@@ -2002,7 +2145,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
 
-        public static DesertButcherShop1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertButcherShop1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -2040,69 +2183,74 @@ public class DesertStructures
         	blockObject = ModObjects.chooseModSmoothSandstoneBlock(this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneBlock = (Block) blockObject[0]; int biomeSmoothSandstoneMeta = (Integer) blockObject[1]; 
         	
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence_gate, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceGateBlock = (Block)blockObject[0]; int biomeFenceGateMeta = (Integer)blockObject[1];
         	Object[] tryObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryObject[0], (Integer)tryObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0];
         	// Sandstone wall that defaults to fence
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	}
         	blockObject = ModObjects.chooseModSmokerBlock(3, this.coordBaseMode); Block smokerBlock = (Block) blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 4:0), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAlongBlock = (Block)blockObject[0]; int biomeLogHorAlongMeta = (Integer)blockObject[1]; // Toward you
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 0:4), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAcrossBlock = (Block)blockObject[0]; int biomeLogHorAcrossMeta = (Integer)blockObject[1]; // Perpendicular to you
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Base frame
         		{0,0,1, 0,0,7}, {7,0,1, 7,0,7}, {1,0,1, 6,0,1}, {1,0,7, 6,0,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
         	
         	
         	// Cut sandstone - vertical logs
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Vertical corners
         		{0,1,1, 0,3,1}, {4,1,1, 4,3,1}, {0,1,4, 0,3,4}, {4,1,4, 4,3,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	// Cut sandstone - along logs
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Ceiling frame
         		{0,4,2, 0,4,3}, {4,4,2, 4,4,3},  
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAlongBlock, biomeLogHorAlongMeta, biomeLogHorAlongBlock, biomeLogHorAlongMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAlongBlock, biomeLogHorAlongMeta, biomeLogHorAlongBlock, biomeLogHorAlongMeta, false);	
             }
         	// Cut sandstone - across logs
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Ceiling frame
         		{1,4,1, 3,4,1}, {1,4,4, 3,4,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
             }
         	
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front wall
         		{1,1,1, 3,3,1}, 
         		// Left wall
@@ -2115,12 +2263,12 @@ public class DesertStructures
         		{1,0,2, 3,0,4}, {2,0,1, 2,0,1}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Left window
             	{0,2,2, 0,2,3},
             	// Right window
@@ -2131,25 +2279,25 @@ public class DesertStructures
         		{0,4,1, 0,4,1}, {0,4,4, 0,4,4}, {4,4,1, 4,4,1}, {4,4,4, 4,4,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
         	
         	
         	// Sandstone wall into fence
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,1,5, 0,1,7}, {1,1,7, 6,1,7}, {7,1,1, 7,1,7}, {5,1,1, 6,1,1}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
             }
         	
         	
         	// Grass
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{1,0,5, 4,0,6}, {5,0,2, 6,0,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.grass, 0, Blocks.grass, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.grass, 0, Blocks.grass, 0, false);	
             }
             
         	
@@ -2164,11 +2312,11 @@ public class DesertStructures
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{2,0,0, 2,0,0, 3},  
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
             
@@ -2187,11 +2335,11 @@ public class DesertStructures
             
             
             // Double Smooth Stone Slab Counter
-        	for (int[] uuvvwwo : new int[][]{ 
+        	for (int[] uvwuvwo : new int[][]{ 
         		{2,0,2, 2,0,3}, {3,1,2, 3,1,3}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], Blocks.double_stone_slab, 0, Blocks.double_stone_slab, 0, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], Blocks.double_stone_slab, 0, Blocks.double_stone_slab, 0, false);
             }
             
         	
@@ -2203,11 +2351,11 @@ public class DesertStructures
                 world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
             }
             // Chimney
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{1,2,3, 1,4,3},
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.hardened_clay, 0, Blocks.hardened_clay, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.hardened_clay, 0, Blocks.hardened_clay, 0, false);	
             }
         	
             
@@ -2224,8 +2372,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -2243,12 +2390,12 @@ public class DesertStructures
 	        			{6, 1, 6},
 	        			})
 	        		{
-	                	EntityLiving animal = StructureVillageVN.getVillageAnimal(world, random, false, this.materialType==MaterialType.MUSHROOM);
-	                    animal.setLocationAndAngles((double)this.getXWithOffset(uvw[0], uvw[2]) + 0.5D, (double)this.getYWithOffset(uvw[1]) + 0.5D, (double)this.getZWithOffset(uvw[0], uvw[2]) + 0.5D, random.nextFloat()*360F, 0.0F);
-	                    world.spawnEntityInWorld(animal);
-	                    
-	                    // Dirt block underneath
-	                    //this.placeBlockAtCurrentPosition(world, biomeDirtBlock, biomeDirtMeta, uvw[0], uvw[1]-1, uvw[2], structureBB);
+	                	EntityLiving animal = StructureVillageVN.getAnimalForVillage(world, random, true, this.materialType==MaterialType.MUSHROOM);
+		            	if (animal != null)
+		            	{
+			            	animal.setLocationAndAngles((double)this.getXWithOffset(uvw[0], uvw[2]) + 0.5D, (double)this.getYWithOffset(uvw[1]) + 0.5D, (double)this.getZWithOffset(uvw[0], uvw[2]) + 0.5D, random.nextFloat()*360F, 0.0F);
+		                    world.spawnEntityInWorld(animal);	
+		            	}
 	        		}
             	}
             	
@@ -2265,6 +2412,8 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -2285,7 +2434,7 @@ public class DesertStructures
     
     public static class DesertCartographerHouse1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFF",
         		"FFFFFFF",
@@ -2317,7 +2466,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertCartographerHouse1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertCartographerHouse1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -2355,25 +2504,25 @@ public class DesertStructures
         	Object[] tryObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryObject[0], (Integer)tryObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
-        	blockObject = ModObjects.chooseModCartographyTable(biomePlankMeta); Block cartographyTableBlock = (Block) blockObject[0]; int cartographyTableMeta = (Integer) blockObject[1];
+        	blockObject = ModObjects.chooseModCartographyTable(this.materialType.woodMeta); Block cartographyTableBlock = (Block) blockObject[0]; int cartographyTableMeta = (Integer) blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front Stairs
         		{1,0,0, 2,1,0}, {3,0,0, 3,0,0}, 
         		// Front Door
@@ -2406,19 +2555,19 @@ public class DesertStructures
         		{5,0,2, 6,2,2}, {6,0,4, 6,5,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Cut sandstone - vertical logs (back-right building)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Back-right building
         		{3,0,6, 3,6,6}, {6,0,6, 6,6,6}, {3,3,3, 3,6,3}, {6,0,3, 6,6,3}, 
         		// Extra pillars
         		{6,0,1, 6,3,1}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
             
         	
@@ -2432,17 +2581,17 @@ public class DesertStructures
         	
         	
         	// Cut sandstone - vertical logs (left-front building)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front-left building
         		{0,0,1, 0,5,1}, {2,2,1, 2,5,1}, {0,0,4, 0,5,4}, {2,3,4, 2,5,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Left-front roof
         		{0,5,2, 0,5,3}, {1,5,1, 1,5,4}, {2,5,2, 2,5,3}, 
         		// Right-back roof
@@ -2453,12 +2602,12 @@ public class DesertStructures
         		{1,0,6, 2,0,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{4,0,0, 4,0,0, 1}, {3,1,0, 3,1,0, 1},
         		// Steps out of first room
@@ -2467,7 +2616,7 @@ public class DesertStructures
         		{1,1,5, 1,1,5, 0}, {2,2,5, 2,2,5, 0}, {0,0,6, 0,0,6, 2}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
             
@@ -2520,8 +2669,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -2545,6 +2693,8 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -2565,7 +2715,7 @@ public class DesertStructures
     
     public static class DesertFarm1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFF",
         		"FFFFFFF",
@@ -2595,7 +2745,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertFarm1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertFarm1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -2631,32 +2781,33 @@ public class DesertStructures
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - vertical logs (back-right building)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{2,0,0, 4,0,0}, {2,0,4, 4,0,4}, 
         		{0,0,2, 0,0,2}, {6,0,2, 6,0,2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{1,0,0, 1,0,0, 3}, {5,0,0, 5,0,0, 3}, 
         		// Left steps
@@ -2667,44 +2818,47 @@ public class DesertStructures
         		{1,0,4, 1,0,4, 2}, {5,0,4, 5,0,4, 2}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
         	
         	// Tilled, Moist Farmland
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{1,0,1, 1,0,3}, {3,0,1, 3,0,3}, {5,0,1, 5,0,3}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], Blocks.farmland, 7, Blocks.farmland, 7, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], Blocks.farmland, 7, Blocks.farmland, 7, false);
             }
         	
         	
         	// Water
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{2,0,1, 2,0,3}, {4,0,1, 4,0,3},  
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], Blocks.flowing_water, 0, Blocks.flowing_water, 0, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], Blocks.water, 0, Blocks.water, 0, false);
             }
-        	
-        	
-            // Crops
-        	int[][] cropAgeArray = {
-        			{7,0,7},
-        			{7,7,0},
-        			{7,7,0},
-        	};
-        	int[] ua = new int[]{1, 3, 5};
-            for (int i=0; i<3; i++)
-            {
-            	Block[] cropBlocks = StructureVillageVN.chooseCropPair(random);
-            	for (int j=0; j<3; j++)
-            	{
-            		this.placeBlockAtCurrentPosition(world, cropBlocks[0], cropAgeArray[i][j], ua[i], 1, j+1, structureBB);
-            	}
+
+            
+        	// Crops
+            Random cropRandomFromXYZ = new Random();
+        	cropRandomFromXYZ.setSeed(
+					world.getSeed() +
+					FunctionsVN.getUniqueLongForXYZ(
+							this.getBoundingBox().minX,
+							this.getBoundingBox().minY,
+							this.getBoundingBox().minZ
+							)
+        			);
+            for (int[] uvwm : new int[][]{
+            	{1,1,3, 7}, {3,1,3, 7}, {5,1,3, 7}, 
+            	{1,1,2, 0}, {3,1,2, 7}, {5,1,2, 0}, 
+            	{1,1,1, 7}, {3,1,1, 7}, {5,1,1, 0}, 
+            	}) {
+            	CropState cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwm[3], cropRandomFromXYZ);
+            	this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvwm[0], uvwm[1], uvwm[2], structureBB);
             }
             
             
@@ -2736,8 +2890,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -2765,6 +2918,9 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -2784,7 +2940,7 @@ public class DesertStructures
     
     public static class DesertFarm2 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFF   ",
         		"FFFFFFF   ",
@@ -2816,7 +2972,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertFarm2 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertFarm2 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -2851,24 +3007,25 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	blockObject = ModObjects.chooseModSmoothSandstoneBlock(this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneBlock = (Block) blockObject[0]; int biomeSmoothSandstoneMeta = (Integer) blockObject[1]; 
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.trapdoor, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeTrapdoorBlock = (Block)blockObject[0]; int biomeTrapdoorMeta = (Integer)blockObject[1];
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.trapdoor, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeTrapdoorBlock = (Block)blockObject[0]; 
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{1,1,0, 5,1,0, 3}, {7,1,2, 8,1,2, 3}, 
         		// Left steps
@@ -2879,90 +3036,61 @@ public class DesertStructures
         		{1,1,6, 5,1,6, 2}, {7,1,4, 8,1,4, 2}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Side platform
         		{6,1,3, 8,1,3}, 
         		// Foundation
         		{3,0,2, 3,0,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Tilled, Moist Farmland
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{1,1,1, 5,1,5}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], Blocks.farmland, 7, Blocks.farmland, 7, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], Blocks.farmland, 7, Blocks.farmland, 7, false);
             }
         	
         	
         	// Water
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{3,1,3, 3,1,3}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], Blocks.flowing_water, 0, Blocks.flowing_water, 0, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], Blocks.water, 0, Blocks.water, 0, false);
             }
-        	
-        	
-        	// Pairs of crops are generated together. These are pairs of ages arrays.
-        	int[][][] uPairArray = {
-    			{{1,2,3,4,5},
-    			 {1,2,3,4,5}},
-    			{{1,2},{4,5}},
-    			{{1,2,3,4,5},
-    			 {1,2,3,4,5}},
-        	};
-        	int[][][] vPairArray = {
-    			{{2,2,2,2,2},
-    			 {2,2,2,2,2}},
-    			{{2,2},{2,2}},
-    			{{2,2,2,2,2},
-    			 {2,2,2,2,2}},
-        	};
-        	int[][][] wPairArray = {
-    			{{5,5,5,5,5},
-    			 {4,4,4,4,4}},
-    			{{3,3},{3,3}},
-    			{{2,2,2,2,2},
-    			 {1,1,1,1,1}},
-        	};
-        	int[][][] cropPairAgeArray = {
-    			{{0,1,0,1,3},
-    			 {1,0,0,1,0}},
-    			{{1,1},{1,0}},
-    			{{0,0,2,2,0},
-    			 {2,0,0,1,2}},
-        	};
-        	// Iterate through the pairs of crops
-            for (int crop_pair=0; crop_pair<cropPairAgeArray.length; crop_pair++)
-            {
-            	Block[] cropBlocks = StructureVillageVN.chooseCropPair(random);
-            	
-            	// Iterate through the members of a crop pair
-            	for (int crop_member=0; crop_member<2; crop_member++)
-            	{
-            		// Iterate through u positions
-            		for (int i=0; i<cropPairAgeArray[crop_pair][crop_member].length; i++)
-                	{
-            			this.placeBlockAtCurrentPosition(world, cropBlocks[crop_member],
-            					cropPairAgeArray[crop_pair][crop_member][i], 
-            					uPairArray[crop_pair][crop_member][i],
-            					vPairArray[crop_pair][crop_member][i],
-            					wPairArray[crop_pair][crop_member][i],
-            					structureBB);
-                	}
-            	}
+
+            
+        	// Crops
+            Random cropRandomFromXYZ = new Random();
+        	cropRandomFromXYZ.setSeed(
+					world.getSeed() +
+					FunctionsVN.getUniqueLongForXYZ(
+							this.getBoundingBox().minX,
+							this.getBoundingBox().minY,
+							this.getBoundingBox().minZ
+							)
+        			);
+            for (int[] uvwm : new int[][]{
+            	{1,2,5, 0}, {2,2,5, 1}, {3,2,5, 0}, {4,2,5, 1}, {5,2,5, 3}, 
+            	{1,2,4, 1}, {2,2,4, 0}, {3,2,4, 0}, {4,2,4, 1}, {5,2,4, 0}, 
+            	{1,2,3, 1}, {2,2,3, 1},             {4,2,3, 1}, {5,2,3, 0}, 
+            	{1,2,2, 0}, {2,2,2, 0}, {3,2,2, 2}, {4,2,2, 2}, {5,2,2, 0}, 
+            	{1,2,1, 2}, {2,2,1, 0}, {3,2,1, 0}, {4,2,1, 1}, {5,2,1, 2}, 
+            	}) {
+            	CropState cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwm[3], cropRandomFromXYZ);
+            	this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvwm[0], uvwm[1], uvwm[2], structureBB);
             }
             
         	
@@ -2997,8 +3125,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -3026,6 +3153,9 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -3045,7 +3175,7 @@ public class DesertStructures
     
     public static class DesertFisher1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFFF ",
         		"FFFFFFFFFF ",
@@ -3078,7 +3208,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertFisher1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertFisher1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -3118,52 +3248,54 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Fishing basin
             	{0,1,0, 4,1,0}, {0,1,4, 4,1,4}, {0,1,1, 0,1,3}, {4,1,1, 4,1,3}, {1,0,1, 3,0,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
         	
         	// Water
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{1,1,1, 3,1,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.flowing_water, 0, Blocks.flowing_water, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.water, 0, Blocks.water, 0, false);	
             }
         	
         	
         	// Cut sandstone - using logs
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Pool columns
             	{0,2,4, 0,5,4}, {2,2,4, 2,5,4}, {4,2,4, 4,5,4}, {4,2,2, 4,5,2}, {4,2,0, 4,5,0}, 
             	// House columns
             	{5,1,3, 5,4,3}, {9,1,3, 9,4,3}, {9,1,7, 9,4,7}, {3,1,5, 3,4,5}, {3,1,7, 3,4,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
             
         	// Smooth Sandstone phase 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Walkway
         		{7,0,0, 7,0,3}, 
         		// Front wall
@@ -3176,7 +3308,7 @@ public class DesertStructures
         		{3,1,6, 3,3,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
@@ -3192,36 +3324,36 @@ public class DesertStructures
         	
             
         	// Smooth Sandstone phase 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Back wall
         		{4,1,7, 8,3,7}, 
         		// Interior
         		{5,1,4, 5,3,4}, {4,1,5, 4,3,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
             
         	// Smooth Sandstone slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Roof
         		{3,4,6, 3,4,6}, {4,4,5, 4,4,7}, {5,4,4, 8,4,7}, {6,4,3, 8,4,3}, {9,4,4, 9,4,6}, 
         		// Windows
         		{9,3,5, 9,3,5}, {7,3,7, 7,3,7}, {5,3,7, 5,3,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
         	
             
         	// Smooth Sandstone slab (top)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Columns
         		{1,5,4, 1,5,4}, {3,5,4, 3,5,4}, {4,5,3, 4,5,3}, {4,5,1, 4,5,1}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
             }
         	
         	
@@ -3244,7 +3376,6 @@ public class DesertStructures
     			// u, v, w, orientationIfChest, orientationIfUTDBarrel
     			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfUTDBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
-    			// TODO - use different barrel meta for different mods
             	
     			// Exterior
     			{5,1,2, 1,1}, {5,2,2, 2,-1}, 
@@ -3299,8 +3430,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -3328,6 +3458,9 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -3347,7 +3480,7 @@ public class DesertStructures
     
     public static class DesertFletcherHouse1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFF   ",
         		"FFFFFFFFFFFF",
@@ -3378,7 +3511,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertFletcherHouse1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertFletcherHouse1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -3416,40 +3549,46 @@ public class DesertStructures
         	blockObject = ModObjects.chooseModSmoothSandstoneSlab(true, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabTopBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabTopMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoCobblestoneBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoCobblestoneMeta = (Integer)blockObject[1];
+        	// Sandstone wall that defaults to cobblestone
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoCobblestoneBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoCobblestoneMeta = (Integer)blockObject[1];
+        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoCobblestoneBlock = (Block)blockObject[0]; biomeSandstoneWallIntoCobblestoneMeta = (Integer)blockObject[1];
+        	}
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
-        	blockObject = ModObjects.chooseModFletchingTable(biomePlankMeta); Block fletchingTableBlock = (Block) blockObject[0]; int fletchingTableMeta = (Integer) blockObject[1];
+        	blockObject = ModObjects.chooseModFletchingTable(this.materialType.woodMeta); Block fletchingTableBlock = (Block) blockObject[0]; int fletchingTableMeta = (Integer) blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.ladder, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLadderBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Lowrise
             	{0,1,1, 0,4,1}, {8,1,1, 8,4,1}, {0,1,5, 0,4,5}, {8,1,5, 8,4,5}, 
             	// Tower
             	{9,1,2, 9,9,2}, {11,1,2, 11,9,2}, {9,1,4, 9,9,4}, {11,1,4, 11,9,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
             
         	// Smooth Sandstone, part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Walkway
         		{3,0,0, 3,0,1}, 
         		// Front wall
@@ -3466,16 +3605,16 @@ public class DesertStructures
         		{1,1,2, 1,1,2}, {1,1,4, 1,1,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
             
         	// Sandstone wall into cobblestone block
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{10,10,3, 10,10,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneWallIntoCobblestoneBlock, biomeSandstoneWallIntoCobblestoneMeta, biomeSandstoneWallIntoCobblestoneBlock, biomeSandstoneWallIntoCobblestoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneWallIntoCobblestoneBlock, biomeSandstoneWallIntoCobblestoneMeta, biomeSandstoneWallIntoCobblestoneBlock, biomeSandstoneWallIntoCobblestoneMeta, false);	
             }
         	
         	
@@ -3494,7 +3633,7 @@ public class DesertStructures
         	
             
         	// Smooth Sandstone, part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front wall
         		{10,1,2, 10,8,2}, 
         		// Back wall
@@ -3503,21 +3642,21 @@ public class DesertStructures
         		{9,3,3, 9,8,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
             // Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{8,1,2, 8,1,2, 0}, {8,1,4, 8,1,4, 0}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
             
         	// Smooth Sandstone slab (top)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Lowrise ceiling
         		{1,3,2, 8,3,4}, 
         		// Tower top
@@ -3526,12 +3665,12 @@ public class DesertStructures
         		{0,3,3, 0,3,3}, {6,3,1, 6,3,1}, {4,3,5, 4,3,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
             }
         	
             
         	// Smooth Sandstone slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Lowrise parapets
         		{2,4,1, 2,4,1}, {4,4,1, 4,4,1}, {6,4,1, 6,4,1}, 
         		{2,4,5, 2,4,5}, {4,4,5, 4,4,5}, {6,4,5, 6,4,5}, 
@@ -3541,16 +3680,16 @@ public class DesertStructures
         		{10,9,2, 10,9,2}, {10,9,4, 10,9,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
             
             
             // Ladder
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 3:leftward, 1:rightward, 2:backward, 0:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 3:leftward, 1:rightward, 2:backward, 0:forward
         		{10,1,3, 10,6,3, 3},  
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeLadderBlock, StructureVillageVN.chooseLadderMeta(uuvvwwo[6], this.coordBaseMode), biomeLadderBlock, StructureVillageVN.chooseLadderMeta(uuvvwwo[6], this.coordBaseMode), false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeLadderBlock, StructureVillageVN.chooseLadderMeta(uvwuvwo[6], this.coordBaseMode), biomeLadderBlock, StructureVillageVN.chooseLadderMeta(uvwuvwo[6], this.coordBaseMode), false);
             }
         	
         	
@@ -3596,8 +3735,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -3619,6 +3757,9 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -3638,7 +3779,7 @@ public class DesertStructures
     
     public static class DesertLargeFarm1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFFFFFF",
         		"FFFFFFFFFFFFF",
@@ -3674,7 +3815,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertLargeFarm1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertLargeFarm1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -3710,22 +3851,23 @@ public class DesertStructures
         	blockObject = ModObjects.chooseModSmoothSandstoneBlock(this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneBlock = (Block) blockObject[0]; int biomeSmoothSandstoneMeta = (Integer) blockObject[1]; 
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Sand via Dirt
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{2,1,0, 2,1,2}, 
         		{3,1,1, 4,1,1}, 
         		{5,1,0, 7,1,0}, 
@@ -3744,24 +3886,24 @@ public class DesertStructures
         		{1,1,3, 3,1,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeDirtBlock, biomeDirtMeta, biomeDirtBlock, biomeDirtMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeDirtBlock, biomeDirtMeta, biomeDirtBlock, biomeDirtMeta, false);	
             }
         	
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Basin
         		{2,2,7, 4,2,7}, 
         		{1,2,8, 1,2,8}, {2,1,8, 4,1,8}, {5,2,8, 5,2,8}, 
         		{2,2,9, 4,2,9}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Tilled, Moist Farmland with planted wheat
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{5,1,1, 7,1,1}, 
         		{3,1,2, 3,1,2}, 
         		{4,1,2, 8,1,3}, 
@@ -3773,78 +3915,55 @@ public class DesertStructures
         		{6,1,8, 9,1,8}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], Blocks.farmland, 7, Blocks.farmland, 7, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], Blocks.farmland, 7, Blocks.farmland, 7, false);
             }
-        	
-        	
-        	// Planted wheat - of the form meta,w,v,u because that was easier to read out of the structure file
-        	for (int[] uvwm : new int[][]{
-        		{5,1,2,5}, 
-        		{1,1,2,6}, 
-        		{3,1,2,7}, 
-        		{2,2,2,3}, 
-        		{6,2,2,4}, 
-        		{4,2,2,5}, 
-        		{1,2,2,7}, 
-        		{3,2,2,8}, 
-        		{7,2,2,9}, 
-        		{7,3,2,4}, 
-        		{5,3,2,5}, 
-        		{6,3,2,6}, 
-        		{2,3,2,7}, 
-        		{6,3,2,8}, 
-        		{7,4,2,5}, 
-        		{7,4,2,6}, 
-        		{7,4,2,7}, 
-        		{7,4,2,8}, 
-        		{7,4,2,9}, 
-        		{7,5,2,4}, 
-        		{7,5,2,5}, 
-        		{7,5,2,6}, 
-        		{7,5,2,7}, 
-        		{7,5,2,8}, 
-        		{7,6,2,3}, 
-        		{7,6,2,4}, 
-        		{7,6,2,5}, 
-        		{7,6,2,6}, 
-        		{7,6,2,7}, 
-        		{7,6,2,8}, 
-        		{7,6,2,9}, 
-        		{4,6,2,10}, 
-        		{7,7,2,7}, 
-        		{7,7,2,9}, 
-        		{7,7,2,10}, 
-        		{7,7,2,11}, 
-        		{7,8,2,6}, 
-        		{5,8,2,7}, 
-        		{7,8,2,8}, 
-        		{7,8,2,9}, 
-        		})
-            {
-        		this.placeBlockAtCurrentPosition(world, Blocks.wheat, uvwm[0], uvwm[3], uvwm[2], uvwm[1], structureBB);
+
+            
+        	// Crops
+            Random cropRandomFromXYZ = new Random();
+        	cropRandomFromXYZ.setSeed(
+					world.getSeed() +
+					FunctionsVN.getUniqueLongForXYZ(
+							this.getBoundingBox().minX,
+							this.getBoundingBox().minY,
+							this.getBoundingBox().minZ
+							)
+        			);
+            for (int[] uvwm : new int[][]{
+            	{6,2,8, 7}, {7,2,8, 5}, {8,2,8, 7}, {9,2,8, 7},
+            	{7,2,7, 7}, {9,2,7, 7}, {10,2,7, 7}, {11,2,7, 7},
+            	{3,2,6, 7}, {4,2,6, 7}, {5,2,6, 7}, {6,2,6, 7}, {7,2,6, 7}, {8,2,6, 7}, {9,2,6, 7}, {10,2,6, 4},
+            	{4,2,5, 7}, {5,2,5, 7}, {6,2,5, 7}, {7,2,5, 7}, {8,2,5, 7},
+            	{5,2,4, 7}, {6,2,4, 7}, {7,2,4, 7}, {8,2,4, 7}, {9,2,4, 7},
+            	{4,2,3, 7}, {5,2,3, 5}, {6,2,3, 6}, {7,2,3, 2}, {8,2,3, 6},
+            	{3,2,2, 2}, {4,2,2, 6}, {5,2,2, 4}, {7,2,2, 1}, {8,2,2, 3}, {9,2,2, 7},
+            	{5,2,1, 5}, {6,2,1, 1}, {7,2,1, 3},
+            	}) {
+            	CropState cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwm[3], cropRandomFromXYZ);
+            	this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvwm[0], uvwm[1], uvwm[2], structureBB);
             }
         	
         	
         	// Water
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Basin
         		{2,2,8, 4,2,8}, 
         		{8,1,7, 8,1,7}, 
         		{6,1,2, 6,1,2}, 
             	})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.flowing_water, 0, Blocks.flowing_water, 0, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.water, 0, Blocks.water, 0, false);
             }
         	
         	
             // Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Basin
         		{1,2,7, 1,2,7, 0}, {1,2,9, 1,2,9, 0}, 
         		{5,2,7, 5,2,7, 3}, {5,2,9, 5,2,9, 2}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
         	
@@ -3908,6 +4027,9 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -3927,7 +4049,7 @@ public class DesertStructures
     
     public static class DesertLibrary1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFF",
         		"FFFFFFFFF",
@@ -3957,7 +4079,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertLibrary1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertLibrary1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -3999,46 +4121,47 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
         	// Vertical
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,1,0, 0,6,0}, {8,1,0, 8,6,0}, {0,1,4, 0,6,4}, {8,1,4, 8,6,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	// Along
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,5,1, 0,5,3}, {8,5,1, 8,5,3},  
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAlongBlock, biomeLogHorAlongMeta, biomeLogHorAlongBlock, biomeLogHorAlongMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAlongBlock, biomeLogHorAlongMeta, biomeLogHorAlongBlock, biomeLogHorAlongMeta, false);	
             }
         	// Across
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{1,5,0, 7,5,0}, {1,5,4, 7,5,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
             }
         	
         	
         	// Smooth Sandstone, part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Walkway
         		{4,0,0, 4,0,0}, 
         		// Floor
@@ -4055,7 +4178,7 @@ public class DesertStructures
         		{1,4,1, 7,4,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -4070,37 +4193,38 @@ public class DesertStructures
         	
             
         	// Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{4,3,0, 4,3,0}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneBlock, biomeSandstoneMeta, biomeSandstoneBlock, biomeSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneBlock, biomeSandstoneMeta, biomeSandstoneBlock, biomeSandstoneMeta, false);
+            	this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeSandstoneBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);
             }
             
         	
         	// Windows
         	for(int[] uvw : new int[][]{
-        		{2,2,0}, {6,2,0}, {2,2,4}, {6,2,4}, 
+        		{2,3,0}, {6,3,0}, {2,3,4}, {6,3,4}, 
             	})
             {
         		// Cactus
-        		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, 9, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, 9, uvw[0], uvw[1]-1, uvw[2], structureBB);
         		// Sandstone slab
-        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);	
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
             }
         	
-        	
             // Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{7,1,1, 7,1,1, 0}, {7,1,3, 7,1,3, 0}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
         	
         	// Lecterns
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); 
             for (int[] uvwo : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	{7,1,2, 3},
@@ -4112,18 +4236,18 @@ public class DesertStructures
             			this.getZWithOffset(uvwo[0], uvwo[2]),
             			uvwo[3],
             			this.coordBaseMode,
-            			biomePlankMeta,
+            			this.materialType.woodMeta,
             			-1 // Carpet color
         				);
             }
         	
         	// Bookshelves
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.bookshelf, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeBookshelfBlock = (Block)blockObject[0]; int biomeBookshelfMeta = (Integer)blockObject[1];
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{1,1,1, 1,3,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeBookshelfBlock, biomeBookshelfMeta, biomeBookshelfBlock, biomeBookshelfMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBookshelfBlock, biomeBookshelfMeta, biomeBookshelfBlock, biomeBookshelfMeta, false);	
             }
         	
         	
@@ -4165,8 +4289,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -4188,6 +4311,9 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -4201,13 +4327,1139 @@ public class DesertStructures
         protected int getVillagerType (int number) {return 1;}
     }
     
+	
+	
+	// --- Desert Mansion --- //
+	// designed by AstroTibs
+
+	public static class DesertMansion extends StructureVillageVN.VNComponent
+	{
+		// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
+		private static final String[] foundationPattern = new String[]{
+    			"FFF         ",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFFF",
+    			"FFFFFFFFFFF ",
+    			"FFFFFFFFFFF ",
+        };
+    	// Here are values to assign to the bounding box
+    	public static final int STRUCTURE_WIDTH = foundationPattern[0].length();
+    	public static final int STRUCTURE_DEPTH = foundationPattern.length;
+    	public static final int STRUCTURE_HEIGHT = 10;
+    	// Values for lining things up
+    	private static final int GROUND_LEVEL = 1; // Spaces above the bottom of the structure considered to be "ground level"
+    	public static final byte MEDIAN_BORDERS = 1+4; // Sides of the bounding box to count toward ground level median. +1: front; +2: left; +4: back; +8: right;
+    	private static final int INCREASE_MIN_U = 1;
+    	private static final int DECREASE_MAX_U = 1;
+    	private static final int INCREASE_MIN_W = 0;
+    	private static final int DECREASE_MAX_W = 0;
+    	
+		public DesertMansion() {}
+
+		public DesertMansion(StartVN start, int componentType, Random random, StructureBoundingBox boundingBox, int coordBaseMode)
+		{
+			super();
+			this.coordBaseMode = coordBaseMode;
+			this.boundingBox = boundingBox;
+			// Additional stuff to be used in the construction
+            this.ascertainVillageStatsFromStartPiece(start);
+		}
+		
+        public static DesertMansion buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+		{
+			StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
+			
+			return (canVillageGoDeeper(structureboundingbox) && StructureComponent.findIntersecting(pieces, structureboundingbox) == null) ? new DesertMansion(villagePiece, componentType, random, structureboundingbox, coordBaseMode) : null;
+		}
+    	
+    	
+    	@Override
+    	public boolean addComponentParts(World world, Random random, StructureBoundingBox structureBB)
+    	{
+			if (this.averageGroundLevel < 0)
+			{
+				this.averageGroundLevel = StructureVillageVN.getMedianGroundLevel(world,
+						// Set the bounding box version as this bounding box but with Y going from 0 to 512
+						new StructureBoundingBox(
+								this.boundingBox.minX+(new int[]{INCREASE_MIN_U,DECREASE_MAX_W,INCREASE_MIN_U,INCREASE_MIN_W}[this.coordBaseMode]), this.boundingBox.minZ+(new int[]{INCREASE_MIN_W,INCREASE_MIN_U,DECREASE_MAX_W,INCREASE_MIN_U}[this.coordBaseMode]),
+								this.boundingBox.maxX-(new int[]{DECREASE_MAX_U,INCREASE_MIN_W,DECREASE_MAX_U,DECREASE_MAX_W}[this.coordBaseMode]), this.boundingBox.maxZ-(new int[]{DECREASE_MAX_W,DECREASE_MAX_U,INCREASE_MIN_W,DECREASE_MAX_U}[this.coordBaseMode])),
+						true, MEDIAN_BORDERS, this.coordBaseMode);
+				
+				if (this.averageGroundLevel < 0) {return true;} // Do not construct in a void
+				
+				this.boundingBox.offset(0, this.averageGroundLevel - this.boundingBox.minY - GROUND_LEVEL, 0);
+			}
+    		
+    		// In the event that this village construction is resuming after being unloaded
+    		// you may need to reestablish the village name/color/type info
+        	this.populateVillageFields(world);
+
+    		Object[] blockObject;
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
+    		// Establish top and filler blocks, substituting Grass and Dirt if they're null
+    		Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+    		Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
+        	
+        	// Clear space above
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
+            
+            // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
+            this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
+    		
+    		
+    		// Cobblestone - not biome adjusted
+    		for(int[] uvwuvw : new int[][]{
+    			// Front garden
+    			{0,0,1, 0,0,2}, {6,0,1, 6,0,1}, 
+    			{0,0,0, 6,0,0}, 
+    			// Side pot
+    			{11,0,2, 11,0,2},
+            	// Chimney
+            	{1,4,14, 1,4,14}, 
+    			})
+    		{
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.cobblestone, 0, Blocks.cobblestone, 0, false);	
+    			this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(Blocks.cobblestone, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);
+    		}
+            
+            
+            // Cobblestone wall  - not biome adjusted
+            for (int[] uvwuvw : new int[][]{
+            	// Chimney
+            	{1,5,14, 1,5,14}, 
+            	{1,2,14, 1,3,14}, 
+            	// Water heaters
+            	{9,3,6, 10,3,6}, 
+            	}) {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.cobblestone_wall, 0, Blocks.cobblestone_wall, 0, false);
+                this.coordsCobblestoneWall = FunctionsVN.addRangeOfCoordinates(Blocks.cobblestone_wall, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, uvwuvw);
+            }
+    		
+    		
+    		// Terracotta
+    		for(int[] uvwuvw : new int[][]{
+    			// Driveway
+    			{7,0,0, 10,0,6}, 
+    			// Foundation
+    			{3,0,3, 0,0,16},
+    			{11,0,3, 11,0,16},
+    			{1,0,16, 1,0,16}, {3,0,16, 10,0,16}, 
+    			})
+    		{
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.hardened_clay, 0, Blocks.hardened_clay, 0, false);	
+    		}
+        	
+        	
+        	// Smooth Sandstone
+        	blockObject = ModObjects.chooseModSmoothSandstoneBlock(this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneBlock = (Block) blockObject[0]; int biomeSmoothSandstoneMeta = (Integer) blockObject[1]; 
+        	for(int[] uvwuvw : new int[][]{
+        		// Front wall
+        		{5,5,3, 5,7,3}, {7,5,3, 7,7,3}, 
+        		{3,1,4, 3,3,4}, {4,3,4, 4,3,4}, {5,1,4, 6,3,4}, 
+        		// Left wall
+        		{0,6,4, 0,6,12}, 
+        		{0,3,11, 0,5,12}, {0,3,9, 0,5,9}, {0,3,7, 0,5,7}, {0,3,4, 0,5,5}, 
+        		{0,1,4, 0,2,12}, 
+        		{0,1,14, 0,2,15}, 
+        		// Right wall
+        		{11,6,4, 11,6,8}, 
+        		{11,3,7, 11,5,8}, {11,3,9, 11,4,9}, {11,4,10, 11,4,10}, {11,3,11, 11,4,11}, {11,3,12, 11,6,12}, 
+        		{11,3,4, 11,5,5}, 
+        		{11,1,4, 11,2,12}, {11,1,14, 11,2,15}, 
+        		// Back wall
+        		{6,1,16, 6,3,16}, {3,1,16, 3,3,16}, {1,1,16, 1,3,16}, 
+        		// Downstairs
+        		{6,1,5, 6,3,5}, {6,3,6, 6,3,6}, {7,1,7, 10,3,7}, 
+        		// Top-back wall
+        		{4,6,13, 4,6,13}, 
+        		{6,5,13, 6,5,13}, 
+        		{7,5,13, 7,6,13}, 
+        		{8,6,13, 8,6,13}, 
+        		{9,5,13, 10,6,13}, 
+            	})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            }
+        	
+        	
+        	// Cut sandstone - via logs (vertical)
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
+        	for(int[] uvwuvw : new int[][]{
+        		// Front wall
+        		{6,5,3, 6,5,3}, {6,7,3, 6,7,3}, 
+        		{0,1,3, 0,4,3}, 
+        		{1,1,3, 1,1,3}, {1,3,3, 1,3,3}, 
+        		{2,1,3, 2,3,3}, 
+        		{6,1,3, 6,3,3}, 
+        		{11,1,3, 11,4,3}, 
+        		// Left wall
+        		{0,5,10, 0,5,10}, {0,5,8, 0,5,8}, {0,5,6, 0,5,6}, 
+        		{0,3,10, 0,3,10}, {0,3,8, 0,3,8}, {0,3,6, 0,3,6}, 
+        		{0,1,13, 0,6,13}, 
+        		// Right wall
+        		{11,5,6, 11,5,6}, 
+        		{11,3,6, 11,3,6}, 
+        		{11,5,9, 11,5,11}, 
+        		{11,1,13, 11,6,13}, 
+        		// Back wall
+        		{0,1,16, 0,3,16}, 
+        		{2,3,16, 2,3,16}, 
+        		{4,1,16, 5,1,16}, {7,1,16, 10,1,16}, 
+        		{11,1,16, 11,3,16}, 
+        		// Upper back wall
+        		{3,5,13, 3,6,13}, 
+            	})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            }
+        	
+            
+        	// Sandstone
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneBlock = (Block)blockObject[0]; int biomeSandstoneMeta = (Integer)blockObject[1];
+        	for(int[] uvwuvw : new int[][]{
+        		// Foundation
+        		{6,0,13, 6,0,15}, 
+        		{6,0,10, 7,0,10}, {6,0,11, 6,0,11}, 
+        		{7,0,7, 10,0,7}, 
+        		{6,0,3, 6,0,5}, 
+        		{5,0,4, 5,0,4}, 
+        		{3,0,4, 3,0,4}, 
+        		{1,0,3, 2,0,3}, 
+        		// Under stairs
+        		{6,1,10, 6,1,10}, 
+        		// Front wall
+        		{1,4,3, 10,4,3}, 
+        		// Left wall
+        		{0,3,14, 0,3,15}, 
+        		{0,7,4, 0,7,11}, 
+        		// Right wall
+        		{11,7,4, 11,7,11}, {11,3,14, 11,3,15}, 
+        		// Back wall
+        		{4,3,16, 5,3,16}, {7,3,16, 10,3,16}, 
+        		// Upper back wall
+        		{1,5,13, 2,5,13}, 
+        		{4,5,13, 4,5,13}, 
+        		{5,5,13, 5,6,13}, 
+        		{6,6,13, 6,6,13}, 
+        		// Upstairs
+        		{9,4,12, 10,4,12}, 
+        		{8,4,10, 8,7,10}, {8,7,11, 8,7,11}, 
+        		// Downstairs ceiling
+        		{6,4,14, 6,4,14}, 
+            	})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneBlock, biomeSandstoneMeta, biomeSandstoneBlock, biomeSandstoneMeta, false);
+            	this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeSandstoneBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);
+            }
+        	
+        	
+        	// Sandstone Stairs
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneStairsBlock = (Block)blockObject[0];
+        	for (int[] uvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
+        		{7,3,3, 1+4}, {10,3,3, 0+4}, 
+        		})
+            {
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwo[3]%4)+(uvwo[3]/4)*4, uvwo[0], uvwo[1], uvwo[2], structureBB);
+        		this.coordsCobblestoneStairs = FunctionsVN.addSingleCoordinate(biomeSandstoneStairsBlock, Blocks.stone_stairs, null, this.coordsCobblestoneStairs, Arrays.copyOfRange(uvwo, 0, 3), this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwo[3]%4)+(uvwo[3]/4)*4);
+            }
+        	
+        	
+        	// Smooth Stone Block
+        	blockObject = ModObjects.chooseModSmoothStoneBlockObject(); Block smoothStoneBlock = (Block)blockObject[0]; int smoothStoneMeta = (Integer)blockObject[1];
+            for (int[] uvwuvw : new int[][]{
+            	// Entryway
+            	{3,0,3, 5,0,3}, 
+            	{3,0,2, 6,0,2}, 
+            	// Foundation
+            	{2,0,16, 2,0,16}, 
+            	{1,0,8, 5,0,15}, 
+            	{1,0,6, 6,0,7}, 
+            	{3,0,5, 5,0,5}, 
+            	{4,0,4, 4,0,4}, 
+            	
+            	{7,0,8, 10,0,9}, 
+            	{10,0,10, 10,0,10}, 
+            	{7,0,11, 10,0,11}, 
+            	{6,0,12, 10,0,12}, 
+            	// Upstairs
+            	{6,4,4, 6,4,6}, 
+            	})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], smoothStoneBlock, smoothStoneMeta, smoothStoneBlock, smoothStoneMeta, false);
+            }
+    		
+    		
+    		// Concrete (White)
+    		Object[] tryConcreteBlockWhite = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 0); // White
+        	Block concreteBlockWhite = Blocks.stained_hardened_clay; int concreteMetaWhite = GeneralConfig.useVillageColors ? townColor2 : 0; // White
+        	if (tryConcreteBlockWhite != null) {concreteBlockWhite = (Block) tryConcreteBlockWhite[0]; concreteMetaWhite = (Integer) tryConcreteBlockWhite[1];}
+    		for(int[] uvwuvw : new int[][]{
+    			// Downstairs
+    			{1,1,10, 1,3,10}, 
+    			{2,1,10, 2,3,11}, 
+    			{3,1,7, 3,3,11}, 
+    			// Central wall
+    			{7,1,8, 7,7,11}, {8,7,8, 8,7,8}, 
+    			{7,4,12, 7,6,12}, 
+    			})
+    		{
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlockWhite, concreteMetaWhite, concreteBlockWhite, concreteMetaWhite, false);	
+    		}
+    		
+    		
+    		// Concrete (Light Blue)
+    		Object[] tryConcreteBlockLightBlue = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor5 : 3); // Light Blue
+        	Block concreteBlockLightBlue = Blocks.stained_hardened_clay; int concreteMetaLightBlue = GeneralConfig.useVillageColors ? townColor5 : 3; // Light Blue
+        	if (tryConcreteBlockLightBlue != null) {concreteBlockLightBlue = (Block) tryConcreteBlockLightBlue[0]; concreteMetaLightBlue = (Integer) tryConcreteBlockLightBlue[1];}
+    		for(int[] uvwuvw : new int[][]{
+    			// Upstairs
+    			{5,5,4, 5,7,5}, 
+    			{7,5,4, 7,7,5}, 
+    			{9,5,8, 10,7,8}, 
+    			{9,5,12, 10,6,12}, 
+    			})
+    		{
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlockLightBlue, concreteMetaLightBlue, concreteBlockLightBlue, concreteMetaLightBlue, false);	
+    		}
+        	
+        	
+    		// Glazed terracotta
+        	for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+        		{3,1,14, 1}, 
+        		{3,1,13, 3}, 
+        		})
+            {
+        		// Light Blue
+        		Object[] tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? this.townColor5 : 3, StructureVillageVN.chooseGlazedTerracottaMeta(uvwo[3], this.coordBaseMode));
+            	
+            	if (tryGlazedTerracotta != null) {this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], uvwo[0], uvwo[1], uvwo[2], structureBB);}
+            	else {this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor5 : 3, uvwo[0], uvwo[1], uvwo[2], structureBB);} // Light Blue
+            }
+            
+            
+            // Planks
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
+            for(int[] uvwuvw : new int[][]{
+            	// Downstairs
+            	{1,0,4, 2,0,5}, 
+            	{6,0,8, 6,0,9}, 
+            	{8,0,10, 9,0,10}, 
+            	{7,0,13, 10,0,15}, 
+            	// Upstairs
+            	{1,4,4, 5,4,7}, 
+            	{6,4,7, 6,4,7}, 
+            	{7,4,4, 7,4,7}, 
+            	{8,4,4, 8,4,9}, {8,4,11, 8,4,12}, 
+            	{9,4,4, 10,4,11}, 
+            	{1,4,8, 3,4,12}, 
+            	{4,4,13, 11,4,13}, 
+            	{3,5,14, 8,5,14}, 
+            	{2,4,14, 5,4,14}, {7,4,14, 10,4,14}, 
+            	{1,4,15, 10,4,15}, 
+            	// Ceiling
+            	{1,8,6, 2,8,9}, {3,8,9, 1,8,9}, 
+            	{1,8,5, 6,8,5}, 
+            	{1,8,4, 10,8,4}, 
+            	{10,8,5, 10,8,9}, {9,8,9, 9,8,9}, 
+            	{1,8,10, 10,8,10}, 
+            	{0,7,12, 0,7,12}, {3,7,12, 3,7,12}, {7,7,12, 11,7,12}, 
+            	// Back roof
+            	})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomePlankBlock, biomePlankMeta, biomePlankBlock, biomePlankMeta, false);	
+            }
+            
+            
+            // Torches
+            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            	// Front wall
+            	{4,3,3, 2}, 
+            	// Garage
+            	{7,2,5, 1}, 
+            	// Downstairs
+            	{1,2,9, 1}, 
+            	{1,2,7, 1}, 
+            	{3,2,12, 0}, 
+            	{10,2,14, 3}, 
+            	{8,2,8, 1}, 
+            	// Craft room
+            	{10,6,9, 0},
+            	}) {
+            	this.placeBlockAtCurrentPosition(world, Blocks.torch, StructureVillageVN.getTorchRotationMeta(uvwo[3], this.coordBaseMode), uvwo[0], uvwo[1], uvwo[2], structureBB);
+            }
+            
+        	
+            // Stained Terracotta
+        	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        		// Front wall
+        		{0,7,3, 4,7,3, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{4,6,3, 4,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{0,6,3, 0,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{0,5,3, 4,5,3, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{8,7,3, 11,7,3, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{11,6,3, 11,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{8,6,3, 8,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{8,5,3, 11,5,3, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		// Downstairs
+        		{2,3,8, 2,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{1,1,8, 1,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{1,1,6, 1,3,6, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{3,1,5, 3,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{6,1,7, 6,3,7, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{6,1,13, 6,3,15, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{8,1,11, 9,3,12, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{8,1,9, 9,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{10,3,9, 10,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{5,1,7, 5,3,7, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{5,3,8, 5,5,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{5,1,9, 5,4,9, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{5,1,10, 5,3,10, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{5,1,11, 5,2,11, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{4,4,8, 4,5,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		// Upstairs
+        		{1,5,6, 1,7,8, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{1,7,9, 1,7,9, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{2,7,8, 2,7,9, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{2,7,6, 2,7,6, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{3,7,4, 3,7,5, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{3,5,6, 5,7,6, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{6,7,6, 6,7,6, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{7,5,6, 7,7,6, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{3,5,8, 3,7,11, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{3,5,12, 3,6,12, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		})
+            {
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
+        				Blocks.stained_hardened_clay, uvwuvwc[6], Blocks.stained_hardened_clay, uvwuvwc[6], false);
+            }
+            
+        	
+            // Wood slab (top)
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 8, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodSlabBottomBlock = (Block)blockObject[0]; int biomeWoodSlabBottomMeta = (Integer)blockObject[1];
+            for(int[] uvwuvw : new int[][]{
+            	// Roof
+            	{3,9,6, 8,9,8}, 
+            	// Master closet
+            	{8,1,10, 8,2,10}, 
+            	// Craft room closet
+            	{10,5,11, 10,6,11}, 
+            	// Living room shelves
+            	{5,2,14, 5,2,15}, 
+            	// Back roof
+            	{1,7,12, 2,7,12}, {4,7,12, 6,7,12}, 
+            	})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeWoodSlabBottomBlock, biomeWoodSlabBottomMeta, biomeWoodSlabBottomBlock, biomeWoodSlabBottomMeta, false);	
+            }
+            
+            
+            // Wood slab (bottom)
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodSlabTopBlock = (Block)blockObject[0]; int biomeWoodSlabTopMeta = (Integer)blockObject[1];
+            for(int[] uvwuvw : new int[][]{
+            	// Roof
+            	{2,9,9, 9,9,9}, 
+            	{2,9,6, 2,9,8}, {9,9,6, 9,9,8}, 
+            	{2,9,5, 9,9,5}, 
+            	
+            	{0,7,13, 11,7,13}, 
+            	{0,8,11, 11,8,11}, 
+            	{0,8,4, 0,8,10}, {11,8,4, 11,8,10}, 
+            	{0,8,3, 11,8,3}, 
+            	
+            	{4,8,9, 8,8,9}, 
+            	{3,8,7, 9,8,8}, 
+            	{3,8,6, 7,8,6}, {9,8,6, 9,8,6}, 
+            	{7,8,5, 9,8,5}, 
+            	// Kitchen shelves
+            	{1,3,13, 1,3,13}, {1,3,15, 1,3,15}, 
+            	})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeWoodSlabTopBlock, biomeWoodSlabTopMeta, biomeWoodSlabTopBlock, biomeWoodSlabTopMeta, false);	
+            }
+        	
+        	
+            // Wood stairs
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.oak_stairs, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodStairsBlock = (Block)blockObject[0];
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
+        		// Stairwell
+        		{6,1,11, 6,1,11, 2}, 
+        		{6,2,10, 6,2,10, 2}, 
+        		{6,3,9, 6,3,9, 2}, 
+        		{6,4,8, 6,4,8, 2}, 
+        		// Front office desk
+        		{1,5,5, 1,5,5, 3+4}, 
+        		{1,5,4, 1,5,4, 2+4}, 
+        		// Back office desk
+        		{1,5,10, 1,5,10, 1+4}, 
+        		// Couch
+        		{8,5,4, 8,5,5, 1}, 
+        		// Game room desks
+        		{10,5,7, 10,5,7, 3+4}, 
+        		{10,5,6, 10,5,6, 2+4}, 
+        		{10,5,5, 10,5,5, 3+4}, 
+        		{10,5,4, 10,5,4, 2+4}, 
+        		// Back roof
+        		{4,6,14, 4,6,14, 0}, {5,6,14, 6,6,14, 2}, {7,6,14, 7,6,14, 1}, 
+        		{2,5,14, 2,5,14, 0}, {2,5,15, 9,5,15, 2}, {9,5,14, 9,5,14, 1}, 
+        		{0,4,14, 0,4,15, 0}, {0,4,16, 11,4,16, 2}, {11,4,14, 11,4,15, 1}, 
+        		// Back awning
+        		{1,3,17, 1,3,17, 0+4}, {2,3,17, 2,3,17, 2+4}, {3,3,17, 3,3,17, 1+4}, 
+        		})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);	
+            }
+            
+            
+            // Trapdoor
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.trapdoor, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeTrapdoorBlock = (Block)blockObject[0];
+            for(int[] uvwomv : new int[][]{
+            	// u, v, w, 
+            	// orientation
+            	// isUpper
+            	// isVertical
+            	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+            	
+            	// Left wall
+            	{0,4,10, 1, 1, 1}, {0,4,8, 1, 1, 1}, {0,4,6, 1, 1, 1}, 
+            	// Right wall
+            	{11,4,6, 3, 1, 1}, 
+            	// Craft room closet
+            	{8,5,13, 0, 0, 1}, 
+            	// Attic door
+            	{8,7,6, 2, 1, 0}, 
+            	// Front office closet door
+            	{3,6,5, 3, 1, 1}, 
+            	{3,5,5, 3, 0, 1}, 
+            	// Back office closet door
+            	{1,6,9, 3, 1, 1}, 
+            	{1,5,9, 3, 0, 1}, 
+            	})
+            {
+            	this.placeBlockAtCurrentPosition(world, biomeTrapdoorBlock, StructureVillageVN.getTrapdoorMeta(uvwomv[3], this.coordBaseMode, uvwomv[4]==1, uvwomv[5]==1), uvwomv[0], uvwomv[1], uvwomv[2], structureBB);
+            }
+        	
+            
+        	// Fence
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0]; int biomeFenceMeta = (Integer)blockObject[1];
+        	for (int[] uvw : new int[][]{
+        		// Horse hitches in the garage
+        		{7,1,3}, {10,1,3}, 
+        		// Stair banister
+        		{5,3,11}, {5,4,10}, {5,5,9}, 
+        		})
+            {
+        		this.placeBlockAtCurrentPosition(world, biomeFenceBlock, biomeFenceMeta, uvw[0], uvw[1], uvw[2], structureBB);
+            }
+            
+            
+            // Bookshelves
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.bookshelf, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeBookshelfBlock = (Block)blockObject[0]; int biomeBookshelfMeta = (Integer)blockObject[1];
+            for (int[] uvwuvw : new int[][]{
+        		// Left side
+            	{5,1,14, 5,1,15}, 
+        		})
+            {
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBookshelfBlock, biomeBookshelfMeta, biomeBookshelfBlock, biomeBookshelfMeta, false);
+            }
+        	
+        	
+        	// Barrels
+    		Block barrelBlock = ModObjects.chooseModBarrelBlock();
+    		boolean isChestType=(barrelBlock==null);
+    		for (int[] uvwoor : new int[][]{
+    			// u, v, w, 
+    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
+    			// removeIfChest (to prevent triples)
+            	{1,2,11, 0, 0, 0}, 
+            	{1,1,11, 0, 0, 0}, 
+            })
+            {
+    			// Set the barrel, or a chest if it's not supported
+    			if (isChestType)
+    			{
+    				if (uvwoor[5]==1) {continue;} // Don't place anything, to prevent three chest blocks from abutting one another
+    				barrelBlock = (Block)StructureVillageVN.getBiomeSpecificBlockObject(Blocks.chest, 0, this.materialType, this.biome, this.disallowModSubs)[0];
+    			}
+    			this.placeBlockAtCurrentPosition(world, barrelBlock, 0, uvwoor[0], uvwoor[1], uvwoor[2], structureBB);
+                world.setBlockMetadataWithNotify(this.getXWithOffset(uvwoor[0], uvwoor[2]), this.getYWithOffset(uvwoor[1]), this.getZWithOffset(uvwoor[0], uvwoor[2]), isChestType?StructureVillageVN.chooseFurnaceMeta(uvwoor[3], this.coordBaseMode):StructureVillageVN.chooseFurnaceMeta(uvwoor[4], this.coordBaseMode), 2);
+            }
+            
+        	
+            // Lecterns
+            for (int[] uvwo : new int[][]{ // u, v, w, orientation, color meta
+            	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+            	{1,5,11, 1},
+            })
+            {
+        		ModObjects.setModLecternBlock(world,
+            			this.getXWithOffset(uvwo[0], uvwo[2]),
+            			this.getYWithOffset(uvwo[1]),
+            			this.getZWithOffset(uvwo[0], uvwo[2]),
+            			uvwo[3],
+            			this.coordBaseMode,
+            			this.materialType.woodMeta,
+            			-1 // Carpet color
+        				);
+            }
+        	
+        	
+        	// Furnaces
+            for (int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+            	// Kitchen
+            	{1,1,14, 1}, 
+            	// Water heater
+            	{9,2,6, 2}, {10,2,6, 2}, 
+            	})
+            {
+                this.placeBlockAtCurrentPosition(world, Blocks.furnace, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
+            }
+    		
+            
+    		// Loom
+    		for (int[] uvwo : new int[][] { // Orientation:0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+    			{10,5,9, 0}
+    		})
+    		{
+    			blockObject = ModObjects.chooseModLoom(uvwo[3], this.coordBaseMode, this.materialType.woodMeta); Block loomBlock = (Block)blockObject[0]; int loomMeta = ((Integer)blockObject[1]).intValue();
+    			this.placeBlockAtCurrentPosition(world, loomBlock, loomMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+    		}
+            
+            
+            // Smoker
+        	blockObject = ModObjects.chooseModSmokerBlock(3, this.coordBaseMode); Block smokerBlock = (Block) blockObject[0];
+            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+            	{0,1,17, 1}
+            	})
+            {
+                this.placeBlockAtCurrentPosition(world, smokerBlock, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
+            }
+    		
+    		
+    		// Crafting Tables
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block craftingTableBlock = (Block)blockObject[0]; int craftingTableMeta = (Integer)blockObject[1];
+            for (int[] uvw : new int[][]{
+        		{1,1,13}, 
+        		{6,1,9}, 
+           		})
+        	{
+            	this.placeBlockAtCurrentPosition(world, craftingTableBlock, craftingTableMeta, uvw[0], uvw[1], uvw[2], structureBB);
+            }
+            
+        	
+            // Cauldron
+        	for (int[] uvwuvw : new int[][]{
+        		{6,5,4}, 
+        		{1,1,9}, 
+        		{8,1,8}, {9,1,6}, {10,1,6}, 
+        		{1,1,7}, 
+        		})
+            {
+        		this.placeBlockAtCurrentPosition(world, Blocks.cauldron, 3, uvwuvw[0], uvwuvw[1], uvwuvw[2], structureBB);
+            }
+            
+            
+        	// Carpet
+        	for(int[] uvwuvw : new int[][]{
+        		{2,1,4, 2,1,5, (GeneralConfig.useVillageColors ? this.townColor2 : 0)}, // White
+        		})
+            {
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
+            }
+            
+            
+            // Beds
+            for (int[] uvwoc : new int[][]{
+            	// u, v, w of foot
+            	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+            	// Color meta
+            	{1,1,5, 0, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{9,1,14, 3, GeneralConfig.useVillageColors ? this.townColor3 : 13}, // Green
+            })
+            {
+            	for (boolean isHead : new boolean[]{false, true})
+            	{
+            		int orientation = uvwoc[3];
+            		int u = uvwoc[0] + (isHead?(new int[]{0,-1,0,1}[orientation]):0);
+            		int v = uvwoc[1];
+            		int w = uvwoc[2] + (isHead?(new int[]{-1,0,1,0}[orientation]):0);
+            		ModObjects.setModBedBlock(world,
+                			this.getXWithOffset(u, w),
+                			this.getYWithOffset(v),
+                			this.getZWithOffset(u, w),
+                			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
+                			uvwoc[4]);
+            	}
+            }
+        	
+        	
+        	// Flower pots
+            int[] flowerPotContents = new int[] {
+//            		0,  // Nothing
+            		1,  // Poppy
+            		2,  // Dandelion
+            		3,  // Oak Sapling
+            		4,  // Spruce Sapling
+            		5,  // Birch Sapling
+            		6,  // Jungle Sapling
+//            		7,  // Red Mushroom
+//            		8,  // Brown Mushroom
+            		9,  // Cactus
+            		10, // Dead Bush
+            		11, // Fern
+            		12, // Acacia Sapling
+            		13  // Dark Oak Sapling
+            };
+        	for(int[] uvwm : new int[][]{
+        		{3,1,3, flowerPotContents[random.nextInt(flowerPotContents.length)]}, 
+        		{11,1,2, flowerPotContents[random.nextInt(flowerPotContents.length)]}, 
+        		// Under-stair closet
+        		{6,1,8, 8}, // Brown Mushroom
+        		// Living room shelf
+        		{5,3,15, 0}, // Empty
+        		{5,3,14, 0}, // Empty
+        	})
+        	{
+        		// Pots out front
+        		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);
+        	}
+        	
+            
+            // Glass Panes
+        	for (int[] uw : new int[][]{
+        		// Front windows
+        		{1,6,3}, {2,6,3}, {3,6,3}, {6,6,3}, {9,6,3}, {10,6,3}, 
+        		{1,2,3}, 
+        		// Right windows
+        		{11,6,9}, {11,6,10}, {11,6,11}, 
+        		// Back windows
+        		{1,6,13}, {2,6,13}, 
+        		{4,2,16}, {5,2,16}, {7,2,16}, {8,2,16}, {9,2,16}, {10,2,16}, 
+        		})
+            {
+        		this.placeBlockAtCurrentPosition(world, Blocks.glass_pane, 0, uw[0], uw[1], uw[2], structureBB);
+            }
+            
+            
+            // Stained Glass Panes
+        	for(int[] uvwm : new int[][]{
+        		// Front wall
+        		{11,3,10, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+            	})
+            {
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);
+            }
+        	
+        	
+        	// Lanterns and chains - substitute chain with fence if unavailable, or if it can't support the lantern of choice
+        	blockObject = ModObjects.chooseModLanternBlock(true); Block hangingLanternBlock = (Block)blockObject[0]; int hangingLanternMeta = (Integer)blockObject[1];
+        	blockObject = ModObjects.chooseModChainObject(hangingLanternBlock);
+        	Block biomeChainVerticalBlock = biomeFenceBlock; int biomeChainVerticalMeta = biomeFenceMeta;
+        	if (blockObject != null) {biomeChainVerticalBlock = (Block)blockObject[0]; biomeChainVerticalMeta = (Integer)blockObject[1];}
+        	// Chains
+        	for(int[] uvwuvw : new int[][]{
+            	{5,7,10, 5,7,10}, 
+            	})
+            {
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeChainVerticalBlock, biomeChainVerticalMeta, biomeChainVerticalBlock, biomeChainVerticalMeta, false);
+            }
+        	// Lanterns
+        	for(int[] uvw : new int[][]{
+            	{5,6,10}, 
+            	})
+            {
+        		this.placeBlockAtCurrentPosition(world, hangingLanternBlock, hangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
+            }
+			
+			// Lantern (Hanging)
+			blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
+			for (int[] uvw : new int[][]{
+				{6,3,8}, 
+				}) {
+				this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
+			}
+        	
+            
+            // Lantern (Sitting)
+        	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
+            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            	// Front-left office
+            	{1,6,5}, 
+            	// Back-left office
+            	{1,6,10}, 
+            	// Game room
+            	{10,6,6}, 
+            	}) {
+            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            }
+        	
+
+        	// Grass - not biome adjusted
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
+        		// Front accent
+        		{1,0,1, 2,0,2}, 
+        		{3,0,1, 5,0,1}, 
+        		})
+            {
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], Blocks.grass, 0, Blocks.grass, 0, false);
+            }
+            
+        	
+        	// Short flowers (randomized)
+        	for (int[] uvw : new int[][]{
+        		{1,1,1}, 
+        		{2,1,1}, 
+        		{3,1,1}, 
+        		})
+            {
+        		Object[] cornflowerObject = ModObjects.chooseModCornflower(); Object[] lilyOfTheValleyObject = ModObjects.chooseModLilyOfTheValley();
+            	int flowerindex = random.nextInt(10 + (cornflowerObject!=null && lilyOfTheValleyObject!=null ? 2:0));
+        		// 0-8 is "red" flower
+        		// 9 is a basic yellow flower
+        		// 10 is cornflower, 11 is lily of the valley
+            	Block flowerblock; int flowermeta;
+            	if (flowerindex==10 && cornflowerObject!=null) {flowerblock=(Block) cornflowerObject[0]; flowermeta=(Integer) cornflowerObject[1];}
+            	else if (flowerindex==11 && lilyOfTheValleyObject!=null) {flowerblock=(Block) lilyOfTheValleyObject[0]; flowermeta=(Integer) lilyOfTheValleyObject[1];}
+            	else {flowerblock = flowerindex==9 ? Blocks.yellow_flower:Blocks.red_flower; flowermeta = new int[]{0,1,2,3,4,5,6,7,8,0}[flowerindex];}
+        		
+        		this.placeBlockAtCurrentPosition(world, flowerblock, flowermeta, uvw[0], uvw[1], uvw[2], structureBB);	
+            }        	
+        	
+        	// Large flowers (randomized)
+            int[] tallPlantBases = new int[] {
+            		0, // Sunflower
+            		1, // Lilac
+//            		2, // Tall grass
+//            		3, // Large fern
+            		4, // Rose bush
+            		5, // Peony
+            };
+        	for(int[] uvwm : new int[][]{
+        		{1,1,2}, 
+        		{4,1,1}, 
+        	})
+        	{
+        		int flowerBase = tallPlantBases[random.nextInt(tallPlantBases.length)];
+        		// Left-side base
+        		this.placeBlockAtCurrentPosition(world, Blocks.double_plant, flowerBase, uvwm[0], uvwm[1], uvwm[2], structureBB);
+        		// Right-side base
+        		this.placeBlockAtCurrentPosition(world, Blocks.double_plant, flowerBase, uvwm[0]+1, uvwm[1], uvwm[2], structureBB);
+        		// Tops
+        		this.placeBlockAtCurrentPosition(world, Blocks.double_plant, 8, uvwm[0], uvwm[1]+1, uvwm[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.double_plant, 8, uvwm[0]+1, uvwm[1]+1, uvwm[2], structureBB);
+        	}
+        	
+        	
+			// Solid color banners
+    		Block testForBanner = ModObjects.chooseModBannerBlock(); // Checks to see if supported mod banners are available. Will be null if there aren't any.
+    		if (testForBanner!=null)
+			{
+    			for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color
+    				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+    				
+    				{7,3,15, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+    				{10,3,15, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+    			})
+    			{
+        			int bannerXBB = uvwoc[0];
+        			int bannerYBB = uvwoc[1];
+        			int bannerZBB = uvwoc[2];
+        			
+        			int bannerX = this.getXWithOffset(bannerXBB, bannerZBB);
+        			int bannerY = this.getYWithOffset(bannerYBB);
+                    int bannerZ = this.getZWithOffset(bannerXBB, bannerZBB);
+                    
+                    boolean isHanging = true;
+                    
+                	// Set the banner and its orientation
+    				world.setBlock(bannerX, bannerY, bannerZ, testForBanner);
+    				world.setBlockMetadataWithNotify(bannerX, bannerY, bannerZ, StructureVillageVN.getSignRotationMeta(uvwoc[3], this.coordBaseMode, isHanging), 2);
+    				
+//    				// Set the tile entity
+//    				TileEntity tilebanner = new TileEntityBanner();
+//    				NBTTagCompound modifystanding = new NBTTagCompound();
+//    				tilebanner.writeToNBT(modifystanding);
+//    				modifystanding.setBoolean(Reference.KEY_IsStanding, !isHanging);
+//    				modifystanding.setInteger(Reference.KEY_Base, uvwoc[4]);
+//    				tilebanner.readFromNBT(modifystanding);
+//    				
+//            		world.setTileEntity(bannerX, bannerY, bannerZ, tilebanner);
+    				
+    				// Set the tile entity
+    				TileEntity bannerTileEntity = world.getTileEntity(bannerX, bannerY, bannerZ);
+    				if (bannerTileEntity==null) {bannerTileEntity = new TileEntityBanner();}
+    				NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
+    				bannerTileEntity.writeToNBT(bannerNBTTagCompound);
+    				bannerNBTTagCompound.setBoolean(Reference.KEY_IsStanding, !isHanging);
+    				bannerNBTTagCompound.setInteger(Reference.KEY_Base, uvwoc[4]);
+    				bannerTileEntity.readFromNBT(bannerNBTTagCompound);
+    				
+    				world.setTileEntity(bannerX, bannerY, bannerZ, bannerTileEntity);
+    			}
+			}
+        	
+            
+            // Doors
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
+            for (int[] uvwoor : new int[][]{
+            	// u, v, w
+            	// orientation: 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+            	// isShut (1/0 for true/false), hingeOnLeftWhenClosed (1/0 for true/false)
+            	
+            	// Front door
+            	{4,1,4, 2, 1, 1}, 
+            	// Garage entrance
+            	{6,1,6, 1, 1, 1}, 
+            	// Back door
+            	{2,1,16, 0, 1, 0}, 
+            })
+            {
+            	for (int height=0; height<=1; height++)
+            	{
+            		this.placeBlockAtCurrentPosition(world, biomeWoodDoorBlock, StructureVillageVN.getDoorMetas(uvwoor[3], this.coordBaseMode, uvwoor[4]==1, uvwoor[5]==1)[height],
+            				uvwoor[0], uvwoor[1]+height, uvwoor[2], structureBB);
+            	}
+            }
+        	
+            
+            // Chests
+        	// https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/modification-development/1431724-forge-custom-chest-loot-generation
+            ChestGenHooks chestGenHook = ChestGenHooks.getInfo(ChestLootHandler.getGenericLootForVillageType(this.villageType));
+        	Block biomeChestBlock = (Block)StructureVillageVN.getBiomeSpecificBlockObject(Blocks.chest, 0, this.materialType, this.biome, this.disallowModSubs)[0];
+            for(int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+            	{1,6,4, 1}, 
+            	{10,6,5, 3}, 
+            	})
+            {
+            	this.placeBlockAtCurrentPosition(world, biomeChestBlock, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
+            	TileEntity te = world.getTileEntity(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]));
+            	if (te instanceof IInventory)
+            	{
+    				// Only add loot if the chest hasn't had loot added before
+    				if (FunctionsVN.isIInventoryEmpty((IInventory) te) && chestGenHook.getItems(random).length > 0)
+    				{
+    					WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (IInventory)te, chestGenHook.getCount(random));
+    				}
+            	}
+            }
+            
+            
+    		// Entities
+            if (!this.entitiesGenerated)
+            {
+            	this.entitiesGenerated=true;
+            	
+            	// Entity positions
+            	int[][] villager_pos = new int[][] {
+            		// Upstairs
+            		{1,5,12}, {2,5,12},                                                   {8,5,12}, 
+            		          {2,5,11},                                                   {8,5,11}, {9,5,11}, 
+            		          {2,5,10},                                                             {9,5,10}, {10,5,10}, 
+            		          {2,5,9},                                                    {8,5,9},  {9,5,9},  
+            		          {2,5,8},                                                    {8,5,8},  
+            		          {2,5,7},  {3,5,7},  {4,5,7},  {5,5,7},  {6,5,7},  {7,5,7},  {8,5,7},  {9,5,7},  
+            		          {2,5,6},                                {6,5,6},            {8,5,6},  {9,5,6},  
+            		          {2,5,5},  {3,5,5},  {4,5,5},            {6,5,5},                      {9,5,5},  
+            		          {2,5,4},  {3,5,4},  {4,5,4},                                          {9,5,4},  
+            		          
+            		// Stairs
+            		{6,2,11}, 
+            		{6,3,10}, 
+            		{6,4,9}, 
+            		{6,5,8},  
+            		
+            		// Downstairs
+            		{1,1,15}, {2,1,15}, {3,1,15}, {4,1,15},                     {7,1,15}, {8,1,15}, {9,1,15}, {10,1,15}, 
+            		          {2,1,14},           {4,1,14},                     {7,1,14}, {8,1,14}, 
+            		          {2,1,13},           {4,1,13}, {5,1,13},           {7,1,13}, {8,1,13}, {9,1,13}, {10,1,13}, 
+            		{1,1,12}, {2,1,12}, {3,1,12}, {4,1,12}, {5,1,12}, {6,1,12}, {7,1,12},                     {10,1,12}, 
+            		                              {4,1,11},                                                   {10,1,11}, 
+            		                              {4,1,10},                                         {9,1,10}, {10,1,10}, 
+            		          {2,1,9},            {4,1,9},                                                    {10,1,9},  
+            		          {2,1,8},            {4,1,8},  {5,1,8},                                {9,1,8},  {10,1,8},  
+            		          {2,1,7},            {4,1,7},  
+            		          {2,1,6},  {3,1,6},  {4,1,6},  {5,1,6},  {6,1,6},  
+            		          {2,1,5},            {4,1,5},  {5,1,5},            
+            		          {2,1,4},                                          
+            	};
+            	
+            	// Figure out if the villger (or equivalent) spawns inside anything
+            	if (StructureVillageVN.VNComponent.checkVillagerSpawningLegality && GeneralConfig.debugMessages)
+            	{
+            		this.reportPotentialEntityLivingObstructions(villager_pos, world);
+            	}
+            	
+            	if (VillageGeneratorConfigHandler.spawnVillagersInResidences)
+            	{
+                	// Convert to ArrayList so you can shuffle it
+                	ArrayList<int[]> entityPosList = new ArrayList<int[]>();
+                	for (int[] array : villager_pos) {entityPosList.add(array);}
+                	Collections.shuffle(entityPosList);
+                	
+                	int numVillagers = 2+random.nextInt(3);
+                	
+                	for (int i=0; i<numVillagers; i++)
+                	{
+                		int[] chosenPos = entityPosList.get(i);
+                    	
+                    	int u = chosenPos[0];
+                    	int v = chosenPos[1];
+                    	int w = chosenPos[2];
+                    	int countdownToAdult = 1+random.nextInt(numVillagers); // One of the villagers here is an adult
+                    	
+	        			EntityVillager entityvillager = new EntityVillager(world);
+	        			entityvillager = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, (--countdownToAdult)==0?0:Math.min(random.nextInt(24001)-12000,0));
+	        			entityvillager.setLocationAndAngles((double)this.getXWithOffset(u, w) + 0.5D, (double)this.getYWithOffset(v) + 0.5D, (double)this.getZWithOffset(u, w) + 0.5D, random.nextFloat()*360F, 0.0F);
+	                    world.spawnEntityInWorld(entityvillager);
+                	}
+            	}
+            	
+                
+            	// Item Frame
+                for(int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+                	{4,4,8, 0}, 
+                	})
+                {
+                	int x = this.getXWithOffset(uvwo[0], uvwo[2]);
+                	int y = this.getYWithOffset(uvwo[1]);
+                	int z = this.getZWithOffset(uvwo[0], uvwo[2]);
+                	EntityItemFrame itemFrame = new EntityItemFrame(world, x, y, z, StructureVillageVN.chooseHangingMeta(uvwo[3], this.coordBaseMode));
+                	
+                	if (itemFrame.onValidSurface())
+                	{
+                    	// Set item
+                    	itemFrame.setDisplayedItem(new ItemStack(Items.clock));
+                		
+                    	world.spawnEntityInWorld(itemFrame);
+                	}
+                }
+                
+            	
+            	// Painting (1x1)
+        		int paintingWidth = 1;
+        		EntityPainting.EnumArt[] a_1x1_paintings = new EntityPainting.EnumArt[]{
+            			EntityPainting.EnumArt.Kebab,
+            			EntityPainting.EnumArt.Aztec,
+            			EntityPainting.EnumArt.Alban,
+            			EntityPainting.EnumArt.Aztec2,
+            			EntityPainting.EnumArt.Bomb,
+            			EntityPainting.EnumArt.Plant,
+            			EntityPainting.EnumArt.Wasteland,
+            	};
+                for(int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+                	{5,2,7, 2},
+                	{0,2,15, 1},
+                	{6,2,14, 1},
+                	})
+                {
+                	int uWithOffset = uvwo[0];
+                	int wWithOffset = uvwo[2];
+                	
+                	if (this.coordBaseMode<2) // Correction because of structure mirroring
+                	{
+                		uWithOffset += uvwo[3]==0 ? -(paintingWidth-1) : uvwo[3]==2 ? (paintingWidth-1) : 0;
+                		wWithOffset += uvwo[3]==1 ? (paintingWidth-1) : uvwo[3]==3 ? -(paintingWidth-1) : 0;
+                	}
+                	
+                	int x = this.getXWithOffset(uWithOffset, wWithOffset);
+                	int y = this.getYWithOffset(uvwo[1]);
+                	int z = this.getZWithOffset(uWithOffset, wWithOffset);
+                	EntityPainting painting = new EntityPainting(world, x, y, z, StructureVillageVN.chooseHangingMeta(uvwo[3], this.coordBaseMode));
+                	
+                	if (painting.onValidSurface())
+                	{
+                    	// Set art
+                		painting.art = a_1x1_paintings[random.nextInt(a_1x1_paintings.length)];
+                    	
+                    	world.spawnEntityInWorld(painting);
+                	}
+                }
+                
+            	
+            	// Painting (2x1)
+        		paintingWidth = 2;
+        		EntityPainting.EnumArt[] a_2x1_paintings = new EntityPainting.EnumArt[]{
+            			EntityPainting.EnumArt.Pool,
+            			EntityPainting.EnumArt.Courbet,
+            			EntityPainting.EnumArt.Sea,
+            			EntityPainting.EnumArt.Sunset,
+            			EntityPainting.EnumArt.Creebet,
+            	};
+                for(int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+                	{3,2,9, 1},
+                	})
+                {
+                	int uWithOffset = uvwo[0];
+                	int wWithOffset = uvwo[2];
+                	
+                	if (this.coordBaseMode<2) // Correction because of structure mirroring
+                	{
+                		uWithOffset += uvwo[3]==0 ? -(paintingWidth-1) : uvwo[3]==2 ? (paintingWidth-1) : 0;
+                		wWithOffset += uvwo[3]==1 ? (paintingWidth-1) : uvwo[3]==3 ? -(paintingWidth-1) : 0;
+                	}
+                	
+                	int x = this.getXWithOffset(uWithOffset, wWithOffset);
+                	int y = this.getYWithOffset(uvwo[1]);
+                	int z = this.getZWithOffset(uWithOffset, wWithOffset);
+                	EntityPainting painting = new EntityPainting(world, x, y, z, StructureVillageVN.chooseHangingMeta(uvwo[3], this.coordBaseMode));
+                	
+                	if (painting.onValidSurface())
+                	{
+                    	// Set art
+                		painting.art = a_2x1_paintings[random.nextInt(a_2x1_paintings.length)];
+                    	
+                    	world.spawnEntityInWorld(painting);
+                	}
+                }
+            }
+    		            
+            
+            // Mossify
+    		this.mossify_low(world);
+            
+            // Clean items
+            if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
+            return true;
+    	}
+        
+        /**
+         * Returns the villager type to spawn in this component, based on the number
+         * of villagers already spawned.
+         */
+        @Override
+        protected int getVillagerType (int number) {return 1;}
+	}
+    
     
     
     // --- Mason House --- //
     
     public static class DesertMason1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFF",
         		"FFFFFFFF",
@@ -4239,7 +5491,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertMason1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertMason1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -4276,44 +5528,51 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 0:4), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAcrossBlock = (Block)blockObject[0]; int biomeLogHorAcrossMeta = (Integer)blockObject[1]; // Perpendicular to you
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	// Sandstone wall that defaults to fence
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	}
         	blockObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
         	// Vertical
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,1,2, 0,4,2}, {0,1,6, 0,4,6}, {7,1,2, 7,4,2}, {7,1,6, 7,4,6}, 
             	// Entry frame
             	{2,1,2, 2,2,2}, {5,1,2, 5,2,2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	// Across
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{2,3,2, 5,3,2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
             }
         	
         	
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Walkway
         		{3,0,0, 4,0,2}, 
         		// Floor
@@ -4328,7 +5587,7 @@ public class DesertStructures
         		{7,1,3, 7,3,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -4345,16 +5604,16 @@ public class DesertStructures
         	
         	
             // Sandstone wall into fence
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{2,1,0, 2,3,0}, {5,1,0, 5,3,0}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);
             }
         	
         	
             // Smooth Sandstone Slab (Lower)
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Awning
         		{2,4,0, 5,4,1}, 
         		// Roof proper
@@ -4363,14 +5622,13 @@ public class DesertStructures
         		{0,2,4, 0,2,4}, {7,2,4, 7,2,4}, {2,2,6, 5,2,6}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);
             }
         	
         	
         	// Stonecutter
         	// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
-        	blockObject = ModObjects.chooseModStonecutter(3, this.coordBaseMode, biomePlankMeta); Block stonecutterBlock = (Block) blockObject[0]; int stonecutterMeta = (Integer) blockObject[1];
+        	blockObject = ModObjects.chooseModStonecutter(3, this.coordBaseMode, this.materialType.woodMeta); Block stonecutterBlock = (Block) blockObject[0]; int stonecutterMeta = (Integer) blockObject[1];
         	for(int[] uvw : new int[][]{
         		{6,1,4}, 
             	})
@@ -4389,17 +5647,17 @@ public class DesertStructures
         	
         	
             // Stained Terracotta
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		{1,1,3, 1,1,4}, {1,2,3, 1,2,3}, 
         		})
             {
         		// Lime
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor : 5), Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor : 5), false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor : 5), Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor : 5), false);
             }
         	
         	
     		// Glazed terracotta
-        	for (int[] uvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwo : new int[][]{ // Orientation - 0: fore-facing, 1: right-facing, 2: back-facing, 3: left-facing
         		{2,1,3, 1}, 
         		})
             {
@@ -4439,8 +5697,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -4462,6 +5719,9 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
+            
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
@@ -4481,7 +5741,7 @@ public class DesertStructures
     
     public static class DesertMediumHouse1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFF",
         		"FFFFFFFF",
@@ -4512,7 +5772,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertMediumHouse1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertMediumHouse1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -4552,45 +5812,47 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 1, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 9, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneSlabTopBlock = (Block)blockObject[0]; int biomeSandstoneSlabTopMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
         	
         	// Across
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,4,2, 6,4,2}, 
             	{0,4,4, 6,4,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
             }
         	
         	
         	// Cut sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	{0,4,1, 6,4,1}, 
             	{0,4,3, 6,4,3}, 
             	{0,4,5, 6,4,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
         	
         	
         	// Smooth Sandstone, part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Walkway
         		{3,0,1, 3,0,1}, 
         		// Floor
@@ -4601,7 +5863,7 @@ public class DesertStructures
         		{0,1,5, 6,3,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -4619,14 +5881,14 @@ public class DesertStructures
         	
         	
         	// Smooth Sandstone, part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Left wall
         		{0,1,2, 0,3,4}, 
         		// Right wall
         		{6,1,2, 6,3,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -4637,13 +5899,10 @@ public class DesertStructures
         		{2,2,5}, {4,2,5}, 
         		})
             {
-        		for (int i=0; i<2; i++)
-        		{
-        			this.placeBlockAtCurrentPosition(world,
-        					new Block[]{biomeSandstoneSlabBottomBlock, biomeSandstoneSlabTopBlock}[i],
-        					new int[]{biomeSandstoneSlabBottomMeta, biomeSandstoneSlabTopMeta}[i],
-        					uvw[0], uvw[1]+i, uvw[2], structureBB);
-        		}
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]});
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
             }
         	
         	
@@ -4655,9 +5914,10 @@ public class DesertStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
             }
         	
-            
+        	
             // Doors
             for (int[] uvwoor : new int[][]{ // u, v, w, orientation, isShut (1/0 for true/false), isRightHanded (1/0 for true/false)
             	// orientation: 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
@@ -4703,7 +5963,11 @@ public class DesertStructures
         	if (te instanceof IInventory)
         	{
             	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(ChestLootHandler.getGenericLootForVillageType(this.villageType));
-            	WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (TileEntityChest)te, chestGenHook.getCount(random));
+				// Only add loot if the chest hasn't had loot added before
+				if (FunctionsVN.isIInventoryEmpty((IInventory) te) && chestGenHook.getItems(random).length > 0)
+				{
+					WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (IInventory)te, chestGenHook.getCount(random));
+				}
         	}
         	
             
@@ -4743,8 +6007,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -4774,6 +6037,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -4790,11 +6055,11 @@ public class DesertStructures
     
     
     
-    // --- Big House --- //
+    // --- Large House --- //
     
     public static class DesertMediumHouse2 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFFFF",
         		"FFFFFFFFFFF",
@@ -4826,7 +6091,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertMediumHouse2 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertMediumHouse2 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -4866,22 +6131,23 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_button, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodButtonBlock = (Block)blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.ladder, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLadderBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Smooth Sandstone, Part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front Stairs
         		{2,1,0, 4,1,0}, {3,2,0, 3,2,0}, 
         		// Front wall
@@ -4890,7 +6156,7 @@ public class DesertStructures
         		{9,1,1, 9,3,2}, {9,1,3, 9,7,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
@@ -4911,7 +6177,7 @@ public class DesertStructures
         	
             
         	// Smooth Sandstone, Part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Central wall
         		{5,1,1, 5,6,2}, {5,1,3, 5,7,5}, 
         		// Left unit left wall
@@ -4934,12 +6200,12 @@ public class DesertStructures
         		{2,5,2, 4,5,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Mid unit ceiling
         		{1,6,1, 1,6,1}, {1,6,4, 1,6,4}, 
         		{5,6,1, 5,6,1}, {4,6,4, 4,6,4}, 
@@ -4949,17 +6215,17 @@ public class DesertStructures
         		{6,4,1, 8,4,1}, {9,4,1, 9,4,2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{1,1,0, 1,1,0, 0}, {2,2,0, 2,2,0, 0}, {5,1,0, 5,1,0, 1}, {4,2,0, 4,2,0, 1}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
             
@@ -4979,11 +6245,11 @@ public class DesertStructures
             
             
             // Ladder
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 3:leftward, 1:rightward, 2:backward, 0:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 3:leftward, 1:rightward, 2:backward, 0:forward
         		{6,2,4, 6,3,4, 1},  
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeLadderBlock, StructureVillageVN.chooseLadderMeta(uuvvwwo[6], this.coordBaseMode), biomeLadderBlock, StructureVillageVN.chooseLadderMeta(uuvvwwo[6], this.coordBaseMode), false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeLadderBlock, StructureVillageVN.chooseLadderMeta(uvwuvwo[6], this.coordBaseMode), biomeLadderBlock, StructureVillageVN.chooseLadderMeta(uvwuvwo[6], this.coordBaseMode), false);
             }
             
             
@@ -4998,7 +6264,7 @@ public class DesertStructures
             
         	
         	// Wood buttons
-        	for(int[] uuvvwwo : new int[][]{
+        	for(int[] uvwuvwo : new int[][]{
         		// Lower front
         		{1,3,0, 2,3,0, 2}, {4,3,0, 9,3,0, 2}, 
         		// Lower left
@@ -5017,7 +6283,7 @@ public class DesertStructures
         		{5,6,6, 9,6,6, 0}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uuvvwwo[6], this.coordBaseMode), biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uuvvwwo[6], this.coordBaseMode), false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uvwuvwo[6], this.coordBaseMode), biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uvwuvwo[6], this.coordBaseMode), false);	
             }
         	
         	
@@ -5034,7 +6300,11 @@ public class DesertStructures
         	if (te instanceof IInventory)
         	{
             	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(ChestLootHandler.getGenericLootForVillageType(this.villageType));
-            	WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (TileEntityChest)te, chestGenHook.getCount(random));
+				// Only add loot if the chest hasn't had loot added before
+				if (FunctionsVN.isIInventoryEmpty((IInventory) te) && chestGenHook.getItems(random).length > 0)
+				{
+					WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (IInventory)te, chestGenHook.getCount(random));
+				}
         	}
         	
             
@@ -5072,8 +6342,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -5103,6 +6372,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -5123,7 +6394,7 @@ public class DesertStructures
     
     public static class DesertShepherdHouse1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFFFF",
         		"FFFFFFFFFFF",
@@ -5153,7 +6424,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertShepherdHouse1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertShepherdHouse1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -5192,39 +6463,45 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 9, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneSlabTopBlock = (Block)blockObject[0]; int biomeSandstoneSlabTopMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
-        	blockObject = ModObjects.chooseModLoom(3, this.coordBaseMode, biomePlankMeta); Block loomBlock = (Block) blockObject[0]; int loomMeta = (Integer) blockObject[1];
+        	// Sandstone wall that defaults to fence
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	}
+        	blockObject = ModObjects.chooseModLoom(3, this.coordBaseMode, this.materialType.woodMeta); Block loomBlock = (Block) blockObject[0]; int loomMeta = (Integer) blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
         	// Vertical
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Pen
         		{0,1,1, 0,4,1}, {0,1,4, 0,4,4}, 
         		// House
         		{4,1,1, 4,5,1}, {4,1,4, 4,5,4}, {10,1,1, 10,5,1}, {10,1,4, 10,5,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
             
         	// Smooth Sandstone, Part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front Door
         		{6,0,1, 6,0,1}, 
         		// Floor
@@ -5235,7 +6512,7 @@ public class DesertStructures
         		{10,1,2, 10,4,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
@@ -5253,14 +6530,14 @@ public class DesertStructures
         	
             
         	// Smooth Sandstone, Part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front wall
         		{5,1,1, 9,4,1}, 
         		// Back wall
         		{5,1,4, 9,4,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
@@ -5275,22 +6552,22 @@ public class DesertStructures
         	
         	
         	// Cut Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Planter bases
         		{4,1,0, 4,1,0}, {8,1,0, 8,1,0}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
         	
         	
         	// Sandstone Wall
-        	for(int[] uuvvww : new int[][]{
-        		// Planter bases
+        	for(int[] uvwuvw : new int[][]{
         		{1,1,1, 3,1,1}, {1,1,4, 3,1,4}, {0,1,2, 0,1,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
             }
         	
         	
@@ -5302,25 +6579,23 @@ public class DesertStructures
         		{8,2,4}, {6,2,4}, 
         		})
             {
-        		for (int i=0; i<2; i++)
-        		{
-        			this.placeBlockAtCurrentPosition(world,
-        					new Block[]{biomeSandstoneSlabBottomBlock, biomeSandstoneSlabTopBlock}[i],
-        					new int[]{biomeSandstoneSlabBottomMeta, biomeSandstoneSlabTopMeta}[i],
-        					uvw[0], uvw[1]+i, uvw[2], structureBB);
-        		}
+    			this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]});
+    			this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
             }
         	
         	
             // Sandstone slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Sheep pen
         		{0,4,2, 0,4,3}, {1,4,1, 3,4,4}, 
         		// House roof
         		{4,5,2, 4,5,3}, {5,5,1, 9,5,4}, {10,5,2, 10,5,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
             }
         	
             
@@ -5351,7 +6626,7 @@ public class DesertStructures
             	{1,0,3}, 
            		})
         	{
-            	this.placeBlockAtCurrentPosition(world, Blocks.flowing_water, 0, uvw[0], uvw[1], uvw[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, Blocks.water, 0, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -5387,8 +6662,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -5416,18 +6690,18 @@ public class DesertStructures
 	        			{3, 1, 2},
 	        			})
 	        		{
-	            		EntityLiving animal = new EntitySheep(world);
-	            		IEntityLivingData ientitylivingdata = animal.onSpawnWithEgg(null); // To give the animal random spawning properties (horse pattern, sheep color, etc)
-	            		
-	                    animal.setLocationAndAngles((double)this.getXWithOffset(uvw[0], uvw[2]) + 0.5D, (double)this.getYWithOffset(uvw[1]) + 0.5D, (double)this.getZWithOffset(uvw[0], uvw[2]) + 0.5D, random.nextFloat()*360F, 0.0F);
-	                    world.spawnEntityInWorld(animal);
-	                    
-	                    // Dirt block underneath
-	                    //this.placeBlockAtCurrentPosition(world, biomeDirtBlock, biomeDirtMeta, uvw[0], uvw[1]-1, uvw[2], structureBB);
+	                	EntityLiving animal = StructureVillageVN.getAnimalForVillage(world, random, AnimalType.SHEEP, this.materialType==MaterialType.MUSHROOM);
+		            	if (animal != null)
+		            	{
+			            	animal.setLocationAndAngles((double)this.getXWithOffset(uvw[0], uvw[2]) + 0.5D, (double)this.getYWithOffset(uvw[1]) + 0.5D, (double)this.getZWithOffset(uvw[0], uvw[2]) + 0.5D, random.nextFloat()*360F, 0.0F);
+		                    world.spawnEntityInWorld(animal);	
+		            	}
 	        		}
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -5448,7 +6722,7 @@ public class DesertStructures
     
     public static class DesertSmallHouse1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFF",
         		"FFFFF",
@@ -5479,7 +6753,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertSmallHouse1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertSmallHouse1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -5519,22 +6793,23 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 9, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneSlabTopBlock = (Block)blockObject[0]; int biomeSandstoneSlabTopMeta = (Integer)blockObject[1];
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front door walkway
         		{2,0,1, 2,0,1}, 
         		// Floor
@@ -5549,7 +6824,7 @@ public class DesertStructures
         		{0,1,5, 4,4,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
             
@@ -5564,6 +6839,7 @@ public class DesertStructures
             	})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneBlock, biomeSandstoneMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestone = FunctionsVN.addSingleCoordinate(biomeSandstoneBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvw);
             }
             
         	
@@ -5580,14 +6856,15 @@ public class DesertStructures
         	
         	
         	// Sandstone Slab, bottom
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Mid unit ceiling
         		{0,4,1, 0,4,1}, {4,4,1, 4,4,1}, {0,4,5, 0,4,5}, {4,4,5, 4,4,5}, 
         		// Roof
         		{0,5,2, 0,5,4}, {1,5,1, 3,5,5}, {4,5,2, 4,5,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);
+            	this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
             }
         	
             
@@ -5607,26 +6884,22 @@ public class DesertStructures
             // Windows
         	for (int[] uvw : new int[][]{
         		// Back wall
-        		{2,2,5}, 
+        		{2,3,5}, 
         		})
             {
-        		for (int i=0; i<2; i++)
-        		{
-        			this.placeBlockAtCurrentPosition(world,
-        					new Block[]{Blocks.flower_pot, biomeSandstoneSlabTopBlock}[i],
-        					new int[]{9, biomeSandstoneSlabTopMeta}[i],
-        					uvw[0], uvw[1]+i, uvw[2], structureBB);
-        		}
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, 9, uvw[0], uvw[1]-1, uvw[2], structureBB);
             }
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front steps
         		{1,1,4, 1,1,4, 3},  
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
             
@@ -5663,8 +6936,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -5693,6 +6965,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -5713,7 +6987,7 @@ public class DesertStructures
     
     public static class DesertSmallHouse2 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFF",
         		"FFFFF",
@@ -5745,7 +7019,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertSmallHouse2 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertSmallHouse2 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -5786,25 +7060,31 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 1, this.materialType, this.biome, this.disallowModSubs); Block biomeChiseledSandstoneBlock = (Block)blockObject[0]; int biomeChiseledSandstoneMeta = (Integer)blockObject[1];
         	blockObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	blockObject = ModObjects.chooseModSmoothSandstoneSlab(true, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabTopBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabTopMeta = (Integer)blockObject[1];
-        	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	// Sandstone wall that defaults to fence
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	}
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Smooth Sandstone, part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front door walkway
         		{2,0,0, 2,0,2}, 
         		// Front wall
@@ -5813,7 +7093,7 @@ public class DesertStructures
         		{1,0,3, 3,0,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
             
@@ -5840,39 +7120,39 @@ public class DesertStructures
         	
         	
         	// Sandstone Wall into fence
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		//Posts
         		{0,1,0, 0,3,0}, {4,1,0, 4,3,0}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab, bottom
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Awning
         		{0,4,0, 4,4,0}, 
         		// Ceiling
         		{1,5,2, 3,5,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab, top
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Awning
         		{1,4,1, 3,4,1}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
             }
         	
             
         	// Smooth Sandstone, part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Back wall
         		{1,1,6, 3,3,6}, 
         		// Left wall
@@ -5885,34 +7165,34 @@ public class DesertStructures
         		{2,5,2, 2,5,2}, {2,5,6, 2,5,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Cut sandstone - using logs
         	// Vertical
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Corner columns
         		{0,1,2, 0,4,2}, {4,1,2, 4,4,2}, {0,1,6, 0,4,6}, {4,1,6, 4,4,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	// Along
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Corner columns
         		{0,4,3, 0,4,5}, {4,4,3, 4,4,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAlongBlock, biomeLogHorAlongMeta, biomeLogHorAlongBlock, biomeLogHorAlongMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAlongBlock, biomeLogHorAlongMeta, biomeLogHorAlongBlock, biomeLogHorAlongMeta, false);	
             }
         	// Across
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Corner columns
         		{1,4,6, 3,4,6},  
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
             }
         	
             
@@ -5988,8 +7268,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -6018,6 +7297,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -6038,7 +7319,7 @@ public class DesertStructures
     
     public static class DesertSmallHouse3 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFF",
         		"FFFFF",
@@ -6069,7 +7350,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertSmallHouse3 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertSmallHouse3 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -6111,33 +7392,34 @@ public class DesertStructures
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_button, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodButtonBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
         	// Vertical
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Corner columns
         		{0,1,1, 0,3,1}, {4,1,1, 4,3,1}, {0,1,5, 0,3,5}, {4,1,5, 4,3,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
             
         	// Smooth Sandstone, part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Entryway
         		{2,0,0, 2,0,1}, 
         		// Front wall
@@ -6148,7 +7430,7 @@ public class DesertStructures
         		{1,0,2, 3,0,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
             
@@ -6159,6 +7441,7 @@ public class DesertStructures
             	})
             {
         		this.placeBlockAtCurrentPosition(world, biomeCutSandstoneBlock, biomeCutSandstoneMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsStoneBrick = FunctionsVN.addSingleCoordinate(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvw);
             }
             
         	
@@ -6172,40 +7455,40 @@ public class DesertStructures
         	
             
         	// Smooth Sandstone, part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Left wall
         		{0,1,2, 0,3,4}, 
         		// Right wall
         		{4,1,2, 4,3,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab, top
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{1,3,2, 3,3,2}, 
         		{0,3,3, 4,3,3}, 
         		{1,3,4, 3,3,4}, 
         		{2,3,5, 2,3,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Slab, bottom
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{2,4,1, 2,4,1}, {2,4,5, 2,4,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
         		// Front accent
         		{0,4,1, 0,4,1, 0}, {1,4,1, 1,4,1, 1}, {3,4,1, 3,4,1, 0}, {4,4,1, 4,4,1, 1}, 
         		// Backaccent
@@ -6214,16 +7497,16 @@ public class DesertStructures
         		{1,1,2, 1,1,2, 2}, {1,1,4, 1,1,4, 3}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
             
         	
         	// Wood buttons
-        	for(int[] uuvvwwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward, 3:leftward
+        	for(int[] uvwuvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward, 3:leftward
         		{1,3,0, 3,3,0, 2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uuvvwwo[6], this.coordBaseMode), biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uuvvwwo[6], this.coordBaseMode), false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uvwuvwo[6], this.coordBaseMode), biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uvwuvwo[6], this.coordBaseMode), false);	
             }
         	
             
@@ -6282,8 +7565,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -6312,6 +7594,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -6332,7 +7616,7 @@ public class DesertStructures
     
     public static class DesertSmallHouse4 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFF",
         		"FFFFF",
@@ -6362,7 +7646,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertSmallHouse4 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertSmallHouse4 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -6401,33 +7685,34 @@ public class DesertStructures
         	blockObject = ModObjects.chooseModSmoothSandstoneSlab(true, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabTopBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabTopMeta = (Integer)blockObject[1];
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
         	// Vertical
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Corner columns
         		{0,1,0, 0,3,0}, {4,1,0, 4,3,0}, {0,1,4, 0,3,4}, {4,1,4, 4,3,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Entryway
         		{2,0,0, 2,0,0}, 
         		// Front wall
@@ -6442,7 +7727,7 @@ public class DesertStructures
         		{4,1,1, 4,3,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
@@ -6456,23 +7741,23 @@ public class DesertStructures
         	
         	
         	// Smooth Sandstone Slab, top
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{1,4,1, 3,4,3}, 
         		{2,3,4, 2,3,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
             }
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
         		// Roof
         		{1,4,0, 1,4,0, 3}, {3,4,0, 3,4,0, 3}, {1,4,4, 1,4,4, 2}, {3,4,4, 3,4,4, 2}, 
         		{0,4,1, 0,4,1, 0}, {0,4,3, 0,4,3, 0}, {4,4,1, 4,4,1, 1}, {4,4,3, 4,4,3, 1}, 
         		})
             {
-        		this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);
+        		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
             }
         	
             
@@ -6536,7 +7821,11 @@ public class DesertStructures
         	if (te instanceof IInventory)
         	{
             	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(ChestLootHandler.getGenericLootForVillageType(this.villageType));
-            	WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (TileEntityChest)te, chestGenHook.getCount(random));
+				// Only add loot if the chest hasn't had loot added before
+				if (FunctionsVN.isIInventoryEmpty((IInventory) te) && chestGenHook.getItems(random).length > 0)
+				{
+					WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (IInventory)te, chestGenHook.getCount(random));
+				}
         	}
             
             
@@ -6553,8 +7842,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -6583,6 +7871,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -6603,7 +7893,7 @@ public class DesertStructures
     
     public static class DesertSmallHouse5 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFF",
         		"FFFFF",
@@ -6634,7 +7924,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertSmallHouse5 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertSmallHouse5 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -6673,23 +7963,24 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 2, this.materialType, this.biome, this.disallowModSubs); Block biomeCutSandstoneBlock = (Block)blockObject[0]; int biomeCutSandstoneMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_button, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodButtonBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
         	// Vertical
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Left wall
         		{0,1,2, 0,3,2}, {0,1,4, 0,3,4}, 
         		// Right wall
@@ -6698,12 +7989,12 @@ public class DesertStructures
         		{1,1,5, 1,2,5}, {3,1,5, 3,2,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Entryway
         		{2,0,0, 2,0,1}, 
         		// Floor
@@ -6718,12 +8009,12 @@ public class DesertStructures
         		{4,1,3, 4,3,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
         	// Cut Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Roof
         		{0,4,1, 4,4,5}, 
         		// Ramparts
@@ -6732,16 +8023,17 @@ public class DesertStructures
         		{0,5,5, 0,5,5}, {2,5,5, 2,5,5}, {4,5,5, 4,5,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
             
         	
         	// Wood Buttons
-        	for(int[] uuvvwwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward, 3:leftward
+        	for(int[] uvwuvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward, 3:leftward
         		{1,3,0, 3,3,0, 2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uuvvwwo[6], this.coordBaseMode), biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uuvvwwo[6], this.coordBaseMode), false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uvwuvwo[6], this.coordBaseMode), biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uvwuvwo[6], this.coordBaseMode), false);	
             }
         	
         	
@@ -6829,8 +8121,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -6859,6 +8150,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -6879,7 +8172,7 @@ public class DesertStructures
     
     public static class DesertSmallHouse6 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFF",
         		"FFFFF",
@@ -6910,7 +8203,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertSmallHouse6 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertSmallHouse6 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -6950,34 +8243,35 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 0:4), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAcrossBlock = (Block)blockObject[0]; int biomeLogHorAcrossMeta = (Integer)blockObject[1]; // Perpendicular to you
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut sandstone - using logs
         	// Vertical
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Corner posts
         		{0,1,1, 0,6,1}, {4,1,1, 4,6,1}, {0,1,5, 0,6,5}, {4,1,5, 4,6,5}, 
         		{0,8,1, 0,14,1}, {4,8,1, 4,14,1}, {0,8,5, 0,14,5}, {4,8,5, 4,14,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
         	
             
         	// Smooth Sandstone, floor 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Entryway
         		{2,0,0, 2,0,1}, 
         		// Floor
@@ -6992,7 +8286,7 @@ public class DesertStructures
         		{1,1,4, 3,1,4}, {3,2,4, 3,2,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	// Torches, floor 1
         	for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
@@ -7003,7 +8297,7 @@ public class DesertStructures
             }
         	
         	// Smooth Sandstone, floor 1 and 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Floor 1
         		// Left wall
         		{0,1,2, 0,3,4}, 
@@ -7025,7 +8319,7 @@ public class DesertStructures
         		{3,6,4, 3,6,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	// Torches, floor 2
         	for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
@@ -7036,7 +8330,7 @@ public class DesertStructures
             }
         	
         	// Smooth Sandstone, floor 2 and 3
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Floor 2
         		// Left wall
         		{0,4,2, 0,6,4}, 
@@ -7052,7 +8346,7 @@ public class DesertStructures
         		{3,7,2, 3,7,2}, {1,8,2, 1,8,2}, {1,9,4, 1,9,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	// Torches, floor 3
         	for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
@@ -7064,7 +8358,7 @@ public class DesertStructures
             }
         	
         	// Smooth Sandstone, floor 3 and 4
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Floor 3
         		// Front wall
         		{1,7,1, 3,8,1}, {1,9,1, 1,9,1}, {3,9,1, 3,9,1}, 
@@ -7082,7 +8376,7 @@ public class DesertStructures
         		{2,12,3, 2,12,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	// Torches, floor 4
         	for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
@@ -7093,7 +8387,7 @@ public class DesertStructures
             }
         	
         	// Smooth Sandstone, floor 4 and 5
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Floor 4
         		// Front wall
         		{1,10,1, 3,12,1}, 
@@ -7113,12 +8407,12 @@ public class DesertStructures
         		{1,13,4, 1,13,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
         	// Cut Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Roof
         		{0,15,1, 0,15,5}, {4,15,1, 4,15,5}, {1,15,1, 3,15,1}, {1,15,5, 3,15,5}, {2,15,2, 3,15,3}, 
         		// Ramparts
@@ -7129,20 +8423,21 @@ public class DesertStructures
         		{0,7,1, 0,7,1}, {4,7,1, 4,7,1}, {0,7,5, 0,7,5}, {4,7,5, 4,7,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);
+                this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);	
             }
         	
         	
         	// Cut sandstone - using logs
         	// Across
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Corner posts
         		{2,3,1, 2,3,1}, 
         		{2,7,1, 2,7,1}, 
         		{2,11,1, 2,11,1}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
             }
         	
         	
@@ -7227,7 +8522,11 @@ public class DesertStructures
         	if (te instanceof IInventory)
         	{
             	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(ChestLootHandler.getGenericLootForVillageType(this.villageType));
-            	WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (TileEntityChest)te, chestGenHook.getCount(random));
+				// Only add loot if the chest hasn't had loot added before
+				if (FunctionsVN.isIInventoryEmpty((IInventory) te) && chestGenHook.getItems(random).length > 0)
+				{
+					WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (IInventory)te, chestGenHook.getCount(random));
+				}
         	}
             
             
@@ -7244,8 +8543,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -7274,6 +8572,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -7294,7 +8594,7 @@ public class DesertStructures
     
     public static class DesertSmallHouse7 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFF",
         		"FFFFFFF",
@@ -7327,7 +8627,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertSmallHouse7 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertSmallHouse7 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -7365,39 +8665,47 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 2, this.materialType, this.biome, this.disallowModSubs); Block biomeCutSandstoneBlock = (Block)blockObject[0]; int biomeCutSandstoneMeta = (Integer)blockObject[1];
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	blockObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	// Sandstone wall that defaults to fence
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoFenceBlock = (Block)blockObject[0]; biomeSandstoneWallIntoFenceMeta = (Integer)blockObject[1];
+        	}
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Sandstone Wall
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{0,1,0, 0,1,3}, {2,1,0, 2,1,3}, {6,1,0, 6,1,3}, 
         		{3,1,0, 5,1,0}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, biomeSandstoneWallIntoFenceBlock, biomeSandstoneWallIntoFenceMeta, false);	
             }
             
         	
         	// Cut Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Roof
         		{2,1,6, 2,1,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
         	
         	
@@ -7414,7 +8722,7 @@ public class DesertStructures
         	
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Walkway
         		{1,0,0, 1,0,4}, 
         		// Back door
@@ -7433,12 +8741,12 @@ public class DesertStructures
         		{0,3,5, 6,3,6}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
             
         	// Smooth Sandstone Slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Windows
         		{0,2,5, 0,2,6}, 
         		{6,2,5, 6,2,6}, 
@@ -7448,7 +8756,7 @@ public class DesertStructures
         		{0,4,7, 0,4,7}, {2,4,7, 2,4,7}, {4,4,7, 4,4,7}, {6,4,7, 6,4,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
         	
         	
@@ -7470,11 +8778,11 @@ public class DesertStructures
         		this.placeBlockAtCurrentPosition(world, Blocks.sand, this.materialType==MaterialType.MESA?1:0, uvwo[0], uvwo[1], uvwo[2], structureBB);
             }
         	// Cactus
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{4,1,2, 4,3,2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.cactus, 0, Blocks.cactus, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.cactus, 0, Blocks.cactus, 0, false);	
             }
             
         	
@@ -7535,8 +8843,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -7565,6 +8872,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -7585,7 +8894,7 @@ public class DesertStructures
     
     public static class DesertSmallHouse8 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFF",
         		"FFFFF",
@@ -7615,7 +8924,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertSmallHouse8 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertSmallHouse8 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -7655,22 +8964,23 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneStairsBlock = (Block)blockObject[0];
         	blockObject = ModObjects.chooseGreenCoralOrPottedCactus(); Block biomeGreenCoralOrPottedCactusBlock = (Block)blockObject[0]; int biomeGreenCoralOrPottedCactusMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Walkway
         		{2,0,0, 2,0,0}, 
         		// Floor
@@ -7685,19 +8995,19 @@ public class DesertStructures
         		{4,1,1, 4,3,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
         	// Terracotta
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Corner posts
         		{0,1,0, 0,4,0}, {4,1,0, 4,4,0}, {0,1,4, 0,4,4}, {4,1,4, 4,4,4}, 
         		// Table
         		{3,1,2, 3,1,2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.hardened_clay, 0, Blocks.hardened_clay, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.hardened_clay, 0, Blocks.hardened_clay, 0, false);	
             }
         	
         	
@@ -7711,23 +9021,24 @@ public class DesertStructures
         	
             
         	// Sandstone Slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Windows
         		{0,4,1, 0,4,3}, {1,4,0, 3,4,4}, {4,4,1, 4,4,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);
+            	this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
             }
         	
             
         	// Smooth Sandstone Slab (top)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{0,3,2, 0,3,2}, 
         		{2,3,4, 2,3,4}, 
         		{4,3,2, 4,3,2}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
             }
         	
         	
@@ -7738,6 +9049,7 @@ public class DesertStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwo[3]%4)+(uvwo[3]/4)*4, uvwo[0], uvwo[1], uvwo[2], structureBB);
+        		this.coordsCobblestoneStairs = FunctionsVN.addSingleCoordinate(biomeSandstoneStairsBlock, Blocks.stone_stairs, null, this.coordsCobblestoneStairs, Arrays.copyOfRange(uvwo, 0, 3), this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwo[3]%4)+(uvwo[3]/4)*4);
             }
             
         	
@@ -7748,7 +9060,7 @@ public class DesertStructures
         	{
             	this.placeBlockAtCurrentPosition(world, biomeGreenCoralOrPottedCactusBlock, biomeGreenCoralOrPottedCactusMeta, uvwm[0], uvwm[1], uvwm[2], structureBB);
             }
-            
+        	
         	
             // Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
@@ -7806,8 +9118,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -7836,6 +9147,8 @@ public class DesertStructures
             	}
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -7856,7 +9169,7 @@ public class DesertStructures
     
     public static class DesertTannery1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFF",
         		"FFFFFFF",
@@ -7887,7 +9200,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertTannery1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertTannery1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -7928,41 +9241,42 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 0:4), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAcrossBlock = (Block)blockObject[0]; int biomeLogHorAcrossMeta = (Integer)blockObject[1]; // Perpendicular to you
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
             
         	// Logs
         	// Across
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{0,4,0, 6,4,0}, {0,4,5, 6,4,5}, 
         		{0,7,2, 6,7,2},  
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, biomeLogHorAcrossBlock, biomeLogHorAcrossMeta, false);	
             }
         	// Along
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Entryway
         		{0,4,1, 0,4,4}, {0,7,3, 0,7,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogHorAlongBlock, biomeLogHorAlongMeta, biomeLogHorAlongBlock, biomeLogHorAlongMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogHorAlongBlock, biomeLogHorAlongMeta, biomeLogHorAlongBlock, biomeLogHorAlongMeta, false);	
             }
             
         	
         	// Smooth Sandstone, part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Entryway
         		{0,1,0, 6,1,0}, {1,1,1, 5,1,1}, 
         		// Under bottom doors
@@ -7977,17 +9291,17 @@ public class DesertStructures
         		{6,2,0, 6,3,5}, {6,4,1, 6,4,4}, {6,5,2, 6,6,5}, {6,7,3, 6,7,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
         	// Sand
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front pillars
         		{0,1,1, 0,1,5}, {1,1,5, 5,1,5}, {6,1,1, 6,1,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeDirtBlock, biomeDirtMeta, biomeDirtBlock, biomeDirtMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeDirtBlock, biomeDirtMeta, biomeDirtBlock, biomeDirtMeta, false);	
             }
         	
         	
@@ -8006,7 +9320,7 @@ public class DesertStructures
             
         	
         	// Smooth Sandstone, part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front pillars
         		{2,2,0, 2,3,0}, {4,2,0, 4,3,0}, 
         		// First floor/ceiling separation
@@ -8021,7 +9335,7 @@ public class DesertStructures
         		{1,2,4, 2,2,4}, {1,3,4, 1,3,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -8056,18 +9370,14 @@ public class DesertStructures
         	
             // Windows - Smooth sandstone slab bottom, regular sandstone slab top
         	for (int[] uvw : new int[][]{
-        		{1,5,5}, {3,5,5}, {5,5,5}, 
+        		{1,6,5}, {3,6,5}, {5,6,5}, 
         		})
             {
-        		for (int i=0; i<2; i++)
-        		{
-        			this.placeBlockAtCurrentPosition(world,
-        					new Block[]{biomeSmoothSandstoneSlabBottomBlock, biomeSandstoneSlabTopBlock}[i],
-        					new int[]{biomeSmoothSandstoneSlabBottomMeta, biomeSandstoneSlabTopMeta}[i],
-        					uvw[0], uvw[1]+i, uvw[2], structureBB);
-        		}
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+    			this.placeBlockAtCurrentPosition(world, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, uvw[0], uvw[1]-1, uvw[2], structureBB);
             }
-            
+        	
         	
             // Potted plants
         	for (int[] uvwm : new int[][]{ // 9:cactus,  10:dead bush
@@ -8080,11 +9390,11 @@ public class DesertStructures
             
         	
             // Cauldron
-        	for (int[] uuvvww : new int[][]{
+        	for (int[] uvwuvw : new int[][]{
         		{5,2,4}, 
         		})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.cauldron, 3, uuvvww[0], uuvvww[1], uuvvww[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.cauldron, 3, uvwuvw[0], uvwuvw[1], uvwuvw[2], structureBB);
             }
         	
             
@@ -8123,8 +9433,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -8146,6 +9455,8 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -8166,7 +9477,7 @@ public class DesertStructures
     
     public static class DesertTemple1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFF    FFF",
         		"FFFFFFFFFF",
@@ -8202,7 +9513,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertTemple1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertTemple1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -8242,22 +9553,23 @@ public class DesertStructures
         	blockObject = ModObjects.chooseModSmoothSandstoneSlab(false, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Smooth Sandstone, part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front wall
         		{3,1,1, 3,3,1}, {4,3,1, 5,3,1}, {6,1,1, 6,3,1}, 
         		// Left wall
@@ -8272,7 +9584,7 @@ public class DesertStructures
         		{4,0,7, 5,0,8}, {4,0,4, 5,0,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -8290,7 +9602,7 @@ public class DesertStructures
             
         	
         	// Cut Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Corners
         		// Front left
         		{0,0,0, 2,0,0}, {3,0,1, 3,0,1}, {0,0,1, 0,0,2}, 
@@ -8302,12 +9614,13 @@ public class DesertStructures
         		{1,0,3, 1,0,7}, {8,0,3, 8,0,7}, {3,0,9, 6,0,9}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
             
         	
         	// Smooth Sandstone, part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Corners
         		// Front left
         		{0,1,0, 0,5,0}, {2,1,0, 2,5,0}, {0,1,2, 0,5,2}, {2,5,2, 2,5,2}, {0,1,1, 0,1,1}, {0,4,1, 0,4,1}, {1,1,0, 1,1,0}, {1,4,0, 1,4,0}, 
@@ -8323,7 +9636,7 @@ public class DesertStructures
         		{8,4,8, 8,4,8}, {7,4,8, 7,4,9}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -8345,6 +9658,8 @@ public class DesertStructures
     		
         	if (tryGlazedTerracotta != null)
         	{
+        		// Orientation - 0: fore-facing, 1: right-facing, 2: back-facing, 3: left-facing
+        		
         		// Square under square awning
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 4, 0, 6, structureBB);
         		
@@ -8365,23 +9680,19 @@ public class DesertStructures
         	
             // Windows - Potted cactus bottom, regular sandstone slab top
         	for (int[] uvw : new int[][]{
-        		{1,2,0}, {8,2,0}, {9,2,1}, {9,2,9}, {8,2,10}, {1,2,10}, {0,2,9}, {0,2,1}, 
+        		{1,3,0}, {8,3,0}, {9,3,1}, {9,3,9}, {8,3,10}, {1,3,10}, {0,3,9}, {0,3,1}, 
         		})
             {
-        		for (int i=0; i<2; i++)
-        		{
-        			this.placeBlockAtCurrentPosition(world,
-        					// Bottom
-        					new Block[]{Blocks.flower_pot, biomeSandstoneSlabTopBlock}[i],
-        					// Top
-        					new int[]{9, biomeSandstoneSlabTopMeta}[i],
-        					uvw[0], uvw[1]+i, uvw[2], structureBB);
-        		}
+        		// Cactus
+        		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, 9, uvw[0], uvw[1]-1, uvw[2], structureBB);
+        		// Sandstone slab
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
             }
             
         	
         	// Sandstone Slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Ramparts
         		{0,6,0, 0,6,0}, {2,6,0, 2,6,0}, {2,6,2, 2,6,2}, {0,6,2, 0,6,2}, {1,5,1, 1,5,1}, 
         		{7,6,0, 7,6,0}, {9,6,0, 9,6,0}, {9,6,2, 9,6,2}, {7,6,2, 7,6,2}, {8,5,1, 8,5,1}, 
@@ -8391,12 +9702,13 @@ public class DesertStructures
         		{1,4,3, 2,4,7}, {7,4,3, 8,4,7}, {3,4,1, 6,4,9}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
             }
-            
+        	
         	
         	// Smooth Sandstone Slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Towers
         		{0,5,1, 0,5,1}, {1,5,0, 1,5,0}, {2,5,1, 2,5,1}, {1,5,2, 1,5,2}, 
         		{7,5,1, 7,5,1}, {8,5,0, 8,5,0}, {9,5,1, 9,5,1}, {8,5,2, 8,5,2}, 
@@ -8407,7 +9719,7 @@ public class DesertStructures
         		{6,4,4, 6,4,4}, {6,4,6, 6,4,6}, {5,4,5, 5,4,5}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
             
         	
@@ -8433,7 +9745,11 @@ public class DesertStructures
         	if (te instanceof IInventory)
         	{
             	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(Reference.VN_TEMPLE);
-            	WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (TileEntityChest)te, chestGenHook.getCount(random));
+				// Only add loot if the chest hasn't had loot added before
+				if (FunctionsVN.isIInventoryEmpty((IInventory) te) && chestGenHook.getItems(random).length > 0)
+				{
+					WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (IInventory)te, chestGenHook.getCount(random));
+				}
         	}
             
             
@@ -8456,8 +9772,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -8479,6 +9794,8 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -8499,7 +9816,7 @@ public class DesertStructures
     
     public static class DesertTemple2 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFFFFFFFF",
         		"FFFFFFFFFFFF",
@@ -8534,7 +9851,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertTemple2 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertTemple2 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -8574,22 +9891,23 @@ public class DesertStructures
         	blockObject = ModObjects.chooseModSmoothSandstoneSlab(true, this.materialType==MaterialType.MESA); blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeSmoothSandstoneSlabTopBlock = (Block)blockObject[0]; int biomeSmoothSandstoneSlabTopMeta = (Integer)blockObject[1];
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Smooth Sandstone, part 1
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Left wall
         		{0,1,1, 0,4,1}, {0,1,2, 0,3,5}, 
         		// Right wall
@@ -8612,7 +9930,7 @@ public class DesertStructures
         		{1,0,2, 10,0,4}, {5,0,5, 6,0,5}, {5,0,8, 6,0,8}, {4,0,6, 4,0,7}, {7,0,6, 7,0,7}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -8631,12 +9949,12 @@ public class DesertStructures
             
         	
         	// Smooth Sandstone, part 2
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Back wall
         		{5,1,9, 6,4,9}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -8662,6 +9980,8 @@ public class DesertStructures
         	
         	if (tryGlazedTerracotta != null)
         	{
+        		// Orientation - 0: fore-facing, 1: right-facing, 2: back-facing, 3: left-facing
+        		
         		// Square under square awning
         		this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], 5, 0, 7, structureBB);
         		
@@ -8697,18 +10017,15 @@ public class DesertStructures
         		{11,2,3}, {10,2,5}, {8,2,6}, 
         		})
             {
-        		for (int i=0; i<2; i++)
-        		{
-        			this.placeBlockAtCurrentPosition(world,
-        					new Block[]{biomeSandstoneSlabBottomBlock, biomeSandstoneSlabTopBlock}[i],
-        					new int[]{biomeSandstoneSlabBottomMeta, biomeSandstoneSlabTopMeta}[i],
-        					uvw[0], uvw[1]+i, uvw[2], structureBB);
-        		}
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]});
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
             }
             
         	
         	// Smooth Sandstone Slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Interior
         		{3,1,4, 4,1,4}, {7,1,4, 8,1,4}, {10,1,3, 10,1,4}, 
         		// Roof
@@ -8718,16 +10035,16 @@ public class DesertStructures
         		{5,5,5, 6,5,5}, {5,5,8, 6,5,8}, {4,5,6, 4,5,7}, {7,5,6, 7,5,7}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
             
         	
         	// Smooth Sandstone Slab (top)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{1,3,1, 1,3,1}, {10,3,1, 10,3,1}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
             }
             
         	
@@ -8764,8 +10081,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -8787,6 +10103,8 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -8807,7 +10125,7 @@ public class DesertStructures
     
     public static class DesertToolSmith1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFF    ",
         		"FFFFFFFFF",
@@ -8841,7 +10159,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertToolSmith1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertToolSmith1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -8881,22 +10199,23 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_button, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodButtonBlock = (Block)blockObject[0];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Right walkway
         		{6,2,0, 6,2,3}, 
         		// Left walkway base
@@ -8916,19 +10235,22 @@ public class DesertStructures
         		
         		// Back wall
         		{0,1,8, 3,7,8}, 
-        		//Left wall
+        		// Left wall
         		{0,0,4, 0,7,7}, 
         		
         		// Upper unit floor
         		{1,4,4, 3,4,7},
+        		
+        		// Basement entries
+        		{4,0,5, 4,0,5},
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
             
         	
         	// Air
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Basement
         		{1,1,4, 3,3,7},
         		// Stairway
@@ -8936,7 +10258,7 @@ public class DesertStructures
         		{5,2,5, 5,3,5}, 
             	})
             {
-        		this.fillWithAir(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5]);
+        		this.fillWithAir(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5]);
             }
         	
         	
@@ -8957,7 +10279,7 @@ public class DesertStructures
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Platformed walkway
         		{0,3,0, 4,3,0, 3}, {0,3,1, 0,3,2, 0}, {4,3,1, 4,3,2, 1}, 
         		{1,4,1, 3,4,1, 3}, {1,4,2, 1,4,2, 0}, {3,4,2, 3,4,2, 1}, 
@@ -8965,17 +10287,17 @@ public class DesertStructures
         		{6,2,5, 6,2,5, 0}, {5,1,5, 5,1,5, 0}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);	
             }
             
         	
         	// Terracotta
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Interior
         		{0,6,4, 0,6,7}, {1,6,8, 3,6,8}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.hardened_clay, 0, Blocks.hardened_clay, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.hardened_clay, 0, Blocks.hardened_clay, 0, false);	
             }
         	
 
@@ -8983,7 +10305,7 @@ public class DesertStructures
             // Glazed terracotta
         	Object[] tryGlazedTerracotta;
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
-        		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+        		// Orientation - 0: fore-facing, 1: right-facing, 2: back-facing, 3: left-facing
         		{2,0,4, 0, GeneralConfig.useVillageColors ? this.townColor5 : 3}, // Light Blue
         		{2,0,6, 0, GeneralConfig.useVillageColors ? this.townColor5 : 3}, // Light Blue
         		{1,0,4, 1, GeneralConfig.useVillageColors ? this.townColor5 : 3}, // Light Blue
@@ -9021,7 +10343,7 @@ public class DesertStructures
             
         	
         	// Smooth Sandstone Slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Ramparts
         		// Left building
         		{0,8,3, 0,8,3}, {0,8,5, 0,8,6}, {0,8,8, 0,8,8}, 
@@ -9031,37 +10353,36 @@ public class DesertStructures
         		{6,6,3, 6,6,3}, {8,6,3, 8,6,3}, {8,6,5, 8,6,5}, {8,6,7, 8,6,7}, {6,6,7, 6,6,7}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
             }
             
         	
         	// Smooth Sandstone Slab (top)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Left roof
         		{1,7,4, 3,7,7}, 
         		// Right roof
         		{5,5,4, 7,5,6}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
             }
         	
         	
         	// Wood Buttons
-        	for(int[] uuvvwwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward, 3:leftward
+        	for(int[] uvwuvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward, 3:leftward
         		{2,2,7, 3,2,7, 2}, 
         		{2,2,4, 3,2,4, 0}, 
         		{1,2,4, 1,2,7, 1}, 
         		{3,2,6, 3,2,6, 3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uuvvwwo[6], this.coordBaseMode), biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uuvvwwo[6], this.coordBaseMode), false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uvwuvwo[6], this.coordBaseMode), biomeWoodButtonBlock, StructureVillageVN.chooseButtonMeta(uvwuvwo[6], this.coordBaseMode), false);	
             }
             
             
             // Smithing table
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
-        	blockObject = ModObjects.chooseModSmithingTable(biomePlankMeta); Block smithingTableBlock = (Block) blockObject[0]; int smithingTableMeta = (Integer) blockObject[1];
+        	blockObject = ModObjects.chooseModSmithingTable(this.materialType.woodMeta); Block smithingTableBlock = (Block) blockObject[0]; int smithingTableMeta = (Integer) blockObject[1];
         	for (int[] uvw : new int[][]{
         		{1,5,6}, 
         		})
@@ -9083,7 +10404,11 @@ public class DesertStructures
         	if (te instanceof IInventory)
         	{
             	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(Reference.VN_TOOLSMITH);
-            	WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (TileEntityChest)te, chestGenHook.getCount(random));
+				// Only add loot if the chest hasn't had loot added before
+				if (FunctionsVN.isIInventoryEmpty((IInventory) te) && chestGenHook.getItems(random).length > 0)
+				{
+					WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (IInventory)te, chestGenHook.getCount(random));
+				}
         	}
         	
             
@@ -9124,8 +10449,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -9154,6 +10478,8 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -9174,7 +10500,7 @@ public class DesertStructures
     
     public static class DesertWeaponsmith1 extends StructureVillageVN.VNComponent
     {
-    	// Make foundation with blanks as empty air and F as foundation spaces
+    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
         		"FFFFFF    ",
         		"FFFFFFFFFF",
@@ -9206,7 +10532,7 @@ public class DesertStructures
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertWeaponsmith1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertWeaponsmith1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -9245,30 +10571,36 @@ public class DesertStructures
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 9, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneSlabTopBlock = (Block)blockObject[0]; int biomeSandstoneSlabTopMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 1, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneSlabBottomBlock = (Block)blockObject[0]; int biomeSandstoneSlabBottomMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 4:0), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAlongBlock = (Block)blockObject[0]; int biomeLogHorAlongMeta = (Integer)blockObject[1]; // Toward you
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 0:4), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAcrossBlock = (Block)blockObject[0]; int biomeLogHorAcrossMeta = (Integer)blockObject[1]; // Perpendicular to you
         	if (ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA)==null) {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone_stairs, 0, this.materialType, this.biome, this.disallowModSubs);} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject(ModObjects.chooseModSmoothSandstoneStairs(this.materialType==MaterialType.MESA), 0, this.materialType, this.biome, this.disallowModSubs);} Block biomeSmoothSandstoneStairsBlock = (Block)blockObject[0];
-        	blockObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA); if (blockObject==null) {blockObject = new Object[]{Blocks.cobblestone_wall, 0};} else {blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs);} Block biomeSandstoneWallIntoCobblestoneWallBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoCobblestoneWallMeta = (Integer)blockObject[1];
+        	// Sandstone wall that defaults to cobblestone wall
+        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone_wall, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeSandstoneWallIntoCobblestoneWallBlock = (Block)blockObject[0]; int biomeSandstoneWallIntoCobblestoneWallMeta = (Integer)blockObject[1];
+        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
+        	if ((this.materialType==MaterialType.SAND || this.materialType==MaterialType.MESA) && tryObject != null)
+        	{
+        		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)(tryObject[0]), (Integer)(tryObject[1]), this.materialType, this.biome, this.disallowModSubs); biomeSandstoneWallIntoCobblestoneWallBlock = (Block)blockObject[0]; biomeSandstoneWallIntoCobblestoneWallMeta = (Integer)blockObject[1];
+        	}
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
-        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_DEPTH, GROUND_LEVEL);
+        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
+        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(this.biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
             
         	
         	// Cut Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Floor
         		{0,0,1, 4,0,2}, 
-        		{0,0,6, 4,0,6}, 
+        		{0,0,3, 0,0,5}, 
+        		{0,0,6, 5,0,6}, 
         		{5,0,0, 9,0,5}, 
         		// Frame
         		{0,1,1, 1,1,1}, 
@@ -9277,34 +10609,25 @@ public class DesertStructures
         		{5,1,3, 5,4,3}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);	
-            }
-            
-        	
-        	// Explicit Cut Sandstone
-        	for(int[] uuvvww : new int[][]{
-        		// basin
-        		{1,0,3, 4,0,5}, 
-            	})
-            {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.sandstone, 2, Blocks.sandstone, 2, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneBlock, biomeCutSandstoneMeta, biomeCutSandstoneBlock, biomeCutSandstoneMeta, false);
+            	this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
             }
             
         	
         	// Vertical Log
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{5,1,0, 5,5,0}, 
         		{9,1,0, 9,5,0}, 
         		{5,1,6, 5,5,6}, 
         		{9,1,5, 9,5,5}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeLogVertBlock, biomeLogVertMeta, biomeLogVertBlock, biomeLogVertMeta, false);	
             }
             
         	
         	// Smooth Sandstone
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Front wall
         		{6,1,0, 8,4,0}, 
         		// Left wall
@@ -9315,7 +10638,7 @@ public class DesertStructures
         		{9,1,1, 9,4,4}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, biomeSmoothSandstoneBlock, biomeSmoothSandstoneMeta, false);	
             }
         	
         	
@@ -9329,7 +10652,7 @@ public class DesertStructures
         	
         	
         	// Smooth Sandstone Stairs
-        	for (int[] uuvvwwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+        	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Entryway
         		{2,0,0, 4,0,0, 3}, 
         		// Archway
@@ -9338,12 +10661,12 @@ public class DesertStructures
         		{8,1,1, 8,1,1, 0}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvwwo[0], uuvvwwo[1], uuvvwwo[2], uuvvwwo[3], uuvvwwo[4], uuvvwwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uuvvwwo[6]%4)+(uuvvwwo[6]/4)*4, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeSmoothSandstoneStairsBlock, this.getMetadataWithOffset(Blocks.sandstone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);	
             }
             
         	
         	// Smooth Sandstone Slab (bottom)
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		// Left roof
         		{1,5,1, 1,5,6}, {4,5,1, 4,5,6}, 
         		{2,5,1, 3,5,2}, {2,5,5, 3,5,6}, 
@@ -9351,21 +10674,24 @@ public class DesertStructures
         		{5,5,1, 5,5,5}, {6,5,0, 8,5,5}, {9,5,1, 9,5,4}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, false);
             }
             
         	
         	// Cobblestone basin
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
           		// Basin
         		{1,1,2, 1,1,4}, 
           		{2,1,3, 4,1,3}, 
           		{4,1,4, 4,1,4}, 
           		// Back wall
           		{1,1,5, 4,4,6}, 
+        		// Bottom
+        		{1,0,3, 4,0,5}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], Blocks.cobblestone, 0, Blocks.cobblestone, 0, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.cobblestone, 0, Blocks.cobblestone, 0, false);
+            	this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);
             }
         	
         	
@@ -9378,11 +10704,12 @@ public class DesertStructures
         	
             
         	// Sandstone Wall
-        	for(int[] uuvvww : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
         		{1,2,1, 1,4,1}, 
             	})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5], biomeSandstoneWallIntoCobblestoneWallBlock, biomeSandstoneWallIntoCobblestoneWallMeta, biomeSandstoneWallIntoCobblestoneWallBlock, biomeSandstoneWallIntoCobblestoneWallMeta, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneWallIntoCobblestoneWallBlock, biomeSandstoneWallIntoCobblestoneWallMeta, biomeSandstoneWallIntoCobblestoneWallBlock, biomeSandstoneWallIntoCobblestoneWallMeta, false);
+            	this.coordsCobblestoneWall = FunctionsVN.addRangeOfCoordinates(biomeSandstoneWallIntoCobblestoneWallBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, uvwuvw);
             }
             
         	
@@ -9402,13 +10729,10 @@ public class DesertStructures
         		{7,2,0}, {7,2,5}, 
         		})
             {
-        		for (int i=0; i<2; i++)
-        		{
-        			this.placeBlockAtCurrentPosition(world,
-        					new Block[]{biomeSandstoneSlabBottomBlock, biomeSandstoneSlabTopBlock}[i],
-        					new int[]{biomeSandstoneSlabBottomMeta, biomeSandstoneSlabTopMeta}[i],
-        					uvw[0], uvw[1]+i, uvw[2], structureBB);
-        		}
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]});
+        		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
             }
         	
         	
@@ -9446,7 +10770,11 @@ public class DesertStructures
         	if (te instanceof IInventory)
         	{
             	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(ChestGenHooks.VILLAGE_BLACKSMITH);
-            	WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (TileEntityChest)te, chestGenHook.getCount(random));
+				// Only add loot if the chest hasn't had loot added before
+				if (FunctionsVN.isIInventoryEmpty((IInventory) te) && chestGenHook.getItems(random).length > 0)
+				{
+					WeightedRandomChestContent.generateChestContents(random, chestGenHook.getItems(random), (IInventory)te, chestGenHook.getCount(random));
+				}
         	}
         	
             
@@ -9465,8 +10793,7 @@ public class DesertStructures
             	// Top is grass which is converted to path
             	if (world.isAirBlock(this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW)))
             	{
-            		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, pathU, pathV-1, pathW, structureBB);
-                	
+            		this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, pathU, pathV-1, pathW, structureBB);
             	}
             	StructureVillageVN.setPathSpecificBlock(world, this.materialType, this.biome, this.disallowModSubs, this.getXWithOffset(pathU, pathW), this.getYWithOffset(pathV-1), this.getZWithOffset(pathU, pathW), false);
             }
@@ -9500,6 +10827,8 @@ public class DesertStructures
                 world.spawnEntityInWorld(entityvillager);
             }
             
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -9543,11 +10872,12 @@ public class DesertStructures
             super();
             this.coordBaseMode = coordBaseMode;
             this.boundingBox = boundingBox;
+            this.isDecoration = true;
             // Additional stuff to be used in the construction
             this.ascertainVillageStatsFromStartPiece(start);
         }
 
-        public static DesertStreetDecor1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertStreetDecor1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             
@@ -9577,12 +10907,11 @@ public class DesertStructures
         	this.populateVillageFields(world);
         	
             Object[] blockObject;
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
             
             // Decor
         			
@@ -9606,8 +10935,8 @@ public class DesertStructures
     							this.getZWithOffset(uvw[0], uvw[2]))
     							);
             	int decorDepth = (Integer) FunctionsVN.weightedRandom(
-            			new    int[]{0,1,2}, // Values
-            			new double[]{5,6,1}, // Weights
+            			Reference.decorDistances,
+            			Reference.desertDecorWeights,
             			randomFromXYZ);
             	
             	uvw[2] = decorDepth;
@@ -9661,25 +10990,10 @@ public class DesertStructures
             	
             	
             	// Generate decor
-            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);
-            	
-            	for (BlueprintData b : decorBlueprint)
-            	{
-            		// Place block indicated by blueprint
-            		this.placeBlockAtCurrentPosition(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos(), uvw[2]+b.getWPos(), structureBB);
-            		
-            		// Fill below if flagged
-            		if ((b.getfillFlag()&1)!=0)
-            		{
-            			this.func_151554_b(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos()-1, uvw[2]+b.getWPos(), structureBB);
-            		}
-            		
-            		// Clear above if flagged
-            		if ((b.getfillFlag()&2)!=0)
-            		{
-            			this.clearCurrentPositionBlocksUpwards(world, uvw[0]+b.getUPos(), decorHeightY+b.getVPos()+1, uvw[2]+b.getWPos(), structureBB);
-            		}            		
-            	}
+            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, 
+            			VillageGeneratorConfigHandler.villagePileRestrictionLevel < 4,
+            			VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);
+            	this.generateDecor(world, structureBB, randomFromXYZ, uvw, decorHeightY, decorBlueprint);
             	
             	// Grass base
             	if (!world.getBlock(
@@ -9691,6 +11005,9 @@ public class DesertStructures
             		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, uvw[0], decorHeightY-1, uvw[2], structureBB);
             	}
             }
+            
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -9730,11 +11047,12 @@ public class DesertStructures
             super();
             this.coordBaseMode = coordBaseMode;
             this.boundingBox = boundingBox;
+            this.isDecoration = true;
             // Additional stuff to be used in the construction
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertStreetSubstitute1 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertStreetSubstitute1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             // Structure on the other side of the street
@@ -9769,12 +11087,11 @@ public class DesertStructures
         	this.populateVillageFields(world);
         	
             Object[] blockObject;
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Setting terracotta into ground level
         	for (int[] uw : new int[][]{
@@ -9860,25 +11177,10 @@ public class DesertStructures
             	
             	
             	// Generate decor
-            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);
-            	
-            	for (BlueprintData b : decorBlueprint)
-            	{
-            		// Place block indicated by blueprint
-            		this.placeBlockAtCurrentPosition(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos(), uvw[2]+b.getWPos(), structureBB);
-            		
-            		// Fill below if flagged
-            		if ((b.getfillFlag()&1)!=0)
-            		{
-            			this.func_151554_b(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos()-1, uvw[2]+b.getWPos(), structureBB);
-            		}
-            		
-            		// Clear above if flagged
-            		if ((b.getfillFlag()&2)!=0)
-            		{
-            			this.clearCurrentPositionBlocksUpwards(world, uvw[0]+b.getUPos(), decorHeightY+b.getVPos()+1, uvw[2]+b.getWPos(), structureBB);
-            		}            		
-            	}
+            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, 
+            			VillageGeneratorConfigHandler.villagePileRestrictionLevel < 4,
+            			VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);
+            	this.generateDecor(world, structureBB, randomFromXYZ, uvw, decorHeightY, decorBlueprint);
             	
             	// Grass base
             	if (!world.getBlock(
@@ -9890,6 +11192,9 @@ public class DesertStructures
             		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, uvw[0], decorHeightY-1, uvw[2], structureBB);
             	}
             }
+            
+            // Mossify
+    		this.mossify_low(world);
             
             // Clean items
             if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
@@ -9928,11 +11233,12 @@ public class DesertStructures
             super();
             this.coordBaseMode = coordBaseMode;
             this.boundingBox = boundingBox;
+            this.isDecoration = true;
             // Additional stuff to be used in the construction
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertStreetSubstitute2 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertStreetSubstitute2 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             // Structure on the other side of the street
@@ -9967,12 +11273,11 @@ public class DesertStructures
         	this.populateVillageFields(world);
         	
             Object[] blockObject;
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Setting path into the ground
         	for (int[] uw : new int[][]{
@@ -10057,25 +11362,10 @@ public class DesertStructures
             	
             	
             	// Generate decor
-            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);
-            	
-            	for (BlueprintData b : decorBlueprint)
-            	{
-            		// Place block indicated by blueprint
-            		this.placeBlockAtCurrentPosition(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos(), uvw[2]+b.getWPos(), structureBB);
-            		
-            		// Fill below if flagged
-            		if ((b.getfillFlag()&1)!=0)
-            		{
-            			this.func_151554_b(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos()-1, uvw[2]+b.getWPos(), structureBB);
-            		}
-            		
-            		// Clear above if flagged
-            		if ((b.getfillFlag()&2)!=0)
-            		{
-            			this.clearCurrentPositionBlocksUpwards(world, uvw[0]+b.getUPos(), decorHeightY+b.getVPos()+1, uvw[2]+b.getWPos(), structureBB);
-            		}            		
-            	}
+            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, 
+            			VillageGeneratorConfigHandler.villagePileRestrictionLevel < 4,
+            			VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);
+            	this.generateDecor(world, structureBB, randomFromXYZ, uvw, decorHeightY, decorBlueprint);
             	
             	// Grass base
             	if (!world.getBlock(
@@ -10087,7 +11377,12 @@ public class DesertStructures
             		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, uvw[0], decorHeightY-1, uvw[2], structureBB);
             	}
             }
-			
+            
+            // Mossify
+    		this.mossify_low(world);
+            
+            // Clean items
+            if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
         }
         
@@ -10106,7 +11401,7 @@ public class DesertStructures
     public static class DesertStreetSubstitute3 extends StructureVillageVN.VNComponent
     {
     	// Here are values to assign to the bounding box
-    	public static final int STRUCTURE_WIDTH = 9;
+    	public static final int STRUCTURE_WIDTH = 8;
     	public static final int STRUCTURE_DEPTH = 2;
     	public static final int STRUCTURE_HEIGHT = 5;
     	// Values for lining things up
@@ -10124,11 +11419,12 @@ public class DesertStructures
             super();
             this.coordBaseMode = coordBaseMode;
             this.boundingBox = boundingBox;
+            this.isDecoration = true;
             // Additional stuff to be used in the construction
             this.ascertainVillageStatsFromStartPiece(start);
         }
         
-        public static DesertStreetSubstitute3 buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static DesertStreetSubstitute3 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
         {
             StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
             // Structure on the other side of the street
@@ -10138,6 +11434,73 @@ public class DesertStructures
             		&& StructureComponent.findIntersecting(pieces, structureboundingbox) == null
             		&& StructureComponent.findIntersecting(pieces, structureBBOtherSide) == null
             		? new DesertStreetSubstitute3(villagePiece, componentType, random, structureboundingbox, coordBaseMode) : null;
+        }
+        
+        
+        @Override
+        public void buildComponent(StructureComponent start, List components, Random random)
+        {
+        	start.buildComponent(start, components, random);
+			/*
+			 * Attach non-road structures
+			 */
+			
+			// Structure 1: back side
+			int structureX = this.boundingBox.minX;
+			int structureY = this.boundingBox.minY;
+			int structureZ = this.boundingBox.minZ;
+			int structureHorizIndex = this.coordBaseMode;
+			int sideOffset = (2 - Reference.ROUNDED_AVERAGE_BUILDING_OFFSET_FROM_LEFT_TAIGA);
+			switch(this.coordBaseMode) {
+			case 0:
+				structureX = this.boundingBox.minX + sideOffset;
+				structureZ = this.boundingBox.maxZ + (1);
+				structureHorizIndex = 0;
+				break;
+			case 1:
+				structureX = this.boundingBox.minX + (-1);
+				structureZ = this.boundingBox.minZ + sideOffset;
+				structureHorizIndex = 1;
+				break;
+			case 2:
+				structureX = this.boundingBox.minX + sideOffset;
+				structureZ = this.boundingBox.minZ + (-1);
+				structureHorizIndex = 2;
+				break;
+			case 3:
+				structureX = this.boundingBox.maxX + (1);
+				structureZ = this.boundingBox.minZ + sideOffset;
+				structureHorizIndex = 3;
+				break;
+			default:
+			}
+			
+			// Structure 2: front side
+			sideOffset = (3 - Reference.ROUNDED_AVERAGE_BUILDING_OFFSET_FROM_LEFT_TAIGA);
+			switch(this.coordBaseMode) {
+			case 0:
+				structureX = this.boundingBox.minX + sideOffset;
+				structureZ = this.boundingBox.minZ + (-6);
+				structureHorizIndex = 2;
+				break;
+			case 1:
+				structureX = this.boundingBox.maxX + (6);
+				structureZ = this.boundingBox.minZ + sideOffset;
+				structureHorizIndex = 3;
+				break;
+			case 2:
+				structureX = this.boundingBox.minX + sideOffset;
+				structureZ = this.boundingBox.maxZ + (6);
+				structureHorizIndex = 0;
+				break;
+			case 3:
+				structureX = this.boundingBox.minX + (-6);
+				structureZ = this.boundingBox.minZ + sideOffset;
+				structureHorizIndex = 1;
+				break;
+			default:
+			}
+			
         }
         
         
@@ -10163,19 +11526,18 @@ public class DesertStructures
         	this.populateVillageFields(world);
         	
             Object[] blockObject;
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+        	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+        	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Setting path into the ground
         	for (int[] uw : new int[][]{
-        		{1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0}, {6, 0}, {7, 0}, 
-        		{2, 1}, {3, 1}, {4, 1}, {5, 1}, {6, 1}, 
-        		{1, -(Reference.STREET_WIDTH+1)-0}, {2, -(Reference.STREET_WIDTH+1)-0}, {3, -(Reference.STREET_WIDTH+1)-0}, {4, -(Reference.STREET_WIDTH+1)-0}, {5, -(Reference.STREET_WIDTH+1)-0}, {6, -(Reference.STREET_WIDTH+1)-0}, {7, -(Reference.STREET_WIDTH+1)-0}, 
-        		{2, -(Reference.STREET_WIDTH+1)-1}, {3, -(Reference.STREET_WIDTH+1)-1}, {4, -(Reference.STREET_WIDTH+1)-1}, {5, -(Reference.STREET_WIDTH+1)-1}, {6, -(Reference.STREET_WIDTH+1)-1}, 
+        		{0, 0}, {1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0},  
+        		{1, 1}, {2, 1}, {3, 1}, {4, 1},  
+        		{0, -(Reference.STREET_WIDTH+1)-0}, {1, -(Reference.STREET_WIDTH+1)-0}, {2, -(Reference.STREET_WIDTH+1)-0}, {3, -(Reference.STREET_WIDTH+1)-0}, {4, -(Reference.STREET_WIDTH+1)-0}, {5, -(Reference.STREET_WIDTH+1)-0},  
+        		{1, -(Reference.STREET_WIDTH+1)-1}, {2, -(Reference.STREET_WIDTH+1)-1}, {3, -(Reference.STREET_WIDTH+1)-1}, {4, -(Reference.STREET_WIDTH+1)-1},  
         	})
         	{
         		// Determine ground level
@@ -10192,13 +11554,24 @@ public class DesertStructures
             
             // Decor
             int[][] decorUVW = new int[][]{
-            	{4, 0, -2}, 
+            	{3, 0, -2}, 
             };  
             
             for (int j=0; j<decorUVW.length; j++)
             {
             	// Get coordinates
             	int[] uvw = decorUVW[j];
+            	
+            	// Set random seed
+            	Random randomFromXYZ = new Random();
+            	randomFromXYZ.setSeed(
+        					world.getSeed() +
+        					FunctionsVN.getUniqueLongForXYZ(
+        							this.getXWithOffset(uvw[0], uvw[2]),
+        							this.getYWithOffset(uvw[1]),
+        							this.getZWithOffset(uvw[0], uvw[2])
+        							)
+            			);
             	
             	int decorHeightY = StructureVillageVN.getAboveTopmostSolidOrLiquidBlockVN(world, this.getXWithOffset(uvw[0], uvw[2]), this.getZWithOffset(uvw[0], uvw[2]))-this.getYWithOffset(0);
             	
@@ -10222,25 +11595,12 @@ public class DesertStructures
             	
             	
             	// Generate decor
-            	ArrayList<BlueprintData> decorBlueprint = getRandomDesertDecorBlueprint(this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, random);
+            	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, 
+            			VillageGeneratorConfigHandler.villagePileRestrictionLevel < 4,
+            			VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);
+            	this.generateDecor(world, structureBB, randomFromXYZ, uvw, decorHeightY, decorBlueprint);
             	
-            	for (BlueprintData b : decorBlueprint)
-            	{
-            		// Place block indicated by blueprint
-            		this.placeBlockAtCurrentPosition(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos(), uvw[2]+b.getWPos(), structureBB);
-            		
-            		// Fill below if flagged
-            		if ((b.getfillFlag()&1)!=0)
-            		{
-            			this.func_151554_b(world, b.getBlock(), b.getMeta(), uvw[0]+b.getUPos(), decorHeightY+b.getVPos()-1, uvw[2]+b.getWPos(), structureBB);
-            		}
-            		
-            		// Clear above if flagged
-            		if ((b.getfillFlag()&2)!=0)
-            		{
-            			this.clearCurrentPositionBlocksUpwards(world, uvw[0]+b.getUPos(), decorHeightY+b.getVPos()+1, uvw[2]+b.getWPos(), structureBB);
-            		}            		
-            	}
+            	
             	
             	// Grass base
             	if (!world.getBlock(
@@ -10252,7 +11612,12 @@ public class DesertStructures
             		this.placeBlockAtCurrentPosition(world, biomeGrassBlock, biomeGrassMeta, uvw[0], decorHeightY-1, uvw[2], structureBB);
             	}
             }
-			
+            
+            // Mossify
+    		this.mossify_low(world);
+            
+            // Clean items
+            if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
             return true;
         }
         
@@ -10269,36 +11634,76 @@ public class DesertStructures
     // ------------------- //
     // --- Biome Decor --- //
     // ------------------- //
+
+    public static enum DecorType
+	{
+		LAMP, CACTUS_PATCH, HAY_PILE, NOTHING;
+	}
     
     /**
 	 * Returns a list of blocks and coordinates used to construct a decor piece
 	 */
-    public static ArrayList<BlueprintData> getRandomDesertDecorBlueprint(MaterialType materialType, boolean disallowModSubs, BiomeGenBase biome, int coordBaseMode, Random random)//, int townColor)
+    public static ArrayList<BlueprintData> getRandomDesertDecorBlueprint(MaterialType materialType, boolean disallowModSubs, BiomeGenBase biome, int coordBaseMode, Random random, boolean allowPiles)
 	{
-		int decorCount = 1;
-		return getDesertDecorBlueprint(random.nextInt(decorCount), materialType, disallowModSubs, biome, coordBaseMode, random);//, townColor);
+    	DecorType decor = (DecorType) FunctionsVN.weightedRandom(
+    			new DecorType[] {DecorType.LAMP, DecorType.CACTUS_PATCH, DecorType.HAY_PILE, DecorType.NOTHING},
+    			new double[] {
+    					10, // Desert Lamp 1 - Torch on terracotta and cut sandstone
+    					4,  // Cactus patch
+    					allowPiles ? 4 : 0,  // Pile of hay
+    					10  // Nothing
+    					},
+    			random);
+		
+		return getDesertDecorBlueprint(decor, materialType, disallowModSubs, biome, coordBaseMode, random);//, townColor);
 	}
-    public static ArrayList<BlueprintData> getDesertDecorBlueprint(int decorType, MaterialType materialType, boolean disallowModSubs, BiomeGenBase biome, int coordBaseMode, Random random)//, int townColor)
+    public static ArrayList<BlueprintData> getDesertDecorBlueprint(DecorType decorType, MaterialType materialType, boolean disallowModSubs, BiomeGenBase biome, int coordBaseMode, Random random)
 	{
-		ArrayList<BlueprintData> blueprint = new ArrayList(); // The blueprint to export
+		ArrayList<BlueprintData> blueprint = new ArrayList<BlueprintData>(); // The blueprint to export
 
 		
 		// Generate per-material blocks
 		
 		Object[] blockObject;
-    	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, materialType, biome, disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
-    	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, materialType, biome, disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
+    	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, materialType, biome, disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1]; 
+		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, materialType, biome, disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
+		Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (biome!=null && biome.fillerBlock!=null) {biomeFillerBlock=biome.fillerBlock; biomeFillerMeta=0;}
+    	
+    	// For pile generation
+    	List<int[]>[] pileUVWCoords;
     	
 		
         switch (decorType)
         {
-    	case 0: // Torch on stained terracotta and cut sandstone
+    	case LAMP: // Torch on terracotta and cut sandstone
         	
     		BlueprintData.addFillWithBlocks(blueprint, 0, 0, 0, 0, 1, 0, biomeLogVertBlock, biomeLogVertMeta);
     		//BlueprintData.addPlaceBlock(blueprint, 0, 2, 0, GeneralConfig.decorateVillageCenter ? Blocks.stained_hardened_clay : Blocks.hardened_clay, GeneralConfig.decorateVillageCenter ? townColor : 0);
     		BlueprintData.addPlaceBlock(blueprint, 0, 2, 0, Blocks.hardened_clay, 0);
     		BlueprintData.addPlaceBlock(blueprint, 0, 3, 0, Blocks.torch, 0);
     		
+    		break;
+    		
+    	case CACTUS_PATCH: // Cactus patch
+    		break;
+    	
+    	case HAY_PILE: // Hay pile
+    		
+    		pileUVWCoords = FunctionsVN.generatePileCoords(random);
+    		// Make foundation
+    		for (int[] foundationUVWCoord : pileUVWCoords[1])
+    		{
+    			BlueprintData.addFillBelowTo(blueprint, foundationUVWCoord[0], foundationUVWCoord[1], foundationUVWCoord[2], biomeFillerBlock, biomeFillerMeta);
+    		}
+    		// Make pile
+    		for (int[] pileUVWCoord : pileUVWCoords[0])
+    		{
+    			BlueprintData.addPlaceBlockAtGroundLevel(blueprint, pileUVWCoord[0], pileUVWCoord[1], pileUVWCoord[2], Blocks.hay_block, random.nextInt(3)*4, new Block[] {Blocks.hay_block});
+    		}
+    		
+    		break;
+    	
+    	case NOTHING: // Nothing
     		break;
         }
         

@@ -91,7 +91,7 @@ public class SpawnEventListener {
 			//LogHelper.info("Dimension " + event.world.getWorldInfo().getVanillaDimension() + " loaded");
 			MapGenStructureData structureData;
 			try {
-				structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, "Monument");
+				structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Monument);
 				NBTTagCompound nbttagcompound = structureData.func_143041_a();
 				
 				Iterator itr = nbttagcompound.func_150296_c().iterator();
@@ -104,7 +104,7 @@ public class SpawnEventListener {
 						if (nbtbase.getId() == 10) { //10 is NBT tag compound, I think
 							NBTTagCompound nbttagcompound2 = (NBTTagCompound)nbtbase;
 							
-							int[] boundingBoxIA = nbttagcompound2.getIntArray("BB");
+							int[] boundingBoxIA = nbttagcompound2.getIntArray(Reference.KEY_BB);
 							StructureBoundingBox boundingBox = new StructureBoundingBox(boundingBoxIA);
 							
 							// Orientation of the Monument's entrance
@@ -117,10 +117,10 @@ public class SpawnEventListener {
 							
 							if (!hasHadElders) { //This Monument was generated before the 2.1 update, so here's our chance to shove some Elders into it
 								
-								int coordBaseMode = nbttagcompound2.getTagList("Children", 10).getCompoundTagAt(0).getInteger("O");
+								int coordBaseMode = nbttagcompound2.getTagList(Reference.KEY_Children, 10).getCompoundTagAt(0).getInteger("O");
 								
-								int chunkXPos = nbttagcompound2.getInteger("ChunkX");
-								int chunkZPos = nbttagcompound2.getInteger("ChunkZ");
+								int chunkXPos = nbttagcompound2.getInteger(Reference.KEY_ChunkX);
+								int chunkZPos = nbttagcompound2.getInteger(Reference.KEY_ChunkZ);
 								int i = (chunkXPos << 4) + 8;
 						        int j = (chunkZPos << 4) + 8;
 								
@@ -187,7 +187,7 @@ public class SpawnEventListener {
             worldIn.loadedEntityList.add(elderGuardian);
             worldIn.onEntityAdded(elderGuardian);
             
-            if (GeneralConfig.debugMessages) {LogHelper.info("Elder Guardian retroactively spawned at " + (x + 0.5D) + " " + y + " " + (z + 0.5D) );}
+            if (GeneralConfig.debugMessages) {LogHelper.info("Elder Guardian retroactively spawned at " + (x + 0.5D) + Reference.SPACE_1 + y + Reference.SPACE_1 + (z + 0.5D) );}
             return true;
         }
         else
@@ -207,7 +207,7 @@ public class SpawnEventListener {
 		//LogHelper.info("dimension: " + event.world.provider.dimensionId);
 		if (event.world.provider.dimensionId==0) { // Player is in the Overworld
 			try {
-				structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, "Monument");
+				structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Monument);
 				NBTTagCompound nbttagcompound = structureData.func_143041_a();
 				
 				Iterator itr = nbttagcompound.func_150296_c().iterator();
@@ -218,7 +218,7 @@ public class SpawnEventListener {
 					if (nbtbase.getId() == 10) {
 						NBTTagCompound nbttagcompound2 = (NBTTagCompound)nbtbase;
 						try {
-							int[] boundingBox = nbttagcompound2.getIntArray("BB");
+							int[] boundingBox = nbttagcompound2.getIntArray(Reference.KEY_BB);
 							
 							// Now check to see if the spawn entity is inside the monument
 							if (

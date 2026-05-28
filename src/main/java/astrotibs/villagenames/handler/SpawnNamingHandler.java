@@ -31,7 +31,7 @@ public class SpawnNamingHandler {
 			{
 				LogHelper.info(
 						"Failed to write entity " + entity + " to NBT."
-						+ (entity instanceof EntityVillager ? " Check to make sure it doesn't have an invalidated trade." : ""));
+						+ (entity instanceof EntityVillager ? " Check to make sure it doesn't have an invalidated trade." : Reference.EMPTYSTRING));
 			}
 			int targetAge = compound.getInteger("Age");
 			
@@ -44,32 +44,32 @@ public class SpawnNamingHandler {
 				}
 			}
 			
-			// keys: "NameTypes", "Professions", "ClassPaths", "AddOrRemove"
-			if (GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").contains(entityClassPath) ) {
+			// keys: "NameTypes", Reference.KEY_Professions, Reference.KEY_ClassPaths, "AddOrRemove"
+			if (GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).contains(entityClassPath) ) {
 				// "true" means "add"
-				String addOrRemove = (String) ((GeneralConfig.modNameMappingAutomatic_map.get("AddOrRemove")).get( GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").indexOf(entityClassPath) ));
+				String addOrRemove = (String) ((GeneralConfig.modNameMappingAutomatic_map.get("AddOrRemove")).get( GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).indexOf(entityClassPath) ));
 				
 				// The spawning entity matches the list. Now check to see if it should GAIN or LOSE its tag.
 				
 				// Entity does not have a tag and should...
 				if (addOrRemove.trim().equals("add") && GeneralConfig.nameEntities) { // Add a new name?
-					if ( entity.getCustomNameTag().trim().equals("") || entity.getCustomNameTag().trim() == null
+					if ( entity.getCustomNameTag().trim().equals(Reference.EMPTYSTRING) || entity.getCustomNameTag().trim() == null
 							||
 							 (entityClassPath.equals("net.daveyx0.primitivemobs.entity.passive.EntityTravelingMerchant")
 							   && entity.getCustomNameTag().trim().equals("Traveling Merchant")) // Contingency in there specifically for PM's Traveling Merchants
 							) {
 						
-						String nameType = (String) ((GeneralConfig.modNameMappingAutomatic_map.get("NameTypes")).get( GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").indexOf(entityClassPath) ));
+						String nameType = (String) ((GeneralConfig.modNameMappingAutomatic_map.get("NameTypes")).get( GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).indexOf(entityClassPath) ));
 						
 						String[] newNameA = NameGenerator.newRandomName(nameType, new Random());
-						String newName = (newNameA[1]+" "+newNameA[2]+" "+newNameA[3]).trim();
+						String newName = (newNameA[1]+Reference.SPACE_1+newNameA[2]+Reference.SPACE_1+newNameA[3]).trim();
 						// Generate profession tag
 						if (
 								GeneralConfig.addJobToName
 								&& ( !(entity instanceof EntityVillager) || targetAge>=0 )
 								) {
-							String careerTag = (String) ((GeneralConfig.modNameMappingAutomatic_map.get("Professions")).get( GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").indexOf(entityClassPath) ));
-							newName += ( (careerTag.trim().equals("") || careerTag.trim().equals(null)) ? "" : " ("+careerTag+")" );
+							String careerTag = (String) ((GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_Professions)).get( GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).indexOf(entityClassPath) ));
+							newName += ( (careerTag.trim().equals(Reference.EMPTYSTRING) || careerTag.trim().equals(null)) ? Reference.EMPTYSTRING : " ("+careerTag+")" );
 						}
 						// Apply the name
 						entity.setCustomNameTag( newName );
@@ -79,9 +79,9 @@ public class SpawnNamingHandler {
 							entity.getCustomNameTag().trim().indexOf("(")==-1 && GeneralConfig.addJobToName
 							&& ( !(entity instanceof EntityVillager) || targetAge>=0 )
 							) { // Target is named but does not have job tag: add one!
-						String careerTag = (String) ((GeneralConfig.modNameMappingAutomatic_map.get("Professions")).get( GeneralConfig.modNameMappingAutomatic_map.get("ClassPaths").indexOf(entityClassPath) ));
+						String careerTag = (String) ((GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_Professions)).get( GeneralConfig.modNameMappingAutomatic_map.get(Reference.KEY_ClassPaths).indexOf(entityClassPath) ));
 						String newCustomName = entity.getCustomNameTag().trim()
-								+ ( (careerTag.trim().equals("") || careerTag.trim().equals(null)) ? "" : " ("+careerTag+")" );
+								+ ( (careerTag.trim().equals(Reference.EMPTYSTRING) || careerTag.trim().equals(null)) ? Reference.EMPTYSTRING : " ("+careerTag+")" );
 						// Apply the name
 						entity.setCustomNameTag( newCustomName.trim() );
 					}
@@ -90,8 +90,8 @@ public class SpawnNamingHandler {
 					}
 				}
 				else if (addOrRemove.trim().equals("remove")) { // Remove an assigned name?
-					if ( !entity.getCustomNameTag().trim().equals("") && !(entity.getCustomNameTag().trim() == null) ) {
-						entity.setCustomNameTag("");
+					if ( !entity.getCustomNameTag().trim().equals(Reference.EMPTYSTRING) && !(entity.getCustomNameTag().trim() == null) ) {
+						entity.setCustomNameTag(Reference.EMPTYSTRING);
 					}
 				}
 			}

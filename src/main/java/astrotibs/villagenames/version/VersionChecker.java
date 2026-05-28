@@ -30,7 +30,7 @@ public class VersionChecker extends Thread
 	
 	private static boolean isLatestVersion = false;
 	private static boolean warnaboutfailure = false;
-    private static String latestVersion = "";
+    private static String latestVersion = Reference.EMPTYSTRING;
     private static boolean isUpdateCheckFinished = false;
     private static boolean quitChecking = false;
     private static boolean hasThreadStarted = false;
@@ -77,7 +77,7 @@ public class VersionChecker extends Thread
         
         isLatestVersion = Reference.VERSION.equals(latestVersion);
         
-        if (!this.isLatestVersion() && !latestVersion.equals("") && !latestVersion.equals(null))
+        if (!this.isLatestVersion() && !latestVersion.equals(Reference.EMPTYSTRING) && !latestVersion.equals(null))
         {
         	LogHelper.info("This version of "+Reference.MOD_NAME_COLORIZED+" (" + Reference.VERSION + ") differs from the latest version: " + latestVersion);
         }
@@ -105,7 +105,7 @@ public class VersionChecker extends Thread
     {
     	// Used to repeat the version check
     	if (
-    			(latestVersion.equals(null) || latestVersion.equals(""))
+    			(latestVersion.equals(null) || latestVersion.equals(Reference.EMPTYSTRING))
     			&& !warnaboutfailure // Skip the "run" if a failure was detected
     			&& !hasThreadStarted
     			)
@@ -137,7 +137,7 @@ public class VersionChecker extends Thread
             		GeneralConfig.versionChecker
             		&& !instance.isLatestVersion()
             		&& !latestVersion.equals(null)
-            		&& !latestVersion.equals("")
+            		&& !latestVersion.equals(Reference.EMPTYSTRING)
             		&& !(Reference.VERSION).contains("DEV")
         			)
         	{

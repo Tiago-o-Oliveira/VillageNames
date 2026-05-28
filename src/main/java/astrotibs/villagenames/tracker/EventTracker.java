@@ -9,6 +9,7 @@ import astrotibs.villagenames.prismarine.minecraft.Vec3i;
 import astrotibs.villagenames.tracker.ServerInfoTracker.EventType;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.LogHelper;
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityVillager;
@@ -195,7 +196,7 @@ public class EventTracker
         final int skinTone = (Integer) extraInfo[5];
         
         // Custom name
-        //if (this.getCustomName() != "") {
+        //if (this.getCustomName() != Reference.EMPTYSTRING) {
         String customName = this.getCustomName();
         
 		// Unfortunately, these are client-side only and will crash the server. So we're going to just have to deal with the English versions.
@@ -209,7 +210,7 @@ public class EventTracker
 		}
 		catch (Exception e) {}
         */
-        if ( !customName.equals("") && !customName.equals(null)
+        if (!customName.equals(null) && !customName.equals(Reference.EMPTYSTRING)
         		&& !customName.equals( PMTMUnloc )
         		&& !customName.equals( PMTMUnlocModern )
         		&& !customName.equals( PMShUnloc )
@@ -293,7 +294,7 @@ public class EventTracker
         String customName = this.getCustomName();
         
         
-        if ( !customName.equals("") && !customName.equals(null)
+        if (!customName.equals(null) && !customName.equals(Reference.EMPTYSTRING)
         		) {
         	
         	
@@ -316,7 +317,7 @@ public class EventTracker
         					&& ( !(guard instanceof EntityVillager) || targetAge>=0 )
         					)
         			) { // Target is named but does not have job tag: add one!
-        		customName = customName + " " + NameGenerator.getCareerTag(guard.getClass().toString().substring(6), 0, 0);
+        		customName = customName + Reference.SPACE_1 + NameGenerator.getCareerTag(guard.getClass().toString().substring(6), 0, 0);
         		customName = customName.trim();
 			}
         	
@@ -351,7 +352,7 @@ public class EventTracker
         String customName = this.getCustomName();
         
         // Custom name
-        if ( !customName.equals("") && !customName.equals(null)
+        if (!customName.equals(null) && !customName.equals(Reference.EMPTYSTRING)
         		&& !customName.equals( PMTMUnloc )
         		&& !customName.equals( PMTMUnlocModern )
         		&& !customName.equals( PMShUnloc )
@@ -432,7 +433,7 @@ public class EventTracker
             r.append("NULL");
         } else {
             r.append(this.getExtraInfo().getClass().getName());
-            r.append(":");
+            r.append(Reference.COLON);
             r.append(this.getExtraInfo().toString());
         }
 
