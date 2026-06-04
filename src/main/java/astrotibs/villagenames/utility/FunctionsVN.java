@@ -76,7 +76,7 @@ public class FunctionsVN
 			List<BiomeDictionary.Type> typeTagsList = Arrays.asList(typeTags);
 			
 			// For testing purposes
-			if (true) {return GROVE;}
+//			if (true) {return GROVE;}
 			
 			// Ordered by personal priority. The first of these to be fulfilled gets returned
 			if (typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS) || biome.biomeName.toLowerCase().contains("taiga"))
@@ -135,7 +135,7 @@ public class FunctionsVN
 		
 		public static VillageType getVillageTypeFromName(String name, VillageType defaultType)
 		{
-			if (true) {return GROVE;}
+//			if (true) {return GROVE;}
 			if (name.toUpperCase().equals("PLAINS"))       {return PLAINS;}
 			else if (name.toUpperCase().equals("DESERT"))  {return DESERT;}
 			else if (name.toUpperCase().equals("TAIGA"))   {return TAIGA;}
@@ -203,10 +203,10 @@ public class FunctionsVN
 			List<BiomeDictionary.Type> typeTagsList = Arrays.asList(BiomeDictionary.getTypesForBiome(biome));
 
 			// FORCE NEW TYPES FOR TESTING
-			if (true)
-			{
-				return CHERRY;
-			}
+//			if (true)
+//			{
+//				return CHERRY;
+//			}
 			
 			if (biome.biomeName.toLowerCase().contains("birch"))
 			{
