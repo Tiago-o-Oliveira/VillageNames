@@ -448,7 +448,7 @@ public class MapGenVillageVN extends MapGenVillage
         	
         	
             // === FORCE A SPECIFIC STARTER FOR TESTING PURPOSES === //
-//        	start = new GroveStructures.GroveFountain(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize);
+        	start = new GroveStructures.GroveFountain(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize);
             
         	
             // Add chosen center to the component list

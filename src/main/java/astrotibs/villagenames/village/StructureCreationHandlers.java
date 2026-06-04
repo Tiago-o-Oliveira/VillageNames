@@ -7079,7 +7079,7 @@ public class StructureCreationHandlers
 	    }
 	}
 	
-	// Grove Armory
+	// Swamp Armory
 	public static class DragonQuestRespectModSwampArmory_Handler implements IVillageCreationHandler
 	{
 		ArrayList<Double> ali = ModComponentConfigHandler.dragonQuestRespectModSwampArmoryStats_vals;
@@ -7102,6 +7102,30 @@ public class StructureCreationHandlers
 	    	if (startPiece instanceof StartVN) {return DragonQuestRespectMod.SwampArmory.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
 	    }
 	}
+    
+    // Grove Armory
+    public static class DragonQuestRespectModGroveArmory_Handler implements IVillageCreationHandler
+    {
+        ArrayList<Double> ali = ModComponentConfigHandler.dragonQuestRespectModGroveArmoryStats_vals;
+        
+        @Override
+        public PieceWeight getVillagePieceWeight(Random random, int villageSize)
+        {
+            double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
+            double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
+            double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
+            return new PieceWeight(DragonQuestRespectMod.GroveArmory.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
+        }
+        
+        @Override
+        public Class<?> getComponentClass() {return DragonQuestRespectMod.GroveArmory.class;}
+        
+        @Override
+        public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
+        {
+            if (startPiece instanceof StartVN) {return DragonQuestRespectMod.GroveArmory.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
+        }
+    }
 	
 	// Plains Bank
 	public static class DragonQuestRespectModPlainsBank_Handler implements IVillageCreationHandler

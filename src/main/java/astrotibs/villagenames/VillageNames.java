@@ -550,6 +550,7 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(DragonQuestRespectMod.SnowyArmory.class, "DQRMSnAr", new StructureCreationHandlers.DragonQuestRespectModSnowyArmory_Handler());
 	        	registerVillageComponentBuilding(DragonQuestRespectMod.JungleArmory.class, "DQRMJuAr", new StructureCreationHandlers.DragonQuestRespectModJungleArmory_Handler());
 	        	registerVillageComponentBuilding(DragonQuestRespectMod.SwampArmory.class, "DQRMSwAr", new StructureCreationHandlers.DragonQuestRespectModSwampArmory_Handler());
+                registerVillageComponentBuilding(DragonQuestRespectMod.GroveArmory.class, "DQRMGrAr", new StructureCreationHandlers.DragonQuestRespectModGroveArmory_Handler());
 	        }
 	        if (dragonQuestRespectModLoaded || ModComponentConfigHandler.dragonQuestRespectModAlwaysAllowBank) {
 	        	registerVillageComponentBuilding(DragonQuestRespectMod.PlainsBank.class, "DQRMPlBa", new StructureCreationHandlers.DragonQuestRespectModPlainsBank_Handler());

@@ -64,6 +64,7 @@ public class ModComponentConfigHandler
 	public static String dragonQuestRespectModSnowyArmoryStats_string; public static ArrayList<Double> dragonQuestRespectModSnowyArmoryStats_vals;
 	public static String dragonQuestRespectModJungleArmoryStats_string; public static ArrayList<Double> dragonQuestRespectModJungleArmoryStats_vals;
 	public static String dragonQuestRespectModSwampArmoryStats_string; public static ArrayList<Double> dragonQuestRespectModSwampArmoryStats_vals;
+    public static String dragonQuestRespectModGroveArmoryStats_string; public static ArrayList<Double> dragonQuestRespectModGroveArmoryStats_vals;
 	
 	public static boolean dragonQuestRespectModAlwaysAllowBank;
 	public static String dragonQuestRespectModPlainsBankStats_string; public static ArrayList<Double> dragonQuestRespectModPlainsBankStats_vals;
@@ -333,7 +334,14 @@ public class ModComponentConfigHandler
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_SWAMP).toString());
 		dragonQuestRespectModSwampArmoryStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.swampSpace).append(componentName).toString(), Reference.CATEGORY_MOD_DRAGONQUESTRESPECTMOD, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(NEWLINE_ORIGINAL_MOD_SPAWN_STATS).append(originalModSpawnStats).append(VillageGeneratorConfigHandler.NEWLINE).toString());
 		dragonQuestRespectModSwampArmoryStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(dragonQuestRespectModSwampArmoryStats_string, modifiedDefaults);
-		
+        
+        // Grove
+        modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(VillageGeneratorConfigHandler.modernGroveDefaults, 0, originalWeightDouble);
+        modernModComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(DRAGON_QUEST_RESPECT_MOD_BUILDING_STUB).append(GROVE_BUILDING_STUB).append(generalClassStub).toString();
+        StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_GROVE).toString());
+        dragonQuestRespectModGroveArmoryStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.groveSpace).append(componentName).toString(), Reference.CATEGORY_MOD_DRAGONQUESTRESPECTMOD, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(NEWLINE_ORIGINAL_MOD_SPAWN_STATS).append(originalModSpawnStats).append(VillageGeneratorConfigHandler.NEWLINE).toString());
+        dragonQuestRespectModGroveArmoryStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(dragonQuestRespectModGroveArmoryStats_string, modifiedDefaults);
+        
 		
 		componentName = "Bank";
 		generalClassStub = "Bank";
