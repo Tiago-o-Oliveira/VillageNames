@@ -18868,7 +18868,7 @@ public class DragonQuestRespectMod {
                     // Set the tile entity
                     TileEntity bannerTileEntity = world.getTileEntity(bannerX, bannerY, bannerZ);
                     if (bannerTileEntity==null) {bannerTileEntity = new TileEntityBanner();}
-        NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
+                    NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
                     bannerTileEntity.writeToNBT(bannerNBTTagCompound);
                     bannerNBTTagCompound.setBoolean(Reference.KEY_IsStanding, !isHanging);
                     

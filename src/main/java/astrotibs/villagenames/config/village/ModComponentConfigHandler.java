@@ -230,7 +230,8 @@ public class ModComponentConfigHandler
 	public static String witcherySavannaGuardTowerStats_string; public static ArrayList<Double> witcherySavannaGuardTowerStats_vals;
 	public static String witcherySnowyGuardTowerStats_string; public static ArrayList<Double> witcherySnowyGuardTowerStats_vals;
 	public static String witcheryJungleGuardTowerStats_string; public static ArrayList<Double> witcheryJungleGuardTowerStats_vals;
-	public static String witcherySwampGuardTowerStats_string; public static ArrayList<Double> witcherySwampGuardTowerStats_vals;
+    public static String witcherySwampGuardTowerStats_string; public static ArrayList<Double> witcherySwampGuardTowerStats_vals;
+    public static String witcheryGroveGuardTowerStats_string; public static ArrayList<Double> witcheryGroveGuardTowerStats_vals;
 	
 	public static boolean witcheryAlwaysAllowKeep;
 	public static String witcheryPlainsKeepStats_string; public static ArrayList<Double> witcheryPlainsKeepStats_vals;
@@ -1408,6 +1409,13 @@ public class ModComponentConfigHandler
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_SWAMP).toString());
 		witcherySwampGuardTowerStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.swampSpace).append(componentName).toString(), ModObjects.MOD_KEY_WITCHERY, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(NEWLINE_ORIGINAL_MOD_SPAWN_STATS).append(originalModSpawnStats).append(NEWLINE_WITCHERY_AUXILIARY_SPAWN_STATS).append("15, 0, 1, 0, 3").append(VillageGeneratorConfigHandler.NEWLINE).toString());
 		witcherySwampGuardTowerStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(witcherySwampGuardTowerStats_string, modifiedDefaults);
+		
+        // Swamp
+        modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(VillageGeneratorConfigHandler.modernGroveDefaults, 0, originalWeight);
+        modernModComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(WITCHERY_BUILDING_STUB).append(GROVE_BUILDING_STUB).append(generalClassStub).toString();
+        StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_GROVE).toString());
+        witcheryGroveGuardTowerStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.groveSpace).append(componentName).toString(), ModObjects.MOD_KEY_WITCHERY, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(NEWLINE_ORIGINAL_MOD_SPAWN_STATS).append(originalModSpawnStats).append(NEWLINE_WITCHERY_AUXILIARY_SPAWN_STATS).append("15, 0, 1, 0, 3").append(VillageGeneratorConfigHandler.NEWLINE).toString());
+        witcheryGroveGuardTowerStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(witcheryGroveGuardTowerStats_string, modifiedDefaults);
 
 		
 		componentName = "Keep";

@@ -11880,15 +11880,15 @@ public class GroveStructures
     {
     	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
-        		"FFFFFF          ",
-        		"FFFFFF F      F ",
-        		"FFFFFFFFFFFFFFF ",
-        		"FFFFFFFFFFFFFFF ",
-        		"FFFFFFFFFFFFFFF ",
-        		"FFFFFFFFFFFFFFF ",
-        		"FFFFFFFFFFFFFFF ",
-        		"FFFFFF P        ",
-        		"FFFFFF P        ",
+        		"FFFFFF           ",
+        		"FFFFFF F      F  ",
+        		"FFFFFFFFFFFFFFF  ",
+        		"FFFFFFFFFFFFFFF  ",
+        		"FFFFFFFFFFFFFFF  ",
+        		"FFFFFFFFFFFFFFF  ",
+        		"FFFFFFFFFFFFFFF  ",
+        		"FFFFFF P         ",
+        		"FFFFFF P         ",
         };
     	// Here are values to assign to the bounding box
     	public static final int STRUCTURE_WIDTH = foundationPattern[0].length();
@@ -12110,6 +12110,8 @@ public class GroveStructures
         		{15,4,2, 15,4,2, 1+4}, {15,4,6, 15,4,6, 1+4}, 
         		// Front trim
         		{5,4,1, 7,4,1, 3+4}, {8,4,1, 11,4,1, 3}, {12,4,1, 14,4,1, 3+4}, 
+        		// Horns
+        		{3,7,4, 3,7,4, 0+4}, {16,7,4, 16,7,4, 1+4}, 
     			})
     		{
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], groveRoofStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, groveRoofStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);	

@@ -712,7 +712,7 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(Thaumcraft.SnowyBank.class, "ThcSnBank", new StructureCreationHandlers.ThaumcraftSnowyBank_Handler());
 	        	registerVillageComponentBuilding(Thaumcraft.JungleBank.class, "ThcJuBank", new StructureCreationHandlers.ThaumcraftJungleBank_Handler());
 	        	registerVillageComponentBuilding(Thaumcraft.SwampBank.class, "ThcSwBank", new StructureCreationHandlers.ThaumcraftSwampBank_Handler());
-	        	registerVillageComponentBuilding(Thaumcraft.GroveBank.class, "ThcGroBank", new StructureCreationHandlers.ThaumcraftGroveBank_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.GroveBank.class, "ThcGrBank", new StructureCreationHandlers.ThaumcraftGroveBank_Handler());
 	        }
 	        
 	        
@@ -748,7 +748,7 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(Witchery.SnowyBookShop.class, "WySnBkSh", new StructureCreationHandlers.witcherySnowyBookShop_Handler());
 	        	registerVillageComponentBuilding(Witchery.JungleBookShop.class, "WyJuBkSh", new StructureCreationHandlers.witcheryJungleBookShop_Handler());
 	        	registerVillageComponentBuilding(Witchery.SwampBookShop.class, "WySwBkSh", new StructureCreationHandlers.witcherySwampBookShop_Handler());
-	        	registerVillageComponentBuilding(Witchery.GroveBookShop.class, "WySwBkSh", new StructureCreationHandlers.witcheryGroveBookShop_Handler());
+	        	registerVillageComponentBuilding(Witchery.GroveBookShop.class, "WyGrBkSh", new StructureCreationHandlers.witcheryGroveBookShop_Handler());
 	        }
 	        if (witcheryLoaded || ModComponentConfigHandler.witcheryAlwaysAllowGuardTower) {
 	        	registerVillageComponentBuilding(Witchery.PlainsGuardTower.class, "WyPlGdTw", new StructureCreationHandlers.witcheryPlainsGuardTower_Handler());
@@ -758,6 +758,7 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(Witchery.SnowyGuardTower.class, "WySnGdTw", new StructureCreationHandlers.witcherySnowyGuardTower_Handler());
 	        	registerVillageComponentBuilding(Witchery.JungleGuardTower.class, "WyJuGdTw", new StructureCreationHandlers.witcheryJungleGuardTower_Handler());
 	        	registerVillageComponentBuilding(Witchery.SwampGuardTower.class, "WySwGdTw", new StructureCreationHandlers.witcherySwampGuardTower_Handler());
+                registerVillageComponentBuilding(Witchery.GroveGuardTower.class, "WyGrGdTw", new StructureCreationHandlers.witcheryGroveGuardTower_Handler());
 	        }
 	        if (witcheryLoaded || ModComponentConfigHandler.witcheryAlwaysAllowKeep) {
 	        	registerVillageComponentBuilding(Witchery.PlainsKeep.class, "WyPlKeep", new StructureCreationHandlers.witcheryPlainsKeep_Handler());
