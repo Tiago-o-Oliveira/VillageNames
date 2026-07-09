@@ -201,14 +201,14 @@ public class DragonQuestRespectMod {
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
@@ -216,7 +216,7 @@ public class DragonQuestRespectMod {
 				
 				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
@@ -19773,8 +19773,8 @@ public class DragonQuestRespectMod {
     		
 
     		// White Concrete, or Stained Terracotta for any other color, part 1
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor4 : 4; // Yellow
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor4: 4); // Yellow
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Back wall
@@ -19803,22 +19803,38 @@ public class DragonQuestRespectMod {
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Left wall
-            	{2,5,4, 2,5,4}, {2,5,6, 2,5,6}, 
-            	{2,4,3, 2,4,4}, 
-            	{2,2,3, 2,2,4}, 
-            	{2,1,4, 2,1,4}, {2,1,6, 2,4,7}, 
+            	{2,5,6, 2,5,6}, 
+            	{2,1,6, 2,4,7}, 
             	// Right wall
-            	{7,5,4, 7,5,4}, {7,5,6, 7,5,6}, 
-            	{7,3,3, 7,4,4}, 
-            	{7,2,4, 7,2,4}, 
-            	{7,1,3, 7,1,4}, {7,1,6, 7,4,7}, 
-            	// Front wall
-    			{4,3,2, 5,3,2}, 
-    			{3,1,2, 3,3,2}, 
+            	{7,5,6, 7,5,6}, {7,1,6, 7,4,7}, 
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
     		}
+            
+
+            // White Concrete, or Stained Terracotta for any other color, part 3 (a different color)
+            concreteBlock = Blocks.stained_hardened_clay; concreteMeta = GeneralConfig.useVillageColors ? townColor: 0; // White
+            tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+            if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            for(int[] uvwuvw : new int[][]{
+                // Left wall
+                {2,5,4, 2,5,4}, 
+                {2,4,3, 2,4,4}, 
+                {2,2,3, 2,2,4}, 
+                {2,1,4, 2,1,4}, 
+                // Right wall
+                {7,5,4, 7,5,4}, 
+                {7,3,3, 7,4,4}, 
+                {7,2,4, 7,2,4}, 
+                {7,1,3, 7,1,4}, 
+                // Front wall
+                {4,3,2, 5,3,2}, 
+                {3,1,2, 3,3,2}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false); 
+            }
             
             
             // Planks
@@ -20165,4 +20181,1134 @@ public class DragonQuestRespectMod {
         @Override
         protected int getVillagerType (int number) {return 3;}
 	}
+    
+    
+    // --- Grove Inn --- //
+    // designed by AstroTibs
+
+    public static class GroveInn extends StructureVillageVN.VNComponent
+    {
+//      private int vanillaVillagerProfession = -1;
+        
+        // Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
+        private static final String[] foundationPattern = new String[]{
+                "                  ",
+                "                  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "  FFFFFFFFFFFFFF  ",
+                "       FFFF       ",
+                "       FFFF       ",
+                "       FFFF       ",
+                "        PP        ",
+        };
+        // Here are values to assign to the bounding box
+        public static final int STRUCTURE_WIDTH = foundationPattern[0].length();
+        public static final int STRUCTURE_DEPTH = foundationPattern.length;
+        public static final int STRUCTURE_HEIGHT = 17;
+        // Values for lining things up
+        private static final int GROUND_LEVEL = 1; // Spaces above the bottom of the structure considered to be "ground level"
+        public static final byte MEDIAN_BORDERS = 1; // Sides of the bounding box to count toward ground level median. +1: front; +2: left; +4: back; +8: right;
+        private static final int INCREASE_MIN_U = 7;
+        private static final int DECREASE_MAX_U = 7;
+        private static final int INCREASE_MIN_W = 0;
+        private static final int DECREASE_MAX_W = 0;
+        
+        public GroveInn() {}
+
+        public GroveInn(StartVN start, int componentType, Random random, StructureBoundingBox boundingBox, int coordBaseMode)
+        {
+            super();
+            this.coordBaseMode = coordBaseMode;
+            this.boundingBox = boundingBox;
+            // Additional stuff to be used in the construction
+            this.ascertainVillageStatsFromStartPiece(start);
+        }
+        
+        public static GroveInn buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        {
+            StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
+            
+            return (canVillageGoDeeper(structureboundingbox) && StructureComponent.findIntersecting(pieces, structureboundingbox) == null) ? new GroveInn(villagePiece, componentType, random, structureboundingbox, coordBaseMode) : null;
+        }
+        
+        
+        @Override
+        public boolean addComponentParts(World world, Random random, StructureBoundingBox structureBB)
+        {
+            if (this.averageGroundLevel < 0)
+            {
+                this.averageGroundLevel = StructureVillageVN.getMedianGroundLevel(world,
+                        // Set the bounding box version as this bounding box but with Y going from 0 to 512
+                        new StructureBoundingBox(
+                                this.boundingBox.minX+(new int[]{INCREASE_MIN_U,DECREASE_MAX_W,INCREASE_MIN_U,INCREASE_MIN_W}[this.coordBaseMode]), this.boundingBox.minZ+(new int[]{INCREASE_MIN_W,INCREASE_MIN_U,DECREASE_MAX_W,INCREASE_MIN_U}[this.coordBaseMode]),
+                                this.boundingBox.maxX-(new int[]{DECREASE_MAX_U,INCREASE_MIN_W,DECREASE_MAX_U,DECREASE_MAX_W}[this.coordBaseMode]), this.boundingBox.maxZ-(new int[]{DECREASE_MAX_W,DECREASE_MAX_U,INCREASE_MIN_W,DECREASE_MAX_U}[this.coordBaseMode])),
+                        true, MEDIAN_BORDERS, this.coordBaseMode);
+                
+                if (this.averageGroundLevel < 0) {return true;} // Do not construct in a void
+                
+                this.boundingBox.offset(0, this.averageGroundLevel - this.boundingBox.minY - GROUND_LEVEL, 0);
+            }
+            
+            // In the event that this village construction is resuming after being unloaded
+            // you may need to reestablish the village name/color/type info
+            this.populateVillageFields(world);
+            
+            Object[] blockObject;
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
+//            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
+            // Establish top and filler blocks, substituting Grass and Dirt if they're null
+            Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+//            Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
+            
+            // Clear space above
+            this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
+            
+            // Follow the blueprint to set up the starting foundation
+//            BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
+            this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
+                    biomeCobblestoneBlock, //FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+                    biomeCobblestoneMeta, //FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+                    biomeCobblestoneBlock, //FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+                    biomeCobblestoneMeta //FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta
+                    );
+            
+            
+//            // Grass Path
+//            for (int[] uvw : new int[][]{
+//                {8,0,0}, {9,0,0}, 
+//                }) {
+//                int posX = this.getXWithOffset(uvw[0], uvw[2]);
+//                int posY = this.getYWithOffset(uvw[1]);
+//                int posZ = this.getZWithOffset(uvw[0], uvw[2]);
+//                this.placeBlockAtCurrentPosition(world, biomeTopBlock, biomeTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
+//                StructureVillageVN.setPathSpecificBlock(world, materialType, biome, disallowModSubs, posX, posY, posZ, false);
+//            }
+            
+            
+            // Stone Brick
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stonebrick, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeStoneBrickBlock = (Block)blockObject[0]; int biomeStoneBrickMeta = (Integer)blockObject[1];
+            for (int[] uvwuvw : new int[][]{
+                // Foundation
+                {2,0,12, 15,0,17}, 
+                {2,0,10, 7,0,11}, {10,0,10, 15,0,11}, 
+                {2,0,4, 15,0,9}, 
+                {7,0,1, 10,0,3}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickBlock, biomeStoneBrickMeta, biomeStoneBrickBlock, biomeStoneBrickMeta, false);
+                this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
+            }
+            
+            
+            // Cobblestone - not mossified
+            for(int[] uvwuvw : new int[][]{
+                // Fire pit
+                {7,1,12, 10,1,12}, 
+                {7,1,10, 7,1,11}, {10,1,10, 10,1,11}, 
+                {7,1,9, 10,1,9}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneBlock, biomeCobblestoneMeta, biomeCobblestoneBlock, biomeCobblestoneMeta, false); 
+            }
+            
+            
+            // Smooth stone slab (lower)
+            for(int[] uvwuvw : new int[][]{
+                {8,1,4, 9,1,4}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.stone_slab, 0, Blocks.stone_slab, 0, false);
+            }
+            
+            
+            // Candle Stand that reverts to standing lantern on bookshelf
+            blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
+            Block candleStandBlock = Block.getBlockFromName(ModObjects.candleStand_DQRM); int candleStandMeta = 0;
+            for (int[] uvw : new int[][]{
+                // Upstairs rooms
+                {3,5,16}, {14,5,16}, 
+                // Downstairs rooms
+                {4,2,17}, {13,2,17}, 
+                {2,2,13}, {15,2,13}, 
+                })
+            {
+                if (candleStandBlock==null)
+                {
+                    // Put lantern on bookshelf
+                    this.placeBlockAtCurrentPosition(world, Blocks.bookshelf, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                    this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
+                }
+                else
+                {
+                    this.placeBlockAtCurrentPosition(world, candleStandBlock, candleStandMeta, uvw[0], uvw[1], uvw[2], structureBB);
+                }
+            }
+            
+
+            // Stained Terracotta, or concrete if white
+            Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor2 : 14; // Red
+            Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 14); // Red
+            if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            for(int[] uvwuvw : new int[][]{
+                // Back wall
+                {2,7,17, 15,8,17}, 
+                {2,6,17, 2,6,17}, {4,6,17, 4,6,17}, {13,6,17, 13,6,17}, {15,6,17, 15,6,17}, 
+                {2,5,17, 4,5,17}, {8,5,17, 9,6,17}, {13,5,17, 15,5,17}, 
+                {2,4,17, 15,4,17}, 
+                {5,3,17, 5,3,17}, {7,3,17, 10,3,17}, {12,3,17, 12,3,17}, 
+                {5,1,17, 12,2,17}, 
+                // Left wall
+                {2,7,5, 2,8,16}, 
+                {2,6,5, 2,6,5}, {2,6,7, 2,6,7}, {2,6,11, 2,6,13}, {2,6,7, 2,6,14}, {2,6,16, 2,6,16}, 
+                {2,5,5, 2,5,7}, {2,5,11, 2,5,16}, 
+                {2,4,5, 2,4,16}, 
+                {2,1,5, 2,3,12}, 
+                // Right wall
+                {15,7,5, 15,8,16}, 
+                {15,6,5, 15,6,5}, {15,6,7, 15,6,7}, {15,6,11, 15,6,13}, {15,6,7, 15,6,14}, {15,6,16, 15,6,16}, 
+                {15,5,5, 15,5,7}, {15,5,11, 15,5,16}, 
+                {15,4,5, 15,4,16}, 
+                {15,1,5, 15,3,12}, 
+                
+                // Front wall
+                {2,5,4, 7,8,4}, {8,8,4, 9,8,4}, {10,5,4, 15,8,4}, 
+                {5,3,4, 7,4,4}, {10,3,4, 12,4,4}, 
+                {2,3,4, 2,3,4}, {15,3,4, 15,3,4}, 
+                {2,1,4, 7,2,4}, {10,1,4, 15,2,4}, 
+                
+                // Entryway
+                {7,1,3, 7,7,3}, {10,1,3, 10,7,3}, 
+                {7,1,2, 7,2,2}, {7,3,2, 10,3,2}, {10,1,2, 10,2,2}, 
+                // Office column
+                {8,2,6, 9,5,6}, 
+                {7,5,6, 7,8,6}, {10,5,6, 10,8,6}, 
+                {7,7,5, 7,8,5}, {10,7,5, 10,8,5}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false); 
+            }
+            
+            
+            // Stained Terracotta - White
+            for(int[] uvwuvwc : new int[][]{
+                // Various ceiling/roof blocks
+                {3,10,15, 3,10,15}, {14,10,15, 14,10,15}, 
+                {3,10,13, 3,10,13}, {14,10,13, 14,10,13}, 
+                {6,10,5, 6,10,5}, {8,10,5, 9,11,5}, {11,10,5, 11,10,5}, 
+                {8,9,3, 9,9,3}, 
+                // Tub base
+                {7,2,12, 10,2,12}, 
+                {7,2,10, 7,2,11}, {10,2,10, 10,2,11}, 
+                {7,2,9, 10,2,9}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
+                        Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor : 0, false);
+            }
+            
+            
+            // Stained Terracotta - Gray
+            for(int[] uvwuvwc : new int[][]{
+                // Tub rim
+                {8,3,12, 9,3,12}, 
+                {7,3,10, 7,3,11}, {10,3,10, 10,3,11}, 
+                {8,3,9, 9,3,9}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
+                        Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor5 : 7, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor5 : 7, false);
+            }
+            
+            
+            // Yellow Concrete
+            tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor4 : 4); 
+            concreteBlock = Blocks.stained_hardened_clay; concreteMeta = GeneralConfig.useVillageColors ? townColor4 : 4; 
+            if (tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            for(int[] uvw : new int[][]{
+                // Chimney
+                                                                       {8,13,14}, {9,13,14}, 
+                                                                       {8,13,13}, {9,13,13}, 
+                                                                       {8,12,14}, {9,12,14}, 
+                                                                       {8,12,13}, {9,12,13}, 
+                // Bath back wall
+                           {4,11,14}, {5,11,14}, {6,11,14}, {7,11,14}, {8,11,14}, {9,11,14}, {10,11,14}, {11,11,14}, {12,11,14}, {13,11,14}, 
+                           {4,10,14}, {5,10,14}, {6,10,14}, {7,10,14}, {8,10,14}, {9,10,14}, {10,10,14}, {11,10,14}, {12,10,14}, {13,10,14}, 
+                           {4,9,14},  {5,9,14},  {6,9,14},  {7,9,14},  {8,9,14},  {9,9,14},  {10,9,14},  {11,9,14},  {12,9,14},  {13,9,14}, 
+                {3,8,14},  {4,8,14},  {5,8,14},  {6,8,14},  {7,8,14},  {8,8,14},  {9,8,14},  {10,8,14},              {12,8,14},  {13,8,14},  {14,8,14}, 
+                {3,7,14},  {4,7,14},  {5,7,14},  {6,7,14},             {8,7,14},  {9,7,14},                                     {13,7,14},  {14,7,14}, 
+                {3,6,14},             {5,6,14},             {7,6,14},  {8,6,14},  {9,6,14},  {10,6,14},              {12,6,14},              {14,6,14}, 
+                {3,5,14},                        {6,5,14},  {7,5,14},                                   {11,5,14},                          {14,5,14}, 
+                                      {5,4,14},  {6,4,14},                                   {10,4,14},  {11,4,14},  {12,4,14},
+                                      {5,3,14},  {6,3,14},  {7,3,14},             {9,3,14},             {11,3,14},  
+                                                 {6,2,14},                        {9,2,14},  {10,2,14},              {12,2,14}, 
+                // Bath left wall
+                {5,4,8}, {5,4,9}, {5,4,10},           {5,4,12}, {5,4,13}, 
+                {5,3,8}, {5,3,9},                               {5,3,13}, 
+                         {5,2,9},           {5,2,11}, {5,2,12}, {5,2,13}, 
+                // Bath right wall
+                {12,4,13}, {12,4,12}, {12,4,11},            {12,4,9}, {12,4,8}, 
+                {12,3,13}, {12,3,12},                                 {12,3,8}, 
+                           {12,2,12}, {12,2,11}, {12,2,10},           {12,2,8}, 
+                // Bath front wall
+                {5,4,7}, {6,4,7},                           {11,4,7}, {12,4,7}, 
+                {5,3,7}, {6,3,7},                           {11,3,7}, {12,3,7}, 
+                {5,2,7}, {6,2,7},                           {11,2,7}, {12,2,7}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, concreteBlock, concreteMeta, uvw[0], uvw[1], uvw[2], structureBB); 
+            }
+            
+            
+            // Brown Concrete, but switches to Gray Terracotta instead if the main wall color is brown
+            tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors && townColor4==12 ? 7 : 12); 
+            concreteBlock = Blocks.stained_hardened_clay; 
+            concreteMeta = GeneralConfig.useVillageColors && townColor4==12 ? 7 : 12; 
+            if (tryConcrete != null && GeneralConfig.useVillageColors && townColor4!=12) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            for(int[] uvw : new int[][]{
+                // Bath back wall
+                                                                                                        {11,7,14},  
+                                                 {6,6,14},                                              {11,6,14},   
+                                      {5,5,14},                                   {9,5,14},                         {12,5,14}, 
+                                                                       {8,4,14},  {9,4,14}, 
+                                                                       {8,3,14}, 
+                                                            {7,2,14},  {8,2,14},                        {11,2,14}, 
+                // Bath left wall
+                                              {5,3,11}, 
+                                    {5,2,10}, 
+                // Bath right wall
+                                               {12,3,10}, 
+                                                          {12,2,9},
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, concreteBlock, concreteMeta, uvw[0], uvw[1], uvw[2], structureBB); 
+            }
+            
+            
+            // Green Concrete, but switches to Pink instead if the main wall color is green
+            tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors && townColor4==13 ? 6 : 13); 
+            concreteBlock = Blocks.stained_hardened_clay; concreteMeta = GeneralConfig.useVillageColors && townColor4==13 ? 6 : 13; 
+            if (tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            for(int[] uvw : new int[][]{
+                // Bath back wall
+                                                                                                         {11,8,14},  
+                                                            {7,7,14},                        {10,7,14},              {12,7,14},  
+                                                                                  {9,6,14},  
+                                                                       {8,5,14},             {10,5,14},  
+                                                            {7,4,14},  
+                                                                                             {10,3,14},              {12,3,14}, 
+                                    {5,2,14},  
+                // Bath left wall
+                                              {5,4,11}, 
+                                    {5,3,10},           {5,3,12}, 
+                {5,2,8}, 
+                // Bath right wall
+                                               {12,4,10}, 
+                                    {12,3,11},            {12,3,9}, 
+                {12,2,13}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, concreteBlock, concreteMeta, uvw[0], uvw[1], uvw[2], structureBB); 
+            }
+            
+            
+            // Glazed terracotta
+            Object[] tryGlazedTerracotta;
+            for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
+                // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+                {8,13,5, 3, GeneralConfig.useVillageColors ? this.townColor4 : 4}, // Yellow
+                {9,13,5, 2, GeneralConfig.useVillageColors ? this.townColor4 : 4}, // Yellow
+                })
+            {
+                tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
+                if (tryGlazedTerracotta != null)
+                {
+                    this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], uvwoc[0], uvwoc[1], uvwoc[2], structureBB);
+                }
+                else
+                {
+                    this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, uvwoc[4], uvwoc[0], uvwoc[1], uvwoc[2], structureBB);
+                }
+            }
+            
+            
+            // Planks
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
+            for(int[] uvwuvw : new int[][]{
+                // Floor
+                {2,1,17, 4,1,17}, {13,1,17, 15,1,17}, 
+                {2,1,13, 15,1,16}, 
+                {3,1,9, 6,1,12}, {11,1,9, 14,1,12}, 
+                {3,1,5, 14,1,8}, 
+                // Left stairs
+                {4,4,12, 4,4,14}, 
+                {4,3,10, 4,3,14}, 
+                {4,2,8, 4,2,14}, 
+                // Right stairs
+                {13,4,12, 13,4,14}, 
+                {13,3,10, 13,3,14}, 
+                {13,2,8, 13,2,14}, 
+                // Above lower doors
+                {3,4,12, 3,4,12}, {14,4,12, 14,4,12}, 
+                // Ceiling above office
+                {7,9,6, 10,10,6}, 
+                {8,8,3, 9,8,3}, 
+                // Railing above bath area entry
+                {7,5,7, 10,5,7}, 
+                // Separating upper bedrooms
+                {8,9,15, 9,10,15}, 
+                {8,4,16, 8,5,16}, {9,4,15, 9,5,15}, 
+                // Separating lower bedrooms
+                {8,2,16, 8,2,16}, {9,2,15, 9,2,15}, 
+                // Back room corners
+                {2,2,18, 4,2,18}, {13,2,18, 15,2,18}, 
+                {1,2,13, 1,2,18}, {16,2,13, 16,2,18}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomePlankBlock, biomePlankMeta, biomePlankBlock, biomePlankMeta, false); 
+            }
+            
+            
+            // Stripped Log (Vertical)
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
+            BlockMetaPair blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, this.materialType, 0, false);
+            Block biomeStrippedLogVerticBlock = blockMetaPair.getBlock(); int biomeStrippedLogVerticMeta = blockMetaPair.getMeta();
+            for(int[] uvwuvw : new int[][]{
+                // Back vertical
+                {3,10,14, 3,11,14}, {14,10,14, 14,11,14}, 
+                // Upstairs window
+                {7,10,5, 7,11,5}, {10,10,5, 10,11,5}, 
+                // Office window
+                {7,5,2, 7,6,2}, {10,5,2, 10,6,2}, 
+                // Front entrance
+                {7,1,1, 7,3,1}, {10,1,1, 10,3,1}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, false); 
+            }
+            
+            
+            // Stripped Log (Along)
+            blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, this.materialType, 1+(this.coordBaseMode%2==0? 1:0), false);
+            Block biomeStrippedLogHorizAlongBlock = blockMetaPair.getBlock(); int biomeStrippedLogHorizAlongMeta = blockMetaPair.getMeta();
+            for(int[] uvwuvw : new int[][]{
+                // Ceiling
+                {3,9,15, 3,9,16}, {14,9,15, 14,9,16}, 
+                {3,9,5,  2,9,13}, {14,9,5,  13,9,13}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStrippedLogHorizAlongBlock, biomeStrippedLogHorizAlongMeta, biomeStrippedLogHorizAlongBlock, biomeStrippedLogHorizAlongMeta, false); 
+            }
+            
+            
+            // Stripped Log (Across)
+            blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, this.materialType, 1+(this.coordBaseMode%2==0? 0:1), false);
+            Block biomeStrippedLogHorizAcrossBlock = blockMetaPair.getBlock(); int biomeStrippedLogHorizAcrossMeta = blockMetaPair.getMeta();
+            for(int[] uvwuvw : new int[][]{
+                // Ceiling
+                {4,9,16, 13,9,16}, 
+                {4,9,5, 13,9,5}, 
+                // Above office
+                {8,12,5, 9,12,5}, 
+                // Entries
+                {7,7,2, 10,7,2}, 
+                {7,4,2, 10,4,2}, 
+                {8,3,1, 9,3,1}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStrippedLogHorizAcrossBlock, biomeStrippedLogHorizAcrossMeta, biomeStrippedLogHorizAcrossBlock, biomeStrippedLogHorizAcrossMeta, false); 
+            }
+            
+            
+            // Wood stairs
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.oak_stairs, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodStairsBlock = (Block)blockObject[0];
+            for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
+                // Side middle awnings
+                {1,4,8, 1,4,10, 0+4}, {16,4,8, 16,4,10, 1+4}, 
+                // Lower rear awnings
+                {2,1,18, 4,1,18, 2+4}, {13,1,18, 15,1,18, 2+4}, 
+                {1,1,13, 1,1,18, 0+4}, {16,1,13, 16,1,18, 1+4}, 
+                // Front room awnings
+                {1,3,3, 1,3,3, 0+4}, {16,3,3, 16,3,3, 1+4}, 
+                {2,3,3, 4,3,3, 3+4}, {13,3,3, 15,3,3, 3+4}, 
+                // Office desk
+                {8,5,4, 8,5,4, 1+4}, {9,5,4, 9,5,4, 0+4}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false); 
+            }
+            
+            
+            // Wood slab (top)
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 8, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodSlabUpperBlock = (Block)blockObject[0]; int biomeWoodSlabUpperMeta = (Integer)blockObject[1];
+            for(int[] uvwuvw : new int[][]{
+                // Upstairs
+                {4,4,15, 7,4,16}, {10,4,15, 13,4,16}, 
+                {3,4,13, 3,4,16}, {14,4,13, 14,4,16}, 
+                {3,4,5, 3,4,11}, {14,4,5, 14,4,11}, 
+                {7,4,7, 10,4,7}, 
+                {8,4,5, 9,4,5}, 
+                {4,4,5, 7,4,6}, {10,4,5, 13,4,6}, 
+                // Above office
+                {8,8,4, 9,8,4}, 
+                // Back windows
+                {5,4,18, 7,4,18}, {10,4,18, 12,4,18}, 
+                // Shelves
+                {8,8,15, 8,8,15}, {9,8,16, 9,8,16}, 
+                {8,7,15, 8,7,15}, {9,7,16, 9,7,16}, 
+                {8,6,15, 8,6,15}, {9,6,16, 9,6,16}, 
+                {8,4,15, 8,4,15}, {9,4,16, 9,4,16}, 
+                {8,3,15, 8,3,15}, {9,3,16, 9,3,16}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeWoodSlabUpperBlock, biomeWoodSlabUpperMeta, biomeWoodSlabUpperBlock, biomeWoodSlabUpperMeta, false); 
+            }
+            
+            
+            // Wood slab (bottom)
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodSlabTopBlock = (Block)blockObject[0]; int biomeWoodSlabTopMeta = (Integer)blockObject[1];
+            for(int[] uvw : new int[][]{
+                // Side stairs
+                {4,4,11}, {13,4,11}, 
+                {4,3,9},  {13,3,9}, 
+                {4,2,7},  {13,2,7}, 
+                // Shelves
+                {8,8,16}, {9,8,15}, 
+                {8,7,16}, {9,7,15}, 
+//                {8,3,16}, {9,3,15}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, biomeWoodSlabTopBlock, biomeWoodSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);  
+            }
+            
+            
+            // Generate set of roof blocks to be used in this structure
+            FunctionsVN.GroveRoofSet grs = ModObjects.chooseGroveRoofBlockSet();
+            FunctionsVN.BlockMetaPair groveRoofBlockMetaPair = grs.getBlock();
+            Block groveRoofStairsBlock = grs.getStair();
+            FunctionsVN.BlockMetaPair groveRoofSlabUpperBlockMetaPair = grs.getUpperSlab();
+            FunctionsVN.BlockMetaPair groveRoofSlabLowerBlockMetaPair = grs.getLowerSlab();
+            
+            
+            // Nether Brick Stairs
+            for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
+                // Spire
+                {8,16,14, 8,16,14, 0}, {9,16,14, 9,16,14, 2}, 
+                {8,16,13, 8,16,13, 3}, {9,16,13, 9,16,13, 1}, 
+                {8,14,14, 8,14,14, 0+4}, {9,14,14, 9,14,14, 2+4}, 
+                {8,14,13, 8,14,13, 3+4}, {9,14,13, 9,14,13, 1+4}, 
+                // Top roof
+                {7,12,5, 7,12,13, 0}, {10,12,5, 10,12,13, 1}, 
+                {3,11,13, 6,11,13, 3}, {6,11,5, 6,11,12, 0}, {11,11,5, 11,11,12, 1}, {11,11,13, 14,11,13, 3}, 
+                {3,10,12, 5,10,12, 3}, {5,10,5, 5,10,11, 0}, {12,10,5, 12,10,11, 1}, {12,10,12, 14,10,12, 3}, 
+                {3,11,15, 14,11,15, 2}, 
+                {3,10,16, 14,10,16, 2}, 
+                // Main roof
+                {2,9,4, 15,9,4, 3}, 
+                {2,9,5, 2,9,16, 0}, {15,9,5, 15,9,16, 1}, 
+                {2,9,17, 15,9,17, 2}, 
+                {7,9,3, 7,9,3, 0}, {8,10,3, 8,10,3, 0}, {9,10,3, 9,10,3, 1}, {10,9,3, 10,9,3, 1}, 
+                {2,8,18, 2,8,18, 2+4}, {3,8,18, 14,8,18, 2}, {15,8,18, 15,8,18, 2+4}, 
+                {1,8,17, 1,8,17, 0+4}, {16,8,17, 16,8,17, 1+4}, 
+                {1,8,4, 1,8,16, 0}, {16,8,4, 16,8,16, 1}, 
+                {1,8,4, 1,8,4, 0+4}, {16,8,4, 16,8,4, 1+4}, 
+                {2,8,3, 2,8,3, 3+4}, {3,8,3, 6,8,3, 3}, {11,8,3, 14,8,3, 3}, {15,8,3, 15,8,3, 3+4}, 
+                // Top front awning
+                {7,8,3, 7,8,3, 0}, {7,8,2, 10,8,2, 3}, {10,8,3, 10,8,3, 1}, 
+                {8,8,1, 8,8,1, 1+4}, {9,8,1, 9,8,1, 0+4}, 
+                {6,7,1, 6,7,3, 0}, {11,7,1, 11,7,3, 1}, 
+                // Mid-level window awnings
+                {5,7,18, 7,7,18, 2}, {10,7,18, 12,7,18, 2}, 
+                {1,7,10, 1,7,10, 2}, {16,7,10, 16,7,10, 2}, 
+                {1,7,9, 1,7,9, 0+4}, {16,7,9, 16,7,9, 1+4}, 
+                {1,7,8, 1,7,8, 3}, {16,7,8, 16,7,8, 3}, 
+                // Lower window awnings
+                {1,5,3, 1,5,4, 0}, {16,5,3, 16,5,4, 1}, 
+                {2,5,3, 4,5,3, 3}, {13,5,3, 15,5,3, 3},
+                {1,4,18, 4,4,18, 2}, {13,4,18, 16,4,18, 2}, 
+                {1,4,13, 1,4,17, 0}, {16,4,13, 16,4,17, 1}, 
+                // Front awning
+                {7,4,1, 10,4,1, 3}, 
+                // Interior awning
+                {7,10,7, 7,10,7, 0}, {8,10,7, 8,10,7, 1+4}, {9,10,7, 9,10,7, 0+4}, {10,10,7, 10,10,7, 1}, 
+                {7,9,7, 7,9,7, 1+4}, {10,9,7, 10,9,7, 0+4}, 
+                {6,9,6, 6,9,7, 0}, {11,9,6, 11,9,7, 1}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], groveRoofStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, groveRoofStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);
+            }
+            
+            
+            // Nether Brick Slab (upper) - not biome modified
+            for (int[] uvw : new int[][]{
+                {7,7,1}, {10,7,1}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, groveRoofSlabUpperBlockMetaPair.getBlock(), groveRoofSlabUpperBlockMetaPair.getMeta(), uvw[0], uvw[1], uvw[2], structureBB);
+            }
+            
+            
+            // Nether Brick Slab (lower) - not biome modified
+            for(int[] uvwuvw : new int[][]{
+                // Roof
+                {3,12,14, 7,12,14}, {10,12,14, 14,12,14}, 
+                {8,13,6, 9,13,12}, 
+                {3,10,5, 4,10,11}, {13,10,5, 14,10,11}, 
+                // Exterior corners
+                {1,9,18, 1,9,18}, {16,9,18, 16,9,18}, 
+                {1,9,3, 1,9,3}, {16,9,3, 16,9,3}, 
+                {7,8,1, 7,8,1}, {10,8,1, 10,8,1}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], groveRoofSlabLowerBlockMetaPair.getBlock(), groveRoofSlabLowerBlockMetaPair.getMeta(), groveRoofSlabLowerBlockMetaPair.getBlock(), groveRoofSlabLowerBlockMetaPair.getMeta(), false);
+            }
+            
+            
+            // Nether Brick Blocks
+            for(int[] uvwuvw : new int[][]{
+                {4,10,13, 5,10,13}, {12,10,13, 13,10,13}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], groveRoofBlockMetaPair.getBlock(), groveRoofBlockMetaPair.getMeta(), groveRoofBlockMetaPair.getBlock(), groveRoofBlockMetaPair.getMeta(), false); 
+            }
+            
+            
+            // Trapdoor
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.trapdoor, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeTrapdoorBlock = (Block)blockObject[0];
+            for(int[] uvwomv : new int[][]{
+                // u, v, w, orientation
+                // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+                // isUpper
+                // isVertical
+                
+                // Front windows
+                {3,3,4, 0, 0, 1}, {4,3,4, 0, 0, 1}, {13,3,4, 0, 0, 1}, {14,3,4, 0, 0, 1}, 
+                
+                // Side window shutters
+                {1,6,10, 2, 1, 1}, {1,6,8, 0, 1, 1}, {16,6,10, 2, 1, 1}, {16,6,8, 0, 1, 1}, 
+                {0,5,10, 3, 0, 1}, {17,5,10, 1, 0, 1}, 
+                {0,5,9, 3, 0, 1},  {17,5,9, 1, 0, 1}, 
+                {0,5,8, 3, 0, 1},  {17,5,8, 1, 0, 1}, 
+                {1,5,10, 2, 0, 1}, {1,5,8, 0, 0, 1}, {16,5,10, 2, 0, 1}, {16,5,8, 0, 0, 1}, 
+                
+                // Back window shutters
+                {5,6,19, 0, 1, 1}, {6,6,19, 0, 1, 1}, {7,6,19, 0, 1, 1}, {10,6,19, 0, 1, 1}, {11,6,19, 0, 1, 1}, {12,6,19, 0, 1, 1}, 
+                {5,5,19, 0, 0, 1}, {6,5,19, 0, 0, 1}, {7,5,19, 0, 0, 1}, {10,5,19, 0, 0, 1}, {11,5,19, 0, 0, 1}, {12,5,19, 0, 0, 1}, 
+                {5,6,18, 1, 1, 1}, {7,6,18, 3, 1, 1}, {10,6,18, 1, 1, 1}, {12,6,18, 3, 1, 1}, 
+                {5,5,18, 1, 0, 1}, {7,5,18, 3, 0, 1}, {10,5,18, 1, 0, 1}, {12,5,18, 3, 0, 1}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, biomeTrapdoorBlock, StructureVillageVN.getTrapdoorMeta(uvwomv[3], this.coordBaseMode, uvwomv[4]==1, uvwomv[5]==1), uvwomv[0], uvwomv[1], uvwomv[2], structureBB);
+            }
+            
+            
+            // Stained Glass Blocks (yellow)
+            int glassColor = GeneralConfig.useVillageColors ? this.townColor4 : 4; // Yellow
+            for(int[] uvwuvw : new int[][]{
+                // Front windows
+                {1,4,3, 1,4,4}, {16,4,3, 16,4,4}, 
+                {2,4,3, 4,4,3}, {13,4,3, 15,4,3}, 
+                // Back windows
+                {1,3,13, 1,3,18}, {16,3,13, 16,3,18}, 
+                {2,3,18, 4,3,18}, {13,3,18, 15,3,18}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.stained_glass, glassColor, Blocks.stained_glass, glassColor, false);
+            }
+            
+            
+            // Stained Glass Panes (yellow)
+            for(int[] uvw : new int[][]{
+                // Side window
+                {6,3,17}, {11,3,17}, 
+                {3,6,17}, {14,6,17}, 
+                {2,6,15}, {15,6,15}, 
+                {2,6,12}, {15,6,12}, 
+                {2,6,6}, {15,6,6}, 
+                // Front window
+                {8,6,2}, {9,6,2}, 
+                {8,5,2}, {9,5,2}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, glassColor, uvw[0], uvw[1], uvw[2], structureBB);
+            }
+            
+            
+            // Stained Glass Panes (red)
+            glassColor = GeneralConfig.useVillageColors ? this.townColor2 : 14; // Red
+            for(int[] uvwuvwm : new int[][]{
+                // Office divider
+                {8,6,6, 9,8,6}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, glassColor, Blocks.stained_glass_pane, glassColor, false);
+            }
+            
+            
+            // Fence
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0]; int biomeFenceMeta = (Integer)blockObject[1];
+            for (int[] uvwuvw : new int[][]{
+                // Railing
+                {5,5,7, 5,5,13}, {12,5,7, 12,5,13}, 
+                {5,5,7, 6,5,7}, {11,5,7, 12,5,7}, 
+                {5,6,13, 5,9,13}, {12,6,13, 12,9,13}, 
+                {5,6,11, 5,9,11}, {12,6,11, 12,9,11}, 
+                {5,6,9, 5,9,9}, {12,6,9, 12,9,9}, 
+                {5,6,7, 5,9,7}, {12,6,7, 12,9,7}, 
+                {7,6,7, 7,8,7}, {8,8,7, 9,8,7}, {10,6,7, 10,8,7}, 
+                // Back ceiling
+                {4,10,15, 7,10,15}, {10,10,15, 13,10,15}, 
+                // Ceiling
+                {7,11,6, 7,11,6}, {10,11,6, 10,11,6}, 
+                // Office
+                {8,7,4, 9,7,4}, 
+                // Spire
+                {8,15,13, 9,15,14}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeFenceBlock, biomeFenceMeta, biomeFenceBlock, biomeFenceMeta, false);
+            }
+            
+            
+            // Bookshelves
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.bookshelf, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeBookshelfBlock = (Block)blockObject[0]; int biomeBookshelfMeta = (Integer)blockObject[1];
+            for (int[] uvw : new int[][]{
+                // Behind the beds
+                {8,6,16}, {9,6,15}, 
+                {8,3,16}, {9,3,15}, 
+//                // One in each room
+//                {3,5,16}, {14,5,16}, 
+//                {2,2,17}, {15,2,17}, 
+//                {2,2,13}, {15,2,13}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, biomeBookshelfBlock, biomeBookshelfMeta, uvw[0], uvw[1], uvw[2], structureBB);
+            }
+            
+            
+            // Torches
+            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+                // Front entrance
+                {8,3,3, 0}, {9,3,3, 0}, 
+                // Bath area
+                {7,3,13, 2}, {10,3,13, 2}, 
+                {6,3,12, 1}, {11,3,12, 3}, 
+                {6,3,9, 1}, {11,3,9, 3}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, Blocks.torch, StructureVillageVN.getTorchRotationMeta(uvwo[3], this.coordBaseMode), uvwo[0], uvwo[1], uvwo[2], structureBB);
+            }
+            
+            
+            // Lantern (Hanging)
+            blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
+            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+                // High ceiling above bath
+                {7,11,11}, {10,11,11}, 
+                {7,11,9}, {10,11,9}, 
+                // Lower ceiling around the open area
+                {3,8,13}, {14,8,13}, 
+                {3,8,11}, {14,8,11}, 
+                {3,8,9}, {14,8,9}, 
+                {3,8,7}, {14,8,7}, 
+                {5,8,5}, {12,8,5}, 
+                }) {
+                this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            }
+            
+            
+            // Hype of Hepaitos
+            Block tryHypeOfHepaitos = Block.getBlockFromName(ModObjects.hypeOfHepaitos_DQRM);
+            Block hypeofHepaitosBlock = tryHypeOfHepaitos; int hypeofHepaitosMeta = 0; 
+            if (tryHypeOfHepaitos == null) // Substitute with sitting lantern
+            {
+                blockObject = ModObjects.chooseModLanternBlock(false); hypeofHepaitosBlock = (Block)blockObject[0]; hypeofHepaitosMeta = (Integer)blockObject[1];
+            }
+            for (int[] uvwo : new int[][]{
+                // Orientation of handle
+                // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                
+                // Front windows
+                {2,4,4, 1}, {15,4,4, 3}, 
+                // Office
+                {9,6,4, 2}, 
+//                // Upstairs rooms
+//                {3,5,16, 2}, {14,5,16, 2}, 
+//                // Downstairs rooms
+//                {2,3,17, 2}, {15,3,17, 2}, 
+//                {2,3,13, 0}, {15,3,13, 0}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, hypeofHepaitosBlock, hypeofHepaitosMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                if (tryHypeOfHepaitos!=null)
+                {
+                    world.setBlockMetadataWithNotify(
+                            this.getXWithOffset(uvwo[0], uvwo[2]), 
+                            this.getYWithOffset(uvwo[1]), 
+                            this.getZWithOffset(uvwo[0], uvwo[2]), 
+                            StructureVillageVN.getBedOrientationMeta(uvwo[3], this.coordBaseMode, false), 
+                            2 // Notify flag
+                            );
+                }
+            }
+            
+            
+            // Brick Blocks
+            for(int[] uvwuvw : new int[][]{
+                // Office - needed to keep the DQ NPCs from despawning
+                {8,4,3, 9,4,4}, 
+                // Tub bottom
+                {8,2,10, 9,2,11}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.brick_block, 0, Blocks.brick_block, 0, false); 
+            }
+            
+            
+            // Water
+            for(int[] uvwuvw : new int[][]{
+                {8,3,10, 9,3,11}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.water, 0, Blocks.water, 0, false); 
+            }
+            
+            
+            // Netherrack
+            for(int[] uvwuvw : new int[][]{
+                {8,0,10, 9,0,11}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.netherrack, 0, Blocks.netherrack, 0, false); 
+            }
+            
+            
+            // Fire
+            for(int[] uvwuvw : new int[][]{
+                {8,1,10, 9,1,11}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.fire, 0, Blocks.fire, 0, false); 
+            }
+            
+            
+            // Chests
+            // https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/modification-development/1431724-forge-custom-chest-loot-generation
+            Block biomeChestBlock = (Block)StructureVillageVN.getBiomeSpecificBlockObject(Blocks.chest, 0, this.materialType, this.biome, this.disallowModSubs)[0];
+            for(int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+                {8,5,15, 3}, {9,5,16, 1}, 
+                {8,2,15, 3}, {9,2,16, 1}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, biomeChestBlock, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
+            }
+            
+            
+            // Standing Sign (Blank)
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.standing_sign, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWallSignBlock = (Block)blockObject[0];
+            for (int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 4=right-facing; 8=back-facing (toward you); 12=left-facing
+                // Counter
+                {8,9,7, 0}, 
+                {9,9,7, 0}, 
+                })
+            {
+                int signX = this.getXWithOffset(uvwo[0], uvwo[2]);
+                int signY = this.getYWithOffset(uvwo[1]);
+                int signZ = this.getZWithOffset(uvwo[0], uvwo[2]);
+                
+                world.setBlock(signX, signY, signZ, biomeWallSignBlock, StructureVillageVN.getSignRotationMeta(uvwo[3], this.coordBaseMode, false), 2);
+            }
+            
+            
+            // Doors
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_door, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodDoorBlock = (Block)blockObject[0];
+            for (int[] uvwoor : new int[][]{ 
+                // u, v, w
+                // orientation: 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                // isShut (1/0 for true/false), hingeOnLeftWhenClosed (1/0 for true/false)
+                
+                // Front entry
+                {8,1,2, 2, 1, 1}, {9,1,2, 2, 1, 0}, 
+                // Office
+                {7,5,5, 3, 1, 1}, {10,5,5, 1, 1, 0}, 
+                // Lower rooms
+                {3,2,12, 2, 1, 1}, {14,2,12, 2, 1, 0}, 
+                // Upper rooms
+                {4,5,14, 2, 1, 0}, {13,5,14, 2, 1, 1}, 
+            })
+            {
+                for (int height=0; height<=1; height++)
+                {
+                    this.placeBlockAtCurrentPosition(world, biomeWoodDoorBlock, StructureVillageVN.getDoorMetas(uvwoor[3], this.coordBaseMode, uvwoor[4]==1, uvwoor[5]==1)[height],
+                            uvwoor[0], uvwoor[1]+height, uvwoor[2], structureBB);
+                }
+            }
+            
+            
+            // Inn Sign (DQRM)
+            Block innSignBlock = Block.getBlockFromName(ModObjects.signInn_DQRM);
+            if (innSignBlock!=null)
+            {
+                for (int[] uvwo : new int[][]{
+                    // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                    {6,4,2, 3}, {11,4,2, 1}, 
+                    })
+                {
+                    this.placeBlockAtCurrentPosition(world, innSignBlock, StructureVillageVN.getBedOrientationMeta(uvwo[3], this.coordBaseMode, false), uvwo[0], uvwo[1], uvwo[2], structureBB);
+                }
+            }
+            
+            
+            // Bed (DQRM)
+            Block dqBedBlock = Block.getBlockFromName(ModObjects.bedRed_DQRM);
+            if (dqBedBlock!=null)
+            {
+                for (int[] uvwo : new int[][]{
+                    // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                    // Upstairs
+                    {6,5,16, 3}, 
+                    {11,5,16, 1}, 
+                    // Downstairs
+                    {6,2,16, 3}, 
+                    {11,2,15, 1}, 
+                    })
+                {
+                    this.placeBlockAtCurrentPosition(world, dqBedBlock, StructureVillageVN.getBedOrientationMeta(uvwo[3], this.coordBaseMode, false), uvwo[0], uvwo[1], uvwo[2], structureBB);
+                }
+            }
+            else
+            {
+                for (int[] uvwoc : new int[][]{
+                    // u, v, w of foot
+                    // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+                    // Color meta
+                    
+                    // Upstairs
+                    {6,5,16, 3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                    {11,5,15, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                    // Downstairs
+                    {6,2,16, 3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                    {11,2,15, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                })
+                {
+                    for (boolean isHead : new boolean[]{false, true})
+                    {
+                        int orientation = uvwoc[3];
+                        int u = uvwoc[0] + (isHead?(new int[]{0,-1,0,1}[orientation]):0);
+                        int v = uvwoc[1];
+                        int w = uvwoc[2] + (isHead?(new int[]{-1,0,1,0}[orientation]):0);
+                        ModObjects.setModBedBlock(world,
+                                this.getXWithOffset(u, w),
+                                this.getYWithOffset(v),
+                                this.getZWithOffset(u, w),
+                                StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
+                                uvwoc[4]);
+                    }
+                }
+            }
+            
+            
+            // Patterned banners
+            Block testForBanner = ModObjects.chooseModBannerBlock(); // Checks to see if supported mod banners are available. Will be null if there aren't any.
+            int bannerColor = GeneralConfig.useVillageColors ? this.townColor3 : 6; // Pink
+            if (testForBanner!=null)
+            {
+                for (int[] uvwoc : new int[][]{
+                    // u, v, w, 
+                    // orientation: 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                    // isHanging
+                    // color
+                    
+                    // Entryway
+                    {8,3,0, 2, 1}, 
+                    {9,3,0, 2, 1}, 
+                })
+                {
+                    int bannerXBB = uvwoc[0];
+                    int bannerYBB = uvwoc[1];
+                    int bannerZBB = uvwoc[2];
+                    
+                    int bannerX = this.getXWithOffset(bannerXBB, bannerZBB);
+                    int bannerY = this.getYWithOffset(bannerYBB);
+                    int bannerZ = this.getZWithOffset(bannerXBB, bannerZBB);
+                    
+                    boolean isHanging = uvwoc[4]==1;
+                    
+                    // Set the banner and its orientation
+                    world.setBlock(bannerX, bannerY, bannerZ, testForBanner);
+                    world.setBlockMetadataWithNotify(bannerX, bannerY, bannerZ, StructureVillageVN.getSignRotationMeta(uvwoc[3], this.coordBaseMode, true), 2);
+                    
+                    // Set the tile entity
+                    TileEntity bannerTileEntity = world.getTileEntity(bannerX, bannerY, bannerZ);
+                    if (bannerTileEntity==null) {bannerTileEntity = new TileEntityBanner();}
+                    NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
+                    bannerTileEntity.writeToNBT(bannerNBTTagCompound);
+                    bannerNBTTagCompound.setBoolean(Reference.KEY_IsStanding, !isHanging);
+                    
+                    if (GeneralConfig.useVillageColors)
+                    {
+                        NBTTagCompound villageNBTtag = StructureVillageVN.getOrMakeVNInfo(world, 
+                                (this.boundingBox.minX+this.boundingBox.maxX)/2,
+                                (this.boundingBox.minY+this.boundingBox.maxY)/2,
+                                (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
+                        
+                        ItemStack bannerItemStack = ModObjects.chooseModBannerItem();
+                        bannerItemStack.setTagInfo(Reference.KEY_BlockEntityTag, villageNBTtag.getCompoundTag(Reference.KEY_BlockEntityTag));
+                        
+                        bannerNBTTagCompound = FunctionsVN.setBannerItemValues(bannerItemStack, bannerNBTTagCompound);
+                    }
+                    else
+                    {
+                        bannerNBTTagCompound.setInteger(Reference.KEY_Base, bannerColor);
+                    }
+                    bannerTileEntity.readFromNBT(bannerNBTTagCompound);
+                    
+                    world.setTileEntity(bannerX, bannerY, bannerZ, bannerTileEntity);
+                }
+            }
+            
+            
+            // Solid color banners
+            if (testForBanner!=null)
+            {
+                for (int[] uvwoh : new int[][]{ // u, v, w, orientation, isHanging, color
+                    // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                    // Bath
+                    {7,4,8, 0, 1}, 
+                    {8,4,8, 0, 1}, 
+                    {9,4,8, 0, 1}, 
+                    {10,4,8, 0, 1},
+                    
+                    // Entry
+                    {7,3,0, 2, 1}, 
+                    {10,3,0, 2, 1}, 
+                })
+                {
+                    int bannerXBB = uvwoh[0];
+                    int bannerYBB = uvwoh[1];
+                    int bannerZBB = uvwoh[2];
+                    
+                    int bannerX = this.getXWithOffset(bannerXBB, bannerZBB);
+                    int bannerY = this.getYWithOffset(bannerYBB);
+                    int bannerZ = this.getZWithOffset(bannerXBB, bannerZBB);
+                    
+                    boolean isHanging = uvwoh[4]==1;
+                    
+                    // Set the banner and its orientation
+                    world.setBlock(bannerX, bannerY, bannerZ, testForBanner);
+                    world.setBlockMetadataWithNotify(bannerX, bannerY, bannerZ, StructureVillageVN.getSignRotationMeta(uvwoh[3], this.coordBaseMode, true), 2);
+                    
+                    // Set the tile entity
+                    TileEntity bannerTileEntity = world.getTileEntity(bannerX, bannerY, bannerZ);
+                    if (bannerTileEntity==null) {bannerTileEntity = new TileEntityBanner();}
+                    NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
+                    bannerTileEntity.writeToNBT(bannerNBTTagCompound);
+                    bannerNBTTagCompound.setBoolean(Reference.KEY_IsStanding, !isHanging);
+                    bannerNBTTagCompound.setInteger(Reference.KEY_Base, bannerColor);
+                    bannerTileEntity.readFromNBT(bannerNBTTagCompound);
+                    
+                    world.setTileEntity(bannerX, bannerY, bannerZ, bannerTileEntity);
+                }
+            }
+            
+            
+            // Entities
+            if (!this.entitiesGenerated)
+            {
+                this.entitiesGenerated=true;
+                
+                // Cleric
+                int[] entityPos = new int[] {8,6,3};
+                
+                int u = entityPos[0];
+                int v = entityPos[1];
+                int w = entityPos[2];
+                int profession = 2; // Priest
+                int career = 0;
+                
+                // Try to make an equipment dealer
+                EntityLiving testEntity = null;
+                String[] DQclerics = new String[]{
+                        ModObjects.DQRM_attribute_cleric_entity, 
+                        ModObjects.DQRM_combat_cleric_entity, 
+                        ModObjects.DQRM_vocation_cleric_entity
+                        };
+                try {testEntity = (EntityLiving)EntityList.createEntityByName(DQclerics[random.nextInt(DQclerics.length)], world);}
+                catch (Exception e) {}
+                if (testEntity == null) // Priest
+                {
+                    testEntity = StructureVillageVN.makeVillagerWithProfession(world, random, profession, career, 0);
+                }
+                
+                testEntity.setLocationAndAngles((double)this.getXWithOffset(u, w) + 0.5D, (double)this.getYWithOffset(v) + 0.5D, (double)this.getZWithOffset(u, w) + 0.5D, random.nextFloat()*360F, 0.0F);
+                world.spawnEntityInWorld(testEntity);
+            }
+            
+            
+            // Painting (2x2)
+            int paintingWidth = 2;
+            EntityPainting.EnumArt[] a_2x1_paintings = new EntityPainting.EnumArt[]{
+                    EntityPainting.EnumArt.Match,
+                    EntityPainting.EnumArt.Bust,
+                    EntityPainting.EnumArt.Stage,
+                    EntityPainting.EnumArt.Void,
+                    EntityPainting.EnumArt.SkullAndRoses,
+                    EntityPainting.EnumArt.Wither,
+            };
+            for(int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+                {8,2,6, 2}, 
+                })
+            {
+                int uWithOffset = uvwo[0];
+                int wWithOffset = uvwo[2];
+                
+                if (this.coordBaseMode<2) // Correction because of structure mirroring
+                {
+                    uWithOffset += uvwo[3]==0 ? -(paintingWidth-1) : uvwo[3]==2 ? (paintingWidth-1) : 0;
+                    wWithOffset += uvwo[3]==1 ? (paintingWidth-1) : uvwo[3]==3 ? -(paintingWidth-1) : 0;
+                }
+                
+                int x = this.getXWithOffset(uWithOffset, wWithOffset);
+                int y = this.getYWithOffset(uvwo[1]);
+                int z = this.getZWithOffset(uWithOffset, wWithOffset);
+                EntityPainting painting = new EntityPainting(world, x, y, z, StructureVillageVN.chooseHangingMeta(uvwo[3], this.coordBaseMode));
+                
+                if (painting.onValidSurface())
+                {
+                    // Set art
+                    painting.art = a_2x1_paintings[random.nextInt(a_2x1_paintings.length)];
+                    
+                    world.spawnEntityInWorld(painting);
+                }
+            }
+            
+            
+            // Mossify
+            this.mossify_low(world);
+            
+            // Clean items
+            if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
+            return true;
+        }
+        
+        /**
+         * Returns the villager type to spawn in this component, based on the number
+         * of villagers already spawned.
+         */
+        @Override
+        protected int getVillagerType (int number) {return 2;}
+    }
 }

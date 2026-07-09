@@ -202,11 +202,11 @@ public class BannerGenerator
 	public static final int GROVE_CENTER_WITH_ANY_COLORS_TOTAL = 3+1; // Weighted total of any center structures WITH color, which is distinct from the above
 	public static final int GROVE_CENTER_NONCOLORED_TOTAL = 2;
 	// Non-centers
-	public static final int GROVE_NONCENTER_WHITE = 3+1 + 2+1+1+1+2+2+1+2+2+2+2+2+2+2+2+1+2+3+1+2+2+2; // Plains copy buildings first, then modified grove versions
-	public static final int GROVE_NONCENTER_RED = 3+1 + 1+2+2+2+2+2+2+2+1+3;
-	public static final int GROVE_NONCENTER_PINK = 1+2+2+2+2+2+2;
-	public static final int GROVE_NONCENTER_YELLOW = 2;
-	public static final int GROVE_NONCENTER_GRAY = 0;
+	public static final int GROVE_NONCENTER_WHITE = 3+1 + 2+1+1+1+2+2+1+2+2+2+2+2+2+2+2+2+3+1+2+2+2; // Plains copy buildings first, then modified grove versions
+	public static final int GROVE_NONCENTER_RED = 3+1 + 1+2+2+2+2+2+2+1;
+	public static final int GROVE_NONCENTER_PINK = 1+2+1+2+2+2+2+2;
+	public static final int GROVE_NONCENTER_YELLOW = 2+3;
+	public static final int GROVE_NONCENTER_GRAY = 2;
 	public static final int GROVE_NONCENTER_COLORS_TOTAL = GROVE_NONCENTER_GRAY + GROVE_NONCENTER_PINK + GROVE_NONCENTER_RED + GROVE_NONCENTER_YELLOW + GROVE_NONCENTER_WHITE; // Literal sum of above
 	public static final int GROVE_NONCENTER_WITH_ANY_COLORS_TOTAL = 3+1 + 2+1+1+1+2+2+1+2+2+2+2+2+2+2+2+2+1+2+3+1+2+2+2; // Weighted total of any non-center structures WITH color, which is distinct from the above
 	public static final int GROVE_NONCENTER_NONCOLORED_TOTAL = 1+1+5+4+4 + 1+2+1+1+1;

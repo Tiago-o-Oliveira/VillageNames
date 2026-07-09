@@ -91,27 +91,27 @@ public class FunctionsVN
 			
 			// Snowy is only returned if it's snowy and there's no significant growth:
 			if (typeTagsList.contains(BiomeDictionary.Type.SNOWY)
-					&& !(
-							typeTagsList.contains(BiomeDictionary.Type.HOT)
-							|| typeTagsList.contains(BiomeDictionary.Type.DENSE)
-							|| typeTagsList.contains(BiomeDictionary.Type.SAVANNA)
-							|| typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS)
-							|| typeTagsList.contains(BiomeDictionary.Type.JUNGLE)
-							|| typeTagsList.contains(BiomeDictionary.Type.LUSH)
-							|| typeTagsList.contains(BiomeDictionary.Type.MUSHROOM)
-							|| typeTagsList.contains(BiomeDictionary.Type.FOREST)
-							)
+			        && !listContainsAny(typeTagsList, 
+			                BiomeDictionary.Type.HOT, 
+			                BiomeDictionary.Type.DENSE, 
+			                BiomeDictionary.Type.SAVANNA, 
+			                BiomeDictionary.Type.CONIFEROUS, 
+			                BiomeDictionary.Type.JUNGLE, 
+			                BiomeDictionary.Type.LUSH, 
+			                BiomeDictionary.Type.MUSHROOM, 
+			                BiomeDictionary.Type.FOREST
+			                )
 					)
 			{
 				return SNOWY;
 			}
 			
-			if (typeTagsList.contains(BiomeDictionary.Type.JUNGLE) || biome.biomeName.toLowerCase().contains("jungle"))
+			if ((typeTagsList.contains(BiomeDictionary.Type.JUNGLE) || biome.biomeName.toLowerCase().contains("jungle")) && !typeTagsList.contains(BiomeDictionary.Type.DRY))
 			{
 				return JUNGLE;
 			}
 			
-			if (typeTagsList.contains(BiomeDictionary.Type.SWAMP) || biome.biomeName.toLowerCase().contains("swamp"))
+			if (typeTagsList.contains(BiomeDictionary.Type.SWAMP) || stringContainsAnySubstring(biome.biomeName.toLowerCase(), "swamp", "mangrove"))
 			{
 				return SWAMP;
 			}
@@ -122,9 +122,7 @@ public class FunctionsVN
 			}
 			
 			if ((biome.biomeName.toLowerCase().contains("grove") && !biome.biomeName.toLowerCase().contains("mangrove")) 
-					|| biome.biomeName.toLowerCase().contains("cherry") 
-					|| biome.biomeName.toLowerCase().contains("sakura") 
-					|| biome.biomeName.toLowerCase().contains("oriental"))
+			        || stringContainsAnySubstring(biome.biomeName.toLowerCase(), "cherry", "sakura", "oriental", "japanese"))
 			{
 				return GROVE;
 			}
@@ -212,15 +210,18 @@ public class FunctionsVN
 			{
 				return BIRCH;
 			}
+			
 			if (biome.biomeName.toLowerCase().contains("bamboo"))
 			{
 				return BAMBOO;
 			}
-			if (biome.biomeName.toLowerCase().contains("cherry") || biome.biomeName.toLowerCase().contains("sakura"))
-			{
-				return CHERRY;
-			}
-			if (biome.biomeName.toLowerCase().contains("roofed forest") || biome.biomeName.toLowerCase().contains("dark oak"))
+			
+			if (stringContainsAnySubstring(biome.biomeName.toLowerCase(), "cherry", "sakura"))
+            {
+                return CHERRY;
+            }
+			
+			if (stringContainsAnySubstring(lowercaseAlphanumericString(biome.biomeName), "roofedforest", "darkoak"))
 			{
 				return DARK_OAK;
 			}
@@ -229,8 +230,8 @@ public class FunctionsVN
 			{
 				return SPRUCE;
 			}
-			
-			if (typeTagsList.contains(BiomeDictionary.Type.JUNGLE))
+            
+            if ((typeTagsList.contains(BiomeDictionary.Type.JUNGLE) || biome.biomeName.toLowerCase().contains("jungle")) && !typeTagsList.contains(BiomeDictionary.Type.DRY))
 			{
 				return JUNGLE;
 			}
@@ -252,16 +253,16 @@ public class FunctionsVN
 			
 			// Snowy is only returned if it's snowy and there's no significant growth:
 			if (typeTagsList.contains(BiomeDictionary.Type.SNOWY)
-					&& !(
-							typeTagsList.contains(BiomeDictionary.Type.HOT)
-							|| typeTagsList.contains(BiomeDictionary.Type.DENSE)
-							|| typeTagsList.contains(BiomeDictionary.Type.SAVANNA)
-							|| typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS)
-							|| typeTagsList.contains(BiomeDictionary.Type.JUNGLE)
-							|| typeTagsList.contains(BiomeDictionary.Type.LUSH)
-							|| typeTagsList.contains(BiomeDictionary.Type.MUSHROOM)
-							|| typeTagsList.contains(BiomeDictionary.Type.FOREST)
-							)
+	                 && !listContainsAny(typeTagsList, 
+	                            BiomeDictionary.Type.HOT, 
+	                            BiomeDictionary.Type.DENSE, 
+	                            BiomeDictionary.Type.SAVANNA, 
+	                            BiomeDictionary.Type.CONIFEROUS, 
+	                            BiomeDictionary.Type.JUNGLE, 
+	                            BiomeDictionary.Type.LUSH, 
+	                            BiomeDictionary.Type.MUSHROOM, 
+	                            BiomeDictionary.Type.FOREST
+	                            )
 					)
 			{
 				return SNOW;
@@ -309,81 +310,99 @@ public class FunctionsVN
 	{
 		// Get a list of tags for this biome
 		BiomeDictionary.Type[] typeTags = BiomeDictionary.getTypesForBiome(biome);
-		List typeList = Arrays.asList(typeTags);
+		List<BiomeDictionary.Type> typeTagsList = Arrays.asList(typeTags);
 		
 		// Now check the type list against a series of conditions to determine which biome skin int to return.
 		// These are arranged in priority order.
 		
-		// Nether type (13)
-		if(typeList.contains(BiomeDictionary.Type.NETHER)) {return 13;}
+		if (typeTagsList.contains(BiomeDictionary.Type.NETHER))
+		{
+		    return 13; // Nether
+		}
 				
-		// End type (12)
-		if(typeList.contains(BiomeDictionary.Type.END)) {return 12;}
-				
-		// Snow type (11)
-		if(typeList.contains(BiomeDictionary.Type.SNOWY)) {return 11;}
+		if (typeTagsList.contains(BiomeDictionary.Type.END))
+		{
+		    return 12; // End
+		}
 		
-		// Mushroom type (10)
-		if(typeList.contains(BiomeDictionary.Type.MUSHROOM)) {return 10;}
+        if (typeTagsList.contains(BiomeDictionary.Type.MUSHROOM))
+        {
+            return 10; // Mushroom
+        }
+
+        if ((biome.biomeName.toLowerCase().contains("grove") && !biome.biomeName.toLowerCase().contains("mangrove"))
+                || stringContainsAnySubstring(biome.biomeName.toLowerCase(), "cherry", "sakura", "oriental", "japanese"))
+        {
+            return 14; // Grove
+        }
+        
+		if (typeTagsList.contains(BiomeDictionary.Type.SNOWY) && !typeTagsList.contains(BiomeDictionary.Type.HOT))
+		{
+		    return 11; // Snowy
+		}
 		
-		// Savanna type (9)
-		if(typeList.contains(BiomeDictionary.Type.HOT) && typeList.contains(BiomeDictionary.Type.MUSHROOM)) {return 9;}
+		if (typeTagsList.contains(BiomeDictionary.Type.SAVANNA) || biome.biomeName.toLowerCase().contains("savanna"))
+		{
+		    return 9; // Savanna
+		}
 		
-		// Desert type (8)
-		if(
-				typeList.contains(BiomeDictionary.Type.SANDY)
+		if (
+				typeTagsList.contains(BiomeDictionary.Type.SANDY)
 				&& (
-						(typeList.contains(BiomeDictionary.Type.HOT) && typeList.contains(BiomeDictionary.Type.DRY))
-						|| (typeList.contains(BiomeDictionary.Type.MESA))
+						(typeTagsList.contains(BiomeDictionary.Type.HOT) && typeTagsList.contains(BiomeDictionary.Type.DRY))
+						|| (typeTagsList.contains(BiomeDictionary.Type.MESA))
 						)
 				)
 		{
-			return 8;
+			return 8; // Desert
 		}
 				
-		// Taiga type (7)
-		if(typeList.contains(BiomeDictionary.Type.CONIFEROUS)) {return 7;}
-		
-		// Swamp type (6)
-		if(typeList.contains(BiomeDictionary.Type.SWAMP)) {return 6;}
-		
-		// Jungle type (5)
-		if(
-				typeList.contains(BiomeDictionary.Type.JUNGLE)
-				&& (typeList.contains(BiomeDictionary.Type.WET) || typeList.contains(BiomeDictionary.Type.LUSH) || typeList.contains(BiomeDictionary.Type.DENSE))
-				&& !(typeList.contains(BiomeDictionary.Type.COLD) || typeList.contains(BiomeDictionary.Type.SPARSE) || typeList.contains(BiomeDictionary.Type.DEAD))
-				)
+		if (typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS) || biome.biomeName.toLowerCase().contains("taiga"))
 		{
-			return 5;
+		    return 7; // Taiga
 		}
 		
-		// Aquatic type (4)
-		if(typeList.contains(BiomeDictionary.Type.OCEAN) || typeList.contains(BiomeDictionary.Type.RIVER) || typeList.contains(BiomeDictionary.Type.BEACH)) {return 4;}
-		
-		// Magical type (1)
-		if(
-				typeList.contains(BiomeDictionary.Type.MAGICAL)
-				&& !(typeList.contains(BiomeDictionary.Type.DEAD) || typeList.contains(BiomeDictionary.Type.SPOOKY))
-				)
+		if (typeTagsList.contains(BiomeDictionary.Type.SWAMP) || stringContainsAnySubstring(biome.biomeName.toLowerCase(), "swamp", "mangrove"))
 		{
-			return 1;
+		    return 6; // Swamp
 		}
 		
-		// Highland type (2)
-		if(typeList.contains(BiomeDictionary.Type.MOUNTAIN)) {return 2;}
-				
-		// Forest type (3)
-		if(
-				typeList.contains(BiomeDictionary.Type.FOREST)
-				&& !(typeList.contains(BiomeDictionary.Type.DEAD))
-				&& (typeList.contains(BiomeDictionary.Type.DENSE) || !typeList.contains(BiomeDictionary.Type.SPARSE))
-				)
+		if ((typeTagsList.contains(BiomeDictionary.Type.JUNGLE) || biome.biomeName.toLowerCase().contains("jungle")) && !typeTagsList.contains(BiomeDictionary.Type.DRY))
 		{
-			return 3;
+			return 5; // Jungle
 		}
 		
-		// Plains type (0)
-		if(typeList.contains(BiomeDictionary.Type.PLAINS)) {return 0;}
+		if (listContainsAny(typeTagsList, BiomeDictionary.Type.OCEAN, BiomeDictionary.Type.RIVER, BiomeDictionary.Type.BEACH))
+		{
+		    return 4; // Aquatic
+		}
+		
+		if (
+				typeTagsList.contains(BiomeDictionary.Type.MAGICAL)
+				&& !listContainsAny(typeTagsList, BiomeDictionary.Type.DEAD, BiomeDictionary.Type.SPOOKY)
+				)
+		{
+			return 1; // Magical
+		}
+		
+		if (typeTagsList.contains(BiomeDictionary.Type.MOUNTAIN))
+		{
+		    return 2; // Highland
+		}
+		
+		if (
+				typeTagsList.contains(BiomeDictionary.Type.FOREST)
+				&& !typeTagsList.contains(BiomeDictionary.Type.DEAD)
+				&& (typeTagsList.contains(BiomeDictionary.Type.DENSE) || !typeTagsList.contains(BiomeDictionary.Type.SPARSE))
+				)
+		{
+			return 3; // Forest
+		}
+		
+		if (typeTagsList.contains(BiomeDictionary.Type.PLAINS))
+		{
+		    return 0; // Plains
+		}
 		
 		// In case none of these ticked off, return -1.
 		return -1;
@@ -1131,71 +1150,71 @@ public class FunctionsVN
 	{
 		// Get a list of tags for this biome
 		BiomeDictionary.Type[] typeTags = BiomeDictionary.getTypesForBiome(biome);
-		List typeList = Arrays.asList(typeTags);
+		List typeTagsList = Arrays.asList(typeTags);
 		
 		// Now check the type list, modifying the median for particular biomes.
 		int skin_mu = 0; // Center of the Gaussian distribution; start as 0 (default villager)
 		int skin_tags = 0; // How many skin-altering tags were counted
 		
 		// Cold, snowy, high-latitude values lighten skin:
-		if(typeList.contains(BiomeDictionary.Type.COLD))
+		if (typeTagsList.contains(BiomeDictionary.Type.COLD))
 		{
 			skin_mu += 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.WET))
+		if (typeTagsList.contains(BiomeDictionary.Type.WET))
 		{
 			skin_mu += 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.CONIFEROUS))
+		if (typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS))
 		{
 			skin_mu += 2;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.NETHER))
+		if (typeTagsList.contains(BiomeDictionary.Type.NETHER))
 		{
 			skin_mu += 2;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.END))
+		if (typeTagsList.contains(BiomeDictionary.Type.END))
 		{
 			skin_mu += 2;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.MOUNTAIN))
+		if (typeTagsList.contains(BiomeDictionary.Type.MOUNTAIN))
 		{
 			skin_mu += 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.SNOWY))
+		if (typeTagsList.contains(BiomeDictionary.Type.SNOWY))
 		{
 			skin_mu += 2;
 			skin_tags++;
 		}
 		
 		// Hot, dry, low-latitude values darken skin:
-		if(typeList.contains(BiomeDictionary.Type.HOT))
+		if (typeTagsList.contains(BiomeDictionary.Type.HOT))
 		{
 			skin_mu -= 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.DRY))
+		if (typeTagsList.contains(BiomeDictionary.Type.DRY))
 		{
 			skin_mu -= 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.SAVANNA))
+		if (typeTagsList.contains(BiomeDictionary.Type.SAVANNA))
 		{
 			skin_mu -= 2;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.JUNGLE))
+		if (typeTagsList.contains(BiomeDictionary.Type.JUNGLE))
 		{
 			skin_mu -= 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.MESA))
+		if (typeTagsList.contains(BiomeDictionary.Type.MESA))
 		{
 			skin_mu -= 1;
 			skin_tags++;
@@ -1243,6 +1262,7 @@ public class FunctionsVN
 	 * Use this to adjust the villagers' trade when you talk to them.
 	 * It essentially scans for and removes all vanilla trades that aren't allowed by the new trade system.
 	 */
+    @SuppressWarnings("unchecked")
 	public static void monitorVillagerTrades(EntityVillager villager)
 	{
 		if (villager.getProfession()<0 || villager.getProfession()>5) {return;} // Don't modify non-vanilla villager trades
@@ -1271,7 +1291,7 @@ public class FunctionsVN
 			
 			// Get the current buying list
 			MerchantRecipeList buyingList = ReflectionHelper.getPrivateValue(EntityVillager.class, villager, Reference.REFL_buyingList, Reference.REFL_buyingList_OBF);
-							
+			
 			
 			// --- If the career and careerLevel are null, assign them values --- //
 			
@@ -1464,8 +1484,8 @@ public class FunctionsVN
 								{
 									// This is a placeholder for an enchanted book, to allow multiples from the same librarian.
 									{
-										Enchantment enchantment = Enchantment.enchantmentsBookList[villager.worldObj.rand.nextInt(Enchantment.enchantmentsBookList.length)];
-										int enchLevel = MathHelper.getRandomIntegerInRange(villager.worldObj.rand, enchantment.getMinLevel(), enchantment.getMaxLevel());
+//										Enchantment enchantment = Enchantment.enchantmentsBookList[villager.worldObj.rand.nextInt(Enchantment.enchantmentsBookList.length)];
+//										int enchLevel = MathHelper.getRandomIntegerInRange(villager.worldObj.rand, enchantment.getMinLevel(), enchantment.getMaxLevel());
 										buyingList.set(i,
 												FunctionsVN.modernEnchantedBookTrade(villager.worldObj.rand)
 												/*new MerchantRecipe(
@@ -2481,5 +2501,22 @@ public class FunctionsVN
 		public Block getStair() {return this.stairBlock;}
 		public BlockMetaPair getUpperSlab() {return this.upperSlabBlockMetaPair;}
 		public BlockMetaPair getLowerSlab() {return this.lowerSlabBlockMetaPair;}
+	}
+	
+	// Used for biome name comparison
+	public static String lowercaseAlphanumericString(String inputString)
+	{
+	    return inputString.replaceAll("[^A-Za-z0-9]", "").toLowerCase();
+	}
+	
+	public static boolean stringContainsAnySubstring(String inputString, String... substring) {
+	    for (String n : substring) {if (inputString.contains(n)) {return true;}}
+	    return false;
+	}
+	
+    @SafeVarargs
+	public static <T> boolean listContainsAny(List<T> listInput, T... element) {
+	    for (T n : element) {if (listInput.contains(n)) {return true;}}
+	    return false;
 	}
 }

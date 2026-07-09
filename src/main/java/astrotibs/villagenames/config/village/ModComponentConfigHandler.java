@@ -83,7 +83,8 @@ public class ModComponentConfigHandler
 	public static String dragonQuestRespectModSavannaInnStats_string; public static ArrayList<Double> dragonQuestRespectModSavannaInnStats_vals;
 	public static String dragonQuestRespectModSnowyInnStats_string; public static ArrayList<Double> dragonQuestRespectModSnowyInnStats_vals;
 	public static String dragonQuestRespectModJungleInnStats_string; public static ArrayList<Double> dragonQuestRespectModJungleInnStats_vals;
-	public static String dragonQuestRespectModSwampInnStats_string; public static ArrayList<Double> dragonQuestRespectModSwampInnStats_vals;
+    public static String dragonQuestRespectModSwampInnStats_string; public static ArrayList<Double> dragonQuestRespectModSwampInnStats_vals;
+    public static String dragonQuestRespectModGroveInnStats_string; public static ArrayList<Double> dragonQuestRespectModGroveInnStats_vals;
 
 	public static boolean dragonQuestRespectModAlwaysAllowPawnShop;
 	public static String dragonQuestRespectModPlainsPawnShopStats_string; public static ArrayList<Double> dragonQuestRespectModPlainsPawnShopStats_vals;
@@ -240,7 +241,8 @@ public class ModComponentConfigHandler
 	public static String witcherySavannaKeepStats_string; public static ArrayList<Double> witcherySavannaKeepStats_vals;
 	public static String witcherySnowyKeepStats_string; public static ArrayList<Double> witcherySnowyKeepStats_vals;
 	public static String witcheryJungleKeepStats_string; public static ArrayList<Double> witcheryJungleKeepStats_vals;
-	public static String witcherySwampKeepStats_string; public static ArrayList<Double> witcherySwampKeepStats_vals;
+    public static String witcherySwampKeepStats_string; public static ArrayList<Double> witcherySwampKeepStats_vals;
+    public static String witcheryGroveKeepStats_string; public static ArrayList<Double> witcheryGroveKeepStats_vals;
 	
 	
 	public static void init(File configFile)
@@ -467,7 +469,14 @@ public class ModComponentConfigHandler
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_SWAMP).toString());
 		dragonQuestRespectModSwampInnStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.swampSpace).append(componentName).toString(), Reference.CATEGORY_MOD_DRAGONQUESTRESPECTMOD, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(VillageGeneratorConfigHandler.NEWLINE).toString());
 		dragonQuestRespectModSwampInnStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(dragonQuestRespectModSwampInnStats_string, modifiedDefaults);
-		
+        
+        // Grove
+        modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(VillageGeneratorConfigHandler.modernGroveDefaults, 0, originalWeightDouble);
+        modernModComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(DRAGON_QUEST_RESPECT_MOD_BUILDING_STUB).append(GROVE_BUILDING_STUB).append(generalClassStub).toString();
+        StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_GROVE).toString());
+        dragonQuestRespectModGroveInnStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.groveSpace).append(componentName).toString(), Reference.CATEGORY_MOD_DRAGONQUESTRESPECTMOD, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(VillageGeneratorConfigHandler.NEWLINE).toString());
+        dragonQuestRespectModGroveInnStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(dragonQuestRespectModGroveInnStats_string, modifiedDefaults);
+        
 		
 		componentName = "Pawn Shop";
 		generalClassStub = "PawnShop";
@@ -1477,6 +1486,13 @@ public class ModComponentConfigHandler
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_SWAMP).toString());
 		witcherySwampKeepStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.swampSpace).append(componentName).toString(), ModObjects.MOD_KEY_WITCHERY, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(NEWLINE_ORIGINAL_MOD_SPAWN_STATS).append(originalModSpawnStats).append(NEWLINE_WITCHERY_AUXILIARY_SPAWN_STATS).append("15, 0, 1, 0, 3").append(VillageGeneratorConfigHandler.NEWLINE).toString());
 		witcherySwampKeepStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(witcherySwampKeepStats_string, modifiedDefaults);
+        
+        // Grove
+        modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(VillageGeneratorConfigHandler.modernGroveDefaults, 0, originalWeight);
+        modernModComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(WITCHERY_BUILDING_STUB).append(GROVE_BUILDING_STUB).append(generalClassStub).toString();
+        StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_GROVE).toString());
+        witcheryGroveKeepStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.groveSpace).append(componentName).toString(), ModObjects.MOD_KEY_WITCHERY, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(NEWLINE_ORIGINAL_MOD_SPAWN_STATS).append(originalModSpawnStats).append(NEWLINE_WITCHERY_AUXILIARY_SPAWN_STATS).append("15, 0, 1, 0, 3").append(VillageGeneratorConfigHandler.NEWLINE).toString());
+        witcheryGroveKeepStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(witcheryGroveKeepStats_string, modifiedDefaults);
 		
 		
 		if (config.hasChanged()) config.save();

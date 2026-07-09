@@ -24,90 +24,90 @@ import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.utility.Reference;
-import net.minecraftforge.common.MinecraftForge;
+//import net.minecraftforge.common.MinecraftForge;
 
 public class ConfigInit
 {
 	public static void init(File configDirectory)
 	{
 		GeneralConfig.init(new File(configDirectory, "general.cfg"));
-		MinecraftForge.EVENT_BUS.register(new GeneralConfig());
+		// MinecraftForge.EVENT_BUS.register(new GeneralConfig());
 		
 		VillageConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/village.cfg"));
-		MinecraftForge.EVENT_BUS.register(new VillageConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new VillageConfigHandler());
 		
 		VillagerConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/villager.cfg"));
-		MinecraftForge.EVENT_BUS.register(new VillagerConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new VillagerConfigHandler());
 		
 		MineshaftConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/mineshaft.cfg"));
-		MinecraftForge.EVENT_BUS.register(new MineshaftConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new MineshaftConfigHandler());
 		
 		StrongholdConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/stronghold.cfg"));
-		MinecraftForge.EVENT_BUS.register(new StrongholdConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new StrongholdConfigHandler());
 		
 		TempleConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/temple.cfg"));
-		MinecraftForge.EVENT_BUS.register(new TempleConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new TempleConfigHandler());
 		
 		FortressConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/fortress.cfg"));
-		MinecraftForge.EVENT_BUS.register(new FortressConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new FortressConfigHandler());
 		
 		MonumentConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/monument.cfg"));
-		MinecraftForge.EVENT_BUS.register(new MonumentConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new MonumentConfigHandler());
 		
 		EndCityConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/endcity.cfg"));
-		MinecraftForge.EVENT_BUS.register(new EndCityConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new EndCityConfigHandler());
 		
 		MansionConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/mansion.cfg"));
-		MinecraftForge.EVENT_BUS.register(new MansionConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new MansionConfigHandler());
 		
 		
 		// Syllable pools designed for niche vanilla purposes
 		AngelConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/angel.cfg"));
-		MinecraftForge.EVENT_BUS.register(new AngelConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new AngelConfigHandler());
 		
 		DemonConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/demon.cfg"));
-		MinecraftForge.EVENT_BUS.register(new DemonConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new DemonConfigHandler());
 		
 		DragonConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/dragon.cfg"));
-		MinecraftForge.EVENT_BUS.register(new DragonConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new DragonConfigHandler());
 		
 		GolemConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/golem.cfg"));
-		MinecraftForge.EVENT_BUS.register(new GolemConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new GolemConfigHandler());
 		
 		
 		// Syllable pools designed specifically for mod things
 		AlienVillageConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/alienvillage.cfg"));
-		MinecraftForge.EVENT_BUS.register(new AlienVillageConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new AlienVillageConfigHandler());
 		
 		AlienConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/alien.cfg"));
-		MinecraftForge.EVENT_BUS.register(new AlienConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new AlienConfigHandler());
 		
 		GoblinConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/goblin.cfg"));
-		MinecraftForge.EVENT_BUS.register(new GoblinConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new GoblinConfigHandler());
 		
 		
 		PetConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/pet.cfg"));
-		MinecraftForge.EVENT_BUS.register(new PetConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new PetConfigHandler());
 		
 		
 		// Syllable pools designed to give the player customizability
 		CustomConfigHandler.init(new File(configDirectory, Reference.FOLDER_NAMEPIECES+"/custom.cfg"));
-		MinecraftForge.EVENT_BUS.register(new CustomConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new CustomConfigHandler());
 		
 		
 		// New village stuff
 		VillageGeneratorConfigHandler.init(new File(configDirectory, Reference.FOLDER_NEWVILLAGES+"/village_gen.cfg"));
-		MinecraftForge.EVENT_BUS.register(new VillageGeneratorConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new VillageGeneratorConfigHandler());
 		
 		// Configs for replacement mod buildings
 		ModComponentConfigHandler.init(new File(configDirectory, Reference.FOLDER_NEWVILLAGES+"/mod_components.cfg"));
-		MinecraftForge.EVENT_BUS.register(new ModComponentConfigHandler());
+		// MinecraftForge.EVENT_BUS.register(new ModComponentConfigHandler());
 	}
 	
 	public static void detectOtherModsConfigs(File configDirectory)
 	{
 		// For loading in other mods' configs
 		ModConfigs.init(configDirectory.getParentFile());
-		MinecraftForge.EVENT_BUS.register(new ModConfigs());
+		// MinecraftForge.EVENT_BUS.register(new ModConfigs());
 	}
 }

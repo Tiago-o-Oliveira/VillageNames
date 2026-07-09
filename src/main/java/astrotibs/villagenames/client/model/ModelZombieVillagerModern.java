@@ -33,17 +33,17 @@ public class ModelZombieVillagerModern extends ModelZombie {
         return 10;
     }	
 	
-	public ModelZombieVillagerModern(float headScale, float noseY, int textureFileWidth, int textureFileHeight) {
+	public ModelZombieVillagerModern(float scale, float headPivotOffset, int textureFileWidth, int textureFileHeight) {
 		
-		super(headScale, noseY, textureFileWidth, textureFileHeight);
+		super(scale, headPivotOffset, textureFileWidth, textureFileHeight);
 		
 		
 		float headscaleOffset = 0.5F; // How much the mantle layer gets "inflated"
 		
 		// Main headwear portion
 		this.zombieVillagerHeadwear = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
-		this.zombieVillagerHeadwear.setTextureOffset(32, 0).addBox(-4.0F, -10.0F, -4.0F, 8, 10, 8, headScale + headscaleOffset);
-		this.zombieVillagerHeadwear.setRotationPoint(0.0F, 0.0F + noseY, 0.0F);
+		this.zombieVillagerHeadwear.setTextureOffset(32, 0).addBox(-4.0F, -10.0F, -4.0F, 8, 10, 8, scale + headscaleOffset);
+		this.zombieVillagerHeadwear.setRotationPoint(0.0F, 0.0F + headPivotOffset, 0.0F);
 
 		// Higher Rim -- used for Farmer and Fisherman
 		this.zombieVillagerHatRimHigh = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
@@ -52,7 +52,7 @@ public class ModelZombieVillagerModern extends ModelZombie {
 		this.zombieVillagerHatRimHigh.setTextureOffset(rimHighTextureOffsetX, rimHighTextureOffsetY);
 		
 		this.zombieVillagerHatRimHigh.cubeList.add(new ModelPlane(this.zombieVillagerHatRimHigh, rimHighTextureOffsetX, rimHighTextureOffsetY, -8F, -6F, -8F, 16, 0, 16, 0.0F));
-		this.zombieVillagerHatRimHigh.setRotationPoint(0.0F, 0.0F + noseY, 0.0F);
+		this.zombieVillagerHatRimHigh.setRotationPoint(0.0F, 0.0F + headPivotOffset, 0.0F);
 		
 		// Lower Rim -- used for Shepherd
 		this.zombieVillagerHatRimLow = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
@@ -60,7 +60,7 @@ public class ModelZombieVillagerModern extends ModelZombie {
 		int rimLowTextureOffsetY = 48;
 		this.zombieVillagerHatRimLow.setTextureOffset(rimLowTextureOffsetX, rimLowTextureOffsetY);
 		this.zombieVillagerHatRimLow.cubeList.add(new ModelPlane(this.zombieVillagerHatRimLow, rimLowTextureOffsetX, rimLowTextureOffsetY, -8F, -5F, -8F, 16, 0, 16, 0.0F));
-		this.zombieVillagerHatRimLow.setRotationPoint(0.0F, 0.0F + noseY, 0.0F);
+		this.zombieVillagerHatRimLow.setRotationPoint(0.0F, 0.0F + headPivotOffset, 0.0F);
 		
 		
 		
@@ -68,35 +68,35 @@ public class ModelZombieVillagerModern extends ModelZombie {
 		
 		bipedHead = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
 		bipedHead.setRotationPoint(0.0F, 0.0F, 0.0F);
-		bipedHead.setTextureOffset(0, 0).addBox(-4.0F, -10.0F, -4.0F, 8, 10, 8, headScale);
+		bipedHead.setTextureOffset(0, 0).addBox(-4.0F, -10.0F, -4.0F, 8, 10, 8, scale);
 		
 		ModelRenderer nose = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
 		nose.setRotationPoint(0.0F, -2.0F, 0.0F);
-		nose.setTextureOffset(24, 0).addBox(-1.0F, -1.0F, -6.0F, 2, 4, 2, headScale);
+		nose.setTextureOffset(24, 0).addBox(-1.0F, -1.0F, -6.0F, 2, 4, 2, scale);
 		bipedHead.addChild(nose);
 		
 		bipedBody = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
 		bipedBody.setRotationPoint(0.0F, 0.0F, 0.0F);
-		bipedBody.setTextureOffset(16, 20).addBox(-4.0F, 0.0F, -3.0F, 8, 12, 6, headScale);
-		bipedBody.setTextureOffset(0, 38).addBox(-4.0F, 0.0F, -3.0F, 8, 18, 6, headScale + headscaleOffset);
+		bipedBody.setTextureOffset(16, 20).addBox(-4.0F, 0.0F, -3.0F, 8, 12, 6, scale);
+		bipedBody.setTextureOffset(0, 38).addBox(-4.0F, 0.0F, -3.0F, 8, 20, 6, scale + headscaleOffset);
 		
 		bipedRightArm = new ModelRenderer(this, 44, 22).setTextureSize(textureFileWidth, textureFileHeight);
-		bipedRightArm.addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, headScale);
+		bipedRightArm.addBox(-3.0F, -2.0F, -2.0F, 4, 12, 4, scale);
 		bipedRightArm.setRotationPoint(-5.0F, 2.0F, 0.0F);
 		
 		bipedLeftArm = new ModelRenderer(this, 44, 22).setTextureSize(textureFileWidth, textureFileHeight);
 		bipedLeftArm.mirror = true;
-		bipedLeftArm.addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, headScale);
+		bipedLeftArm.addBox(-1.0F, -2.0F, -2.0F, 4, 12, 4, scale);
 		bipedLeftArm.setRotationPoint(5.0F, 2.0F, 0.0F);
 		
 		bipedRightLeg = new ModelRenderer(this, 0, 22).setTextureSize(textureFileWidth, textureFileHeight);
 		bipedRightLeg.setRotationPoint(-1.9F, 12.0F, 0.0F);
-		bipedRightLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, headScale);
+		bipedRightLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, scale);
 		
 		bipedLeftLeg = new ModelRenderer(this, 0, 22).setTextureSize(textureFileWidth, textureFileHeight);
 		bipedLeftLeg.mirror = true;
 		bipedLeftLeg.setRotationPoint(1.9F, 12.0F, 0.0F);
-		bipedLeftLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, headScale);
+		bipedLeftLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, scale);
 	}
 	
 	@Override
@@ -113,7 +113,10 @@ public class ModelZombieVillagerModern extends ModelZombie {
 		this.zombieVillagerHatRimLow.rotateAngleY = this.bipedHead.rotateAngleY;
 		this.zombieVillagerHatRimLow.rotateAngleX = this.bipedHead.rotateAngleX;
 	}
-	
+
+    /**
+     * Sets the models various rotation angles then renders the model.
+     */	
 	@Override
 	public void render(Entity entity, float f, float f1, float f2, float f3, float f4, float f5)
 	{
@@ -161,6 +164,5 @@ public class ModelZombieVillagerModern extends ModelZombie {
 	    		this.zombieVillagerHatRimLow.render(f5);
 	        }
 		}
-		
 	}
 }

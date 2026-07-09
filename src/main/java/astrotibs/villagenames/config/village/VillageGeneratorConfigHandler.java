@@ -371,7 +371,7 @@ public class VillageGeneratorConfigHandler
 	public static String componentModernGroveTemple2_string; public static ArrayList<Double> componentModernGroveTemple2_vals;
 	public static String componentModernGroveToolSmith1_string; public static ArrayList<Double> componentModernGroveToolSmith1_vals;
 	public static String componentModernGroveWeaponsmith1_string; public static ArrayList<Double> componentModernGroveWeaponsmith1_vals;
-//	public static String componentModernGroveStreetDecor1_string; public static ArrayList<Double> componentModernGroveStreetDecor1_vals;
+	public static String componentModernGroveStreetDecor1_string; public static ArrayList<Double> componentModernGroveStreetDecor1_vals;
 //	public static String componentModernGroveRoadAccent_string; public static ArrayList<Double> componentModernGroveRoadAccent_vals;
 
 	// Decor
@@ -2880,21 +2880,13 @@ public class VillageGeneratorConfigHandler
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
 		componentModernGroveWeaponsmith1_string = config.getString(componentModern+"Grove Weapon Smithy", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
 		componentModernGroveWeaponsmith1_vals = parseDoubleArray(componentModernGroveWeaponsmith1_string, modifiedDefaults);
-//		
-//		modifiedDefaults.set(0, modernGroveDefaults.get(0)*9D * GroveDecorToHouseRatio); 
-//		for (int i=1; i<modernGroveDefaults.size(); i++) {modifiedDefaults.set(i, modernGroveDefaults.get(i)*BannerGenerator.Grove_NONCENTER_STRUCTURES_NUMBER * GroveDecorToHouseRatio);}
-//		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("StreetDecor1").toString();
-//		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
-//		componentModernGroveStreetDecor1_string = config.getString(componentModern+"Grove Road Decor", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
-//		componentModernGroveStreetDecor1_vals = parseDoubleArray(componentModernGroveStreetDecor1_string, modifiedDefaults);
 		
-//		modifiedDefaults.set(0, modernGroveDefaults.get(0)*9D * groveStreetToHouseRatio * (1D/groveTotalStreetWeight));
-//		for (int i=1; i<modernGroveDefaults.size(); i++) {modifiedDefaults.set(i, modernGroveDefaults.get(i)*BannerGenerator.GROVE_NONCENTER_STRUCTURES_NUMBER * groveStreetToHouseRatio);}
-//		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("RoadAccent").toString();
-//		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
-//		componentModernGroveRoadAccent_string = config.getString(componentModern+"Grove Gate", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
-//		componentModernGroveRoadAccent_vals = parseDoubleArray(componentModernGroveRoadAccent_string, modifiedDefaults);
-		
+		modifiedDefaults.set(0, modernGroveDefaults.get(0)*9D * groveDecorToHouseRatio); 
+		for (int i=1; i<modernGroveDefaults.size(); i++) {modifiedDefaults.set(i, modernGroveDefaults.get(i)*BannerGenerator.GROVE_NONCENTER_STRUCTURES_NUMBER * groveDecorToHouseRatio);}
+		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("StreetDecor1").toString();
+		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
+		componentModernGroveStreetDecor1_string = config.getString(componentModern+"Grove Road Decor", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
+		componentModernGroveStreetDecor1_vals = parseDoubleArray(componentModernGroveStreetDecor1_string, modifiedDefaults);
 		
 		
 		componentVillageTypes = config.getStringListWithoutDefaultsInComment("Component Village Types", Configuration.CATEGORY_GENERAL,
@@ -2946,130 +2938,151 @@ public class VillageGeneratorConfigHandler
 				+ "\n3: Do not spawn any village components that would have animals"
 				);
 		
-		spawnBiomesNames = config.getStringListWithoutDefaultsInComment("Spawn Biome Names", Configuration.CATEGORY_GENERAL,
+spawnBiomesNames = config.getStringListWithoutDefaultsInComment("Spawn Biome Names", Configuration.CATEGORY_GENERAL,
 				new String[] {
-						// Vanilla
-						"Plains",
-						"Desert",
-						"Forest",
-						"Taiga",
-						"Swampland",
-						"Ice Plains",
-						"MushroomIsland",
-						"Jungle",
-						"JungleEdge",
-						"Birch Forest",
-						"Roofed Forest",
-						"Cold Taiga",
-						"Mega Taiga",
-						"Savanna",
-						"Mesa",
-						"Sunflower Plains",
-						"Desert M",
-						"Flower Forest",
-						"Jungle Edge",
-						"Birch Forest M",
-						"Mega Spruce Taiga",
-						// Biomes o' Plenty
-						"Bamboo Forest",
-						"Bayou",
-						"Bog",
-						"Boreal Forest",
-						"Chaparral",
-						"Cherry Blossom Grove",
-						"Coniferous Forest",
-						"Snowy Coniferous Forest",
-						"Deciduous Forest",
-						"Dense Forest",
-						"Eucalyptus Forest",
-						"Flower Field",
-						"Flower Island",
-						"Frost Forest",
-						"Fungi Forest",
-						"Garden",
-						"Grassland",
-						"Grove",
-						"Heathland|savanna|oak",
-						"Highland",
-						"Lavender Fields",
-						"Lush Swamp",
-						"Maple Woods",
-						"Meadow",
-						"Mountain",
-						"Mystic Grove",
-						"Orchard",
-						"Outback",
-						"Prairie",
-						"Rainforest",
-						"Redwood Forest",
-						"RedwoodForest",
-						"Sacred Springs",
-						"Seasonal Forest",
-						"Shield",
-						"Shrubland",
-						"Steppe",
-						"Temperate Rainforest",
-						"Tropical Island",
-						"Tropical Rainforest",
-						"Tundra|||nosub",
-						"Wetland",
-						"Woodland",
-						"Xeric Shrubland",
-						"Meadow Forest",
-						"Oasis",
-						"Scrubland",
-						"Seasonal Forest Clearing",
-						"Spruce Woods",
-						"Mountain Foothills",
-						"MountainFoothills",
-						// ATG
-						"Rocky Steppe",
-						// ExtrabiomeXL
-						"Autumn Woods",
-						"Mini Jungle",
-						"Mountain Taiga",
-						"Pine Forest",
-						"Redwood Lush",
-						"Lush Redwoods",
-						"Snowy Forest",
-						"Snow Forest",
-						"Snowy Rainforest",
-						"Woodlands",
-						// Growthcraft
-						"BambooForest",
-						// Highlands
-						"Autumn Forest",
-						"Badlands",
-						"Highlands",
-						"Lowlands",
-						"Outback",
-						"Pinelands",
-						"Sahel",
-						"Tall Pine Forest",
-						"Tropics",
-						// ManaMetal
-						"BiomeAppleTree",
-						"BiomeBarley",
-						"BiomeCedarForest",
-						"BiomeFertileForest",
-						"BiomeFlower",
-						"BiomeFlowerPall",
-						"BiomeForestFX",
-						"BiomeLavender",
-						"BiomeMagic",
-						"BiomeOasis",
-						"BiomePineForest",
-						"BiomeRichForest",
-						"BiomeSnowmountain",
-						"BiomeTallGrass",
-						// Nanex's Cherry Biomes
-						"Cherry Forest",
-						// Sakura
-						"MapleForest",
+				        "Aspen Grove", // Project Vibrant Journeys
+				        "Autumn Forest", // Highlands
+				        "Autumn Woods", // ExtrabiomesXL
+				        "Badlands", // Highlands
+				        "Bamboo Forest", // Biomes o' Plenty, Growthcraft, Sakura
+				        "Bamboo Grove", // Biomes o' Plenty
+				        "Baobab Fields", // Project Vibrant Journeys
+				        "Bayou", // Biomes o' Plenty
+				        "Biome Apple Tree", // ManaMetal
+				        "Biome Barley", // ManaMetal
+				        "Biome Cedar Forest", // ManaMetal
+				        "Biome Fertile Forest", // ManaMetal
+				        "Biome Flower Pall", // ManaMetal
+				        "Biome Flower", // ManaMetal
+				        "Biome Forest FX", // ManaMetal
+				        "Biome Lavender", // ManaMetal
+				        "Biome Magic", // ManaMetal
+				        "Biome Oasis", // ManaMetal
+				        "Biome Pine Forest", // ManaMetal
+				        "Biome Rich Forest", // ManaMetal
+				        "Biome Snow Mountain", // ManaMetal
+				        "Biome Tall Grass", // ManaMetal
+				        "Birch Forest", // Minecraft
+                        "Birch Forest M", // Minecraft
+				        "Blossoming Fields", // Project Vibrant Journeys
+				        "Bog", // Biomes o' Plenty
+				        "Boreal Forest", // Biomes o' Plenty
+				        "Brushland", // Biomes o' Plenty
+				        "Chaparral", // Biomes o' Plenty
+				        "Cherry Blossom Grove", // Biomes o' Plenty
+				        "Cherry Forest", // Nanex's Cherry Biome
+				        "Cherry Grove", // Sui Ke's Cherry
+                        "Cold Taiga", // Minecraft
+                        "Cold Taiga M", // Minecraft
+				        "Coniferous Forest", // Biomes o' Plenty
+				        "Deciduous Forest", // Biomes o' Plenty
+				        "Dense Forest", // Biomes o' Plenty
+				        "Desert", // Minecraft
+                        "Desert M", // Minecraft
+				        "Dryland", // Biomes o' Plenty
+				        "Eucalyptus Forest", // Biomes o' Plenty
+				        "Field", // Biomes o' Plenty
+				        "Fir Forest", // Biomes o' Plenty
+				        "Flower Field", // Biomes o' Plenty
+				        "Flower Forest", // Minecraft
+				        "Flower Island", // Biomes o' Plenty
+				        "Forest", // Minecraft
+				        "Forested Field", // Biomes o' Plenty
+				        "Frost Forest", // Biomes o' Plenty
+				        "Fungal Jungle", // Biomes o' Plenty
+				        "Fungi Forest", // Biomes o' Plenty
+				        "Garden", // Biomes o' Plenty
+				        "Grassland", // Biomes o' Plenty
+				        "Grove", // Biomes o' Plenty
+				        "Heathland|savanna|oak", // Biomes o' Plenty
+				        "Highlands", // Highlands
+				        "Ice Plains", // Minecraft
+				        "Jacaranda Glade", // Biomes o' Plenty
+				        "Jungle Edge", // Minecraft
+				        "Jungle Edge M", // Minecraft
+                        "Jungle", // Minecraft
+                        "Jungle M", // Minecraft
+				        "Lavender Field", // Biomes o' Plenty
+				        "Lavender Fields", // Biomes o' Plenty
+				        "Lowlands", // Highlands
+				        "Lush Desert", // Biomes o' Plenty
+				        "Lush Redwoods", // ExtrabiomesXL
+				        "Lush Savanna", // Biomes o' Plenty
+				        "Lush Swamp", // Biomes o' Plenty
+				        "Magical Forest", // Thaumcraft
+                        "Maple Forest", // Sakura
+				        "Maple Woods", // Biomes o' Plenty
+                        "Meadow", // Biomes o' Plenty
+				        "Meadow Forest", // Biomes o' Plenty
+				        "Mediterranean Forest", // Biomes o' Plenty
+				        "Mega Spruce Taiga", // Minecraft
+				        "Mega Taiga", // Minecraft
+				        "Mesa", // Minecraft
+				        "Mini Jungle", // ExtrabiomesXL
+                        "Mountain", // Biomes o' Plenty
+				        "Mountain Foothills", // Biomes o' Plenty
+                        "Mountain Taiga", // ExtrabiomesXL
+				        "Mushroom Island", // Minecraft
+				        "Mystic Grove", // Biomes o' Plenty
+				        "Oasis", // Biomes o' Plenty
+				        "Orchard", // Biomes o' Plenty
+				        "Outback", // Biomes o' Plenty, Highlands
+				        "Pasture", // Biomes o' Plenty
+				        "Pine Forest", // ExtrabiomesXL
+				        "Pinelands", // Highlands
+				        "Plains", // Minecraft
+				        "Prairie", // Biomes o' Plenty
+				        "Pumpkin Patch", // Biomes o' Plenty
+				        "Rainforest", // Biomes o' Plenty, ExtrabiomesXL
+				        "Redwood Forest", // Biomes o' Plenty, ExtrabiomesXL
+				        "Redwood Lush", // ExtrabiomesXL
+				        "Redwoods", // Project Vibrant Journeys
+				        "Rocky Shrubland", // Biomes o' Plenty
+				        "Rocky Steppe", // Alternate Terrain Generation
+                        "Roofed Forest", // Minecraft
+                        "Roofed Forest M", // Minecraft
+				        "Sacred Springs", // Biomes o' Plenty
+				        "Sahel", // Highlands
+                        "Savanna", // Minecraft
+                        "Savanna M", // Minecraft
+				        "Scrubland", // Biomes o' Plenty
+				        "Seasonal Forest", // Biomes o' Plenty
+                        "Seasonal Forest Clearing", // Biomes o' Plenty
+				        "Shield", // Biomes o' Plenty
+				        "Shrubland", // Biomes o' Plenty
+				        "Snow Forest", // ExtrabiomesXL
+				        "Snowblossom Grove", // Biomes o' Plenty
+				        "Snowy Boreal Forest", // Project Vibrant Journeys
+				        "Snowy Coniferous Forest", // Biomes o' Plenty
+				        "Snowy Fir Clearing", // Biomes o' Plenty
+				        "Snowy Forest", // ExtrabiomesXL
+				        "Snowy Maple Woods", // Biomes o' Plenty
+				        "Snowy Rainforest", // ExtrabiomesXL
+				        "Spruce Woods", // Biomes o' Plenty
+				        "Steppe", // Biomes o' Plenty
+				        "SuikeCherry Cherry Grove", // Sui Ke's Cherry
+				        "Sunflower Plains", // Minecraft
+                        "Swampland", // Minecraft
+                        "Swampland M", // Minecraft
+                        "Taiga", // Minecraft
+                        "Taiga M", // Minecraft
+				        "Tall Pine Forest", // Highlands
+				        "Temperate Rainforest", // Biomes o' Plenty
+				        "Tropical Island", // Biomes o' Plenty
+				        "Tropical Rainforest", // Biomes o' Plenty
+				        "Tropics Rainforest Plains", // Tropicraft
+				        "Tropics", // Biomes o' Plenty, Highlands, Tropicraft
+				        "Tundra|||nosub", // Biomes o' Plenty
+				        "Wetland", // Biomes o' Plenty
+				        "Willow Swamp", // Project Vibrant Journeys
+				        "Wooded Scrubland", // Biomes o' Plenty
+				        "Woodland", // Biomes o' Plenty
+				        "Woodlands", // ExtrabiomesXL
+				        "Xeric Shrubland", // Biomes o' Plenty
 						},
 				"Names of biomes which can spawn villages. Only used with Village Generator, and only applies to Overworld. Note that this list is EXCLUSIVE: other mod configs won't override this. You have to paste all biome names here."
 					+ "\nFormat is: biomeName|villageType|materialType|disallowBlockSub OR simply: biomeName"
-					+ "\nbiomeName: the registered string name of the biome"
+					+ "\nbiomeName: the registered string name of the biome. Matching will be case-insensitive and only consider alphanumeric characters."
 					+ "\nvillageType: the type of component structures. Leave this blank to automatically determine. Options: plains, desert, taiga, savanna, snowy"
 					+ "\nmaterialType: the building materials used to make the components. Leave this blank to automatically determine. Set as oak if you want to allow mods to override materials. Options: oak, spruce, birch, jungle, acacia, dark_oak, sand, mesa, snow, mushroom"
 					+ "\ndisallowBlockSub: enter \"nosub\" in the last field if you want to disallow biomes from substituting blocks during village generation. Blank, or anything else, allows substitution. This only works for " + Reference.MOD_NAME + " buildings."
@@ -3243,10 +3256,10 @@ public class VillageGeneratorConfigHandler
 			String disallowBlockSub=Reference.EMPTYSTRING;
 			
 			// Place entries into variables
-			try {biomeName = splitEntry[0].trim();}      catch (Exception e) {biomeName=Reference.EMPTYSTRING;}
-			try {villageType = splitEntry[1].trim();}    catch (Exception e) {villageType=Reference.EMPTYSTRING;}
-			try {materialType = splitEntry[2].trim();}   catch (Exception e) {materialType=Reference.EMPTYSTRING;}
-			try {disallowBlockSub = splitEntry[3].trim();} catch (Exception e) {disallowBlockSub=Reference.EMPTYSTRING;}
+			try {biomeName = FunctionsVN.lowercaseAlphanumericString(splitEntry[0].trim());} catch (Exception e) {biomeName=Reference.EMPTYSTRING;}
+			try {villageType = splitEntry[1].trim();}                                        catch (Exception e) {villageType=Reference.EMPTYSTRING;}
+			try {materialType = splitEntry[2].trim();}                                       catch (Exception e) {materialType=Reference.EMPTYSTRING;}
+			try {disallowBlockSub = splitEntry[3].trim();}                                   catch (Exception e) {disallowBlockSub=Reference.EMPTYSTRING;}
 			
 			if( !biomeName.equals(Reference.EMPTYSTRING)) { // Something was actually assigned in the try block
 				biomeNames.add(biomeName);

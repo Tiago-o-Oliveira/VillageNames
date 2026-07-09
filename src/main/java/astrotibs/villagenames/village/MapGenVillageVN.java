@@ -152,7 +152,7 @@ public class MapGenVillageVN extends MapGenVillage
         		
     			for (int i = 0; i < mappedBiomes.get(Reference.KEY_BiomeNames).size(); i++)
     			{
-    				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(biome.biomeName))
+    				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)))
     				{
     					BiomeManager.addVillageBiome(biome, true); // Set biome to be able to spawn villages
     					
@@ -222,7 +222,7 @@ public class MapGenVillageVN extends MapGenVillage
 			
 			// Attempt to swap it with the config value
 			try {
-            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
             	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {startVillageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
             	else {startVillageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
             	}
@@ -356,6 +356,7 @@ public class MapGenVillageVN extends MapGenVillage
             {
                 	new GroveStructures.GroveTree(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize), // Grove Tree
                 	new GroveStructures.GroveStatue(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize), // Grove Statue
+                    new GroveStructures.GroveFountain(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize), // Grove Fountain
             };
             
             // Use Plains as default
@@ -423,7 +424,8 @@ public class MapGenVillageVN extends MapGenVillage
             	townCenterElementArray = groveStarters;
             	townCenterWeightArray = new double[]{
             			VillageGeneratorConfigHandler.componentModernGroveTree,
-            			VillageGeneratorConfigHandler.componentModernGroveStatue
+            			VillageGeneratorConfigHandler.componentModernGroveStatue,
+                        VillageGeneratorConfigHandler.componentModernGroveFountain,
             			};
             	break;
         	default:
@@ -448,7 +450,7 @@ public class MapGenVillageVN extends MapGenVillage
         	
         	
             // === FORCE A SPECIFIC STARTER FOR TESTING PURPOSES === //
-        	start = new GroveStructures.GroveFountain(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize);
+//        	start = new GroveStructures.GroveFountain(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize);
             
         	
             // Add chosen center to the component list

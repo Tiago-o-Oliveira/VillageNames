@@ -15,7 +15,7 @@ import astrotibs.villagenames.handler.ChestLootHandler;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.name.NameGenerator;
 import astrotibs.villagenames.utility.BlockPos;
-import astrotibs.villagenames.utility.CropState;
+import astrotibs.villagenames.utility.CropAndSoilBlockstates;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.FunctionsVN.BlockMetaPair;
 import astrotibs.villagenames.utility.FunctionsVN.MaterialType;
@@ -199,14 +199,14 @@ public class JungleStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
@@ -214,7 +214,7 @@ public class JungleStructures
 				
 				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
@@ -820,14 +820,14 @@ public class JungleStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
@@ -835,7 +835,7 @@ public class JungleStructures
 				
 				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
@@ -1306,14 +1306,14 @@ public class JungleStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
@@ -1321,7 +1321,7 @@ public class JungleStructures
 				
 				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
@@ -1949,14 +1949,14 @@ public class JungleStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
@@ -1964,7 +1964,7 @@ public class JungleStructures
 				
 				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
@@ -13798,8 +13798,11 @@ public class JungleStructures
             	{2,0,1, 0,7}, {3,0,1, 2,7}, {4,0,1, 0,7}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, Blocks.farmland, uvwmm[4], uvwmm[0], uvwmm[1], uvwmm[2], structureBB); 
-            	CropState cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwmm[3], cropRandomFromXYZ);
-            	this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvwmm[0], uvwmm[1]+1, uvwmm[2], structureBB);
+            	CropAndSoilBlockstates cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwmm[3], cropRandomFromXYZ);
+                // If this crop must be planted on something other than farmland, place it now
+                if (cropstate.getSoilBlock() != null) {this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), 0, uvwmm[0], uvwmm[1], uvwmm[2], structureBB);}
+                // Place the crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvwmm[0], uvwmm[1]+1, uvwmm[2], structureBB);
             }
             
             
@@ -14387,8 +14390,11 @@ public class JungleStructures
             	{9,0,2, 0,7}, {9,0,3, 2,7}, {9,0,4, 4,7}, {9,0,5, 5,7}, {9,0,6, 6,7}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, Blocks.farmland, uvwmm[4], uvwmm[0], uvwmm[1], uvwmm[2], structureBB); 
-            	CropState cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwmm[3], cropRandomFromXYZ);
-            	this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvwmm[0], uvwmm[1]+1, uvwmm[2], structureBB);
+            	CropAndSoilBlockstates cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwmm[3], cropRandomFromXYZ);
+                // If this crop must be planted on something other than farmland, place it now
+                if (cropstate.getSoilBlock() != null) {this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), 0, uvwmm[0], uvwmm[1], uvwmm[2], structureBB);}
+                // Place the crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvwmm[0], uvwmm[1]+1, uvwmm[2], structureBB);
             }
     		
     		
@@ -16964,8 +16970,11 @@ public class JungleStructures
             	{11,0,4, 0,7}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, Blocks.farmland, uvwmm[4], uvwmm[0], uvwmm[1], uvwmm[2], structureBB); 
-            	CropState cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwmm[3], cropRandomFromXYZ);
-            	this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvwmm[0], uvwmm[1]+1, uvwmm[2], structureBB);
+            	CropAndSoilBlockstates cropstate = StructureVillageVN.chooseRandomCrop(this.villageType, uvwmm[3], cropRandomFromXYZ);
+                // If this crop must be planted on something other than farmland, place it now
+                if (cropstate.getSoilBlock() != null) {this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), 0, uvwmm[0], uvwmm[1], uvwmm[2], structureBB);}
+                // Place the crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvwmm[0], uvwmm[1]+1, uvwmm[2], structureBB);
             }
     		
             

@@ -4,6 +4,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -17,7 +18,8 @@ import astrotibs.villagenames.ieep.ExtendedVillager;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.name.NameGenerator;
 import astrotibs.villagenames.nbt.VNWorldDataStructure;
-import astrotibs.villagenames.utility.CropState;
+import astrotibs.villagenames.utility.CropAndSoilBlockstates;
+import astrotibs.villagenames.utility.CropAndSoilBlockstates;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.FunctionsVN.MaterialType;
 import astrotibs.villagenames.utility.FunctionsVN.VillageType;
@@ -25,6 +27,7 @@ import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.biomestructures.BlueprintData;
 import astrotibs.villagenames.village.biomestructures.DesertStructures;
+import astrotibs.villagenames.village.biomestructures.GroveStructures;
 import astrotibs.villagenames.village.biomestructures.JungleStructures;
 import astrotibs.villagenames.village.biomestructures.PlainsStructures;
 import astrotibs.villagenames.village.biomestructures.SavannaStructures;
@@ -425,7 +428,7 @@ public class StructureVillageVN
             		
         			for (int i = 0; i < mappedBiomes.get(Reference.KEY_BiomeNames).size(); i++)
         			{
-        				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(biome.biomeName))
+        				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)))
         				{
         					BiomeManager.addVillageBiome(biome, true); // Set biome to be able to spawn villages
         					
@@ -453,61 +456,6 @@ public class StructureVillageVN
         }
     }
     
-    
-    // Pasted in from StructureVillagePieces so that I can access it, particularly to expand the allowed village biomes
-    // This prepares a new path component to build upon
-    /*
-    public static StructureComponent getRandomVillageRoadComponent(StartVN start, List components, Random random, int x, int y, int z, int coordBaseMode, int componentType)
-    {
-        if (componentType > 50)
-        {
-            return null;
-        }
-        else if (Math.abs(x - start.getBoundingBox().minX) <= 112 && Math.abs(z - start.getBoundingBox().minZ) <= 112)
-        {
-        	// Initialize some variables
-        	StructureBoundingBox structureboundingbox;
-        	StructureVillagePieces.Village structurecomponent;
-        	
-        	// Attach a Church to the end
-        	structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, 5, 12, 9, coordBaseMode);
-			structurecomponent = (structureboundingbox != null && structureboundingbox.minY > 10 && StructureComponent.findIntersecting(components, structureboundingbox) == null) ? new StructureVillagePieces.Church(start, componentType, random, structureboundingbox, coordBaseMode) : null;
-            
-            if (structurecomponent != null)
-            {
-            	int medianX = (structurecomponent.getBoundingBox().minX + structurecomponent.getBoundingBox().maxX) / 2;
-                int medianZ = (structurecomponent.getBoundingBox().minZ + structurecomponent.getBoundingBox().maxZ) / 2;
-                int rangeX = structurecomponent.getBoundingBox().maxX - structurecomponent.getBoundingBox().minX;
-                int rangeZ = structurecomponent.getBoundingBox().maxZ - structurecomponent.getBoundingBox().minZ;
-                int bboxWidth = rangeX > rangeZ ? rangeX : rangeZ;
-                
-                // Replaces the ordinary "areBiomesViable" method with one that uses the VN biome config list
-                BiomeGenBase biome = start.getWorldChunkManager().getBiomeGenAt(medianX, medianZ);
-            	
-            	if (VillageGeneratorConfigHandler.spawnBiomesNames != null) // Biome list is not empty
-        		{
-        			for (int i = 0; i < VillageGeneratorConfigHandler.spawnBiomesNames.length; i++)
-        			{
-        				if (VillageGeneratorConfigHandler.spawnBiomesNames[i].equals(biome.biomeName))
-        				{
-        					BiomeManager.addVillageBiome(biome, true); // Set biome to be able to spawn villages
-        					
-        					components.add(structurecomponent);
-                            start.field_74932_i.add(structurecomponent);
-                            return structurecomponent;
-        				}
-        			}
-        		}
-            }
-
-            return null;
-        }
-        else
-        {
-            return null;
-        }
-    }
-    */
     
     /**
      * Pasted in from StructureVillagePieces.Path findPieceBox so that I can access it
@@ -561,7 +509,7 @@ public class StructureVillageVN
             		
         			for (int i = 0; i < mappedBiomes.get(Reference.KEY_BiomeNames).size(); i++)
         			{
-        				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(biome.biomeName))
+        				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)))
         				{
         					BiomeManager.addVillageBiome(biome, true); // Set biome to be able to spawn villages
         					
@@ -1631,7 +1579,7 @@ public class StructureVillageVN
 					// Add tags for village and biome types
 					if (!villagetagcompound.hasKey(Reference.KEY_villageType)) {villagetagcompound.setString(Reference.KEY_villageType, FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());}
 					if (!villagetagcompound.hasKey(Reference.KEY_materialType)) {villagetagcompound.setString(Reference.KEY_materialType, FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());}
-					if (!villagetagcompound.hasKey(Reference.KEY_biomeName)) {villagetagcompound.setString(Reference.KEY_biomeName, biome.biomeName);}
+					if (!villagetagcompound.hasKey(Reference.KEY_biomeName)) {villagetagcompound.setString(Reference.KEY_biomeName, FunctionsVN.lowercaseAlphanumericString(biome.biomeName));}
 					
 					// Replace the old tag
 					if (updateTownNBT)
@@ -1785,7 +1733,7 @@ public class StructureVillageVN
 			// Add tags for village and biome types
 			if (!villagetagcompound.hasKey(Reference.KEY_villageType)) {villagetagcompound.setString(Reference.KEY_villageType, FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());}
 			if (!villagetagcompound.hasKey(Reference.KEY_materialType)) {villagetagcompound.setString(Reference.KEY_materialType, FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());}
-			if (!villagetagcompound.hasKey(Reference.KEY_biomeName)) {villagetagcompound.setString(Reference.KEY_biomeName, biome.biomeName);}
+			if (!villagetagcompound.hasKey(Reference.KEY_biomeName)) {villagetagcompound.setString(Reference.KEY_biomeName, FunctionsVN.lowercaseAlphanumericString(biome.biomeName));}
 
 			// Replace the old tag
 			if (updateTownNBT)
@@ -1901,7 +1849,7 @@ public class StructureVillageVN
 		// Add tags for village and biome types
 		villagetagcompound.setString(Reference.KEY_villageType, FunctionsVN.VillageType.getVillageTypeFromBiome(world, posX, posZ).toString());
 		villagetagcompound.setString(Reference.KEY_materialType, FunctionsVN.MaterialType.getMaterialTemplateForBiome(world, posX, posZ).toString());
-		villagetagcompound.setString(Reference.KEY_biomeName, biome.biomeName);
+		villagetagcompound.setString(Reference.KEY_biomeName, FunctionsVN.lowercaseAlphanumericString(biome.biomeName));
 		
 		// Make the data bundle to save to NBT
 		nbttaglist = new NBTTagList();
@@ -2109,21 +2057,21 @@ public class StructureVillageVN
 			Map<String, ArrayList<String>> mappedBiomes = VillageGeneratorConfigHandler.unpackBiomes(VillageGeneratorConfigHandler.spawnBiomesNames);
             
 			try {
-            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
             	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
             	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
             	}
 			catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 			
 			try {
-            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
             	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
             	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
             	}
 			catch (Exception e) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 			
 			try {
-            	String mappeddisallowModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+            	String mappeddisallowModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
             	if (mappeddisallowModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
             	else {this.disallowModSubs = false;}
             	}
@@ -2565,7 +2513,7 @@ public class StructureVillageVN
 			if (this.villageType==null)
 			{
     			try {
-                	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+                	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
                 	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, bbCenterX, bbCenterZ);}
                 	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
                 	}
@@ -2575,7 +2523,7 @@ public class StructureVillageVN
 			if (this.materialType==null)
 			{
     			try {
-                	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+                	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
                 	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, bbCenterX, bbCenterZ);}
                 	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
                 	}
@@ -2586,7 +2534,7 @@ public class StructureVillageVN
 			if (!this.disallowModSubs)
 			{
     			try {
-                	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+                	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
                 	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
                 	else {this.disallowModSubs = false;}
                 	}
@@ -3076,6 +3024,17 @@ public class StructureVillageVN
                 					},
                 			randomFromXYZ), this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
             		break;
+                case GROVE:
+                    decorBlueprint = GroveStructures.getGroveDecorBlueprint((GroveStructures.DecorType) FunctionsVN.weightedRandom(
+                            new GroveStructures.DecorType[] {GroveStructures.DecorType.LAMP, GroveStructures.DecorType.HANGING_LAMP, GroveStructures.DecorType.LANTERN_ON_POST, GroveStructures.DecorType.LANTERN_ON_TAPERING_POST,},
+                            new double[] {
+                                    1, // Tall covered lamp on a fence by AstroTibs
+                                    1, // Hanging covered lamp by AstroTibs
+                                    1, // Lantern on cobblestone wall by AstroTibs
+                                    1, // Lantern on cobblestone wall on cobblestone block by AstroTibs
+                                    },
+                            randomFromXYZ), this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ);
+                    break;
             	}
             	
             	if (decorBlueprint != null) {this.generateDecor(world, structureBB, randomFromXYZ, uvw, decorHeightY, decorBlueprint);}
@@ -3763,148 +3722,226 @@ public class StructureVillageVN
 	}
 	
 	
-	public static ArrayList<Block> chocoCraftCrops = new ArrayList();
-	public static ArrayList<Block> dragonQuestCrops = new ArrayList();
-	public static ArrayList<Block> harvestcraftCrops_plains = new ArrayList();
-	public static ArrayList<Block> harvestcraftCrops_desert = new ArrayList();
-	public static ArrayList<Block> harvestcraftCrops_taiga = new ArrayList();
-	public static ArrayList<Block> harvestcraftCrops_savanna = new ArrayList();
-	public static ArrayList<Block> harvestcraftCrops_snowy = new ArrayList();
-	public static ArrayList<Block> harvestcraftCrops_jungle = new ArrayList();
-	public static ArrayList<Block> harvestcraftCrops_swamp = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> chocoCraftCrops = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> dragonQuestCrops = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> harvestcraftCrops_plains = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> harvestcraftCrops_desert = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> harvestcraftCrops_taiga = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> harvestcraftCrops_savanna = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> harvestcraftCrops_snowy = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> harvestcraftCrops_jungle = new ArrayList();
+	public static ArrayList<CropAndSoilBlockstates> harvestcraftCrops_swamp = new ArrayList();
+    public static ArrayList<CropAndSoilBlockstates> harvestcraftCrops_grove = new ArrayList();
 	public static Block tryBeetroot = ModObjects.chooseModBeetrootCrop();
-	
-	static
+    public static ArrayList<CropAndSoilBlockstates> witcheryCrops_plains = new ArrayList();
+    public static ArrayList<CropAndSoilBlockstates> witcheryCrops_desert = new ArrayList();
+    public static ArrayList<CropAndSoilBlockstates> witcheryCrops_taiga = new ArrayList();
+    public static ArrayList<CropAndSoilBlockstates> witcheryCrops_savanna = new ArrayList();
+    public static ArrayList<CropAndSoilBlockstates> witcheryCrops_snowy = new ArrayList();
+    public static ArrayList<CropAndSoilBlockstates> witcheryCrops_jungle = new ArrayList();
+    public static ArrayList<CropAndSoilBlockstates> witcheryCrops_swamp = new ArrayList();
+    public static ArrayList<CropAndSoilBlockstates> witcheryCrops_grove = new ArrayList();
+    
+    public static void registerModCrops()
 	{
 		Block tryModCrop;
 		
 		// Add ChocoCraft crops
-		tryModCrop = Block.getBlockFromName(ModObjects.cropGysahlGardenCCP); if (tryModCrop != null) {chocoCraftCrops.add(tryModCrop);}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGysahlGardenCCP); if (tryModCrop != null) {chocoCraftCrops.add(new CropAndSoilBlockstates(tryModCrop));}
 		
 		// Add Dragon Quest crops
-		tryModCrop = Block.getBlockFromName(ModObjects.cropHerbDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
-		tryModCrop = Block.getBlockFromName(ModObjects.cropAntidoteHerbDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
-		tryModCrop = Block.getBlockFromName(ModObjects.cropStrengthSeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
-		tryModCrop = Block.getBlockFromName(ModObjects.cropDefenceSeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
-		tryModCrop = Block.getBlockFromName(ModObjects.cropAgilitySeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(tryModCrop);}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropHerbDRQ); if (tryModCrop != null) {dragonQuestCrops.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropAntidoteHerbDRQ); if (tryModCrop != null) {dragonQuestCrops.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropStrengthSeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropDefenceSeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropAgilitySeedDRQ); if (tryModCrop != null) {dragonQuestCrops.add(new CropAndSoilBlockstates(tryModCrop));}
 		
 		// Add Harvestcraft crops
-		tryModCrop = Block.getBlockFromName(ModObjects.cropArtichokeHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropAsparagusHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBambooHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBarleyHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBeanHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBeetHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBellpepperHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBlackberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBlueberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBroccoliHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropBrusselsproutHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCabbageHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCantaloupeHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCauliflowerHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropCactusfruitHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); } // These only grow on sand in 1.7
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCeleryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropChilipepperHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCoffeebeanHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCornHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCottonHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); harvestcraftCrops_jungle.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropCranberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); } // These only grow on water in 1.7
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCucumberHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropCurryleafHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropEggplantHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropGarlicHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropGingerHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropGrapeHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropKaleJAFFA); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropKiwiHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropLeekHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropLettuceHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropMustardseedHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropOatsHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropOkraHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropOnionHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropParsnipHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropPeanutHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropPeasHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropPineappleHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropRadishHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropRaspberryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropRhubarbHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropRiceHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); } // These only grow on water in 1.7
-		tryModCrop = Block.getBlockFromName(ModObjects.cropRutabegaHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropRyeHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropScallionHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropSeaweedHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); } // These only grow on water in 1.7
-		tryModCrop = Block.getBlockFromName(ModObjects.cropSesameseedHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropSoybeanHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropSpiceleafHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropSpinachHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropStrawberryHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropSweetpotatoHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropTealeafHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropTomatoHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropTurnipHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(tryModCrop); harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropWaterchestnutHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); } // These only grow on water in 1.7
-		tryModCrop = Block.getBlockFromName(ModObjects.cropWhitemushroomHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropWintersquashHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-		tryModCrop = Block.getBlockFromName(ModObjects.cropZucchiniHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropArtichokeHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropAsparagusHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBambooHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBarleyHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBeanHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBeetHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBellpepperHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBlackberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBlueberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBroccoliHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropBrusselsproutHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCabbageHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+        tryModCrop = Block.getBlockFromName(ModObjects.cropCandleberryHC); if (tryModCrop != null) {}
+        tryModCrop = Block.getBlockFromName(ModObjects.cropCantaloupeHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCauliflowerHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCactusfruitHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(new CropAndSoilBlockstates(tryModCrop, Blocks.sand)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop, Blocks.sand));} // These only grow on sand in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCeleryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropChilipepperHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCoffeebeanHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCornHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCottonHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCranberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water));} // These only grow on water in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCucumberHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCurryleafHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropEggplantHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGarlicHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGingerHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGrapeHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropKaleJAFFA); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropKiwiHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropLeekHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropLettuceHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropMustardseedHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropOatsHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropOkraHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropOnionHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropParsnipHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropPeanutHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropPeasHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropPineappleHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRadishHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRaspberryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRhubarbHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRiceHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water));} // These only grow on water in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRutabegaHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropRyeHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropScallionHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSeaweedHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water));} // These only grow on water in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSesameseedHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSoybeanHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSpiceleafHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSpinachHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropStrawberryHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSweetpotatoHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropTealeafHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropTomatoHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropTurnipHC); if (tryModCrop != null) {harvestcraftCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropWaterchestnutHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water));} // These only grow on water in 1.7
+		tryModCrop = Block.getBlockFromName(ModObjects.cropWhitemushroomHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropWintersquashHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropZucchiniHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
 		// Unique to 1.12
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropAgaveHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropAmaranthHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropArrowrootHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropCassavaHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropChickpeaHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropElderberryHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropFlaxHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropGigapickleHC); if (tryModCrop != null) {}
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropGreengrapeHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropHuckleberryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropJicamaHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropJuniperHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropJuteHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropKaleHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropKenafHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropKohlrabiHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropLentilHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropMilletHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropMulberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropQuinoaHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropSisalHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(tryModCrop); harvestcraftCrops_savanna.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropTaroHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(tryModCrop); }
-//		tryModCrop = Block.getBlockFromName(ModObjects.cropTomatilloHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(tryModCrop); }
+		tryModCrop = Block.getBlockFromName(ModObjects.cropAgaveHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropAmaranthHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropArrowrootHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropCassavaHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropChickpeaHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropElderberryHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropFlaxHC); if (tryModCrop != null) {harvestcraftCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGigapickleHC); if (tryModCrop != null) {}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropGreengrapeHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropHuckleberryHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropJicamaHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropJuniperHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropJuteHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropKaleHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropKenafHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropKohlrabiHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropLentilHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropMilletHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropMulberryHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropQuinoaHC); if (tryModCrop != null) {harvestcraftCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropSisalHC); if (tryModCrop != null) {harvestcraftCrops_desert.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropTaroHC); if (tryModCrop != null) {harvestcraftCrops_jungle.add(new CropAndSoilBlockstates(tryModCrop)); harvestcraftCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+		tryModCrop = Block.getBlockFromName(ModObjects.cropTomatilloHC); if (tryModCrop != null) {harvestcraftCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop));}
+        
+		// Add Witchery crops
+		tryModCrop = Block.getBlockFromName(ModObjects.cropArtichoke_Wi); if (tryModCrop != null) {witcheryCrops_plains.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water)); witcheryCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water)); witcheryCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop, Blocks.water));}
+        tryModCrop = Block.getBlockFromName(ModObjects.cropBelladonna_Wi); if (tryModCrop != null) {witcheryCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); witcheryCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); witcheryCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+        tryModCrop = Block.getBlockFromName(ModObjects.cropGarlic_Wi); if (tryModCrop != null) {witcheryCrops_swamp.add(new CropAndSoilBlockstates(tryModCrop)); witcheryCrops_grove.add(new CropAndSoilBlockstates(tryModCrop));}
+        tryModCrop = Block.getBlockFromName(ModObjects.cropSnowbell_Wi); if (tryModCrop != null) {witcheryCrops_snowy.add(new CropAndSoilBlockstates(tryModCrop));}
+        tryModCrop = Block.getBlockFromName(ModObjects.cropWolfsbane_Wi); if (tryModCrop != null) {witcheryCrops_plains.add(new CropAndSoilBlockstates(tryModCrop)); witcheryCrops_taiga.add(new CropAndSoilBlockstates(tryModCrop)); witcheryCrops_savanna.add(new CropAndSoilBlockstates(tryModCrop));}
+		
+		
+        if (GeneralConfig.debugMessages)
+        {
+            Map<String, ArrayList<Block>> cropMap = new LinkedHashMap<String, ArrayList<Block>>();
+
+            cropMap.put("Chococraft", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : chocoCraftCrops) add(cwsb.getCropBlock());}});
+            cropMap.put("Dragon Quest Respect Mod", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : dragonQuestCrops) add(cwsb.getCropBlock());}});
+            cropMap.put("Harvestcraft Plains", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : harvestcraftCrops_plains) add(cwsb.getCropBlock());}});
+            cropMap.put("Harvestcraft Desert", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : harvestcraftCrops_desert) add(cwsb.getCropBlock());}});
+            cropMap.put("Harvestcraft Taiga", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : harvestcraftCrops_taiga) add(cwsb.getCropBlock());}});
+            cropMap.put("Harvestcraft Savanna", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : harvestcraftCrops_savanna) add(cwsb.getCropBlock());}});
+            cropMap.put("Harvestcraft Snowy", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : harvestcraftCrops_snowy) add(cwsb.getCropBlock());}});
+            cropMap.put("Harvestcraft Jungle", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : harvestcraftCrops_jungle) add(cwsb.getCropBlock());}});
+            cropMap.put("Harvestcraft Swamp", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : harvestcraftCrops_swamp) add(cwsb.getCropBlock());}});
+            cropMap.put("Harvestcraft Grove", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : harvestcraftCrops_grove) add(cwsb.getCropBlock());}});
+            cropMap.put("Witchery Plains", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : witcheryCrops_plains) add(cwsb.getCropBlock());}});
+            cropMap.put("Witchery Desert", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : witcheryCrops_desert) add(cwsb.getCropBlock());}});
+            cropMap.put("Witchery Taiga", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : witcheryCrops_taiga) add(cwsb.getCropBlock());}});
+            cropMap.put("Witchery Savanna", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : witcheryCrops_savanna) add(cwsb.getCropBlock());}});
+            cropMap.put("Witchery Snowy", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : witcheryCrops_snowy) add(cwsb.getCropBlock());}});
+            cropMap.put("Witchery Jungle", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : witcheryCrops_jungle) add(cwsb.getCropBlock());}});
+            cropMap.put("Witchery Swamp", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : witcheryCrops_swamp) add(cwsb.getCropBlock());}});
+            cropMap.put("Witchery Grove", new ArrayList<Block>() {{for (CropAndSoilBlockstates cwsb : witcheryCrops_grove) add(cwsb.getCropBlock());}});
+            
+            for (String registeredCropSet : cropMap.keySet())
+            {
+                LogHelper.info("Registered " + registeredCropSet + " crops:");
+                if (cropMap.get(registeredCropSet).size() > 0)
+                {
+                    for (Block block : cropMap.get(registeredCropSet)) {LogHelper.info("   " + block);}
+                }
+                else
+                {
+                    LogHelper.info("    (None)");
+                }
+            }
+        }
 	}
 	
 	
 	public static enum CropType {
-		MINECRAFT, CHOCOCRAFT, DRAGONQUEST, HARVESTCRAFT
+		MINECRAFT, CHOCOCRAFT, DRAGONQUEST, HARVESTCRAFT, WITCHERY
 	}
 		
 	
 	/**
 	 * New crop selector, so that crops can be picked on a per-tile basis
 	 */
-	public static CropState chooseRandomCrop(FunctionsVN.VillageType villageType, int growthMeta, Random random)
+	public static CropAndSoilBlockstates chooseRandomCrop(FunctionsVN.VillageType villageType, int growthMeta, Random random)
 	{
 		// First, determine what fraction of crops should be vanilla.
 		float chocoCraftWeighting = chocoCraftCrops.size() > 0 ? GeneralConfig.chococraftCropFarmRate : 0;
 		float dragonQuestWeighting = dragonQuestCrops.size() > 0 ? GeneralConfig.dragonQuestCropFarmRate : 0;
 		float harvestcraftWeighting = harvestcraftCrops_plains.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+        float witcheryWeighting = witcheryCrops_plains.size() > 0 ? GeneralConfig.witcheryCropFarmRate : 0;
 		switch (villageType)
 		{
-		case DESERT: harvestcraftWeighting = harvestcraftCrops_desert.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
-		case TAIGA: harvestcraftWeighting = harvestcraftCrops_taiga.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
-		case SAVANNA: harvestcraftWeighting = harvestcraftCrops_savanna.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
-		case SNOWY: harvestcraftWeighting = harvestcraftCrops_snowy.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
-		case JUNGLE: harvestcraftWeighting = harvestcraftCrops_jungle.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
-		case SWAMP: harvestcraftWeighting = harvestcraftCrops_swamp.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0; break;
+		case DESERT:
+		    harvestcraftWeighting = harvestcraftCrops_desert.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+		    witcheryWeighting = witcheryCrops_desert.size() > 0 ? GeneralConfig.witcheryCropFarmRate : 0;
+            break;
+		case TAIGA:
+		    harvestcraftWeighting = harvestcraftCrops_taiga.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+		    witcheryWeighting = witcheryCrops_taiga.size() > 0 ? GeneralConfig.witcheryCropFarmRate : 0;
+            break;
+		case SAVANNA:
+		    harvestcraftWeighting = harvestcraftCrops_savanna.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+		    witcheryWeighting = witcheryCrops_savanna.size() > 0 ? GeneralConfig.witcheryCropFarmRate : 0;
+            break;
+		case SNOWY:
+		    harvestcraftWeighting = harvestcraftCrops_snowy.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+		    witcheryWeighting = witcheryCrops_snowy.size() > 0 ? GeneralConfig.witcheryCropFarmRate : 0;
+            break;
+		case JUNGLE:
+		    harvestcraftWeighting = harvestcraftCrops_jungle.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+		    witcheryWeighting = witcheryCrops_jungle.size() > 0 ? GeneralConfig.witcheryCropFarmRate : 0;
+            break;
+		case SWAMP:
+		    harvestcraftWeighting = harvestcraftCrops_swamp.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+		    witcheryWeighting = witcheryCrops_swamp.size() > 0 ? GeneralConfig.witcheryCropFarmRate : 0;
+            break;
+        case GROVE:
+            harvestcraftWeighting = harvestcraftCrops_grove.size() > 0 ? GeneralConfig.harvestcraftCropFarmRate : 0;
+            witcheryWeighting = witcheryCrops_grove.size() > 0 ? GeneralConfig.witcheryCropFarmRate : 0;
+            break;
 		}
-		float vanillaWeighting = Math.max(1 - (chocoCraftWeighting + dragonQuestWeighting + harvestcraftWeighting), 0);
+		float vanillaWeighting = Math.max(1 - (chocoCraftWeighting + dragonQuestWeighting + harvestcraftWeighting + witcheryWeighting), 0);
 		
 		// Then, choose which mod you're selecting the crop from
 		CropType cropType = (CropType) FunctionsVN.weightedRandom(
-				new CropType[] {CropType.MINECRAFT, CropType.CHOCOCRAFT, CropType.DRAGONQUEST, CropType.HARVESTCRAFT},
-				new double[] {vanillaWeighting, chocoCraftWeighting, dragonQuestWeighting, harvestcraftWeighting},
+				new CropType[] {CropType.MINECRAFT, CropType.CHOCOCRAFT, CropType.DRAGONQUEST, CropType.HARVESTCRAFT, CropType.WITCHERY},
+				new double[] {vanillaWeighting, chocoCraftWeighting, dragonQuestWeighting, harvestcraftWeighting, witcheryWeighting},
 				random);
 		
 		// Finally, actually select the crop and export it
@@ -3921,65 +3958,91 @@ public class StructureVillageVN
 						new double[] {0.4, 0.3, 0.2, tryBeetroot==null ? 0 : 0.1},
 						random);
 				break;
+			
 			case DESERT:
 				vanillaCrop = (Block) FunctionsVN.weightedRandom(
 						new Block[] {Blocks.wheat, Blocks.melon_stem, tryBeetroot==null ? Blocks.wheat : tryBeetroot},
 						new double[] {0.7, 0.1, tryBeetroot==null ? 0 : 0.2},
 						random);
 				break;
+			
 			case TAIGA:
 				vanillaCrop = (Block) FunctionsVN.weightedRandom(
 						new Block[] {Blocks.wheat, Blocks.pumpkin_stem, Blocks.potatoes},
 						new double[] {0.5, 0.3, 0.2},
 						random);
 				break;
+			
 			case SAVANNA:
 				vanillaCrop = (Block) FunctionsVN.weightedRandom(
 						new Block[] {Blocks.wheat, Blocks.melon_stem},
 						new double[] {0.9, 0.1},
 						random);
 				break;
+			
 			case SNOWY:
 				vanillaCrop = (Block) FunctionsVN.weightedRandom(
 						new Block[] {Blocks.wheat, Blocks.carrots, Blocks.potatoes},
 						new double[] {0.1, 0.1, 0.8},
 						random);
 				break;
+			
 			case JUNGLE:
 				vanillaCrop = (Block) FunctionsVN.weightedRandom(
 						new Block[] {Blocks.wheat, Blocks.melon_stem},
 						new double[] {0.9, 0.1},
 						random);
 				break;
+			
 			case SWAMP:
 				vanillaCrop = (Block) FunctionsVN.weightedRandom(
 						new Block[] {Blocks.wheat, Blocks.pumpkin_stem},
 						new double[] {0.7, 0.3},
 						random);
 				break;
+            
+            case GROVE:
+                vanillaCrop = (Block) FunctionsVN.weightedRandom(
+                        new Block[] {Blocks.wheat, Blocks.carrots},
+                        new double[] {0.6, 0.4},
+                        random);
+                break;
 			}
-			return new CropState(vanillaCrop, growthMeta);
+			return new CropAndSoilBlockstates(vanillaCrop, growthMeta);
 		
 		case CHOCOCRAFT:
-			return new CropState(chocoCraftCrops.get(random.nextInt(chocoCraftCrops.size())), growthMeta, 5, random);
+			return new CropAndSoilBlockstates(chocoCraftCrops.get(random.nextInt(chocoCraftCrops.size())), growthMeta, 5, random);
 		
 		case DRAGONQUEST:
-			return new CropState(dragonQuestCrops.get(random.nextInt(dragonQuestCrops.size())), growthMeta);
+			return new CropAndSoilBlockstates(dragonQuestCrops.get(random.nextInt(dragonQuestCrops.size())), growthMeta);
 		
 		case HARVESTCRAFT:
 			switch (villageType) {
-			case PLAINS:  return new CropState(harvestcraftCrops_plains.get(random.nextInt(harvestcraftCrops_plains.size())), growthMeta);
-			case DESERT:  return new CropState(harvestcraftCrops_desert.get(random.nextInt(harvestcraftCrops_desert.size())), growthMeta);
-			case TAIGA:   return new CropState(harvestcraftCrops_taiga.get(random.nextInt(harvestcraftCrops_taiga.size())), growthMeta);
-			case SAVANNA: return new CropState(harvestcraftCrops_savanna.get(random.nextInt(harvestcraftCrops_savanna.size())), growthMeta);
-			case SNOWY:   return new CropState(harvestcraftCrops_snowy.get(random.nextInt(harvestcraftCrops_snowy.size())), growthMeta);
-			case JUNGLE:  return new CropState(harvestcraftCrops_jungle.get(random.nextInt(harvestcraftCrops_jungle.size())), growthMeta);
-			case SWAMP:   return new CropState(harvestcraftCrops_swamp.get(random.nextInt(harvestcraftCrops_swamp.size())), growthMeta);
+			case PLAINS:  return new CropAndSoilBlockstates(harvestcraftCrops_plains.get(random.nextInt(harvestcraftCrops_plains.size())), growthMeta);
+			case DESERT:  return new CropAndSoilBlockstates(harvestcraftCrops_desert.get(random.nextInt(harvestcraftCrops_desert.size())), growthMeta);
+			case TAIGA:   return new CropAndSoilBlockstates(harvestcraftCrops_taiga.get(random.nextInt(harvestcraftCrops_taiga.size())), growthMeta);
+			case SAVANNA: return new CropAndSoilBlockstates(harvestcraftCrops_savanna.get(random.nextInt(harvestcraftCrops_savanna.size())), growthMeta);
+			case SNOWY:   return new CropAndSoilBlockstates(harvestcraftCrops_snowy.get(random.nextInt(harvestcraftCrops_snowy.size())), growthMeta);
+			case JUNGLE:  return new CropAndSoilBlockstates(harvestcraftCrops_jungle.get(random.nextInt(harvestcraftCrops_jungle.size())), growthMeta);
+			case SWAMP:   return new CropAndSoilBlockstates(harvestcraftCrops_swamp.get(random.nextInt(harvestcraftCrops_swamp.size())), growthMeta);
+            case GROVE:   return new CropAndSoilBlockstates(harvestcraftCrops_grove.get(random.nextInt(harvestcraftCrops_grove.size())), growthMeta);
 			}
+	        
+        case WITCHERY:
+            switch (villageType) {
+            case PLAINS:  return new CropAndSoilBlockstates(witcheryCrops_plains.get(random.nextInt(witcheryCrops_plains.size())), growthMeta);
+            case DESERT:  return new CropAndSoilBlockstates(witcheryCrops_desert.get(random.nextInt(witcheryCrops_desert.size())), growthMeta);
+            case TAIGA:   return new CropAndSoilBlockstates(witcheryCrops_taiga.get(random.nextInt(witcheryCrops_taiga.size())), growthMeta);
+            case SAVANNA: return new CropAndSoilBlockstates(witcheryCrops_savanna.get(random.nextInt(witcheryCrops_savanna.size())), growthMeta);
+            case SNOWY:   return new CropAndSoilBlockstates(witcheryCrops_snowy.get(random.nextInt(witcheryCrops_snowy.size())), growthMeta);
+            case JUNGLE:  return new CropAndSoilBlockstates(witcheryCrops_jungle.get(random.nextInt(witcheryCrops_jungle.size())), growthMeta);
+            case SWAMP:   return new CropAndSoilBlockstates(witcheryCrops_swamp.get(random.nextInt(witcheryCrops_swamp.size())), growthMeta);
+            case GROVE:   return new CropAndSoilBlockstates(witcheryCrops_grove.get(random.nextInt(witcheryCrops_grove.size())), growthMeta);
+            }
 		}
 		
 		// If all else fails, return good old reliable wheat
-		return new CropState(Blocks.wheat, growthMeta);
+		return new CropAndSoilBlockstates(new CropAndSoilBlockstates(Blocks.wheat), growthMeta);
 	}
 	
 	
@@ -4011,6 +4074,8 @@ public class StructureVillageVN
 			return JungleStructures.getRandomJungleDecorBlueprint(villageType, materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
 		case SWAMP:
 			return SwampStructures.getRandomSwampDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
+        case GROVE:
+            return GroveStructures.getRandomGroveDecorBlueprint(materialType, disallowModSubs, biome, horizIndex, random, allowPiles);
 		}
 	}
 	

@@ -189,14 +189,14 @@ public class GroveStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
@@ -204,7 +204,7 @@ public class GroveStructures
 				
 				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
@@ -319,8 +319,8 @@ public class GroveStructures
     		
     		// White Concrete, or Stained Terracotta for any other color
         	Block concreteBlock = Blocks.stained_hardened_clay;
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor5 : 8); // Gray
-        	int concreteMeta = GeneralConfig.useVillageColors ? townColor5 : 8; // Gray
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor5 : 7); // Gray
+        	int concreteMeta = GeneralConfig.useVillageColors ? townColor5 : 7; // Gray
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
         	for (int[] uvw : new int[][]{
     			{7,4,9}, 
@@ -584,14 +584,14 @@ public class GroveStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
@@ -599,7 +599,7 @@ public class GroveStructures
 				
 				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
@@ -1134,14 +1134,14 @@ public class GroveStructures
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
-	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 	            	else {this.villageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
 	            	}
 				catch (Exception e) {this.villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
 				
 				try {
-	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedMaterialType = (String) (mappedBiomes.get(Reference.KEY_MaterialTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedMaterialType.equals(Reference.EMPTYSTRING)) {this.materialType = FunctionsVN.MaterialType.getMaterialTemplateForBiome(chunkManager, posX, posZ);}
 	            	else {this.materialType = FunctionsVN.MaterialType.getMaterialTypeFromName(mappedMaterialType, FunctionsVN.MaterialType.OAK);}
 	            	}
@@ -1149,7 +1149,7 @@ public class GroveStructures
 				
 				// Check if this biome was specified as "noSub" via "Spawn Biome Names" config entry
 				try {
-	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(biome.biomeName));
+	            	String mappedBlockModSubs = (String) (mappedBiomes.get(Reference.KEY_DisallowBlockSubs)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
 	            	if (mappedBlockModSubs.toLowerCase().trim().equals(Reference.KEY_nosub)) {this.disallowModSubs = true;}
 	            	else {this.disallowModSubs = false;}
 	            	}
@@ -3774,7 +3774,7 @@ public class GroveStructures
         		{1,4,1, 1,4,1, 3+4}, {5,4,1, 5,4,1, 3+4}, 
         		
         		// Rear trim
-        		{3,7,9, 9,7,8, 3}, 
+        		{3,7,9, 9,7,9, 3}, 
         		{3,7,10, 3,7,10, 2+4}, 
         		{2,6,9, 2,6,9, 0}, {3,6,9, 3,6,9, 2+4}, {4,6,9, 4,6,9, 1}, 
         		{1,5,9, 1,5,9, 0}, {2,5,9, 2,5,9, 1+4}, {4,5,9, 4,5,9, 0+4}, {5,5,9, 5,5,9, 1}, 
@@ -5526,8 +5526,8 @@ public class GroveStructures
     		
 
     		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor3 : 6; // Pink
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor3 : 6); // Pink
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Upstairs
@@ -5961,23 +5961,23 @@ public class GroveStructures
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
+//    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
+//    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
     		// Establish top and filler blocks, substituting Grass and Dirt if they're null
-    		Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
-    		Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
+//    		Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+//    		Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
         	
         	// Clear space above
         	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
             
             // Follow the blueprint to set up the starting foundation
-        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
+//        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
             this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
-					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
-					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
-    		
+                    biomeCobblestoneBlock, //FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
+                    biomeCobblestoneMeta, //FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
+                    biomeCobblestoneBlock, //FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
+                    biomeCobblestoneMeta //FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta
+                    );
     		
     		// Cobblestone
     		for(int[] uvwuvw : new int[][]{
@@ -7391,8 +7391,8 @@ public class GroveStructures
     		
 
     		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor2 : 14; // Red
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 14); // Red
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Front wall
@@ -7674,7 +7674,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor2 : 14); // Red
+                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
             	}
             }
             
@@ -8749,8 +8749,8 @@ public class GroveStructures
     		
 
     		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor2 : 14; // Red
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 14); // Red
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Front wall
@@ -8913,7 +8913,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor2 : 14); // Red
+                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
             	}
             }
             
@@ -9529,8 +9529,8 @@ public class GroveStructures
     		
 
     		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor3 : 6; // Pink
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor3 : 6); // Pink
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Back
@@ -9700,7 +9700,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor3 : 6); // Pink
+                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
             	}
             }
             
@@ -10289,8 +10289,8 @@ public class GroveStructures
     		
 
     		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor5 : 7; // Gray
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor5 : 7); // Gray
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Back
@@ -10551,7 +10551,7 @@ public class GroveStructures
             
             
             // Carpet
-            this.fillWithMetadataBlocks(world, structureBB, 4,2,4, 5,2,4, Blocks.carpet, GeneralConfig.useVillageColors ? this.townColor4 : 4, Blocks.carpet, GeneralConfig.useVillageColors ? this.townColor4 : 4, false); // 4 is yellow
+            this.fillWithMetadataBlocks(world, structureBB, 4,2,4, 5,2,4, Blocks.carpet, GeneralConfig.useVillageColors ? this.townColor : 0, Blocks.carpet, GeneralConfig.useVillageColors ? this.townColor4 : 4, false); // White
             
             // Ladder
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.ladder, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLadderBlock = (Block)blockObject[0];
@@ -10573,7 +10573,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor2 : 14); // Red
+                			GeneralConfig.useVillageColors ? this.townColor4 : 4); // Yellow
             	}
             }
             
@@ -10742,8 +10742,8 @@ public class GroveStructures
     		
 
     		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor2 : 14; // Red
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 14); // Red
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Back
@@ -10960,7 +10960,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor2 : 14); // Red
+                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
             	}
             }
             
@@ -11155,8 +11155,8 @@ public class GroveStructures
     		
 
     		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor3 : 6; // Pink
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor3 : 6); // Pink
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Back
@@ -11395,7 +11395,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor3 : 6); // Pink
+                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
             	}
             }
             
@@ -11567,8 +11567,8 @@ public class GroveStructures
     		
             
     		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor4 : 4; // Yellow
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor4 : 4); // Yellow
         	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Back
@@ -11812,7 +11812,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor2 : 14); // Red
+                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
             	}
             }
             
@@ -14384,7 +14384,15 @@ public class GroveStructures
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomePlankBlock, biomePlankMeta, biomePlankBlock, biomePlankMeta, false);	
             }
-            this.placeBlockAtCurrentPosition(world, Blocks.torch, StructureVillageVN.getTorchRotationMeta(1, this.coordBaseMode), 10, 2, 4, structureBB);
+            
+            
+            // Torches
+            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+                {10,2,4, 1}, 
+                })
+            {
+                this.placeBlockAtCurrentPosition(world, Blocks.torch, StructureVillageVN.getTorchRotationMeta(uvwo[3], this.coordBaseMode), uvwo[0], uvwo[1], uvwo[2], structureBB);
+            }
             
         	
             // Logs (Vertical)
@@ -15011,7 +15019,7 @@ public class GroveStructures
     							);
             	int decorDepth = (Integer) FunctionsVN.weightedRandom(
             			Reference.decorDistances,
-            			Reference.plainsDecorWeights, // Re-using this for Grove type
+            			Reference.groveDecorWeights, // Re-using this for Grove type
             			randomFromXYZ);
             	
             	uvw[2] = decorDepth;
@@ -15068,6 +15076,7 @@ public class GroveStructures
             	ArrayList<BlueprintData> decorBlueprint = StructureVillageVN.getRandomDecorBlueprint(this.villageType, this.materialType, this.disallowModSubs, this.biome, this.coordBaseMode, randomFromXYZ, 
             			VillageGeneratorConfigHandler.villagePileRestrictionLevel < 4,
             			VillageGeneratorConfigHandler.allowTaigaTroughs && !VillageGeneratorConfigHandler.restrictTaigaTroughs);
+            	
             	this.generateDecor(world, structureBB, randomFromXYZ, uvw, decorHeightY, decorBlueprint);
             	
             	// Grass base
@@ -15105,7 +15114,15 @@ public class GroveStructures
     
     public static enum DecorType
 	{
-		LAMP, CHERRY_TREE, FLOWER_PATCH, HAY_PILE, NOTHING;
+		LAMP, 
+		HANGING_LAMP,
+		LANTERN_ON_POST,
+		LANTERN_ON_TAPERING_POST,
+		BARREL,
+		CHERRY_TREE, 
+		FLOWER_PATCH, 
+		HAY_PILE, 
+		NOTHING;
 	}
     
 	/**
@@ -15114,9 +15131,23 @@ public class GroveStructures
 	public static ArrayList<BlueprintData> getRandomGroveDecorBlueprint(MaterialType materialType, boolean disallowModSubs, BiomeGenBase biome, int coordBaseMode, Random random, boolean allowPiles)
 	{
 		DecorType decor = (DecorType) FunctionsVN.weightedRandom(
-    			new DecorType[] {DecorType.LAMP, DecorType.CHERRY_TREE, DecorType.FLOWER_PATCH, DecorType.HAY_PILE, DecorType.NOTHING},
+    			new DecorType[] {
+    			        DecorType.LAMP, 
+    			        DecorType.HANGING_LAMP,
+    			        DecorType.LANTERN_ON_POST,
+    			        DecorType.LANTERN_ON_TAPERING_POST,
+    			        DecorType.BARREL,
+    			        DecorType.CHERRY_TREE, 
+    			        DecorType.FLOWER_PATCH, 
+    			        DecorType.HAY_PILE, 
+    			        DecorType.NOTHING
+    			        },
     			new double[] {
-    					2, // Grove Lamp
+    					1, // Tall covered lamp on a fence by AstroTibs
+    					1, // Hanging covered lamp by AstroTibs
+                        1, // Lantern on cobblestone wall by AstroTibs
+                        1, // Lantern on cobblestone wall on cobblestone block by AstroTibs
+                        ModObjects.chooseModBarrelBlock()==null ? 0 : 1, // Barrel
     					1, // Cherry tree
     					1, // Grove flower patch
     					allowPiles ? 1 : 0, // Pile of hay
@@ -15135,39 +15166,87 @@ public class GroveStructures
 		
 		Object[] blockObject;
     	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, materialType, biome, disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0]; int biomeFenceMeta = (Integer)blockObject[1];
-    	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, materialType, biome, disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
     	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, materialType, biome, disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
     	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (biome!=null && biome.topBlock!=null) {biomeTopBlock=biome.topBlock; biomeTopMeta=0;}
 		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, materialType, biome, disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
 		Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (biome!=null && biome.fillerBlock!=null) {biomeFillerBlock=biome.fillerBlock; biomeFillerMeta=0;}
-		
-    	
-    	// For stripped wood specifically
-    	BlockMetaPair blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, materialType, 0, true);
-    	Block biomeStrippedWoodOrLogOrLogVerticBlock = blockMetaPair.getBlock(); int biomeStrippedWoodOrLogOrLogVerticMeta = blockMetaPair.getMeta();
-    	
+        blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, materialType, biome, disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
+        blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone_wall, 0, materialType, biome, disallowModSubs); Block biomeCobblestoneWallBlock = (Block)blockObject[0]; int biomeCobblestoneWallMeta = (Integer)blockObject[1];
+        blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 0, materialType, biome, disallowModSubs); Block biomeWoodSlabLowerBlock = (Block)blockObject[0]; int biomeWoodSlabLowerMeta = (Integer)blockObject[1];
+        blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
+        blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
+        blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.trapdoor, 0, materialType, biome, disallowModSubs); Block biomeTrapdoorBlock = (Block)blockObject[0]; 
+        
+        // Barrel
+        Block barrelBlock = ModObjects.chooseModBarrelBlock();
+        boolean isChestType=(barrelBlock==null);
+        if (isChestType) {barrelBlock = (Block)StructureVillageVN.getBiomeSpecificBlockObject(Blocks.chest, 0, materialType, biome, disallowModSubs)[0];}
+        
     	// For pile generation
     	List<int[]>[] pileUVWCoords;
     	
     	
         switch (decorType)
         {
-    	case LAMP: // Grove Lamp
-    		
-        	BlueprintData.addPlaceBlock(blueprint, 0, 3, 0, biomeTopBlock, biomeTopMeta);
-    		BlueprintData.addFillWithBlocks(blueprint, 0, 0, 0, 0, 2, 0, biomeFenceBlock, biomeFenceMeta);
-    		BlueprintData.addPlaceBlock(blueprint, 0, 3, 0, biomeStrippedWoodOrLogOrLogVerticBlock, biomeStrippedWoodOrLogOrLogVerticMeta);
-    		for (int[] lamp_uwm : new int[][]{
-    			{-1,0,3},
-    			{1,0,1},
-    			{0,-1,2},
-    			{0,1,0}
-    			}) {
-    			BlueprintData.addPlaceBlock(blueprint, lamp_uwm[0], 3, lamp_uwm[1], Blocks.torch, StructureVillageVN.getTorchRotationMeta(lamp_uwm[2], coordBaseMode));
-    		}
-    		
+    	case LAMP: // Tall covered lamp on a fence
+
+            BlueprintData.addFillBelowTo(blueprint, 0, -2, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeFillerBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, -1, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeTopBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeTopMeta);
+            BlueprintData.addFillWithBlocks(blueprint, 0, 0, 0, 0, 2, 0, biomeFenceBlock, biomeFenceMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, 3, 0, biomeSittingLanternBlock, biomeSittingLanternMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, 4, 0, biomeWoodSlabLowerBlock, biomeWoodSlabLowerMeta);
+            // Trap door enclosure
+            // Left
+            BlueprintData.addPlaceBlock(blueprint, -1, 3, 0, biomeTrapdoorBlock, coordBaseMode%2==0 ? 6 : 4);
+            // Right
+            BlueprintData.addPlaceBlock(blueprint, 1, 3, 0, biomeTrapdoorBlock, coordBaseMode%2==0 ? 7 : 5);
+            // Front
+            BlueprintData.addPlaceBlock(blueprint, 0, 3, -1, biomeTrapdoorBlock, (new int[]{4, 7, 5, 6})[coordBaseMode]);
+            // Back
+            BlueprintData.addPlaceBlock(blueprint, 0, 3, 1, biomeTrapdoorBlock, (new int[]{5, 6, 4, 7})[coordBaseMode]);
+            break;
+            
+    	case HANGING_LAMP: // Tall covered overhanging lamp
+
+            BlueprintData.addFillBelowTo(blueprint, 0, -2, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeFillerBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, -1, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeTopBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeTopMeta);
+            BlueprintData.addFillWithBlocks(blueprint, 0, 0, 0, 0, 4, 0, biomeFenceBlock, biomeFenceMeta);
+            BlueprintData.addFillWithBlocks(blueprint, 0, 4, -2, 0, 4, -1, biomeFenceBlock, biomeFenceMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, 3, -2, biomeHangingLanternBlock, biomeHangingLanternMeta);
+            // Trap door enclosure
+            // Left
+            BlueprintData.addPlaceBlock(blueprint, -1, 3, -2, biomeTrapdoorBlock, coordBaseMode%2==0 ? 6 : 4);
+            // Right
+            BlueprintData.addPlaceBlock(blueprint, 1, 3, -2, biomeTrapdoorBlock, coordBaseMode%2==0 ? 7 : 5);
+            // Front
+            BlueprintData.addPlaceBlock(blueprint, 0, 3, -3, biomeTrapdoorBlock, (new int[]{4, 7, 5, 6})[coordBaseMode]);
+            // Back
+            BlueprintData.addPlaceBlock(blueprint, 0, 3, -1, biomeTrapdoorBlock, (new int[]{5, 6, 4, 7})[coordBaseMode]);
     		break;
     	
+        case LANTERN_ON_POST: // Lamp on a cobblestone wall
+
+            BlueprintData.addFillBelowTo(blueprint, 0, -2, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeFillerBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, -1, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeTopBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeTopMeta);
+            BlueprintData.addFillWithBlocks(blueprint, 0, 0, 0, 0, 1, 0, biomeCobblestoneWallBlock, biomeCobblestoneWallMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, 2, 0, biomeSittingLanternBlock, biomeSittingLanternMeta);
+            break;
+        
+        case LANTERN_ON_TAPERING_POST: // Lamp on a cobblestone wall atop a cobblestone block
+
+            BlueprintData.addFillBelowTo(blueprint, 0, -2, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeFillerBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, -1, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeTopBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeTopMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, 0, 0, biomeCobblestoneBlock, biomeCobblestoneMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, 1, 0, biomeCobblestoneWallBlock, biomeCobblestoneWallMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, 2, 0, biomeSittingLanternBlock, biomeSittingLanternMeta);
+            break;
+    	
+        case BARREL:
+            BlueprintData.addFillBelowTo(blueprint, 0, -2, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeFillerBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeFillerMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, -1, 0, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneBlock : biomeTopBlock, FunctionsVN.shouldUseCobblestoneFoundation(biome) ? biomeCobblestoneMeta : biomeTopMeta);
+            BlueprintData.addPlaceBlock(blueprint, 0, 0, 0, barrelBlock, StructureVillageVN.chooseFurnaceMeta(isChestType?2:-1, coordBaseMode));
+            break;
+        
     	case CHERRY_TREE: // Cherry tree
     		break;
     		

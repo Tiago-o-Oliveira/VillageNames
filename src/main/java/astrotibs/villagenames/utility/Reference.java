@@ -130,6 +130,7 @@ public class Reference
 	VN_SAVANNA_HOUSE = "vn_savanna_house",
 	VN_SNOWY_HOUSE = "vn_snowy_house",
 	VN_TAIGA_HOUSE = "vn_taiga_house",
+    VN_GROVE_HOUSE = "vn_grove_house",
 	VN_JUNGLE_HOUSE = "vn_jungle_house",
 	VN_SWAMP_HOUSE = "vn_swamp_house",
 	VN_ARMORER = "vn_armorer",
@@ -509,18 +510,18 @@ public class Reference
 			// two-person contributions times 3,
 			// and three-person contributions times 2.
 			(41 + 35 + 30 + 40 + 34) * 6, // Vanilla Plains, Desert, Taiga, Savanna, and Snowy structures (times six, see above)
-			476, // AstroTibs
-			2, // BluSunrize
+			508, // AstroTibs
+			4, // BluSunrize
 			2, // DelirusCrux
 			9, // Dakotah2468
 			9, // Emoniph
 			9, // HazelBiter
-			90, // jss2a98aj
-			17, // KibaTheBarbarian
+			93, // jss2a98aj
+			20, // KibaTheBarbarian
 			42, // Lonemind
 			6, // Overjay
 			6, // Roadhog360
-			551, // THASSELHOFF
+			595, // THASSELHOFF
 			59, // Unspoken1807
 			48, // WhatsUpMoe2
 	};
@@ -533,7 +534,7 @@ public class Reference
     public static double[] snowyDecorWeights = new double[8];
     public static double[] jungleDecorWeights = new double[]{1, 2, 3, 8, 4, 2, 0, 0};
     public static double[] swampDecorWeights = new double[]{0, 1, 9, 5, 0, 0, 0, 0};
-    // Grove will just use the Plains values because it's essentially a copy
+    public static double[] groveDecorWeights = new double[8];
     static {
     	// Decor distance distributions
     	
@@ -689,5 +690,7 @@ public class Reference
     		// Add to the final array
     		snowyDecorWeights = FunctionsVN.sumTwoArraysElementWise(snowyDecorWeights, streetEntryDistributionsTimesWeight);
     	}
+    	
+        groveDecorWeights = plainsDecorWeights;
     }
 }

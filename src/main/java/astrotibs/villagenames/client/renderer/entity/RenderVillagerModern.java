@@ -42,16 +42,17 @@ public class RenderVillagerModern extends RenderVillager {
 	static final String MIDLC = (Reference.MOD_ID).toLowerCase(); // Same with Mod ID
 	
 	// Base skin texture
-	private static final ResourceLocation VILLAGER_BASE_SKIN = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("villager.png").toString());
+	private static final ResourceLocation VILLAGER_BASE_SKIN     = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("villager.png").toString());
 	
 	// Biome-based types
-	private static final ResourceLocation VILLAGER_TYPE_DESERT  = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/desert.png").toString());
-	private static final ResourceLocation VILLAGER_TYPE_JUNGLE  = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/jungle.png").toString());
-	private static final ResourceLocation VILLAGER_TYPE_PLAINS  = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/plains.png").toString());
-	private static final ResourceLocation VILLAGER_TYPE_SAVANNA = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/savanna.png").toString());
-	private static final ResourceLocation VILLAGER_TYPE_SNOW    = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/snow.png").toString());
-	private static final ResourceLocation VILLAGER_TYPE_SWAMP   = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/swamp.png").toString());
-	private static final ResourceLocation VILLAGER_TYPE_TAIGA   = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/taiga.png").toString());
+	private static final ResourceLocation VILLAGER_TYPE_DESERT   = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/desert.png").toString());
+    private static final ResourceLocation VILLAGER_TYPE_GROVE    = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/grove.png").toString());
+	private static final ResourceLocation VILLAGER_TYPE_JUNGLE   = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/jungle.png").toString());
+	private static final ResourceLocation VILLAGER_TYPE_PLAINS   = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/plains.png").toString());
+	private static final ResourceLocation VILLAGER_TYPE_SAVANNA  = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/savanna.png").toString());
+	private static final ResourceLocation VILLAGER_TYPE_SNOW     = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/snow.png").toString());
+	private static final ResourceLocation VILLAGER_TYPE_SWAMP    = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/swamp.png").toString());
+	private static final ResourceLocation VILLAGER_TYPE_TAIGA    = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/taiga.png").toString());
 	// Custom biome types
 	private static final ResourceLocation VILLAGER_TYPE_FOREST   = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/forest.png").toString());
 	private static final ResourceLocation VILLAGER_TYPE_AQUATIC  = new ResourceLocation(MIDLC, (new StringBuilder()).append(VAD).append("type/aquatic.png").toString());
@@ -139,6 +140,7 @@ public class RenderVillagerModern extends RenderVillager {
     		{VILLAGER_TYPE_SNOW.toString(), "sno"},
     		{VILLAGER_TYPE_END.toString(), "end"},
     		{VILLAGER_TYPE_NETHER.toString(), "net"},
+            {VILLAGER_TYPE_GROVE.toString(), "gro"},
     		};
     
     private static final String[][] careerTextures = new String[][] {

@@ -67,6 +67,7 @@ import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveSmall
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveSmallHouse8;
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveStable1;
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveStable2;
+import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveStreetDecor1;
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveTannery1;
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveTemple1;
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveTemple2;
@@ -6400,54 +6401,6 @@ public class StructureCreationHandlers
 	    	if (startPiece instanceof StartVN) {return GroveMediumHouse2.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
 	    }
 	}
-//	
-//	// Plains Market 1
-//	public static class PlainsMeetingPoint4_Handler implements IVillageCreationHandler
-//	{
-//		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernPlainsMeetingPoint4_vals;
-//		
-//	    @Override
-//	    public PieceWeight getVillagePieceWeight(Random random, int villageSize)
-//	    {
-//	    	double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
-//	    	double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
-//	    	double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
-//	    	return new PieceWeight(PlainsMeetingPoint4.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
-//	    }
-//	    
-//	    @Override
-//	    public Class<?> getComponentClass() {return PlainsMeetingPoint4.class;}
-//	    
-//	    @Override
-//	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
-//	    {
-//	    	if (startPiece instanceof StartVN) {return PlainsMeetingPoint4.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
-//	    }
-//	}
-//	
-//	// Plains Market 2
-//	public static class PlainsMeetingPoint5_Handler implements IVillageCreationHandler
-//	{
-//		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernPlainsMeetingPoint5_vals;
-//		
-//	    @Override
-//	    public PieceWeight getVillagePieceWeight(Random random, int villageSize)
-//	    {
-//	    	double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
-//	    	double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
-//	    	double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
-//	    	return new PieceWeight(PlainsMeetingPoint5.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
-//	    }
-//	    
-//	    @Override
-//	    public Class<?> getComponentClass() {return PlainsMeetingPoint5.class;}
-//	    
-//	    @Override
-//	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
-//	    {
-//	    	if (startPiece instanceof StartVN) {return PlainsMeetingPoint5.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
-//	    }
-//	}
 	
 	// Grove Shepherd House
 	public static class GroveShepherdsHouse1_Handler implements IVillageCreationHandler
@@ -6473,30 +6426,6 @@ public class StructureCreationHandlers
 	    	if (startPiece instanceof StartVN) {return GroveShepherdsHouse1.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
 	    }
 	}
-//	
-//	// Plains Small Farm
-//	public static class PlainsSmallFarm1_Handler implements IVillageCreationHandler
-//	{
-//		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernPlainsSmallFarm1_vals;
-//		
-//	    @Override
-//	    public PieceWeight getVillagePieceWeight(Random random, int villageSize)
-//	    {
-//	    	double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
-//	    	double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
-//	    	double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
-//	    	return new PieceWeight(PlainsSmallFarm1.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
-//	    }
-//	    
-//	    @Override
-//	    public Class<?> getComponentClass() {return PlainsSmallFarm1.class;}
-//	    
-//	    @Override
-//	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
-//	    {
-//	    	if (startPiece instanceof StartVN) {return PlainsSmallFarm1.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
-//	    }
-//	}
 	
 	// Grove Small House 1
 	public static class GroveSmallHouse1_Handler implements IVillageCreationHandler
@@ -6859,30 +6788,30 @@ public class StructureCreationHandlers
 	    	if (startPiece instanceof StartVN) {return GroveWeaponsmith1.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
 	    }
 	}
-//	
-//	// Grove Road Decor
-//	public static class GroveStreetDecor1_Handler implements IVillageCreationHandler
-//	{
-//		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernGroveStreetDecor1_vals;
-//		
-//	    @Override
-//	    public PieceWeight getVillagePieceWeight(Random random, int villageSize)
-//	    {
-//	    	double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
-//	    	double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
-//	    	double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
-//	    	return new PieceWeight(GroveStreetDecor1.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
-//	    }
-//	    
-//	    @Override
-//	    public Class<?> getComponentClass() {return GroveStreetDecor1.class;}
-//	    
-//	    @Override
-//	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
-//	    {
-//	    	if (startPiece instanceof StartVN) {return GroveStreetDecor1.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
-//	    }
-//	}
+	
+	// Grove Road Decor
+	public static class GroveStreetDecor1_Handler implements IVillageCreationHandler
+	{
+		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernGroveStreetDecor1_vals;
+		
+	    @Override
+	    public PieceWeight getVillagePieceWeight(Random random, int villageSize)
+	    {
+	    	double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
+	    	double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
+	    	double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
+	    	return new PieceWeight(GroveStreetDecor1.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
+	    }
+	    
+	    @Override
+	    public Class<?> getComponentClass() {return GroveStreetDecor1.class;}
+	    
+	    @Override
+	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
+	    {
+	    	if (startPiece instanceof StartVN) {return GroveStreetDecor1.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
+	    }
+	}
 	
 //	// Grove Road Accent
 //	public static class GroveRoadAccent_Handler implements IVillageCreationHandler
@@ -7486,6 +7415,30 @@ public class StructureCreationHandlers
 	    	if (startPiece instanceof StartVN) {return DragonQuestRespectMod.SwampInn.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
 	    }
 	}
+    
+    // Grove Inn
+    public static class DragonQuestRespectModGroveInn_Handler implements IVillageCreationHandler
+    {
+        ArrayList<Double> ali = ModComponentConfigHandler.dragonQuestRespectModGroveInnStats_vals;
+        
+        @Override
+        public PieceWeight getVillagePieceWeight(Random random, int villageSize)
+        {
+            double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
+            double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
+            double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
+            return new PieceWeight(DragonQuestRespectMod.GroveInn.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
+        }
+        
+        @Override
+        public Class<?> getComponentClass() {return DragonQuestRespectMod.GroveInn.class;}
+        
+        @Override
+        public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
+        {
+            if (startPiece instanceof StartVN) {return DragonQuestRespectMod.GroveInn.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
+        }
+    }
 	
 	// Plains Pawn Shop
 	public static class DragonQuestRespectModPlainsPawnShop_Handler implements IVillageCreationHandler
@@ -10309,4 +10262,28 @@ public class StructureCreationHandlers
 	    	if (startPiece instanceof StartVN) {return Witchery.SwampKeep.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
 	    }
 	}
+    
+    // Grove Keep
+    public static class witcheryGroveKeep_Handler implements IVillageCreationHandler
+    {
+        ArrayList<Double> ali = ModComponentConfigHandler.witcheryGroveKeepStats_vals;
+        
+        @Override
+        public PieceWeight getVillagePieceWeight(Random random, int villageSize)
+        {
+            double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
+            double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
+            double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
+            return new PieceWeight(Witchery.GroveKeep.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
+        }
+        
+        @Override
+        public Class<?> getComponentClass() {return Witchery.GroveKeep.class;}
+        
+        @Override
+        public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
+        {
+            if (startPiece instanceof StartVN) {return Witchery.GroveKeep.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
+        }
+    }
 }

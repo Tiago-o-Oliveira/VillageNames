@@ -287,6 +287,41 @@ public class ChestLootHandler {
 		{
 			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
 		}
+                
+        
+        // --- Grove House --- //
+        
+        chestGenHooks = ChestGenHooks.getInfo(Reference.VN_GROVE_HOUSE);
+        
+        // Number of stacks in a chest
+        stacks_min=3;
+        stacks_max=8;
+        
+        chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+        
+        // Register chest entries: ItemStack, stackMin, stackMax, weight
+        
+        Block riceCake_HC = Block.getBlockFromName(ModObjects.riceCake_HC);
+        
+        for (Object[] chestItemObject : new Object[][]{
+            {new ItemStack(Items.gold_nugget), 1, 3, DEFAULT_LOOT_STACK_WEIGHT},
+            {new ItemStack(Blocks.yellow_flower), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, 2}, // Dandelion
+            {new ItemStack(Blocks.red_flower, 1, 8), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, DEFAULT_LOOT_STACK_WEIGHT}, // Oxeye Daisy
+            {riceCake_HC==null ? null : new ItemStack(riceCake_HC), 1, 4, 10}, // Harvestcraft rice
+            {new ItemStack(Items.carrot), 1, 3, 2},
+            {new ItemStack(Items.fish, 1, 1), DEFAULT_LOOT_STACK_MINIMUM, 3, 3}, // Raw Salmon
+            {new ItemStack(Items.apple), 1, 2, 2},
+            {new ItemStack(Items.paper), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, 3},
+            {new ItemStack(Items.feather), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, DEFAULT_LOOT_STACK_WEIGHT},
+            {new ItemStack(Items.emerald), 1, 4, 2},
+            {ModObjects.chooseModCherrySapling(), 1, 2, 5},
+            {new ItemStack(Items.fish, 1, 3), DEFAULT_LOOT_STACK_MINIMUM, 1, 1}, // Pufferfish
+            {new ItemStack(Items.dye, 1, 0), DEFAULT_LOOT_STACK_MINIMUM, 1, 2}, // Ink sac
+            {new ItemStack(Items.stick), 2, 2, 5},
+        })
+        {
+            if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+        }
 		
 		
 		// --- Jungle House --- //
@@ -1119,6 +1154,7 @@ public class ChestLootHandler {
 		case SNOWY:   return Reference.VN_SNOWY_HOUSE;
 		case JUNGLE:  return Reference.VN_JUNGLE_HOUSE;
 		case SWAMP:   return Reference.VN_SWAMP_HOUSE;
+        case GROVE:   return Reference.VN_GROVE_HOUSE;
 		}
 	}
 }

@@ -724,6 +724,37 @@ public class ModObjects {
 	cropWintersquashHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamwintersquashCrop").toString(),
 	cropZucchiniHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamzucchiniCrop").toString(),
 	cropKaleJAFFA = "jaffa:kaleCrop",
+    // The following were added to Harvestcraft in 1.12
+    cropAgaveHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamagaveCrop").toString(),
+    cropAmaranthHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamamaranthCrop").toString(),
+    cropArrowrootHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamarrowrootCrop").toString(),
+    cropCassavaHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamcassavaCrop").toString(),
+    cropChickpeaHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamchickpeaCrop").toString(),
+    cropElderberryHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamelderberryCrop").toString(),
+    cropFlaxHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamflaxCrop").toString(),
+    cropGigapickleHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamgigapickleCrop").toString(),
+    cropGreengrapeHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamgreengrapeCrop").toString(),
+    cropHuckleberryHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamhuckleberryCrop").toString(),
+    cropJicamaHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamjicamaCrop").toString(),
+    cropJuniperHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamjuniperberryCrop").toString(),
+    cropJuteHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamjuteCrop").toString(),
+    cropKaleHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamkaleCrop").toString(),
+    cropKenafHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamkenafCrop").toString(),
+    cropKohlrabiHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamkohlrabiCrop").toString(),
+    cropLentilHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamlentilCrop").toString(),
+    cropMilletHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pammilletCrop").toString(),
+    cropMulberryHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pammulberryCrop").toString(),
+    cropQuinoaHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamquinoaCrop").toString(),
+    cropSisalHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamsisalCrop").toString(),
+    cropTaroHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamtaroCrop").toString(),
+    cropTomatilloHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamtomatilloCrop").toString(),
+	
+    cropArtichoke_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":artichoke").toString(),
+    cropBelladonna_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":belladonna").toString(),
+    cropGarlic_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":garlicplant").toString(),
+//    cropMandrake_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":mandrake").toString(),
+    cropSnowbell_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":snowbell").toString(),
+    cropWolfsbane_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":wolfsbane").toString(),
 	
 	// Desk
 	deskBC = "BiblioCraft:BiblioDesk",
@@ -1283,6 +1314,11 @@ public class ModObjects {
 	// 8+ = Outside normal gameplay range
 	ropeBlock_Grc = (new StringBuilder()).append(DOM_GROWTHCRAFT).append(":grc.ropeBlock").toString(),
 	
+	
+    // Harvestcraft
+    riceCake_HC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":ricecakeItem").toString(),
+    
+    
 	// Immersive Engineering
 	metalDecoration_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":metalDecoration").toString(),
 	// 2 = Lantern

@@ -43,6 +43,7 @@ public class RenderZombieVillagerModern extends RenderBiped
 	
 	// Biome-based types
 	private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_DESERT  = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/desert.png").toString());
+    private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_GROVE   = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/grove.png").toString());
 	private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_JUNGLE  = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/jungle.png").toString());
 	private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_PLAINS  = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/plains.png").toString());
 	private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_SAVANNA = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/savanna.png").toString());
@@ -299,6 +300,7 @@ public class RenderZombieVillagerModern extends RenderBiped
     		{ZOMBIE_VILLAGER_TYPE_SNOW.toString(), "sno"},
     		{ZOMBIE_VILLAGER_TYPE_END.toString(), "end"},
     		{ZOMBIE_VILLAGER_TYPE_NETHER.toString(), "net"},
+            {ZOMBIE_VILLAGER_TYPE_GROVE.toString(), "gro"},
     		};
     
     private static final String[][] careerTextures = new String[][] {

@@ -10,8 +10,9 @@ import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.integration.ModObjects;
-import astrotibs.villagenames.utility.CropState;
+import astrotibs.villagenames.utility.CropAndSoilBlockstates;
 import astrotibs.villagenames.utility.FunctionsVN;
+import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.FunctionsVN.BlockMetaPair;
 import astrotibs.villagenames.utility.FunctionsVN.MaterialType;
 import astrotibs.villagenames.utility.Reference;
@@ -1304,13 +1305,15 @@ public class Growthcraft {
             	{2,1,3},  {3,1,3},  {4,1,3},  {5,1,3},  {6,1,3},  {7,1,3},  {8,1,3},  {9,1,3},  {10,1,3}, 
             	})
             {
-            	CropState cropstate = new CropState(cropBlock, random.nextBoolean() ? 6 : 7, 7, random);
+            	CropAndSoilBlockstates cropstate = new CropAndSoilBlockstates(
+            	        cropBlock, random.nextBoolean() ? 6 : 7, // Crop and meta
+            	        ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7, // Soil and meta
+    	                7, // Maximum crop growth meta
+    	                random);
             	// Paddy
-        		this.placeBlockAtCurrentPosition(world,
-        				ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7,
-        						uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), cropstate.getSoilMeta(), uvw[0], uvw[1], uvw[2], structureBB);
         		// Crop
-        		this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
             }
             
             
@@ -3441,13 +3444,15 @@ public class Growthcraft {
             	{1,1,6}, {2,1,6}, {3,1,6},          {5,1,6}, {6,1,6}, {7,1,6}, {8,1,6}, 
             	})
             {
-            	CropState cropstate = new CropState(cropBlock, random.nextBoolean() ? 6 : 7, 7, random);
-            	// Paddy
-        		this.placeBlockAtCurrentPosition(world,
-        				ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7,
-        						uvw[0], uvw[1], uvw[2], structureBB);
-        		// Crop
-        		this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
+                CropAndSoilBlockstates cropstate = new CropAndSoilBlockstates(
+                        cropBlock, random.nextBoolean() ? 6 : 7, // Crop and meta
+                        ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7, // Soil and meta
+                        7, // Maximum crop growth meta
+                        random);
+                // Paddy
+                this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), cropstate.getSoilMeta(), uvw[0], uvw[1], uvw[2], structureBB);
+                // Crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
             }
             
             
@@ -5665,13 +5670,15 @@ public class Growthcraft {
             	{7,1,2}, {8,1,2}, 
             	})
             {
-            	CropState cropstate = new CropState(cropBlock, random.nextBoolean() ? 6 : 7, 7, random);
-            	// Paddy
-        		this.placeBlockAtCurrentPosition(world,
-        				ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7,
-        						uvw[0], uvw[1], uvw[2], structureBB);
-        		// Crop
-        		this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
+                CropAndSoilBlockstates cropstate = new CropAndSoilBlockstates(
+                        cropBlock, random.nextBoolean() ? 6 : 7, // Crop and meta
+                        ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7, // Soil and meta
+                        7, // Maximum crop growth meta
+                        random);
+                // Paddy
+                this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), cropstate.getSoilMeta(), uvw[0], uvw[1], uvw[2], structureBB);
+                // Crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
             }
             
             
@@ -7789,13 +7796,15 @@ public class Growthcraft {
             	         {7,1,3}, {8,1,3}, {9,1,3}, {10,1,3}, {11,1,3}, {12,1,3}, {13,1,3},  
             	})
             {
-            	CropState cropstate = new CropState(cropBlock, random.nextBoolean() ? 6 : 7, 7, random);
-            	// Paddy
-        		this.placeBlockAtCurrentPosition(world,
-        				ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7,
-        						uvw[0], uvw[1], uvw[2], structureBB);
-        		// Crop
-        		this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
+                CropAndSoilBlockstates cropstate = new CropAndSoilBlockstates(
+                        cropBlock, random.nextBoolean() ? 6 : 7, // Crop and meta
+                        ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7, // Soil and meta
+                        7, // Maximum crop growth meta
+                        random);
+                // Paddy
+                this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), cropstate.getSoilMeta(), uvw[0], uvw[1], uvw[2], structureBB);
+                // Crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
             }
         	
         	
@@ -9980,13 +9989,15 @@ public class Growthcraft {
             	{2,1,3}, {3,1,3}, {4,1,3}, {5,1,3}, {6,1,3}, {7,1,3}, {8,1,3}, 
             	})
             {
-            	CropState cropstate = new CropState(cropBlock, random.nextBoolean() ? 6 : 7, 7, random);
-            	// Paddy
-        		this.placeBlockAtCurrentPosition(world,
-        				ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7,
-        						uvw[0], uvw[1], uvw[2], structureBB);
-        		// Crop
-        		this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
+                CropAndSoilBlockstates cropstate = new CropAndSoilBlockstates(
+                        cropBlock, random.nextBoolean() ? 6 : 7, // Crop and meta
+                        ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7, // Soil and meta
+                        7, // Maximum crop growth meta
+                        random);
+                // Paddy
+                this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), cropstate.getSoilMeta(), uvw[0], uvw[1], uvw[2], structureBB);
+                // Crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
             }
             
             
@@ -12252,13 +12263,15 @@ public class Growthcraft {
             	                  {7,1,3}, {9,1,3}, 
             	})
             {
-            	CropState cropstate = new CropState(cropBlock, random.nextBoolean() ? 6 : 7, 7, random);
-            	// Paddy
-        		this.placeBlockAtCurrentPosition(world,
-        				ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7,
-        						uvw[0], uvw[1], uvw[2], structureBB);
-        		// Crop
-        		this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
+                CropAndSoilBlockstates cropstate = new CropAndSoilBlockstates(
+                        cropBlock, random.nextBoolean() ? 6 : 7, // Crop and meta
+                        ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7, // Soil and meta
+                        7, // Maximum crop growth meta
+                        random);
+                // Paddy
+                this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), cropstate.getSoilMeta(), uvw[0], uvw[1], uvw[2], structureBB);
+                // Crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
             }
             
             
@@ -14633,13 +14646,15 @@ public class Growthcraft {
             	{8,1,5}, {9,1,5}, {10,1,5}, {11,1,5}, {12,1,5}, {13,1,5}, {14,1,5}, {15,1,5}, {16,1,5}, {17,1,5}, {18,1,5}, 
             	})
             {
-            	CropState cropstate = new CropState(cropBlock, random.nextBoolean() ? 6 : 7, 7, random);
-            	// Paddy
-        		this.placeBlockAtCurrentPosition(world,
-        				ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7,
-        						uvw[0], uvw[1], uvw[2], structureBB);
-        		// Crop
-        		this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
+                CropAndSoilBlockstates cropstate = new CropAndSoilBlockstates(
+                        cropBlock, random.nextBoolean() ? 6 : 7, // Crop and meta
+                        ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7, // Soil and meta
+                        7, // Maximum crop growth meta
+                        random);
+                // Paddy
+                this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), cropstate.getSoilMeta(), uvw[0], uvw[1], uvw[2], structureBB);
+                // Crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
             }
             
             
@@ -16382,13 +16397,15 @@ public class Growthcraft {
             	{7,3,7}, {8,3,7}, 
             	})
             {
-            	CropState cropstate = new CropState(cropBlock, random.nextBoolean() ? 6 : 7, 7, random);
-            	// Paddy
-        		this.placeBlockAtCurrentPosition(world,
-        				ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7,
-        						uvw[0], uvw[1], uvw[2], structureBB);
-        		// Crop
-        		this.placeBlockAtCurrentPosition(world, cropstate.getBlock(), cropstate.getMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
+                CropAndSoilBlockstates cropstate = new CropAndSoilBlockstates(
+                        cropBlock, random.nextBoolean() ? 6 : 7, // Crop and meta
+                        ricePaddyBlock, wheatOrHCRiceOrGCRice==2 ? 6 + random.nextInt(2) : wheatOrHCRiceOrGCRice==1 ? 0 : 7, // Soil and meta
+                        7, // Maximum crop growth meta
+                        random);
+                // Paddy
+                this.placeBlockAtCurrentPosition(world, cropstate.getSoilBlock(), cropstate.getSoilMeta(), uvw[0], uvw[1], uvw[2], structureBB);
+                // Crop
+                this.placeBlockAtCurrentPosition(world, cropstate.getCropBlock(), cropstate.getCropMeta(), uvw[0], uvw[1]+1, uvw[2], structureBB);
             }
             
             
@@ -16594,36 +16611,50 @@ public class Growthcraft {
     			this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);
     		}
     		
-
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
-    		for(int[] uvwuvw : new int[][]{
-    			// Front wall
-    			{5,5,3, 5,5,3}, {7,5,3, 7,5,3}, 
-    			{4,3,3, 8,3,3}, 
-    			{4,2,3, 4,2,3}, {6,2,3, 6,2,3}, 
-    			{4,1,3, 6,1,3}, {8,1,3, 8,2,3}, 
-    			// Left wall
-    			{3,3,4, 3,3,9}, 
-    			{3,2,3, 3,2,4}, {3,2,6, 3,2,7}, {3,2,9, 3,2,9}, 
-    			{3,1,4, 3,1,9}, 
-    			// Right wall
-    			{9,3,4, 9,3,9}, 
-    			{9,2,3, 9,2,4}, {9,2,6, 9,2,7}, {9,2,9, 9,2,9}, 
-    			{9,1,4, 9,1,9}, 
-    			// Back wall
-    			{5,5,10, 5,5,10}, {7,5,10, 7,5,10}, 
-    			{4,3,10, 8,3,10}, 
-    			{4,1,10, 4,2,10}, 
-    			{6,1,10, 6,2,10}, {8,2,10, 8,2,10}, 
-    			{7,1,10, 8,1,10}, 
-    			{5,1,10, 5,1,10}, 
-    			})
-    		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
-    		}
+    		
+    		// Yellow terracotta
+            for(int[] uvwuvw : new int[][]{
+                // Front wall
+                {5,5,3, 5,5,3}, {7,5,3, 7,5,3}, 
+                {4,3,3, 8,3,3}, 
+                {4,1,3, 6,1,3}, {8,1,3, 8,1,3}, 
+                // Left wall
+                {3,3,4, 3,3,9},
+                {3,1,4, 3,1,9}, 
+                // Right wall
+                {9,3,4, 9,3,9}, 
+                {9,1,4, 9,1,9}, 
+                // Back wall
+                {5,5,10, 5,5,10}, {7,5,10, 7,5,10}, 
+                {4,3,10, 8,3,10}, 
+                
+                {4,1,10, 4,1,10}, 
+                {6,1,10, 6,1,10}, 
+                
+                {7,1,10, 8,1,10}, 
+                {5,1,10, 5,1,10}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.stained_hardened_clay, 4, Blocks.stained_hardened_clay, 4, false); 
+            }
+            
+            
+            // Brown terracotta
+            for(int[] uvwuvw : new int[][]{
+                // Front wall
+                {4,2,3, 4,2,3}, {6,2,3, 6,2,3}, 
+                {8,2,3, 8,2,3}, 
+                // Left wall
+                {3,2,3, 3,2,4}, {3,2,6, 3,2,7}, {3,2,9, 3,2,9}, 
+                // Right wall
+                {9,2,3, 9,2,4}, {9,2,6, 9,2,7}, {9,2,9, 9,2,9}, 
+                // Back wall
+                {4,2,10, 4,2,10}, 
+                {6,2,10, 6,2,10}, {8,2,10, 8,2,10}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.stained_hardened_clay, 12, Blocks.stained_hardened_clay, 12, false); 
+            }
         	
         	
         	// Cobblestone wall

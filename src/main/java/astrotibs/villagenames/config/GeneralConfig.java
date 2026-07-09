@@ -142,8 +142,9 @@ public class GeneralConfig {
 	public static String[] modWoodenTrapdoor;
 	
 	public static float chococraftCropFarmRate;
+    public static float dragonQuestCropFarmRate;
 	public static float harvestcraftCropFarmRate;
-	public static float dragonQuestCropFarmRate;
+    public static float witcheryCropFarmRate;
 	public static boolean antiqueAtlasMarkerNames;
 	public static boolean antiqueAtlasPlaceSignPosts;
 	public static String antiqueAtlasSignPostLabel;
@@ -562,9 +563,10 @@ public class GeneralConfig {
 		
 		//--------------Mod Integration-----------------//
 		
-		chococraftCropFarmRate = config.getFloat("Crop rate: ChocoCraft", Reference.CATEGORY_MOD_INTEGRATION, 0.1F, 0F, 1F, "Generate ChocoCraft crops in farms. Only used with Village Generator. Set to 0 for no HC crops.");
-		harvestcraftCropFarmRate = config.getFloat("Crop rate: Harvestcraft", Reference.CATEGORY_MOD_INTEGRATION, 0.25F, 0F, 1F, "Generate Harvestcraft crops in farms. Only used with Village Generator. Set to 0 for no HC crops.");
+		chococraftCropFarmRate = config.getFloat("Crop rate: ChocoCraft", Reference.CATEGORY_MOD_INTEGRATION, 0.1F, 0F, 1F, "Generate ChocoCraft crops in farms. Only used with Village Generator. Set to 0 for no CC crops.");
 		dragonQuestCropFarmRate = config.getFloat("Crop rate: DQ Respect", Reference.CATEGORY_MOD_INTEGRATION, 0.2F, 0F, 1F, "Generate Dragon Quest Respect crops in farms. Only used with Village Generator. Set to 0 for no DQR crops.");
+        harvestcraftCropFarmRate = config.getFloat("Crop rate: Harvestcraft", Reference.CATEGORY_MOD_INTEGRATION, 0.25F, 0F, 1F, "Generate Harvestcraft crops in farms. Only used with Village Generator. Set to 0 for no HC crops.");
+        witcheryCropFarmRate = config.getFloat("Crop rate: Witchery", Reference.CATEGORY_MOD_INTEGRATION, 0.05F, 0F, 1F, "Generate Witchery crops in farms. Only used with Village Generator. Set to 0 for no Witchery crops.");
 		antiqueAtlasMarkerNames = config.getBoolean("Antique Atlas: Village Marker Names", Reference.CATEGORY_MOD_INTEGRATION, true, "Label a new village marker with the village's name in your Antique Atlases.");
 		antiqueAtlasPlaceSignPosts = config.getBoolean("Antique Atlas: Place Sign-Posts", Reference.CATEGORY_MOD_INTEGRATION, true, "If using harceroi's SignPosts mod, new villages will generate with a registered Sign-Post somewhere");
 		antiqueAtlasSignPostLabel = config.getString("Antique Atlas: Sign-Post Label", Reference.CATEGORY_MOD_INTEGRATION, Reference.EMPTYSTRING, "Text that will be displayed on every Antique Atlas village SignPost marker. Leave blank for the village name.");

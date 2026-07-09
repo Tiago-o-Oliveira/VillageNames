@@ -197,7 +197,10 @@ public final class VillageNames
 			GameRegistry.registerItem(spawnEgg, spawnEgg.getUnlocalizedName());
 			BlockDispenser.dispenseBehaviorRegistry.putObject(spawnEgg, new DispenserBehavior());
 			
-			MinecraftForge.EVENT_BUS.register(new SpawnEventListener());
+//			MinecraftForge.EVENT_BUS.register(new SpawnEventListener());
+	        SpawnEventListener spawnEventListener = new SpawnEventListener();
+	        MinecraftForge.EVENT_BUS.register(spawnEventListener);
+	        FMLCommonHandler.instance().bus().register(spawnEventListener);
 			LogHelper.info("Registered Guardians and ocean monuments");
 		}
 		
@@ -530,6 +533,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(GroveStructures.GroveTemple2.class, "VNGrTem4", new StructureCreationHandlers.GroveTemple2_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveToolSmith1.class, "VNGrTSm1", new StructureCreationHandlers.GroveToolSmith1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveWeaponsmith1.class, "VNGrWSm1", new StructureCreationHandlers.GroveWeaponsmith1_Handler());
+            registerVillageComponentBuilding(GroveStructures.GroveStreetDecor1.class, "VNPlStD1", new StructureCreationHandlers.GroveStreetDecor1_Handler());
 //	        registerVillageComponentBuilding(GroveStructures.GroveRoadAccent.class, "VNGrRdAc", new StructureCreationHandlers.GroveRoadAccent_Handler());
 	        
 	        // === Mod components === //
@@ -569,7 +573,8 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(DragonQuestRespectMod.SavannaInn.class, "DQRMSaIn", new StructureCreationHandlers.DragonQuestRespectModSavannaInn_Handler());
 	        	registerVillageComponentBuilding(DragonQuestRespectMod.SnowyInn.class, "DQRMSnIn", new StructureCreationHandlers.DragonQuestRespectModSnowyInn_Handler());
 	        	registerVillageComponentBuilding(DragonQuestRespectMod.JungleInn.class, "DQRMJuIn", new StructureCreationHandlers.DragonQuestRespectModJungleInn_Handler());
-	        	registerVillageComponentBuilding(DragonQuestRespectMod.SwampInn.class, "DQRMSwIn", new StructureCreationHandlers.DragonQuestRespectModSwampInn_Handler());
+                registerVillageComponentBuilding(DragonQuestRespectMod.SwampInn.class, "DQRMSwIn", new StructureCreationHandlers.DragonQuestRespectModSwampInn_Handler());
+                registerVillageComponentBuilding(DragonQuestRespectMod.GroveInn.class, "DQRMGrIn", new StructureCreationHandlers.DragonQuestRespectModGroveInn_Handler());
 	        }
 	        if (dragonQuestRespectModLoaded || ModComponentConfigHandler.dragonQuestRespectModAlwaysAllowPawnShop) {
 	        	registerVillageComponentBuilding(DragonQuestRespectMod.PlainsPawnShop.class, "DQRMPlPS", new StructureCreationHandlers.DragonQuestRespectModPlainsPawnShop_Handler());
@@ -767,7 +772,8 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(Witchery.SavannaKeep.class, "WyTaKeep", new StructureCreationHandlers.witcherySavannaKeep_Handler());
 	        	registerVillageComponentBuilding(Witchery.SnowyKeep.class, "WySnKeep", new StructureCreationHandlers.witcherySnowyKeep_Handler());
 	        	registerVillageComponentBuilding(Witchery.JungleKeep.class, "WyJuKeep", new StructureCreationHandlers.witcheryJungleKeep_Handler());
-	        	registerVillageComponentBuilding(Witchery.SwampKeep.class, "WySwKeep", new StructureCreationHandlers.witcherySwampKeep_Handler());
+                registerVillageComponentBuilding(Witchery.SwampKeep.class, "WySwKeep", new StructureCreationHandlers.witcherySwampKeep_Handler());
+                registerVillageComponentBuilding(Witchery.GroveKeep.class, "WyGrKeep", new StructureCreationHandlers.witcheryGroveKeep_Handler());
 	        }
 	        
 	        
@@ -924,6 +930,8 @@ public final class VillageNames
 		if (GeneralConfig.codexChestLoot) {
 			ChestLootHandler.init();
 		}
+        // Mod crops
+        StructureVillageVN.registerModCrops();
 	}
 	
 	
