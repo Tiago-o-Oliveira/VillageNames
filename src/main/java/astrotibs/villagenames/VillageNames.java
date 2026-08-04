@@ -500,7 +500,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(SwampStructures.SwampStreetDecor.class, "VNSwStDe", new StructureCreationHandlers.SwampStreetDecor_Handler());
 //	        registerVillageComponentBuilding(SwampStructures.SwampRoadAccent.class, "VNSwRdAc", new StructureCreationHandlers.SwampRoadAccent_Handler());
 	        
-	        registerVillageComponentBuilding(GroveStructures.GroveAnimalPen1.class, "VNGrAnP1", new StructureCreationHandlers.GroveAnimalPen1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveAnimalCoop.class, "VNGrAnCp", new StructureCreationHandlers.GroveAnimalCoop_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveArmorerHouse1.class, "VNGrArm1", new StructureCreationHandlers.GroveArmorerHouse1_Handler());
 //	        registerVillageComponentBuilding(GroveStructures.GroveBigHouse1.class, "VNGrBiH1", new StructureCreationHandlers.GroveBigHouse1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveButcherShop1.class, "VNGrBut1", new StructureCreationHandlers.GroveButcherShop1_Handler());

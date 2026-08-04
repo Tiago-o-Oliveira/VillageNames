@@ -43,7 +43,7 @@ import astrotibs.villagenames.village.biomestructures.DesertStructures.DesertTem
 import astrotibs.villagenames.village.biomestructures.DesertStructures.DesertTemple2;
 import astrotibs.villagenames.village.biomestructures.DesertStructures.DesertToolSmith1;
 import astrotibs.villagenames.village.biomestructures.DesertStructures.DesertWeaponsmith1;
-import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveAnimalPen1;
+import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveAnimalCoop;
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveArmorerHouse1;
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveButcherShop1;
 import astrotibs.villagenames.village.biomestructures.GroveStructures.GroveButcherShop2;
@@ -6064,9 +6064,9 @@ public class StructureCreationHandlers
 //	}
 	
 	// Grove Animal Pen 1
-	public static class GroveAnimalPen1_Handler implements IVillageCreationHandler
+	public static class GroveAnimalCoop_Handler implements IVillageCreationHandler
 	{
-		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernGroveAnimalPen1_vals;
+		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernGroveAnimalCoop_vals;
 		
 	    @Override
 	    public PieceWeight getVillagePieceWeight(Random random, int villageSize)
@@ -6075,16 +6075,16 @@ public class StructureCreationHandlers
 	    	double weightDouble = ali.get(0); int weightStochastic = (VillageGeneratorConfigHandler.villageAnimalRestrictionLevel<3) ? MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0) : 0;
 	    	double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
 	    	double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
-	    	return new PieceWeight(GroveAnimalPen1.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
+	    	return new PieceWeight(GroveAnimalCoop.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
 	    }
 	    
 	    @Override
-	    public Class<?> getComponentClass() {return GroveAnimalPen1.class;}
+	    public Class<?> getComponentClass() {return GroveAnimalCoop.class;}
 	    
 	    @Override
 	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
 	    {
-	    	if (startPiece instanceof StartVN) {return GroveAnimalPen1.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
+	    	if (startPiece instanceof StartVN) {return GroveAnimalCoop.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
 	    }
 	}
 	
@@ -9899,7 +9899,7 @@ public class StructureCreationHandlers
 	    @Override
 	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
 	    {
-	    	if (startPiece instanceof StartVN) {return Witchery.SwampBookShop.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
+	    	if (startPiece instanceof StartVN) {return Witchery.GroveBookShop.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
 	    }
 	}
 	
