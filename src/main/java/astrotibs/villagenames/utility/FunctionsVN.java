@@ -16,6 +16,7 @@ import javax.annotation.Nullable;
 
 import astrotibs.villagenames.VillageNames;
 import astrotibs.villagenames.config.GeneralConfig;
+import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.ieep.ExtendedVillager;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.name.NamePieces;
@@ -1150,6 +1151,7 @@ public class FunctionsVN
 	{
 		// Get a list of tags for this biome
 		BiomeDictionary.Type[] typeTags = BiomeDictionary.getTypesForBiome(biome);
+		String biomeName = biome.biomeName;
 		List typeTagsList = Arrays.asList(typeTags);
 		
 		// Now check the type list, modifying the median for particular biomes.
@@ -1192,6 +1194,12 @@ public class FunctionsVN
 			skin_mu += 2;
 			skin_tags++;
 		}
+		if ((biomeName.toLowerCase().contains("grove") && !biomeName.toLowerCase().contains("mangrove")) 
+                || stringContainsAnySubstring(biomeName.toLowerCase(), "cherry", "sakura", "oriental", "japanese"))
+        {
+            skin_mu += 1;
+            skin_tags++;
+        }
 		
 		// Hot, dry, low-latitude values darken skin:
 		if (typeTagsList.contains(BiomeDictionary.Type.HOT))
@@ -2357,14 +2365,16 @@ public class FunctionsVN
 	{
 		return addSingleCoordinate(testBlock, startsAs, willBecome, coordList, uvw, 0);
 	}
-	public static List<int[]> addSingleCoordinate(Block testBlock, Block matchBlock, Block willBecome, List<int[]> coordList, int[] uvw, int meta)
+	public static List<int[]> addSingleCoordinate(Block testBlock, Block startsAs, Block willBecome, List<int[]> coordList, int[] uvw, int meta)
 	{
     	if (uvw.length != 3)
     	{
     		throw new IllegalArgumentException("FunctionsVN.addSingleCoordinate() requires an int[] of length exactly 3, but got one of length " + uvw.length);
     	}
     	
-    	if (matchBlock!=willBecome && testBlock==matchBlock) // Skip the entire procedure if the block in question doesn't match the one you want to swap in the end (i.e. if it was changed via getBiomeSpecificBlockObject), or the one to swap to is unchanged
+    	// Skip the entire procedure if the block in question doesn't match the one you want to swap in the end (i.e. if it was changed via getBiomeSpecificBlockObject), or the one to swap to is unchanged
+    	// Additionally, skip if this is a Block.stone_slab that is neither cobblestone nor stone brick
+    	if (startsAs!=willBecome && testBlock==startsAs && !(willBecome==Blocks.stone_slab && (meta!=3 || meta!=11 || meta!=5 || meta!=13)))
 		{
     		coordList.add(new int[] {uvw[0], uvw[1], uvw[2], meta});
 		}
@@ -2381,9 +2391,11 @@ public class FunctionsVN
     	{
     		throw new IllegalArgumentException("FunctionsVN.addRangeOfCoordinates() requires an int[] of length exactly 6, but got one of length " + uvwuvw.length);
     	}
-    	
-		if (startsAs!=willBecome && testBlock==startsAs) // Skip the entire procedure if the block in question doesn't match the one you want to swap in the end (i.e. if it was changed via getBiomeSpecificBlockObject), or the one to swap to is unchanged
-		{
+        
+        // Skip the entire procedure if the block in question doesn't match the one you want to swap in the end (i.e. if it was changed via getBiomeSpecificBlockObject), or the one to swap to is unchanged
+        // Additionally, skip if this is a Block.stone_slab that is neither cobblestone nor stone brick
+        if (startsAs!=willBecome && testBlock==startsAs && !(willBecome==Blocks.stone_slab && (meta!=3 || meta!=11 || meta!=5 || meta!=13)))
+        {
 			for (int u = uvwuvw[0]; u <= uvwuvw[3]; u++)
 			{
 				for (int v = uvwuvw[1]; v <= uvwuvw[4]; v++)
@@ -2519,4 +2531,28 @@ public class FunctionsVN
 	    for (T n : element) {if (listInput.contains(n)) {return true;}}
 	    return false;
 	}
+    
+    /**
+     * Returns true if any entry in "Disallow Block Subs From Biome Tag" config option
+     * appears in the biome's tags
+     */
+    public static boolean biomeTagIsInConfigList(BiomeGenBase biome)
+    {
+        try
+        {
+            for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
+            {
+                for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
+                {
+                    if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        catch (Exception e) {}
+        
+        return false;
+    }
 }
