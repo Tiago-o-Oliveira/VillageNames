@@ -1201,7 +1201,7 @@ public class ImmersiveEngineering {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeCutSandstoneSlabLowerMeta);
             }
             
         	
@@ -1703,7 +1703,7 @@ public class ImmersiveEngineering {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, false);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw);
+    			this.coordsCobblestoneSlabTop  = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		
@@ -1715,7 +1715,7 @@ public class ImmersiveEngineering {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabLowerMeta);
     		}
             
             
@@ -2071,11 +2071,11 @@ public class ImmersiveEngineering {
     			this.placeBlockAtCurrentPosition(world, biomeBrickSlabUpperBlock, biomeBrickSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
     			if (useStoneBrick)
     			{
-        			this.coordsStoneBrickSlabTop = FunctionsVN.addSingleCoordinate(biomeBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw);
+        			this.coordsStoneBrickSlabTop = FunctionsVN.addSingleCoordinate(biomeBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw, biomeBrickSlabUpperMeta);
     			}
     			else if (!useBrick)
     			{
-        			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     			}
     		}
     		
@@ -2089,11 +2089,11 @@ public class ImmersiveEngineering {
     			this.placeBlockAtCurrentPosition(world, biomeBrickSlabLowerBlock, biomeBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
     			if (useBrick || useStoneBrick)
     			{
-        			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+        			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeBrickSlabLowerMeta);
     			}
     			else
     			{
-        			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     			}
     		}
     		

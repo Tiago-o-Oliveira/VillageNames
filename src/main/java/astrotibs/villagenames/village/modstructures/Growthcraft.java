@@ -156,7 +156,7 @@ public class Growthcraft {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		
@@ -2279,7 +2279,7 @@ public class Growthcraft {
             	})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeSandstoneSlabBottomMeta);
             }
         	
         	
@@ -2854,7 +2854,7 @@ public class Growthcraft {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeCutSandstoneSlabLowerMeta);
             }
         	
         	
@@ -8746,7 +8746,7 @@ public class Growthcraft {
             	})
             {
         		this.placeBlockAtCurrentPosition(world, dioriteSlabUpperBlock, dioriteSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(dioriteSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(dioriteSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, dioriteSlabUpperMeta);
             }
         	
         	
@@ -13622,7 +13622,7 @@ public class Growthcraft {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabLowerMeta);
     		}
             
     		
@@ -15509,7 +15509,7 @@ public class Growthcraft {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		
@@ -16007,10 +16007,10 @@ public class Growthcraft {
     			"  FFFFFFFFFFFFF  ",
     			"  FFFFFFFFFFFF   ",
     			"  FFFFFFFFFFFF   ",
-    			"   FFFFFFFFFF    ",
-    			"    FFFFFFFF     ",
-    			"     FFFFFF      ",
-    			"                 ",
+    			"   FFFFFFFFFFP   ",
+    			"    FFFFFFFFPP   ",
+    			"     FFFFFF PP   ",
+    			"            PP   ",
         };
     	// Here are values to assign to the bounding box
     	public static final int STRUCTURE_WIDTH = foundationPattern[0].length();
@@ -16288,14 +16288,18 @@ public class Growthcraft {
             	
             	{14,6, 14,6, 1, 2}, {14,6, 14,6, 1, 1}, 
             	
-            	{2,4, 2,6, 1, 3}, {13,4, 13,5, 1, 1}, 
-            	{2,4, 2,4, 1, 2}, {13,4, 13,4, 1, 2}, 
+            	{2,4, 2,6, 1, 3}, {13,5, 13,5, 1, 1}, 
+            	{2,4, 2,4, 1, 2}, 
             	
-            	{3,3, 3,3, 1, 3}, {12,3, 12,3, 1, 1}, 
-            	{3,3, 3,3, 1, 2}, {12,3, 12,3, 1, 2}, 
+//            	{11,0, 13,0, 1, 2}, 
             	
-            	{4,2, 4,2, 1, 3}, {11,2, 11,2, 1, 1}, 
+            	{3,3, 3,3, 1, 3}, //{12,3, 12,3, 1, 1}, 
+            	{3,3, 3,3, 1, 2}, //{12,3, 12,3, 1, 2}, 
+            	
+            	{4,2, 4,2, 1, 3}, //{11,2, 11,2, 1, 1}, 
             	{4,2, 4,2, 1, 2}, {11,2, 11,2, 1, 2}, 
+            	
+            	{11,0, 11,0, 1, 3},
             	
             	{5,1, 5,1, 1, 3}, {10,1, 10,1, 1, 1}, 
             	{5,1, 10,1, 1, 2}, 

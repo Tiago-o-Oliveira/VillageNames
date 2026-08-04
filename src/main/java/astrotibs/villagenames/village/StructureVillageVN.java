@@ -2034,25 +2034,25 @@ public class StructureVillageVN
     	// For use with the town center only. These should not be needed on a partial world load.
     	public boolean villagersGenerated = false;
     	public int bannerY = 0;
-    	public ArrayList<Integer> decorHeightY = new ArrayList();
+    	public ArrayList<Integer> decorHeightY = new ArrayList<Integer>();
     	// Convertible blocks
-    	public List<int[]> coordsCobblestone = new ArrayList();
-    	public List<int[]> coordsCobblestoneStairs = new ArrayList();
-    	public List<int[]> coordsCobblestoneSlabTop = new ArrayList();
-    	public List<int[]> coordsCobblestoneSlabBottom = new ArrayList();
-    	public List<int[]> coordsCobblestoneWall = new ArrayList();
-    	public List<int[]> coordsStoneBrick = new ArrayList();
-    	public List<int[]> coordsStoneBrickStairs = new ArrayList();
-    	public List<int[]> coordsStoneBrickSlabTop = new ArrayList();
-    	public List<int[]> coordsStoneBrickSlabBottom = new ArrayList();
-    	public List<int[]> coordsStoneBrickWall = new ArrayList();
+    	public List<int[]> coordsCobblestone = new ArrayList<int[]>();
+    	public List<int[]> coordsCobblestoneStairs = new ArrayList<int[]>();
+    	public List<int[]> coordsCobblestoneSlabTop = new ArrayList<int[]>();
+    	public List<int[]> coordsCobblestoneSlabBottom = new ArrayList<int[]>();
+    	public List<int[]> coordsCobblestoneWall = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrick = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrickStairs = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrickSlabTop = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrickSlabBottom = new ArrayList<int[]>();
+    	public List<int[]> coordsStoneBrickWall = new ArrayList<int[]>();
     	
         public StartVN() {}
 
         public StartVN(WorldChunkManager chunkManager, int componentType, Random random, int posX, int posZ, List components, float villageSize)
         {
             super(chunkManager, componentType, random, posX, posZ, components, villageSize%1<random.nextFloat()?1:0);
-            
+//            LogHelper.info(posX + " " + posZ + " this.inDesert: " + this.inDesert);
             this.biome = chunkManager.getBiomeGenAt(posX, posZ);
 			Map<String, ArrayList<String>> mappedBiomes = VillageGeneratorConfigHandler.unpackBiomes(VillageGeneratorConfigHandler.spawnBiomesNames);
             
@@ -2394,7 +2394,7 @@ public class StructureVillageVN
 		public boolean addComponentParts(World world, Random random, StructureBoundingBox structureBB) {
 			return false;
 		}
-    	
+    		
         // StructureBB's y coordinates range from 0 to 512, so it always clears to the sky.
         @Deprecated
     	public void clearSpaceAbove(World world, StructureBoundingBox structureBB, int STRUCTURE_WIDTH, int STRUCTURE_DEPTH, int GROUND_LEVEL) {

@@ -107,7 +107,7 @@ public class GroveStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -185,7 +185,7 @@ public class GroveStructures
         	int posX = (this.boundingBox.minX+this.boundingBox.maxX)/2; int posZ = (this.boundingBox.minZ+this.boundingBox.maxZ)/2;
             BiomeGenBase biome = chunkManager.getBiomeGenAt(posX, posZ);
 			Map<String, ArrayList<String>> mappedBiomes = VillageGeneratorConfigHandler.unpackBiomes(VillageGeneratorConfigHandler.spawnBiomesNames);
-            
+			
 			if (this.villageType==null || this.materialType==null)
 			{
 				try {
@@ -209,30 +209,11 @@ public class GroveStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
         	
-        	
+            
             // Cobblestone stairs
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_stairs, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeStoneStairsBlock = (Block)blockObject[0];
         	for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
@@ -248,7 +229,8 @@ public class GroveStructures
             
         	
             // Logs (Vertical)
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
+        	blockObject = ModObjects.chooseModCherryLog(0, false);
+        	Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
             for(int[] uvwuvw : new int[][]{
             	{3,8,5, 3,8,5},                 {10,5,5, 10,8,5}, 
             	{4,4,5, 4,7,5}, {7,0,5, 7,6,5}, {9,3,5, 9,4,5}, 
@@ -259,7 +241,8 @@ public class GroveStructures
     		
     		
     		// Logs (Across)
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 0:4), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAcrossBlock = (Block)blockObject[0]; int biomeLogHorAcrossMeta = (Integer)blockObject[1];
+            blockObject = ModObjects.chooseModCherryLog(this.coordBaseMode%2==0? 4:8, false);
+    		Block biomeLogHorAcrossBlock = (Block)blockObject[0]; int biomeLogHorAcrossMeta = (Integer)blockObject[1];
     		for(int[] uvwuvw : new int[][]{
     			{3,7,5, 3,7,5}, {4,3,5, 6,3,5}, {8,2,5, 9,2,5}, {10,4,5, 10,4,5}, 
     			})
@@ -269,7 +252,7 @@ public class GroveStructures
             
             
             // Leaves
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.leaves, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLeavesBlock = (Block)blockObject[0]; int biomeLeavesMeta = (Integer)blockObject[1];
+    		blockObject = ModObjects.chooseModCherryLeaves(); Block biomeLeavesBlock = (Block)blockObject[0]; int biomeLeavesMeta = (Integer)blockObject[1];
             for(int[] uvwuvw : new int[][]{
             	{2,11,4, 3,11,6}, {4,11,5, 4,11,5}, {10,11,4, 11,11,6}, {12,11,4, 12,11,5}, 
             	{1,10,3, 5,10,7}, {9,10,3, 12,10,7}, {13,10,4, 13,10,6}, 
@@ -502,7 +485,7 @@ public class GroveStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -604,28 +587,9 @@ public class GroveStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
         	
     		
     		// Cobblestone
@@ -737,7 +701,7 @@ public class GroveStructures
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, false);	
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw, biomeStoneBrickSlabLowerMeta);
     		}
             
         	
@@ -793,7 +757,7 @@ public class GroveStructures
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
     		
     		
@@ -1006,7 +970,7 @@ public class GroveStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -1154,28 +1118,9 @@ public class GroveStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
             
     		
     		// Cobblestone
@@ -1204,7 +1149,7 @@ public class GroveStructures
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
     		
     		
@@ -1324,7 +1269,7 @@ public class GroveStructures
         	
         	// Torii arches
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
-			BlockMetaPair blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, this.materialType, 0, false);
+        	BlockMetaPair blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, this.materialType, 0, false);
 	    	Block biomeStrippedLogVerticBlock = blockMetaPair.getBlock(); int biomeStrippedLogVerticMeta = blockMetaPair.getMeta();
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodSlabLowerBlock = (Block)blockObject[0]; int biomeWoodSlabLowerMeta = (Integer)blockObject[1];
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
@@ -1435,7 +1380,7 @@ public class GroveStructures
     // --- Animal Pen 1 --- //
     // designed by THASSELHOFF
     
-    public static class GroveAnimalPen1 extends StructureVillageVN.VNComponent
+    public static class GroveAnimalCoop extends StructureVillageVN.VNComponent
     {
     	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
         private static final String[] foundationPattern = new String[]{
@@ -1457,9 +1402,9 @@ public class GroveStructures
     	private static final int INCREASE_MIN_W = 0;
     	private static final int DECREASE_MAX_W = 0;
     	
-    	public GroveAnimalPen1() {}
+    	public GroveAnimalCoop() {}
 
-    	public GroveAnimalPen1(StartVN start, int componentType, Random random, StructureBoundingBox boundingBox, int coordBaseMode)
+    	public GroveAnimalCoop(StartVN start, int componentType, Random random, StructureBoundingBox boundingBox, int coordBaseMode)
     	{
     		super();
     		this.coordBaseMode = coordBaseMode;
@@ -1468,11 +1413,11 @@ public class GroveStructures
             this.ascertainVillageStatsFromStartPiece(start);
     	}
     	
-        public static  GroveAnimalPen1 buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+        public static  GroveAnimalCoop buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
     	{
     		StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
     		
-    		return (canVillageGoDeeper(structureboundingbox) && StructureComponent.findIntersecting(pieces, structureboundingbox) == null) ? new GroveAnimalPen1(villagePiece, componentType, random, structureboundingbox, coordBaseMode) : null;
+    		return (canVillageGoDeeper(structureboundingbox) && StructureComponent.findIntersecting(pieces, structureboundingbox) == null) ? new GroveAnimalCoop(villagePiece, componentType, random, structureboundingbox, coordBaseMode) : null;
     	}
     	
     	
@@ -3774,7 +3719,7 @@ public class GroveStructures
         		{1,4,1, 1,4,1, 3+4}, {5,4,1, 5,4,1, 3+4}, 
         		
         		// Rear trim
-        		{3,7,9, 9,7,9, 3}, 
+        		{3,7,9, 3,7,9, 3}, 
         		{3,7,10, 3,7,10, 2+4}, 
         		{2,6,9, 2,6,9, 0}, {3,6,9, 3,6,9, 2+4}, {4,6,9, 4,6,9, 1}, 
         		{1,5,9, 1,5,9, 0}, {2,5,9, 2,5,9, 1+4}, {4,5,9, 4,5,9, 0+4}, {5,5,9, 5,5,9, 1}, 
@@ -6739,7 +6684,7 @@ public class GroveStructures
             			EntityPainting.EnumArt.Creebet,
             	};
                 for(int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-                	{6,8,6, 0}, 
+                	{6,8,2, 0}, 
                 	})
                 {
                 	int uWithOffset = uvwo[0];
@@ -9650,6 +9595,8 @@ public class GroveStructures
         		{1,5,5, 5,5,5, 2}, 
         		{1,5,2, 1,5,4, 0}, {5,5,2, 5,5,4, 1}, 
         		{1,5,1, 5,5,1, 3}, 
+                // Chair
+                {4,1,4, 4,1,4, 3}, 
         		// Entrance
         		{3,0,0, 3,0,0, 3}, 
         		})

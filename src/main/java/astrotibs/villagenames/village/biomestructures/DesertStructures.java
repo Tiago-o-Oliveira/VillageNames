@@ -107,7 +107,7 @@ public class DesertStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -227,28 +227,9 @@ public class DesertStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
         	
 			
         	// Basin bottom
@@ -485,7 +466,7 @@ public class DesertStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -591,29 +572,11 @@ public class DesertStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
 			
+            
         	// Set well rim
         	if (GeneralConfig.useVillageColors)
         	{
@@ -877,7 +840,7 @@ public class DesertStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -994,29 +957,11 @@ public class DesertStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
         	
+            
         	// Set sandstone in certain places
 			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
         		{7, 0, 0},
@@ -1060,7 +1005,7 @@ public class DesertStructures
            		})
         	{
     			this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeSandstoneSlabBottomMeta);
         	}
     		
     		// Fill with water
@@ -4220,7 +4165,7 @@ public class DesertStructures
         		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, 9, uvw[0], uvw[1]-1, uvw[2], structureBB);
         		// Sandstone slab
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeSandstoneSlabTopMeta);
             }
         	
             // Smooth Sandstone Stairs
@@ -5909,9 +5854,9 @@ public class DesertStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]});
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]}, biomeSandstoneSlabTopMeta);
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeSandstoneSlabBottomMeta);
             }
         	
         	
@@ -5923,7 +5868,7 @@ public class DesertStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeSandstoneSlabBottomMeta);
             }
         	
         	
@@ -6589,9 +6534,9 @@ public class DesertStructures
         		})
             {
     			this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
-    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]});
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]}, biomeSandstoneSlabTopMeta);
     			this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeSandstoneSlabBottomMeta);
             }
         	
         	
@@ -6604,7 +6549,7 @@ public class DesertStructures
             	})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeSandstoneSlabBottomMeta);
             }
         	
             
@@ -6873,7 +6818,7 @@ public class DesertStructures
             	})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);
-            	this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+            	this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeSandstoneSlabBottomMeta);
             }
         	
             
@@ -6897,7 +6842,7 @@ public class DesertStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeSandstoneSlabTopMeta);
         		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, 9, uvw[0], uvw[1]-1, uvw[2], structureBB);
             }
         	
@@ -9036,7 +8981,7 @@ public class DesertStructures
             	})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);
-            	this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+            	this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeSandstoneSlabBottomMeta);
             }
         	
             
@@ -9383,7 +9328,7 @@ public class DesertStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeSandstoneSlabTopMeta);
     			this.placeBlockAtCurrentPosition(world, biomeSmoothSandstoneSlabBottomBlock, biomeSmoothSandstoneSlabBottomMeta, uvw[0], uvw[1]-1, uvw[2], structureBB);
             }
         	
@@ -9696,7 +9641,7 @@ public class DesertStructures
         		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, 9, uvw[0], uvw[1]-1, uvw[2], structureBB);
         		// Sandstone slab
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeSandstoneSlabTopMeta);
             }
             
         	
@@ -9712,7 +9657,7 @@ public class DesertStructures
         		})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
-        		this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeSandstoneSlabBottomMeta);
             }
         	
         	
@@ -10027,9 +9972,9 @@ public class DesertStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]});
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]}, biomeSandstoneSlabTopMeta);
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeSandstoneSlabBottomMeta);
             }
             
         	
@@ -10739,9 +10684,9 @@ public class DesertStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1]+1, uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]});
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, new int[] {uvw[0], uvw[1]+1, uvw[2]}, biomeSandstoneSlabTopMeta);
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeSandstoneSlabBottomMeta);
             }
         	
         	

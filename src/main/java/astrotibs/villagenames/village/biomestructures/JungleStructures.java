@@ -112,7 +112,7 @@ public class JungleStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -219,28 +219,9 @@ public class JungleStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
         	
             
             // Decor
@@ -733,7 +714,7 @@ public class JungleStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -840,29 +821,10 @@ public class JungleStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
-        	
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
+            
             
             // Cobblestone stairs
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_stairs, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneStairsBlock = (Block)blockObject[0];
@@ -1199,7 +1161,7 @@ public class JungleStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -1326,30 +1288,11 @@ public class JungleStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
-			
-			
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
+            
+            
             // Decor
             int[][] decorUVW = new int[][]{
             	{1,1,5}, 
@@ -1540,7 +1483,7 @@ public class JungleStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeDioriteSlabUpperBlock, biomeDioriteSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeDioriteSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeDioriteSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeDioriteSlabUpperMeta);
             }
         	
         	
@@ -1557,7 +1500,7 @@ public class JungleStructures
         		})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomePolishedDioriteSlabLowerBlock, biomePolishedDioriteSlabLowerMeta, biomePolishedDioriteSlabLowerBlock, biomePolishedDioriteSlabLowerMeta, false);
-            	this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomePolishedDioriteSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+            	this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomePolishedDioriteSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomePolishedDioriteSlabLowerMeta);
             }
         	
         	
@@ -1864,7 +1807,7 @@ public class JungleStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -1969,30 +1912,11 @@ public class JungleStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
-        	
-			
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
+            
+            
         	// Set Grass blocks
         	for (int[] grass_uw : new int[][]{
         		{0, 4}, {1, 4}, {2, 4}, {3, 4}, 
@@ -3674,7 +3598,7 @@ public class JungleStructures
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabLowerMeta);
     		}
     		
     		
@@ -6877,7 +6801,7 @@ public class JungleStructures
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, false);	
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw, biomeStoneBrickSlabLowerMeta);
     		}
     		
     		
@@ -7758,7 +7682,7 @@ public class JungleStructures
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeStoneBrickSlabLowerMeta);
     		}
             
             
@@ -11873,7 +11797,7 @@ public class JungleStructures
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, false);	
-    			this.coordsStoneBrickSlabTop = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvwuvw);
+    			this.coordsStoneBrickSlabTop = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvwuvw, biomeStoneBrickSlabUpperMeta);
     		}
     		
     		
@@ -13751,7 +13675,7 @@ public class JungleStructures
     		
     		
     		// Stone Brick Slab (upper)
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 13, this.materialType, this.biome, this.disallowModSubs); Block biomeStoneBrickSlabLowerBlock = (Block)blockObject[0]; int biomeStoneBrickSlabLowerMeta = (Integer)blockObject[1];
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 13, this.materialType, this.biome, this.disallowModSubs); Block biomeStoneBrickSlabUpperBlock = (Block)blockObject[0]; int biomeStoneBrickSlabUpperMeta = (Integer)blockObject[1];
     		for(int[] uvwuvw : new int[][]{
     			// Back chute
     			{7,2,10, 9,2,10}, {10,2,8, 10,2,9}, 
@@ -13759,8 +13683,8 @@ public class JungleStructures
     			{6,1,3, 6,1,3}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, false);	
-    			this.coordsStoneBrickSlabTop = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvwuvw);
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, false);	
+    			this.coordsStoneBrickSlabTop = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvwuvw, biomeStoneBrickSlabUpperMeta);
     		}
             
             
@@ -14457,7 +14381,7 @@ public class JungleStructures
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
             
             
@@ -16224,7 +16148,7 @@ public class JungleStructures
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, false);
-    			this.coordsStoneBrickSlabTop = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvwuvw);
+    			this.coordsStoneBrickSlabTop = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvwuvw, biomeStoneBrickSlabUpperMeta);
     		}
     		
     		
@@ -16235,7 +16159,7 @@ public class JungleStructures
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, false);	
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw, biomeStoneBrickSlabLowerMeta);
     		}
     		
     		

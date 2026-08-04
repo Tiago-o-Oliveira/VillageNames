@@ -2046,7 +2046,7 @@ public class Thaumcraft {
             	})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, false);	
-    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw, biomeSandstoneSlabTopMeta);
             }
         	
         	
@@ -2059,7 +2059,7 @@ public class Thaumcraft {
             	})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeSandstoneSlabBottomMeta);
             }
             
         	
@@ -7983,7 +7983,7 @@ public class Thaumcraft {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeStoneBrickSlabLowerMeta);
     		}
             
     		

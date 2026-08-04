@@ -107,7 +107,7 @@ public class PlainsStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -211,29 +211,11 @@ public class PlainsStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
-        	
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
+            
+            
         	// Clear out area
         	this.fillWithAir(world, structureBB, 2, 1, 2, 6, 4, 6);
         	
@@ -517,7 +499,7 @@ public class PlainsStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -622,29 +604,11 @@ public class PlainsStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
-        	
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
+            
+            
             // The well gets filled completely with water first
 			for (int[] uvwuvw : new int[][]{
         		{3,-3,3, 5,1,3},
@@ -674,7 +638,7 @@ public class PlainsStructures
             		})
                 {
             		this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabBlock, biomeCobblestoneSlabMeta, biomeCobblestoneSlabBlock, biomeCobblestoneSlabMeta, false);
-                    this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+                    this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabMeta);
                 }
             }
             else
@@ -949,7 +913,7 @@ public class PlainsStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -1055,29 +1019,11 @@ public class PlainsStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
-        	
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
+            
+            
         	// Unkempt grass
         	this.placeBlockAtCurrentPosition(world, Blocks.tallgrass, 1, 0, 1, 8, structureBB);
         	this.placeBlockAtCurrentPosition(world, Blocks.tallgrass, 1, 1, 1, 7, structureBB);
@@ -1341,7 +1287,7 @@ public class PlainsStructures
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -1446,29 +1392,11 @@ public class PlainsStructures
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
-        	
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs) {this.disallowModSubs = FunctionsVN.biomeTagIsInConfigList(biome);}
+            
+            
         	// Level the ground with grass and then insert grass paths
         	
         	// Set cobblestone
@@ -12991,7 +12919,7 @@ public class PlainsStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabBottomBlock, biomeCobblestoneSlabBottomMeta, uvwuvw[0], uvwuvw[1], uvwuvw[2], structureBB);
-                this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+                this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabBottomMeta);
             }
         	
         	

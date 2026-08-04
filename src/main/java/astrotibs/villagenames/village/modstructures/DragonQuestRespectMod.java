@@ -116,7 +116,7 @@ public class DragonQuestRespectMod {
     		if (GeneralConfig.debugMessages)
     		{
     			LogHelper.info(
-    					this.materialType + Reference.SPACE_1 +  this.villageType + " village generated in "
+    					this.materialType + Reference.SPACE_1 + this.villageType + " village generated in "
     					+ this.worldChunkMngr.getBiomeGenAt((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2).biomeName
     					+ " at x=" + (this.boundingBox.minX+this.boundingBox.maxX)/2 + ", y=" + (this.boundingBox.minY+this.boundingBox.maxY)/2 + ", z=" + (this.boundingBox.minZ+this.boundingBox.maxZ)/2
     					+ " with town center: " + start.getClass().toString().substring(start.getClass().toString().indexOf(Reference.DOLLARSIGN)+1) + " and coordBaseMode: " + this.coordBaseMode
@@ -221,28 +221,28 @@ public class DragonQuestRespectMod {
 	            	else {this.disallowModSubs = false;}
 	            	}
 				catch (Exception e) {this.disallowModSubs = false;}
-				// Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
-				if (!this.disallowModSubs)
-				{
-					boolean breakLoop = false;
-	    			try {
-	    				for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
-	    				{
-	    					for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
-	        				{
-	        					if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
-	        					{
-	        						this.disallowModSubs = true;
-	        						breakLoop = true;
-	        						break;
-	        					}
-	        				}
-	    					if (breakLoop) {break;}
-	    				}
-	            	}
-	    			catch (Exception e) {this.disallowModSubs = false;}
-				}
 			}
+            // Check if this biome was specified as "noSub" via "Disallow Block Subs From Biome Tag"
+            if (!this.disallowModSubs)
+            {
+                boolean breakLoop = false;
+                try {
+                    for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
+                    {
+                        for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
+                        {
+                            if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
+                            {
+                                this.disallowModSubs = true;
+                                breakLoop = true;
+                                break;
+                            }
+                        }
+                        if (breakLoop) {break;}
+                    }
+                }
+                catch (Exception e) {this.disallowModSubs = false;}
+            }
 			
 			
         	// Clear space above
@@ -562,7 +562,7 @@ public class DragonQuestRespectMod {
                 	})
                 {
                 	this.placeBlockAtCurrentPosition(world, biomePolishedDioriteSlabUpperBlock, biomePolishedDioriteSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-                	this.coordsStoneBrickSlabTop = FunctionsVN.addSingleCoordinate(biomePolishedDioriteSlabUpperBlock, Blocks.stonebrick, null, this.coordsStoneBrickSlabTop, uvw);
+                	this.coordsStoneBrickSlabTop = FunctionsVN.addSingleCoordinate(biomePolishedDioriteSlabUpperBlock, Blocks.stonebrick, null, this.coordsStoneBrickSlabTop, uvw, biomePolishedDioriteSlabUpperMeta);
                 }
             	
             	
@@ -3518,7 +3518,7 @@ public class DragonQuestRespectMod {
         		})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, biomeSmoothSandstoneSlabTopBlock, biomeSmoothSandstoneSlabTopMeta, false);	
-    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeSmoothSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeSmoothSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw, biomeSmoothSandstoneSlabTopMeta);
             }
         	
         	
@@ -3546,7 +3546,7 @@ public class DragonQuestRespectMod {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeCutSandstoneSlabLowerMeta);
             }
             
         	
@@ -4154,7 +4154,7 @@ public class DragonQuestRespectMod {
             	})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, false);	
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw, biomeCutSandstoneSlabLowerMeta);
             }
             
             
@@ -5389,7 +5389,7 @@ public class DragonQuestRespectMod {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeCutSandstoneSlabLowerMeta);
             }
         	
         	
@@ -12230,7 +12230,7 @@ public class DragonQuestRespectMod {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomePolishedDioriteSlabUpperBlock, biomePolishedDioriteSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-            	this.coordsStoneBrickSlabTop = FunctionsVN.addSingleCoordinate(biomePolishedDioriteSlabUpperBlock, Blocks.stonebrick, null, this.coordsStoneBrickSlabTop, uvw);
+            	this.coordsStoneBrickSlabTop = FunctionsVN.addSingleCoordinate(biomePolishedDioriteSlabUpperBlock, Blocks.stonebrick, null, this.coordsStoneBrickSlabTop, uvw, biomePolishedDioriteSlabUpperMeta);
             }
             // Polished Diorite slab lower
         	for(int[] uvw : new int[][]{
@@ -12239,7 +12239,7 @@ public class DragonQuestRespectMod {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomePolishedDioriteSlabLowerBlock, biomePolishedDioriteSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomePolishedDioriteSlabLowerBlock, Blocks.stonebrick, null, this.coordsStoneBrickSlabBottom, uvw);
+            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomePolishedDioriteSlabLowerBlock, Blocks.stonebrick, null, this.coordsStoneBrickSlabBottom, uvw, biomePolishedDioriteSlabLowerMeta);
             }
         	
         	
@@ -13484,7 +13484,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, false);
-    			this.coordsStoneBrickSlabTop = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvwuvw);
+    			this.coordsStoneBrickSlabTop = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvwuvw, biomeStoneBrickSlabUpperMeta);
     		}
     		
     		
@@ -13520,7 +13520,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, false);	
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvwuvw, biomeStoneBrickSlabLowerMeta);
     		}
     		
     		
@@ -13547,7 +13547,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabLowerMeta);
     		}
     		
         	
@@ -14271,7 +14271,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, false);	
-    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw, biomeCobblestoneSlabUpperMeta);
     		}
         	
     		
@@ -14974,7 +14974,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
             
         	
@@ -16021,7 +16021,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabLowerMeta);
     		}
     		
     		
@@ -17215,7 +17215,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabLowerMeta);
     		}
             
             
@@ -18006,7 +18006,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, false);	
-    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		
@@ -18022,7 +18022,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabLowerMeta);
     		}
             
         	

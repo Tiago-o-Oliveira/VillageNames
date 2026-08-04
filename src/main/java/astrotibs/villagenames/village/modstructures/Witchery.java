@@ -1589,7 +1589,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw);
+    			this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw, biomeStoneBrickSlabUpperMeta);
     		}
     		
     		
@@ -1615,7 +1615,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeStoneBrickSlabLowerMeta);
     		}
     		
             
@@ -2282,7 +2282,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw);
+    			this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw, biomeStoneBrickSlabUpperMeta);
     		}
     		
     		
@@ -2346,7 +2346,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeStoneBrickSlabLowerMeta);
     		}
     		
     		
@@ -2357,7 +2357,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
             
     		
@@ -3002,7 +3002,7 @@ public class Witchery {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeCutSandstoneSlabLowerMeta);
             }
         	
         	
@@ -3932,7 +3932,7 @@ public class Witchery {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeCutSandstoneSlabLowerMeta);
             }
         	
         	
@@ -4541,7 +4541,7 @@ public class Witchery {
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeSandstoneSlabTopMeta);
             }
         	
         	
@@ -4562,7 +4562,7 @@ public class Witchery {
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeSandstoneSlabBottomMeta);
             }
         	
         	// Sandstone Stairs
@@ -5324,7 +5324,7 @@ public class Witchery {
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabTopBlock, biomeSandstoneSlabTopMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+        		this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabTopBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeSandstoneSlabTopMeta);
             }
         	
         	
@@ -5356,7 +5356,7 @@ public class Witchery {
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeSandstoneSlabBottomBlock, biomeSandstoneSlabBottomMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeSandstoneSlabBottomBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeSandstoneSlabBottomMeta);
             }
         	
         	
@@ -5387,7 +5387,7 @@ public class Witchery {
             	})
             {
             	this.placeBlockAtCurrentPosition(world, biomeCutSandstoneSlabLowerBlock, biomeCutSandstoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+            	this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeCutSandstoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeCutSandstoneSlabLowerMeta);
             }
         	
         	
@@ -6113,7 +6113,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		
@@ -6126,7 +6126,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
             
     		
@@ -7643,7 +7643,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
             
             
@@ -8479,7 +8479,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
         	
         	
@@ -14404,7 +14404,7 @@ public class Witchery {
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomeDioriteSlabLowerBlock, biomeDioriteSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeDioriteSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+        		this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeDioriteSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeDioriteSlabLowerMeta);
             }
         	
         	
@@ -14422,7 +14422,7 @@ public class Witchery {
         		})
             {
         		this.placeBlockAtCurrentPosition(world, biomePolishedDioriteSlabLowerBlock, biomePolishedDioriteSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-            	this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomePolishedDioriteSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+            	this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomePolishedDioriteSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomePolishedDioriteSlabLowerMeta);
             }
         	
         	
@@ -15533,7 +15533,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		
@@ -15551,7 +15551,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
         	
         	
@@ -16224,7 +16224,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw);
+    			this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw, biomeStoneBrickSlabUpperMeta);
     		}
             
         	
@@ -17278,7 +17278,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw);
+    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		
@@ -17290,7 +17290,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
     		
     		
@@ -17789,7 +17789,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+    			this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeStoneBrickSlabLowerMeta);
     		}
     		
     		
@@ -18668,7 +18668,7 @@ public class Witchery {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, false);	
-    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvwuvw, biomeCobblestoneSlabLowerMeta);
     		}
             
             
@@ -22600,14 +22600,14 @@ public class Witchery {
 	{
 		// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
 		private static final String[] foundationPattern = new String[]{
-    			"        ",
-    			"FFFFFFFF",
-    			"FFFFFFFF",
-    			"FFFFFFFF",
-    			"FFFFFFFF",
-    			"FFFFFFFF",
-    			"FFFFFFFF",
-    			"  FFFF  ",
+    			"            ",
+    			"  FFFFFFFF  ",
+    			"  FFFFFFFF  ",
+    			"  FFFFFFFF  ",
+    			"  FFFFFFFF  ",
+    			"  FFFFFFFF  ",
+    			"  FFFFFFFF  ",
+    			"  FFFFFFFF  ",
         };
     	// Here are values to assign to the bounding box
     	public static final int STRUCTURE_WIDTH = foundationPattern[0].length();
@@ -22698,7 +22698,7 @@ public class Witchery {
     			{2,0,1, 9,0,1}, 
     			{2,0,0, 5,0,0}, {9,0,0, 9,0,0}, 
     			// Foundation
-    			{3,0,6, 8,0,6}, 
+    			{2,0,6, 9,0,6}, 
     			{2,0,3, 2,0,5}, {9,0,3, 9,0,5}, 
     			{2,0,2, 6,0,2}, {8,0,2, 9,0,2}, 
     			})
@@ -22714,8 +22714,8 @@ public class Witchery {
         	Block biomeStrippedLogVerticBlock = blockMetaPair.getBlock(); int biomeStrippedLogVerticMeta = blockMetaPair.getMeta();
             for(int[] uvwuvw : new int[][]{
             	// Corner beams
-            	{2,1,6, 2,3,6}, {9,1,6, 9,3,6}, 
-            	{2,1,2, 2,3,2}, {9,1,2, 9,3,2}, 
+            	{2,1,6, 2,4,6}, {9,1,6, 9,4,6}, 
+            	{2,1,2, 2,4,2}, {9,1,2, 9,4,2}, 
             	})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, false);	
@@ -23261,7 +23261,7 @@ public class Witchery {
                 })
             {
                 this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-                this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw);
+                this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw, biomeStoneBrickSlabUpperMeta);
             }
             
             
@@ -23283,7 +23283,7 @@ public class Witchery {
                 })
             {
                 this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-                this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+                this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeStoneBrickSlabLowerMeta);
             }
             
             
@@ -24084,7 +24084,7 @@ public class Witchery {
                 })
             {
                 this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabUpperBlock, biomeStoneBrickSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
-                this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw);
+                this.coordsStoneBrickSlabTop= FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabUpperBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabTop, uvw, biomeStoneBrickSlabUpperMeta);
             }
             
             
@@ -24145,7 +24145,7 @@ public class Witchery {
                 })
             {
                 this.placeBlockAtCurrentPosition(world, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
-                this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw);
+                this.coordsStoneBrickSlabBottom = FunctionsVN.addSingleCoordinate(biomeStoneBrickSlabLowerBlock, Blocks.stone_slab, null, this.coordsStoneBrickSlabBottom, uvw, biomeStoneBrickSlabLowerMeta);
             }
             
             
@@ -24159,7 +24159,7 @@ public class Witchery {
                 })
             {
                 this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);    
-                this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+                this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
             }
             
             
@@ -24172,7 +24172,7 @@ public class Witchery {
                 })
             {
                 this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);    
-                this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw);
+                this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
             }
             
             
