@@ -510,18 +510,18 @@ public class Reference
 			// two-person contributions times 3,
 			// and three-person contributions times 2.
 			(41 + 35 + 30 + 40 + 34) * 6, // Vanilla Plains, Desert, Taiga, Savanna, and Snowy structures (times six, see above)
-			508, // AstroTibs
-			4, // BluSunrize
+			506, // AstroTibs
+			2, // BluSunrize
 			2, // DelirusCrux
 			9, // Dakotah2468
 			9, // Emoniph
 			9, // HazelBiter
-			93, // jss2a98aj
+			90, // jss2a98aj
 			20, // KibaTheBarbarian
 			42, // Lonemind
 			6, // Overjay
 			6, // Roadhog360
-			595, // THASSELHOFF
+			599, // THASSELHOFF
 			59, // Unspoken1807
 			48, // WhatsUpMoe2
 	};

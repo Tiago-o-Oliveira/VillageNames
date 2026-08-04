@@ -691,7 +691,7 @@ public class ModComponentConfigHandler
 		// Plains
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(VillageGeneratorConfigHandler.modernPlainsDefaults, 0, originalWeight);
 		modernModComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROWTHCRAFT_BUILDING_STUB).append(PLAINS_BUILDING_STUB).append(generalClassStub).toString();
-		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_PLAINS).toString());
+		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernModComponentVillageType)).append(VillageGeneratorConfigHandler.BAR_PLAINS).append(VillageGeneratorConfigHandler.SPACE_GROVE).toString());
 		growthcraftPlainsHopVineyardStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.plainsSpace).append(componentName).toString(), Reference.CATEGORY_MOD_GROWTHCRAFT, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(NEWLINE_ORIGINAL_MOD_SPAWN_STATS).append(originalModSpawnStats).append(VillageGeneratorConfigHandler.NEWLINE).toString());
 		growthcraftPlainsHopVineyardStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(growthcraftPlainsHopVineyardStats_string, modifiedDefaults);
 		
