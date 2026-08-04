@@ -338,7 +338,7 @@ public class VillageGeneratorConfigHandler
 	public static String componentModernSwampStreetDecor_string; public static ArrayList<Double> componentModernSwampStreetDecor_vals;
 //	public static String componentModernSwampRoadAccent_string; public static ArrayList<Double> componentModernSwampRoadAccent_vals;
 	
-	public static String componentModernGroveAnimalPen1_string; public static ArrayList<Double> componentModernGroveAnimalPen1_vals;
+	public static String componentModernGroveAnimalCoop_string; public static ArrayList<Double> componentModernGroveAnimalCoop_vals;
 	public static String componentModernGroveArmorerHouse1_string; public static ArrayList<Double> componentModernGroveArmorerHouse1_vals;
 //	public static String componentModernGroveBigHouse1_string; public static ArrayList<Double> componentModernGroveBigHouse1_vals;
 	public static String componentModernGroveButcherShop1_string; public static ArrayList<Double> componentModernGroveButcherShop1_vals;
@@ -2684,8 +2684,8 @@ public class VillageGeneratorConfigHandler
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 1);
 		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("AnimalPen1").toString();
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
-		componentModernGroveAnimalPen1_string = config.getString(componentModern+"Grove Animal Pen 1", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
-		componentModernGroveAnimalPen1_vals = parseDoubleArray(componentModernGroveAnimalPen1_string, modifiedDefaults);
+		componentModernGroveAnimalCoop_string = config.getString(componentModern+"Grove Animal Pen 1", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
+		componentModernGroveAnimalCoop_vals = parseDoubleArray(componentModernGroveAnimalCoop_string, modifiedDefaults);
 		
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 2);
 		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("ArmorerHouse1").toString();
@@ -3081,13 +3081,13 @@ spawnBiomesNames = config.getStringListWithoutDefaultsInComment("Spawn Biome Nam
 				        "Xeric Shrubland", // Biomes o' Plenty
 						},
 				"Names of biomes which can spawn villages. Only used with Village Generator, and only applies to Overworld. Note that this list is EXCLUSIVE: other mod configs won't override this. You have to paste all biome names here."
-					+ "\nFormat is: biomeName|villageType|materialType|disallowBlockSub OR simply: biomeName"
-					+ "\nbiomeName: the registered string name of the biome. Matching will be case-insensitive and only consider alphanumeric characters."
-					+ "\nvillageType: the type of component structures. Leave this blank to automatically determine. Options: plains, desert, taiga, savanna, snowy"
-					+ "\nmaterialType: the building materials used to make the components. Leave this blank to automatically determine. Set as oak if you want to allow mods to override materials. Options: oak, spruce, birch, jungle, acacia, dark_oak, sand, mesa, snow, mushroom"
-					+ "\ndisallowBlockSub: enter \"nosub\" in the last field if you want to disallow biomes from substituting blocks during village generation. Blank, or anything else, allows substitution. This only works for " + Reference.MOD_NAME + " buildings."
-					+ "\nPrinting just the biome name with no pipes is equivalent to biomeName||, which will automatically determine both villageType and materialType."
-				);
+    					+ "\nFormat is: biomeName|villageType|materialType|disallowBlockSub OR simply: biomeName"
+    					+ "\nbiomeName: the registered string name of the biome. Matching will be case-insensitive and only consider alphanumeric characters."
+    					+ "\nvillageType: the type of component structures. Leave this blank to automatically determine. Options: plains, desert, taiga, savanna, snowy, jungle, swamp, grove"
+    					+ "\nmaterialType: the building materials used to make the components. Leave this blank to automatically determine. Set as oak if you want to allow mods to override materials. Options: oak, spruce, birch, jungle, acacia, dark_oak, sand, mesa, snow, mushroom, bamboo, cherry"
+    					+ "\ndisallowBlockSub: enter \"nosub\" in the last field if you want to disallow biomes from substituting blocks during village generation. Blank, or anything else, allows substitution. This only works for " + Reference.MOD_NAME + " buildings."
+    					+ "\nPrinting just the biome name with no pipes is equivalent to biomeName||, which will automatically determine both villageType and materialType."
+    				);
 		
 		StringBuilder biomeTagSB = new StringBuilder();
 		for (BiomeDictionary.Type type : BiomeDictionary.Type.values())
