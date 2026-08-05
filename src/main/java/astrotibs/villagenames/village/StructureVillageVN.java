@@ -972,9 +972,11 @@ public class StructureVillageVN
         	if (block == Blocks.cobblestone)                   {block=Blocks.hardened_clay; meta=0; break;}
         	if (block == Blocks.stone && meta==0)              {block=Blocks.hardened_clay; meta=0; break;} // Regular stone into terracotta
         	if (block == Blocks.mossy_cobblestone)             {block=Blocks.hardened_clay; meta=0; break;}
+        	if (block == Blocks.stonebrick)                    {block=Blocks.brick_block; meta=0; break;} // Stone brick into adobe brick
         	if (block == Blocks.stone_stairs)                  {block=Blocks.brick_stairs; break;}
         	if (block == Blocks.gravel)                        {block=Blocks.hardened_clay; meta=0; break;}
-        	//if (block == Blocks.stone_slab)                    {block=Blocks.stone_slab; meta=meta==3? 4: meta==11? 12 : meta; break;} // Brick slab
+        	if (block == Blocks.stone_slab && (meta==3 || meta==11))
+        	                                                   {block=Blocks.stone_slab; meta=meta==3? 4: meta==11? 12 : meta; break;} // Stone brick slab into adobe brick
         	if (block == Blocks.sand)                          {block=Blocks.sand; meta=1; break;} // Red Sand
         	if (block == Blocks.cobblestone_wall
         			|| block != null && ModObjects.chooseModSandstoneWall(false) != null && block == (Block)(ModObjects.chooseModSandstoneWall(false)[0]))
