@@ -1227,7 +1227,7 @@ public class DragonQuestRespectMod {
         	
         	// Chains
         	Block biomeChainVerticalBlock = biomeFenceBlock; int biomeChainVerticalMeta = biomeFenceMeta;
-        	blockObject = ModObjects.chooseModChainObject(null);
+        	blockObject = ModObjects.chooseModChainObject();
         	if (blockObject != null) {biomeChainVerticalBlock = (Block)blockObject[0]; biomeChainVerticalMeta = (Integer)blockObject[1];}
         	for(int[] uvwuvw : new int[][]{
             	{2,2,8, 2,3,8}, {7,2,8, 7,3,8}, 
@@ -10987,7 +10987,7 @@ public class DragonQuestRespectMod {
         	
         	// Chains
         	Block biomeChainVerticalBlock = biomeFenceBlock; int biomeChainVerticalMeta = biomeFenceMeta;
-        	blockObject = ModObjects.chooseModChainObject(null);
+        	blockObject = ModObjects.chooseModChainObject();
         	if (blockObject != null) {biomeChainVerticalBlock = (Block)blockObject[0]; biomeChainVerticalMeta = (Integer)blockObject[1];}
         	for(int[] uvwuvw : new int[][]{
             	// Repair shop area
@@ -16080,7 +16080,7 @@ public class DragonQuestRespectMod {
         	// Chains
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0]; int biomeFenceMeta = (Integer)blockObject[1];
         	Block biomeChainVerticalBlock = biomeFenceBlock; int biomeChainVerticalMeta = biomeFenceMeta;
-        	blockObject = ModObjects.chooseModChainObject(null);
+        	blockObject = ModObjects.chooseModChainObject();
         	if (blockObject != null) {biomeChainVerticalBlock = (Block)blockObject[0]; biomeChainVerticalMeta = (Integer)blockObject[1];}
         	for(int[] uvwuvw : new int[][]{
             	{6,2,7, 6,4,7}, {9,2,7, 9,4,7}, 
@@ -18526,7 +18526,7 @@ public class DragonQuestRespectMod {
             
             // Chains
             Block biomeChainVerticalBlock = biomeFenceBlock; int biomeChainVerticalMeta = biomeFenceMeta;
-            blockObject = ModObjects.chooseModChainObject(null);
+            blockObject = ModObjects.chooseModChainObject();
             if (blockObject != null) {biomeChainVerticalBlock = (Block)blockObject[0]; biomeChainVerticalMeta = (Integer)blockObject[1];}
             for(int[] uvwuvw : new int[][]{
                 {2,2,8, 2,3,8}, {7,2,8, 7,3,8}, 

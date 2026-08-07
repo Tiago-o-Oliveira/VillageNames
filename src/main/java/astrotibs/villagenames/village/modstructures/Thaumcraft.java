@@ -3035,7 +3035,7 @@ public class Thaumcraft {
         	
         	
         	// Chains
-        	blockObject = ModObjects.chooseModChainObject(null);
+        	blockObject = ModObjects.chooseModChainObject();
         	Block biomeChainVerticalBlock = biomeFenceBlock; int biomeChainVerticalMeta = biomeFenceMeta;
         	if (blockObject != null) {biomeChainVerticalBlock = (Block)blockObject[0]; biomeChainVerticalMeta = (Integer)blockObject[1];}
         	// Chains

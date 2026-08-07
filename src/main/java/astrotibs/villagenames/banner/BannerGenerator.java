@@ -221,15 +221,6 @@ public class BannerGenerator
 	public static final int SWAMP_NONCENTER_STRUCTURES_NUMBER = 28;
 	public static final int GROVE_NONCENTER_STRUCTURES_NUMBER = 35; // Same as Plains without the Big House
 	
-	// Town center counts are multiplied by this value to increase their contribution to color weighting.
-	// This is because a town center is typically 1/15 of village buildings, while each other building is one of a pool of more than 14. 
-//	public static final double PLAINS_CENTER_SCALEUP = (double)PLAINS_NONCENTER_STRUCTURES_NUMBER/NON_CENTER_STRUCTURES_EXPECTATION_NUMBER;
-//	public static final double DESERT_CENTER_SCALEUP = (double)DESERT_NONCENTER_STRUCTURES_NUMBER/NON_CENTER_STRUCTURES_EXPECTATION_NUMBER;
-//	public static final double TAIGA_CENTER_SCALEUP = (double)TAIGA_NONCENTER_STRUCTURES_NUMBER/NON_CENTER_STRUCTURES_EXPECTATION_NUMBER;
-//	public static final double SAVANNA_CENTER_SCALEUP = (double)SAVANNA_NONCENTER_STRUCTURES_NUMBER/NON_CENTER_STRUCTURES_EXPECTATION_NUMBER;
-//	public static final double SNOWY_CENTER_SCALEUP = (double)SNOWY_NONCENTER_STRUCTURES_NUMBER/NON_CENTER_STRUCTURES_EXPECTATION_NUMBER;
-//	public static final double JUNGLE_CENTER_SCALEUP = (double)JUNGLE_NONCENTER_STRUCTURES_NUMBER/NON_CENTER_STRUCTURES_EXPECTATION_NUMBER;
-//	public static final double SWAMP_CENTER_SCALEUP = (double)SWAMP_NONCENTER_STRUCTURES_NUMBER/NON_CENTER_STRUCTURES_EXPECTATION_NUMBER;
 		
 	// How to interpret the formulas below:
 	

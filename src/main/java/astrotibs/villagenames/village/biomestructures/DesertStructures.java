@@ -4410,7 +4410,7 @@ public class DesertStructures
             }
     		
     		
-    		// Terracotta
+    		// Terracotta - not biome adjusted
     		for(int[] uvwuvw : new int[][]{
     			// Driveway
     			{7,0,0, 10,0,6}, 
@@ -4564,9 +4564,9 @@ public class DesertStructures
     		
     		
     		// Concrete (White)
-    		Object[] tryConcreteBlockWhite = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 0); // White
-        	Block concreteBlockWhite = Blocks.stained_hardened_clay; int concreteMetaWhite = GeneralConfig.useVillageColors ? townColor2 : 0; // White
-        	if (tryConcreteBlockWhite != null) {concreteBlockWhite = (Block) tryConcreteBlockWhite[0]; concreteMetaWhite = (Integer) tryConcreteBlockWhite[1];}
+    		Object[] tryConcreteBlock = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 0); // White
+        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor2 : 0; // White
+        	if (tryConcreteBlock != null) {concreteBlock = (Block) tryConcreteBlock[0]; concreteMeta = (Integer) tryConcreteBlock[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Downstairs
     			{1,1,10, 1,3,10}, 
@@ -4577,14 +4577,14 @@ public class DesertStructures
     			{7,4,12, 7,6,12}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlockWhite, concreteMetaWhite, concreteBlockWhite, concreteMetaWhite, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
     		}
     		
     		
     		// Concrete (Light Blue)
-    		Object[] tryConcreteBlockLightBlue = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor5 : 3); // Light Blue
-        	Block concreteBlockLightBlue = Blocks.stained_hardened_clay; int concreteMetaLightBlue = GeneralConfig.useVillageColors ? townColor5 : 3; // Light Blue
-        	if (tryConcreteBlockLightBlue != null) {concreteBlockLightBlue = (Block) tryConcreteBlockLightBlue[0]; concreteMetaLightBlue = (Integer) tryConcreteBlockLightBlue[1];}
+    		tryConcreteBlock = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor5 : 3); // Light Blue
+        	concreteBlock = Blocks.stained_hardened_clay; concreteMeta = GeneralConfig.useVillageColors ? townColor5 : 3; // Light Blue
+        	if (tryConcreteBlock != null) {concreteBlock = (Block) tryConcreteBlock[0]; concreteMeta = (Integer) tryConcreteBlock[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Upstairs
     			{5,5,4, 5,7,5}, 
@@ -4593,18 +4593,19 @@ public class DesertStructures
     			{9,5,12, 10,6,12}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlockLightBlue, concreteMetaLightBlue, concreteBlockLightBlue, concreteMetaLightBlue, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
     		}
         	
         	
     		// Glazed terracotta
+    		Object[] tryGlazedTerracotta;
         	for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
         		{3,1,14, 1}, 
         		{3,1,13, 3}, 
         		})
             {
         		// Light Blue
-        		Object[] tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? this.townColor5 : 3, StructureVillageVN.chooseGlazedTerracottaMeta(uvwo[3], this.coordBaseMode));
+        		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(GeneralConfig.useVillageColors ? this.townColor5 : 3, StructureVillageVN.chooseGlazedTerracottaMeta(uvwo[3], this.coordBaseMode));
             	
             	if (tryGlazedTerracotta != null) {this.placeBlockAtCurrentPosition(world, (Block)tryGlazedTerracotta[0], (Integer)tryGlazedTerracotta[1], uvwo[0], uvwo[1], uvwo[2], structureBB);}
             	else {this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor5 : 3, uvwo[0], uvwo[1], uvwo[2], structureBB);} // Light Blue
@@ -4924,14 +4925,14 @@ public class DesertStructures
             
         	
             // Cauldron
-        	for (int[] uvwuvw : new int[][]{
+        	for (int[] uvw : new int[][]{
         		{6,5,4}, 
         		{1,1,9}, 
         		{8,1,8}, {9,1,6}, {10,1,6}, 
         		{1,1,7}, 
         		})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.cauldron, 3, uvwuvw[0], uvwuvw[1], uvwuvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.cauldron, 3, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -4949,7 +4950,7 @@ public class DesertStructures
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{1,1,5, 0, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{1,1,5, 0, GeneralConfig.useVillageColors ? this.townColor3 : 13}, // Green
             	{9,1,14, 3, GeneralConfig.useVillageColors ? this.townColor3 : 13}, // Green
             })
             {
@@ -4987,6 +4988,7 @@ public class DesertStructures
             		13  // Dark Oak Sapling
             };
         	for(int[] uvwm : new int[][]{
+                // Pots out front
         		{3,1,3, flowerPotContents[random.nextInt(flowerPotContents.length)]}, 
         		{11,1,2, flowerPotContents[random.nextInt(flowerPotContents.length)]}, 
         		// Under-stair closet
@@ -4996,7 +4998,6 @@ public class DesertStructures
         		{5,3,14, 0}, // Empty
         	})
         	{
-        		// Pots out front
         		this.placeBlockAtCurrentPosition(world, Blocks.flower_pot, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);
         	}
         	
@@ -5058,7 +5059,7 @@ public class DesertStructures
             
             // Lantern (Sitting)
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
             	// Front-left office
             	{1,6,5}, 
             	// Back-left office
@@ -5066,7 +5067,7 @@ public class DesertStructures
             	// Game room
             	{10,6,6}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
 
@@ -5404,7 +5405,7 @@ public class DesertStructures
          * of villagers already spawned.
          */
         @Override
-        protected int getVillagerType (int number) {return 1;}
+        protected int getVillagerType (int number) {return 0;}
 	}
     
     

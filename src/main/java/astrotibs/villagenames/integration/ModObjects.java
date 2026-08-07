@@ -3014,6 +3014,10 @@ public class ModObjects {
 	 * This takes in a lantern block (or null if not relevant),
 	 * and returns null if given a lantern that can't hang from the selected chain.
 	 */
+	public static Object[] chooseModChainObject()
+    {
+	    return chooseModChainObject(null);
+    }
 	public static Object[] chooseModChainObject(Block lanternBlock)
 	{
 		String[] modprioritylist = GeneralConfig.modChain;
@@ -3030,19 +3034,19 @@ public class ModObjects {
 			else if (mod.toLowerCase().trim().equals(DOM_NETHERLICIOUS))
 			{
 				modblock = Block.getBlockFromName(ModObjects.chain_NL);
-				if (lanternBlock != null && lanternBlock == Block.getBlockFromName(ModObjects.DOM_ETFUTURUM)) {return null;} // Et Futurum Lanterns currently can only hang from EFR chains
+				if (lanternBlock != null && lanternBlock == Block.getBlockFromName(ModObjects.lanternEF)) {return null;} // Et Futurum Lanterns currently can only hang from EFR chains
 				if (modblock != null) {return new Object[]{modblock, 0};}
 			}
 			else if (mod.toLowerCase().trim().equals(MOD_KEY_MANAMETAL))
 			{
 				modblock = Block.getBlockFromName(ModObjects.chain_MMM);
-				if (lanternBlock != null && lanternBlock == Block.getBlockFromName(ModObjects.DOM_ETFUTURUM)) {return null;} // Et Futurum Lanterns currently can only hang from EFR chains
+				if (lanternBlock != null && lanternBlock == Block.getBlockFromName(ModObjects.lanternEF)) {return null;} // Et Futurum Lanterns currently can only hang from EFR chains
 				if (modblock != null) {return new Object[]{modblock, 2};} // Iron
 			}
 			else if (mod.toLowerCase().trim().equals(MOD_KEY_GARDENSTUFF))
 			{
 				modblock = Block.getBlockFromName(ModObjects.chain_GS);
-				if (lanternBlock != null && lanternBlock == Block.getBlockFromName(ModObjects.DOM_ETFUTURUM)) {return null;} // Et Futurum Lanterns currently can only hang from EFR chains
+				if (lanternBlock != null && lanternBlock == Block.getBlockFromName(ModObjects.lanternEF)) {return null;} // Et Futurum Lanterns currently can only hang from EFR chains
 				if (modblock != null) {return new Object[]{modblock, 4};} // Light Wrought Iron
 			}
 		}

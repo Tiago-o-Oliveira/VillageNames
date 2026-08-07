@@ -379,23 +379,6 @@ public class VillageGeneratorConfigHandler
 	public static boolean fillTroughsWithWater;
 	public static boolean restrictTaigaTroughs;
 	public static int villagePileRestrictionLevel;
-/*	public static boolean decorPlainsLamp1; // Four torches on elevated stripped wood
-	
-	public static boolean decorDesertLamp1; // Torch on terracotta atop cut sandstone column
-	
-	public static boolean decorTaigaDecoration1; // Trough
-	public static boolean decorTaigaDecoration2; // Large Boulder
-	public static boolean decorTaigaDecoration3; // Small Boulder
-	public static boolean decorTaigaDecoration4; // Medium Boulder
-	public static boolean decorTaigaDecoration5; // Campfire
-	public static boolean decorTaigaDecoration6; // Campfire over hay bin
-	public static boolean decorTaigaDecoration7; // Torch on cobblestone wall
-	
-	public static boolean decorSavannaLampPost01; // Torch on a fence
-	
-	public static boolean decorSnowyLampPost1; // Two lanterns
-	public static boolean decorSnowyLampPost02; // One lantern
-	public static boolean decorSnowyLampPost03; // Four lanterns*/	
 	
 	// Misc new village stuff
 	public static String[] componentVillageTypes;

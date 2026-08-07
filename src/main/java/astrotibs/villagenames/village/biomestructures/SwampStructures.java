@@ -6732,7 +6732,7 @@ public class SwampStructures
     	 * of villagers already spawned.
     	 */
     	@Override
-    	protected int getVillagerType (int number) {return 1;}
+    	protected int getVillagerType (int number) {return 0;}
     }
     
     
@@ -7189,7 +7189,7 @@ public class SwampStructures
     }
     
 	
-	// --- Jungle Mansion --- //
+	// --- Swamp Mansion --- //
 	// designed by Unspoken1807 and THASSELHOFF
 
 	public static class SwampMansion extends StructureVillageVN.VNComponent

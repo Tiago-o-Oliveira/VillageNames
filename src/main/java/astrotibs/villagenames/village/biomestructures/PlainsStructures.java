@@ -6106,6 +6106,8 @@ public class PlainsStructures
             
             // Leaves
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.leaves, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLeavesBlock = (Block)blockObject[0]; int biomeLeafMeta = (Integer)blockObject[1];
+            // Make them sheared
+        	biomeLeafMeta += 4;
         	for (int[] uvwuvw : new int[][]{
         		{2,0,0, 3,1,0}, {5,0,0, 12,0,0}, 
         		})
@@ -6136,7 +6138,7 @@ public class PlainsStructures
     		{
     			blockObject = ModObjects.chooseModSmoothStoneBlockObject(); // Guarantees a vanilla stone if this fails
     		};
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomePolishedAndesiteBlock = (Block)blockObject[0]; int biomePolishedAndesiteMeta = (Integer)blockObject[1];
+    		Block biomePolishedAndesiteBlock = (Block)blockObject[0]; int biomePolishedAndesiteMeta = (Integer)blockObject[1];
     		for (int[] uvw : new int[][]{
     			{5,2,13}, 
     			})
@@ -6195,7 +6197,7 @@ public class PlainsStructures
         	
             
             // Glass Panes
-        	for (int[] uw : new int[][]{
+        	for (int[] uvw : new int[][]{
         		// Front windows
         		{5,7,3}, {9,7,3}, 
         		{4,2,3}, {10,2,3}, 
@@ -6211,7 +6213,7 @@ public class PlainsStructures
         		{9,2,16}, 
         		})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.glass_pane, 0, uw[0], uw[1], uw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.glass_pane, 0, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
         	
@@ -6227,12 +6229,12 @@ public class PlainsStructures
             
         	
             // Cauldrons
-        	for (int[] uvwuvw : new int[][]{
+        	for (int[] uvw : new int[][]{
         		{11,6,9}, 
         		{4,1,10}, {6,1,13}, {9,1,15}, 
         		})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.cauldron, 3, uvwuvw[0], uvwuvw[1], uvwuvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.cauldron, 3, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
         	
@@ -6407,25 +6409,25 @@ public class PlainsStructures
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
             	// Downstairs living room
             	{4,3,6}, {10,3,6}, 
             	// Front-right bedroom
             	{9,8,6}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
             
             // Lantern (Sitting)
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
             	// Front-left bedroom
             	{5,7,4}, 
             	// Back-left bedroom
             	{3,7,11}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
             
@@ -6563,7 +6565,7 @@ public class PlainsStructures
          * of villagers already spawned.
          */
         @Override
-        protected int getVillagerType (int number) {return 1;}
+        protected int getVillagerType (int number) {return 0;}
 	}
     
     

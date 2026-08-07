@@ -2821,7 +2821,7 @@ public class StructureVillageVN
 	            	for (int y1 = y; y1<=y+1; y1++)
 	            	{
 	            		Block block = world.getBlock(x, y1, z);
-	                	if (block != null && block != Blocks.air && block.isBlockNormalCube())
+	                	if (block != null && block != Blocks.air && block.isCollidable())
 	                	{
 	                		LogHelper.warn(this + " villager might spawn inside " + block + " at (" + pos[0] + " " + pos[1] + " " + pos[2] + ") -> (" + x + " " + y1 + " " + z + ")");
 	                	}

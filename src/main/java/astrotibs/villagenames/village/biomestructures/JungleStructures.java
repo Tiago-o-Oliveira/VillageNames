@@ -7005,6 +7005,7 @@ public class JungleStructures
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeBrickWallBlock, biomeBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
+                this.coordsCobblestoneWall = FunctionsVN.addSingleCoordinate(biomeBrickWallBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, uvw);
     		}
             
             
@@ -7206,6 +7207,20 @@ public class JungleStructures
             }
             
             
+            // Stone Brick, part 1
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stonebrick, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeStoneBrickBlock = (Block)blockObject[0]; int biomeStoneBrickMeta = (Integer)blockObject[1];
+            for (int[] uvwuvw : new int[][]{
+                // Front wall
+                {1,2,2, 1,7,2}, {13,2,2, 13,7,2}, 
+                // Back wall
+                {1,2,11, 1,7,11}, {13,2,11, 13,7,11}, 
+                })
+            {
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickBlock, biomeStoneBrickMeta, biomeStoneBrickBlock, biomeStoneBrickMeta, false);
+                this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
+            }
+            
+            
             // Torches
             for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
             	// Crown
@@ -7318,20 +7333,6 @@ public class JungleStructures
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomePlankBlock, biomePlankMeta, biomePlankBlock, biomePlankMeta, false);	
             }
-    		
-    		
-    		// Stone Brick, part 1
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stonebrick, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeStoneBrickBlock = (Block)blockObject[0]; int biomeStoneBrickMeta = (Integer)blockObject[1];
-    		for (int[] uvwuvw : new int[][]{
-    			// Front wall
-    			{1,2,2, 1,7,2}, {13,2,2, 13,7,2}, 
-    			// Back wall
-    			{1,2,11, 1,7,11}, {13,2,11, 13,7,11}, 
-    			})
-    		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickBlock, biomeStoneBrickMeta, biomeStoneBrickBlock, biomeStoneBrickMeta, false);
-    			this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeStoneBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
-    		}
     		
     		
     		// Stone Brick, part 2
@@ -7513,7 +7514,7 @@ public class JungleStructures
          * of villagers already spawned.
          */
         @Override
-        protected int getVillagerType (int number) {return 1;}
+        protected int getVillagerType (int number) {return 0;}
 	}
     
     

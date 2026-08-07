@@ -6725,7 +6725,7 @@ public class GroveStructures
          * of villagers already spawned.
          */
         @Override
-        protected int getVillagerType (int number) {return 1;}
+        protected int getVillagerType (int number) {return 0;}
 	}
     
     
