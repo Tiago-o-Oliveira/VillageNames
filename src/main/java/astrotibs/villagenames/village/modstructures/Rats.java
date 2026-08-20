@@ -3297,10 +3297,10 @@ public class Rats {
             }
     		
     		
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
         		// Back wall
     			{3,6,7, 3,6,7}, {5,6,7, 5,6,7}, 
@@ -3323,7 +3323,7 @@ public class Rats {
         		{3,1,2, 3,2,2}, {5,1,2, 5,2,2}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
     		
         	

@@ -2363,7 +2363,7 @@ public class Thaumcraft {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -2972,7 +2972,7 @@ public class Thaumcraft {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
     			
@@ -8100,7 +8100,7 @@ public class Thaumcraft {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{3,2,5, 1, 1, 0}, 
@@ -9301,10 +9301,10 @@ public class Thaumcraft {
             }
     		
 
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor2 : 14; // Red
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor2 : 14; // Red
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 14); // Red
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Left wall
             	{3,1,2, 3,1,5}, {3,3,2, 3,4,5}, 
@@ -9317,7 +9317,7 @@ public class Thaumcraft {
 //            	{5,11,8, 5,12,8},
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
             
             
@@ -10052,10 +10052,10 @@ public class Thaumcraft {
     		}
     		
 
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Back wall
     			{5,6,7, 5,6,7}, {7,6,7, 7,6,7}, 
@@ -10071,7 +10071,7 @@ public class Thaumcraft {
     			{2,1,1, 3,3,1}, {4,1,2, 4,3,2}, {5,3,2, 5,3,2}, {6,1,2, 8,3,2}, {9,1,1, 10,3,1}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
             
             

@@ -1185,6 +1185,9 @@ public class ModObjects {
 	bountifulWallBo = (new StringBuilder()).append(DOM_BOTANIA).append(":stone0Wall").toString(), // Meta 0:Andesite, 2:Diorite, 3:Granite
 	wallRC = "Railcraft:wall.alpha", // Meta 10:Brick, 11:Sandstone
 	
+	// Wind Bell
+	windBell_Sa = "sakura:windbell",
+	
 	// Wood block
 	woodBlockUTD = (new StringBuilder()).append(DOM_UPTODATE).append(":wood").toString(),
 	
@@ -2760,12 +2763,6 @@ public class ModObjects {
 	 */
 	public static Object[] chooseModBellObject(int bellOrientation, int horizIndex, boolean isHanging)
 	{
-		Block modblock = Block.getBlockFromName("futuremc:bell");
-		if (modblock != null)
-		{
-			return new Object[]{modblock, StructureVillageVN.chooseBellMeta(bellOrientation, horizIndex, isHanging)};
-		}
-		
 		return null;
 	}
 	
@@ -6895,7 +6892,7 @@ public class ModObjects {
 	 */
 	public static Object[] chooseModWindBellObject(int bellOrientation, int horizIndex)
 	{
-		Block modblock = Block.getBlockFromName("sakura:windbell");
+		Block modblock = Block.getBlockFromName(windBell_Sa);
 		if (modblock != null)
 		{
 			return new Object[]{modblock, StructureVillageVN.chooseHangingMeta(bellOrientation, horizIndex)};

@@ -498,11 +498,9 @@ public final class VillageNames
 	        registerVillageComponentBuilding(SwampStructures.SwampWeaponSmithy.class, "VNSwWeSm", new StructureCreationHandlers.SwampWeaponSmithy_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampWildFarm.class, "VNSwWiFa", new StructureCreationHandlers.SwampWildFarm_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampStreetDecor.class, "VNSwStDe", new StructureCreationHandlers.SwampStreetDecor_Handler());
-//	        registerVillageComponentBuilding(SwampStructures.SwampRoadAccent.class, "VNSwRdAc", new StructureCreationHandlers.SwampRoadAccent_Handler());
 	        
 	        registerVillageComponentBuilding(GroveStructures.GroveAnimalCoop.class, "VNGrAnCp", new StructureCreationHandlers.GroveAnimalCoop_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveArmorerHouse1.class, "VNGrArm1", new StructureCreationHandlers.GroveArmorerHouse1_Handler());
-//	        registerVillageComponentBuilding(GroveStructures.GroveBigHouse1.class, "VNGrBiH1", new StructureCreationHandlers.GroveBigHouse1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveButcherShop1.class, "VNGrBut1", new StructureCreationHandlers.GroveButcherShop1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveButcherShop2.class, "VNGrBut2", new StructureCreationHandlers.GroveButcherShop2_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveCartographer1.class, "VNGrCar1", new StructureCreationHandlers.GroveCartographer1_Handler());
@@ -514,10 +512,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(GroveStructures.GroveMasonsHouse1.class, "VNGrMas1", new StructureCreationHandlers.GroveMasonsHouse1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveMediumHouse1.class, "VNGrMeH1", new StructureCreationHandlers.GroveMediumHouse1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveMediumHouse2.class, "VNGrMeH2", new StructureCreationHandlers.GroveMediumHouse2_Handler());
-//	        registerVillageComponentBuilding(GroveStructures.GroveMeetingPoint4.class, "VNGrMeP4", new StructureCreationHandlers.GroveMeetingPoint4_Handler());
-//	        registerVillageComponentBuilding(GroveStructures.GroveMeetingPoint5.class, "VNGrMeP5", new StructureCreationHandlers.GroveMeetingPoint5_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveShepherdsHouse1.class, "VNGrShe1", new StructureCreationHandlers.GroveShepherdsHouse1_Handler());
-//	        registerVillageComponentBuilding(GroveStructures.GroveSmallFarm1.class, "VNGrSFa1", new StructureCreationHandlers.GroveSmallFarm1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse1.class, "VNGrSmH1", new StructureCreationHandlers.GroveSmallHouse1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse2.class, "VNGrSmH2", new StructureCreationHandlers.GroveSmallHouse2_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse3.class, "VNGrSmH3", new StructureCreationHandlers.GroveSmallHouse3_Handler());
@@ -534,7 +529,6 @@ public final class VillageNames
 	        registerVillageComponentBuilding(GroveStructures.GroveToolSmith1.class, "VNGrTSm1", new StructureCreationHandlers.GroveToolSmith1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveWeaponsmith1.class, "VNGrWSm1", new StructureCreationHandlers.GroveWeaponsmith1_Handler());
             registerVillageComponentBuilding(GroveStructures.GroveStreetDecor1.class, "VNPlStD1", new StructureCreationHandlers.GroveStreetDecor1_Handler());
-//	        registerVillageComponentBuilding(GroveStructures.GroveRoadAccent.class, "VNGrRdAc", new StructureCreationHandlers.GroveRoadAccent_Handler());
 	        
 	        // === Mod components === //
 	        

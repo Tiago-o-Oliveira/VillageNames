@@ -609,7 +609,7 @@ public class ImmersiveEngineering {
         	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(crateOrBarrelOrChest==2 ? Reference.IE_CRATE : random.nextBoolean() ? Reference.VN_TOOLSMITH : Reference.VN_MASON);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -1272,7 +1272,7 @@ public class ImmersiveEngineering {
         	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(crateOrBarrelOrChest==2 ? Reference.IE_CRATE : random.nextBoolean() ? Reference.VN_TOOLSMITH : Reference.VN_MASON);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -2207,7 +2207,7 @@ public class ImmersiveEngineering {
         	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(crateOrBarrelOrChest==2 ? Reference.IE_CRATE : random.nextBoolean() ? Reference.VN_TOOLSMITH : Reference.VN_MASON);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -2825,7 +2825,7 @@ public class ImmersiveEngineering {
         	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(crateOrBarrelOrChest==2 ? Reference.IE_CRATE : random.nextBoolean() ? Reference.VN_TOOLSMITH : Reference.VN_MASON);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -3544,7 +3544,7 @@ public class ImmersiveEngineering {
         	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(crateOrBarrelOrChest==2 ? Reference.IE_CRATE : random.nextBoolean() ? Reference.VN_TOOLSMITH : Reference.VN_MASON);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -4357,7 +4357,7 @@ public class ImmersiveEngineering {
         	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(crateOrBarrelOrChest==2 ? Reference.IE_CRATE : random.nextBoolean() ? Reference.VN_TOOLSMITH : Reference.VN_MASON);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -4927,7 +4927,7 @@ public class ImmersiveEngineering {
         	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(crateOrBarrelOrChest==2 ? Reference.IE_CRATE : random.nextBoolean() ? Reference.VN_TOOLSMITH : Reference.VN_MASON);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
     			
@@ -5284,10 +5284,10 @@ public class ImmersiveEngineering {
     		}
     		
 
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor3 : 6; // Pink
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor3 : 6; // Pink
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor3 : 6); // Pink
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Back wall
             	{3,7,9, 9,7,9}, 
@@ -5323,7 +5323,7 @@ public class ImmersiveEngineering {
             	{3,1,3, 4,1,3}, {4,2,3, 4,2,3}, {6,1,3, 9,1,3}, {6,2,3, 6,2,3}, {9,2,3, 9,2,3}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
             
             
@@ -5370,7 +5370,7 @@ public class ImmersiveEngineering {
         		{3,1,5, 3,1,5, 2+4}, {3,1,7, 3,1,7, 3+4}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);	
             }
     		
         	
@@ -5726,7 +5726,7 @@ public class ImmersiveEngineering {
         	ChestGenHooks chestGenHook = ChestGenHooks.getInfo(crateOrBarrelOrChest==2 ? Reference.IE_CRATE : random.nextBoolean() ? Reference.VN_TOOLSMITH : Reference.VN_MASON);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	

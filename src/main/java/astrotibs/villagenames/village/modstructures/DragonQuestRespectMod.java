@@ -1923,7 +1923,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{2,1,9, 2, -1, 0},  
@@ -4930,7 +4930,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{0,0,6, 3, -1, 0}, 
@@ -6230,7 +6230,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -8566,7 +8566,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{14,1,6, 3, -1, 0}, 
@@ -9958,7 +9958,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{9,1,10, 1, -1, 0},  
@@ -11110,7 +11110,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{3,1,8, 1, -1, 0}, 
@@ -13753,7 +13753,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -17515,7 +17515,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{1,0,1, 2, -1, 0}, 
@@ -18135,7 +18135,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{2,1,5, 1, -1, 0},  
@@ -18697,10 +18697,10 @@ public class DragonQuestRespectMod {
             }
             
             
-            // White Concrete, or Stained Terracotta for any other color
-            Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
+            // Stained Terracotta, or Concrete if white
+            Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
             Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-            if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
             for(int[] uvwuvw : new int[][]{
                 // Front wall
                 {2,2,2, 2,3,2}, {3,3,2, 3,3,2}, {6,3,2, 6,3,2}, {7,2,2, 7,3,2}, 
@@ -18721,7 +18721,7 @@ public class DragonQuestRespectMod {
                 {3,1,10, 6,1,10}, 
                 })
             {
-                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false); 
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false); 
             }
             
             
@@ -19368,7 +19368,7 @@ public class DragonQuestRespectMod {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{3,1,9, 2, -1, 0},  
@@ -19414,10 +19414,10 @@ public class DragonQuestRespectMod {
             }
     		
 
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Back wall
     			{3,4,10, 9,4,10}, 
@@ -19440,7 +19440,7 @@ public class DragonQuestRespectMod {
     			{3,1,2, 3,3,2}, {4,1,2, 4,1,2}, {5,1,2, 5,3,2}, {6,3,2, 6,3,2}, {7,1,2, 7,3,2}, {8,1,2, 8,1,2}, {9,1,2, 9,3,2}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
         	
         	
@@ -19772,10 +19772,10 @@ public class DragonQuestRespectMod {
             }
     		
 
-    		// White Concrete, or Stained Terracotta for any other color, part 1
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor4 : 4; // Yellow
+    		// Stained Terracotta, or Concrete if white, part 1
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor4 : 4; // Yellow
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor4: 4); // Yellow
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Back wall
             	{3,1,8, 3,3,8}, 
@@ -19784,7 +19784,7 @@ public class DragonQuestRespectMod {
             	{6,1,8, 6,2,8}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
         	
         	
@@ -19799,8 +19799,8 @@ public class DragonQuestRespectMod {
             }
     		
 
-    		// White Concrete, or Stained Terracotta for any other color, part 2
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+    		// Stained Terracotta, or Concrete if white, part 2
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Left wall
             	{2,5,6, 2,5,6}, 
@@ -19809,14 +19809,14 @@ public class DragonQuestRespectMod {
             	{7,5,6, 7,5,6}, {7,1,6, 7,4,7}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
             
 
-            // White Concrete, or Stained Terracotta for any other color, part 3 (a different color)
-            concreteBlock = Blocks.stained_hardened_clay; concreteMeta = GeneralConfig.useVillageColors ? townColor: 0; // White
+            // Stained Terracotta, or Concrete if white, part 3 (a different color)
+            concreteOrTerracottaBlock = Blocks.stained_hardened_clay; concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor: 0; // White
             tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-            if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
             for(int[] uvwuvw : new int[][]{
                 // Left wall
                 {2,5,4, 2,5,4}, 
@@ -19833,7 +19833,7 @@ public class DragonQuestRespectMod {
                 {3,1,2, 3,3,2}, 
                 })
             {
-                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false); 
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false); 
             }
             
             

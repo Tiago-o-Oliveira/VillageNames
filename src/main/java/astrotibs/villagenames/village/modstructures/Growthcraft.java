@@ -447,7 +447,7 @@ public class Growthcraft {
     		boolean isChestType=(fermentationBarrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -2451,7 +2451,7 @@ public class Growthcraft {
     		boolean isChestType=(fermentationBarrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -4681,7 +4681,7 @@ public class Growthcraft {
     		boolean isChestType=(fermentationBarrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -6795,7 +6795,7 @@ public class Growthcraft {
     		boolean isChestType=(fermentationBarrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
     			{4,3,8, 2, 2, 1}, 
@@ -8920,7 +8920,7 @@ public class Growthcraft {
     		boolean isChestType=(fermentationBarrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -11214,7 +11214,7 @@ public class Growthcraft {
     		boolean isChestType=(fermentationBarrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
     			{9,3,7, 3, 3, 0}, {9,3,9, 3, 3, 0}, 
@@ -13459,7 +13459,7 @@ public class Growthcraft {
     		boolean isChestType=(fermentationBarrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
     			{1,5,8, 2, 2, 0}, {2,6,8, 2, 2, 0}, {3,5,8, 2, 2, 0}, 
@@ -15528,10 +15528,10 @@ public class Growthcraft {
             }
     		
 
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Back wall
             	{3,1,8, 4,3,8}, 
@@ -15551,7 +15551,7 @@ public class Growthcraft {
             	{3,1,2, 5,1,2}, {9,1,2, 12,1,2}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
     		
             
@@ -15910,7 +15910,7 @@ public class Growthcraft {
     		boolean isChestType=(fermentationBarrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -16808,7 +16808,7 @@ public class Growthcraft {
         		{8,4,4, 8,4,9, 0+4}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);	
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);	
             }
             
             

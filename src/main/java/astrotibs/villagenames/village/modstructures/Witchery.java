@@ -2594,7 +2594,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{10,3,16, 2, 2, 0}, 
@@ -3634,7 +3634,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{1,1,7, 2, -1, 0}, 
@@ -6833,7 +6833,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{4,4,8, 2, 2, 0}, 
@@ -12270,7 +12270,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{6,1,8, 2, 2, 0}, 
@@ -12762,7 +12762,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
     			{4,2,8, 2, 2, 0}, 
@@ -14828,7 +14828,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{3,2,5, 1, 1, 0}, {3,2,6, 1, 1, 0}, 
@@ -19520,7 +19520,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{5,4,11, 2, 2, 0}, 
@@ -21169,7 +21169,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	
@@ -21683,10 +21683,10 @@ public class Witchery {
             }
     		
     		
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Back wall
     			{3,3,6, 7,4,6}, 
@@ -21702,7 +21702,7 @@ public class Witchery {
     			{3,1,2, 5,1,2}, {7,1,2, 7,1,2}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
             
         	
@@ -22185,10 +22185,10 @@ public class Witchery {
             }
     		
     		
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
         		// Back wall
     			{4,6,9, 4,6,9}, {6,6,9, 6,6,9}, 
@@ -22210,7 +22210,7 @@ public class Witchery {
     			{3,1,3, 3,2,3}, {6,1,3, 7,1,3}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
             
     		
@@ -22388,7 +22388,7 @@ public class Witchery {
     		boolean isChestType=(barrelBlock==null);
     		for (int[] uvwoor : new int[][]{
     			// u, v, w, 
-    			// orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+    			// orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
     			// orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
     			// removeIfChest (to prevent triples)
             	{5,3,8, 2, 2, 0}, 
@@ -22722,10 +22722,10 @@ public class Witchery {
             }
 
 
-    		// White Concrete, or Stained Terracotta for any other color
-        	Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
+    		// Stained Terracotta, or Concrete if white
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
     		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
-        	if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
     			// Back
     			{3,3,6, 8,3,6}, 
@@ -22746,7 +22746,7 @@ public class Witchery {
     			{3,1,2, 6,1,2}, {8,1,2, 8,2,2}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false);	
     		}
     		
             
@@ -23335,7 +23335,7 @@ public class Witchery {
                 {11,5,2, 11,5,4, 1}, 
                 })
             {
-                this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);   
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, biomeWoodStairsBlock, this.getMetadataWithOffset(Blocks.oak_stairs, uvwuvwo[6]%4)+(uvwuvwo[6]/4)*4, false);   
             }
             
             
@@ -24371,7 +24371,7 @@ public class Witchery {
             boolean isChestType=(barrelBlock==null);
             for (int[] uvwoor : new int[][]{
                 // u, v, w, 
-                // orientationIfChest:  0=foreward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
+                // orientationIfChest:  0=forward (away from you),  1=rightward,  2=backward (toward you),  3=leftward
                 // orientationIfBarrel: -1=vertical,  0=forward,  1=rightward,  2=backward (toward you),  3=leftward
                 // removeIfChest (to prevent triples)
                 {10,3,16, 2, 2, 0}, 

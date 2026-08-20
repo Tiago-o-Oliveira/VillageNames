@@ -3409,7 +3409,7 @@ public class StructureVillageVN
 	}
     
     /**
-	 * hangingOrientation:
+	 * bellOrientation:
 	 * 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
 	 * -X: returns the value X - used for things like upright barrels
 	 */

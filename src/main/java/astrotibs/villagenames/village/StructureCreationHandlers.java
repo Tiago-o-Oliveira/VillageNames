@@ -6039,30 +6039,6 @@ public class StructureCreationHandlers
 	    }
 	}
 	
-//	// Swamp Road Accent
-//	public static class SwampRoadAccent_Handler implements IVillageCreationHandler
-//	{
-//		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernSwampRoadAccent_vals;
-//		
-//	    @Override
-//	    public PieceWeight getVillagePieceWeight(Random random, int villageSize)
-//	    {
-//	    	double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
-//	    	double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
-//	    	double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
-//	    	return new PieceWeight(SwampRoadAccent.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
-//	    }
-//	    
-//	    @Override
-//	    public Class<?> getComponentClass() {return SwampRoadAccent.class;}
-//	    
-//	    @Override
-//	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
-//	    {
-//	    	if (startPiece instanceof StartVN) {return SwampRoadAccent.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
-//	    }
-//	}
-	
 	// Grove Animal Pen 1
 	public static class GroveAnimalCoop_Handler implements IVillageCreationHandler
 	{
@@ -6813,35 +6789,15 @@ public class StructureCreationHandlers
 	    }
 	}
 	
-//	// Grove Road Accent
-//	public static class GroveRoadAccent_Handler implements IVillageCreationHandler
-//	{
-//		ArrayList<Double> ali = VillageGeneratorConfigHandler.componentModernGroveRoadAccent_vals;
-//		
-//	    @Override
-//	    public PieceWeight getVillagePieceWeight(Random random, int villageSize)
-//	    {
-//	    	double weightDouble = ali.get(0); int weightStochastic = MathHelper.floor_double(weightDouble) + (random.nextDouble()<(weightDouble%1) ? 1:0);
-//	    	double lowerLimitDouble = villageSize * ali.get(1) + ali.get(2); int lowerLimitStochastic = MathHelper.floor_double(lowerLimitDouble) + (random.nextDouble()<(lowerLimitDouble%1) ? 1:0);
-//	    	double upperLimitDouble = villageSize * ali.get(3) + ali.get(4); int upperLimitStochastic = MathHelper.floor_double(upperLimitDouble) + (random.nextDouble()<(upperLimitDouble%1) ? 1:0);
-//	    	return new PieceWeight(GroveRoadAccent.class, weightStochastic, MathHelper.getRandomIntegerInRange(random, lowerLimitStochastic, upperLimitStochastic));
-//	    }
-//	    
-//	    @Override
-//	    public Class<?> getComponentClass() {return GroveRoadAccent.class;}
-//	    
-//	    @Override
-//	    public Object buildComponent(PieceWeight villagePiece, Start startPiece, @SuppressWarnings("rawtypes") List pieces, Random random, int x, int y, int z, int horizIndex, int componentType)
-//	    {
-//	    	if (startPiece instanceof StartVN) {return GroveRoadAccent.buildComponent((StartVN)startPiece, pieces, random, x, y, z, horizIndex, componentType);} return null;
-//	    
-//	}
 	
 	
 	/*
 	 * Mod structures
 	 */
-		
+	
+	
+	// === SignPost === //
+	
 	// Sign Post
 	public static class SignPost_Handler implements IVillageCreationHandler
 	{	
