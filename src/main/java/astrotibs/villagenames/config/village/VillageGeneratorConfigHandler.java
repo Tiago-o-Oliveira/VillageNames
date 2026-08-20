@@ -2667,7 +2667,7 @@ public class VillageGeneratorConfigHandler
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 1);
 		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("AnimalPen1").toString();
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
-		componentModernGroveAnimalCoop_string = config.getString(componentModern+"Grove Animal Pen 1", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
+		componentModernGroveAnimalCoop_string = config.getString(componentModern+"Grove Animal Coop", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
 		componentModernGroveAnimalCoop_vals = parseDoubleArray(componentModernGroveAnimalCoop_string, modifiedDefaults);
 		
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 2);
@@ -2675,12 +2675,6 @@ public class VillageGeneratorConfigHandler
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
 		componentModernGroveArmorerHouse1_string = config.getString(componentModern+"Grove Armorer House", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
 		componentModernGroveArmorerHouse1_vals = parseDoubleArray(componentModernGroveArmorerHouse1_string, modifiedDefaults);
-		
-//		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 2);
-//		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("BigHouse1").toString();
-//		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
-//		componentModernGroveBigHouse1_string = config.getString(componentModern+"Grove Large House", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
-//		componentModernGroveBigHouse1_vals = parseDoubleArray(componentModernGroveBigHouse1_string, modifiedDefaults);
 		
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 1);
 		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("ButcherShop1").toString();
@@ -2749,30 +2743,12 @@ public class VillageGeneratorConfigHandler
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
 		componentModernGroveMediumHouse2_string = config.getString(componentModern+"Grove Medium House 2", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
 		componentModernGroveMediumHouse2_vals = parseDoubleArray(componentModernGroveMediumHouse2_string, modifiedDefaults);
-//		
-//		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 3);
-//		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("MeetingPoint4").toString();
-//		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
-//		componentModernGroveMeetingPoint4_string = config.getString(componentModern+"Grove Large Market", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
-//		componentModernGroveMeetingPoint4_vals = parseDoubleArray(componentModernGroveMeetingPoint4_string, modifiedDefaults);
-//		
-//		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 1);
-//		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("MeetingPoint5").toString();
-//		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
-//		componentModernGroveMeetingPoint5_string = config.getString(componentModern+"Grove Small Market", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
-//		componentModernGroveMeetingPoint5_vals = parseDoubleArray(componentModernGroveMeetingPoint5_string, modifiedDefaults);
 		
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 2);
 		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("ShepherdsHouse1").toString();
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
 		componentModernGroveShepherdsHouse1_string = config.getString(componentModern+"Grove Shepherd House", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
 		componentModernGroveShepherdsHouse1_vals = parseDoubleArray(componentModernGroveShepherdsHouse1_string, modifiedDefaults);
-//		
-//		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 4);
-//		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("SmallFarm1").toString();
-//		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
-//		componentModernGroveSmallFarm1_string = config.getString(componentModern+"Grove Small Farm", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
-//		componentModernGroveSmallFarm1_vals = parseDoubleArray(componentModernGroveSmallFarm1_string, modifiedDefaults);
 		
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 2);
 		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("SmallHouse1").toString();
