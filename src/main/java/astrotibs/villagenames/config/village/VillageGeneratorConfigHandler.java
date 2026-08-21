@@ -2665,7 +2665,7 @@ public class VillageGeneratorConfigHandler
 		// ======================== //
 		
 		modifiedDefaults = FunctionsVN.copyDoubleArrayWithNthIndexChanged(modernGroveDefaults, 0, modernGroveDefaults.get(0)/groveAverageStructureWeight * 1);
-		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("AnimalPen1").toString();
+		modernVanillaComponentVillageType = (new StringBuilder()).append(VN_BUILDING_CLASSPATH_STUB).append(GROVE_BUILDING_STUB).append("AnimalCoop").toString();
 		StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.add((new StringBuilder(modernVanillaComponentVillageType)).append(BAR_GROVE).toString());
 		componentModernGroveAnimalCoop_string = config.getString(componentModern+"Grove Animal Coop", Configuration.CATEGORY_GENERAL, convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(Class_COLON).append(modernVanillaComponentVillageType).append(NEWLINE).toString());
 		componentModernGroveAnimalCoop_vals = parseDoubleArray(componentModernGroveAnimalCoop_string, modifiedDefaults);
