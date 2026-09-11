@@ -2416,8 +2416,9 @@ public class FunctionsVN
 		int listSubsetSize = MathHelper.floor_double(fractionOfListSize) + (random.nextDouble() < fractionOfListSize%1 ? 1 : 0);
 		
 		Collections.shuffle(coordList, random);
-		
-		return coordList.subList(0, listSubsetSize);
+	    
+	    // Return a copy to avoid a CME
+	    return new ArrayList<>(coordList.subList(0, listSubsetSize));
 	}
 	
 	public static LinkedHashMap<String, Float> parseStringListWithBarWeightsIntoMap(String[] stringListToParse)
