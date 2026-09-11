@@ -620,7 +620,7 @@ public class DragonQuestRespectMod {
             		{2,0,5}, {6,0,5}, 
                 	})
                 {
-            		this.placeBlockAtCurrentPosition(world, biomeChiseledStoneBrickBlock, StructureVillageVN.getMetadataWithOffset(biomeChiseledStoneBrickBlock, biomeChiseledStoneBrickMeta, this.coordBaseMode), uvw[0], uvw[1], uvw[2], structureBB);
+            		this.placeBlockAtCurrentPosition(world, biomeChiseledStoneBrickBlock, biomeChiseledStoneBrickMeta, uvw[0], uvw[1], uvw[2], structureBB);
                 }
                 
                 
@@ -750,7 +750,7 @@ public class DragonQuestRespectMod {
         			{3,1,4, 3,3,4}, {5,1,4, 5,3,4}, 
         			})
         		{
-        			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.quartz_block, 2, Blocks.quartz_block, 0, false);	
+        			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.quartz_block, 2, Blocks.quartz_block, 2, false);	
         		}
                 
             	
@@ -15478,7 +15478,7 @@ public class DragonQuestRespectMod {
         		{1,3,6}, {4,3,6}, 
             	})
             {
-        		this.placeBlockAtCurrentPosition(world, biomeChiseledStoneBrickBlock, StructureVillageVN.getMetadataWithOffset(biomeChiseledStoneBrickBlock, biomeChiseledStoneBrickMeta, this.coordBaseMode), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, biomeChiseledStoneBrickBlock, biomeChiseledStoneBrickMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
     		
     		
@@ -19800,7 +19800,6 @@ public class DragonQuestRespectMod {
     		
 
     		// Stained Terracotta, or Concrete if white, part 2
-        	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Left wall
             	{2,5,6, 2,5,6}, 

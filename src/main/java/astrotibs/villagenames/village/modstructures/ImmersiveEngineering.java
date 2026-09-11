@@ -3,19 +3,23 @@ package astrotibs.villagenames.village.modstructures;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
+import astrotibs.villagenames.banner.TileEntityBanner;
 import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.utility.FunctionsVN;
+import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.FunctionsVN.BlockMetaPair;
 import astrotibs.villagenames.utility.FunctionsVN.MaterialType;
 import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.StructureVillageVN;
 import astrotibs.villagenames.village.StructureVillageVN.StartVN;
 import astrotibs.villagenames.village.biomestructures.BlueprintData;
+import cpw.mods.fml.relauncher.ReflectionHelper;
 import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.passive.EntityVillager;
@@ -31,6 +35,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
+import net.minecraft.world.gen.structure.StructureVillagePieces;
 import net.minecraftforge.common.ChestGenHooks;
 
 public class ImmersiveEngineering {
@@ -379,43 +384,43 @@ public class ImmersiveEngineering {
 	    	
     		
 			// Coke Oven
-	        Block cokeBrickBlock = Blocks.stonebrick;
-	        int cokeBrickMeta = 0;
-	  		trymodblock = Block.getBlockFromName(ModObjects.stoneDecoration_IE);
-	  		boolean cokeBrickValid = trymodblock != null;
-			if (cokeBrickValid) {cokeBrickBlock = trymodblock; cokeBrickMeta = 1;} // Meta 1 for Coke Bricks
-			
-			for (int[] uvw : new int[][]{ // Position of the bottom center of the oven multiblock
-				{6,1,11}
-        		})
+			Block cokeBrickBlock = Blocks.stonebrick;
+            int cokeBrickMeta = 0;
+            trymodblock = Block.getBlockFromName(ModObjects.stoneDecoration_IE);
+            boolean cokeBrickValid = trymodblock != null;
+            if (cokeBrickValid) {cokeBrickBlock = trymodblock; cokeBrickMeta = 1;} // Meta 1 for Coke Bricks
+            
+            for (int[] uvw : new int[][]{ // Position of the bottom center of the oven multiblock
+                {6,1,11}
+                })
             {
-				// Set random seed
-	        	Random randomFromXYZ = new Random();
-	        	randomFromXYZ.setSeed(
-	    					world.getSeed() +
-	    					FunctionsVN.getUniqueLongForXYZ(
-	    							this.getXWithOffset(uvw[0], uvw[2]),
-	    							this.getYWithOffset(uvw[1]),
-	    							this.getZWithOffset(uvw[0], uvw[2])
-	    							)
-	        			);
-				
-				for (int u=-1; u<=1; u++) {
-					for (int w=-1; w<=1; w++) {
-						float columnHeightRandom = randomFromXYZ.nextFloat();
-						int columnHeight = 0;
-						if (columnHeightRandom > Math.pow(COKE_BRICK_DROPOUT_CHANCE, 3))
-						{
-							columnHeight = columnHeightRandom > COKE_BRICK_DROPOUT_CHANCE ? 3 : columnHeightRandom > Math.pow(COKE_BRICK_DROPOUT_CHANCE, 2) ? 2 : 1;
-							this.fillWithMetadataBlocks(world, structureBB,
-									uvw[0]+u, uvw[1], uvw[2]+w,
-									uvw[0]+u, uvw[1]+columnHeight-1, uvw[2]+w,
-									cokeBrickBlock, cokeBrickMeta,
-									cokeBrickBlock, cokeBrickMeta, false);
-			    			this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(cokeBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, new int[] {uvw[0]+u, uvw[1], uvw[2]+w, uvw[0]+u, uvw[1]+columnHeight-1, uvw[2]+w,});
-						}
-					}
-				}
+                // Set random seed
+                Random randomFromXYZ = new Random();
+                randomFromXYZ.setSeed(
+                            world.getSeed() +
+                            FunctionsVN.getUniqueLongForXYZ(
+                                    this.getXWithOffset(uvw[0], uvw[2]),
+                                    this.getYWithOffset(uvw[1]),
+                                    this.getZWithOffset(uvw[0], uvw[2])
+                                    )
+                        );
+                
+                for (int u=-1; u<=1; u++) {
+                    for (int w=-1; w<=1; w++) {
+                        float columnHeightRandom = randomFromXYZ.nextFloat();
+                        int columnHeight = 0;
+                        if (columnHeightRandom > Math.pow(COKE_BRICK_DROPOUT_CHANCE, 3))
+                        {
+                            columnHeight = columnHeightRandom > COKE_BRICK_DROPOUT_CHANCE ? 3 : columnHeightRandom > Math.pow(COKE_BRICK_DROPOUT_CHANCE, 2) ? 2 : 1;
+                            this.fillWithMetadataBlocks(world, structureBB,
+                                    uvw[0]+u, uvw[1], uvw[2]+w,
+                                    uvw[0]+u, uvw[1]+columnHeight-1, uvw[2]+w,
+                                    cokeBrickBlock, cokeBrickMeta,
+                                    cokeBrickBlock, cokeBrickMeta, false);
+                            this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(cokeBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, new int[] {uvw[0]+u, uvw[1], uvw[2]+w, uvw[0]+u, uvw[1]+columnHeight-1, uvw[2]+w,});
+                        }
+                    }
+                }
             }
 			
         	
