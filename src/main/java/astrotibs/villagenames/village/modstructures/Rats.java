@@ -99,6 +99,7 @@ public class Rats {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -258,7 +259,7 @@ public class Rats {
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
-        				Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor : 0, false);
+        				Blocks.stained_hardened_clay, color1WhiteMeta, Blocks.stained_hardened_clay, color1WhiteMeta, false);
             }
         	
             
@@ -299,7 +300,7 @@ public class Rats {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{4,1,4, 0, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+            	{4,1,4, 0, color1WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -501,6 +502,7 @@ public class Rats {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -751,9 +753,9 @@ public class Rats {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{3,1,5, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-            	{3,1,3, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-            	{6,1,4, 0, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+            	{3,1,5, 1, color1WhiteMeta},
+            	{3,1,3, 1, color1WhiteMeta},
+            	{6,1,4, 0, color1WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -956,6 +958,7 @@ public class Rats {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -1241,8 +1244,8 @@ public class Rats {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{2,4,4, 2, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-            	{3,4,3, 3, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
+            	{2,4,4, 2, color4WhiteMeta},
+            	{3,4,3, 3, color4WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -1448,6 +1451,10 @@ public class Rats {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
+        	int color5WhiteMeta = GeneralConfig.useVillageColors ? this.townColor5 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -1493,7 +1500,7 @@ public class Rats {
         		{4,1,1}, {6,1,1}, {9,1,4}, {9,1,5}, {9,1,6}, {6,1,9}, {5,1,9}, {4,1,9}, {1,1,6}, {1,1,5}, {1,1,4}, 
         		})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor : 1, uvwm[0], uvwm[1], uvwm[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, color1OrangeMeta, uvwm[0], uvwm[1], uvwm[2], structureBB);
             }
             
             
@@ -1540,7 +1547,7 @@ public class Rats {
         		{2,1,3}, {3,1,2}, {7,1,2}, {8,1,3}, {8,1,7}, {7,1,8}, {3,1,8}, {2,1,7}, 
         		})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor2 : 4, uvwm[0], uvwm[1], uvwm[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, color2YellowMeta, uvwm[0], uvwm[1], uvwm[2], structureBB);
             }
         	
             
@@ -1659,8 +1666,8 @@ public class Rats {
     				// color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				// Entry
-    				{4,3,0, 2, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
-    				{6,3,0, 2, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
+    				{4,3,0, 2, 1, color3BrownMeta}, // Brown
+    				{6,3,0, 2, 1, color3BrownMeta}, // Brown
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -1718,8 +1725,8 @@ public class Rats {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{8,1,4, 2, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-            	{6,1,8, 1, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
+            	{8,1,4, 2, color5WhiteMeta},
+            	{6,1,8, 1, color5WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -1927,6 +1934,7 @@ public class Rats {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2WhiteMeta = GeneralConfig.useVillageColors ? this.townColor2 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2107,8 +2115,8 @@ public class Rats {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{7,1,5, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-            	{5,1,9, 1, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{7,1,5, 2, color2WhiteMeta},
+            	{5,1,9, 1, color2WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -2335,6 +2343,7 @@ public class Rats {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2434,7 +2443,7 @@ public class Rats {
             
             // Stained Glass Blocks
         	for(int[] uvwm : new int[][]{
-        		{4,5,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{4,5,4, color1WhiteMeta},
             	})
             {
     			this.placeBlockAtCurrentPosition(world, Blocks.stained_glass, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);
@@ -2506,8 +2515,8 @@ public class Rats {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{2,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-            	{6,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+            	{2,1,3, 2, color1WhiteMeta},
+            	{6,1,3, 2, color1WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -2711,6 +2720,7 @@ public class Rats {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3BlackMeta = GeneralConfig.useVillageColors ? this.townColor3 : 15;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2942,7 +2952,7 @@ public class Rats {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{3,4,4, 1, GeneralConfig.useVillageColors ? this.townColor3 : 15}, // Black
+            	{3,4,4, 1, color3BlackMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -3186,6 +3196,7 @@ public class Rats {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -3458,7 +3469,7 @@ public class Rats {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{5,1,4, 0, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+            	{5,1,4, 0, color1WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})

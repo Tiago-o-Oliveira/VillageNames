@@ -115,6 +115,9 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3GreenMeta = GeneralConfig.useVillageColors ? this.townColor3 : 13;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -471,8 +474,9 @@ public class Thaumcraft {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Left
-        		{3,2,3, 3,2,4, (GeneralConfig.useVillageColors? this.townColor2 : 4)}, // Yellow
-        		{7,2,3, 7,2,4, (GeneralConfig.useVillageColors? this.townColor2 : 4)}, // Yellow
+        		{3,2,3, 3,2,4, color2YellowMeta}, // Yellow
+        		// Right
+        		{7,2,3, 7,2,4, color2YellowMeta}, // Yellow
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -482,17 +486,17 @@ public class Thaumcraft {
             // Stained Glass Blocks
         	for(int[] uvwuvwm : new int[][]{
         		// Left
-        		{3,7,8, 3,7,8, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
-        		{3,6,7, 3,6,9, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
-            	{3,5,8, 3,5,8, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
+        		{3,7,8, 3,7,8, color1WhiteMeta}, // White
+        		{3,6,7, 3,6,9, color1WhiteMeta}, // White
+            	{3,5,8, 3,5,8, color1WhiteMeta}, // White
         		// Right
-        		{7,7,8, 7,7,8, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
-        		{7,6,7, 7,6,9, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
-            	{7,5,8, 7,5,8, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
+        		{7,7,8, 7,7,8, color1WhiteMeta}, // White
+        		{7,6,7, 7,6,9, color1WhiteMeta}, // White
+            	{7,5,8, 7,5,8, color1WhiteMeta}, // White
         		// Back
-        		{5,7,10, 5,7,10, (GeneralConfig.useVillageColors? this.townColor2 : 4)}, // Yellow
-        		{4,6,10, 6,6,10, (GeneralConfig.useVillageColors? this.townColor2 : 4)}, // Yellow
-            	{5,5,10, 5,5,10, (GeneralConfig.useVillageColors? this.townColor2 : 4)}, // Yellow
+        		{5,7,10, 5,7,10, color2YellowMeta}, // Yellow
+        		{4,6,10, 6,6,10, color2YellowMeta}, // Yellow
+            	{5,5,10, 5,5,10, color2YellowMeta}, // Yellow
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -501,7 +505,7 @@ public class Thaumcraft {
             
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
-        		{5,6,1, 5,6,5, (GeneralConfig.useVillageColors ? this.townColor3 : 13)}, // Green
+        		{5,6,1, 5,6,5, color3GreenMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -535,7 +539,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = GeneralConfig.useVillageColors ? this.townColor : 0; // White
+        	int tallowCandleColor = color1WhiteMeta; // White
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -577,37 +581,37 @@ public class Thaumcraft {
         	Object[] tryGlazedTerracotta;
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
         		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-        		{4,0,2, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{5,0,2, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{6,0,2, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{4,0,2, 2, color3GreenMeta}, // Green
+        		{5,0,2, 3, color3GreenMeta}, // Green
+        		{6,0,2, 2, color3GreenMeta}, // Green
         		
-        		{4,0,3, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{5,0,3, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{6,0,3, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{4,0,3, 1, color3GreenMeta}, // Green
+        		{5,0,3, 0, color3GreenMeta}, // Green
+        		{6,0,3, 1, color3GreenMeta}, // Green
         		
-        		{4,0,4, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{5,0,4, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{6,0,4, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{4,0,4, 3, color3GreenMeta}, // Green
+        		{5,0,4, 2, color3GreenMeta}, // Green
+        		{6,0,4, 3, color3GreenMeta}, // Green
         		
-        		{4,0,5, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{5,0,5, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{6,0,5, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{4,0,5, 0, color3GreenMeta}, // Green
+        		{5,0,5, 1, color3GreenMeta}, // Green
+        		{6,0,5, 0, color3GreenMeta}, // Green
         		
-        		{4,0,6, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{5,0,6, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{6,0,6, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{4,0,6, 2, color3GreenMeta}, // Green
+        		{5,0,6, 3, color3GreenMeta}, // Green
+        		{6,0,6, 2, color3GreenMeta}, // Green
         		
-        		{4,0,7, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{5,0,7, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{6,0,7, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{4,0,7, 0, color3GreenMeta}, // Green
+        		{5,0,7, 1, color3GreenMeta}, // Green
+        		{6,0,7, 0, color3GreenMeta}, // Green
         		
-        		{4,0,8, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{5,0,8, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{6,0,8, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{4,0,8, 3, color3GreenMeta}, // Green
+        		{5,0,8, 2, color3GreenMeta}, // Green
+        		{6,0,8, 3, color3GreenMeta}, // Green
         		
-        		{4,0,9, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{5,0,9, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{6,0,9, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{4,0,9, 0, color3GreenMeta}, // Green
+        		{5,0,9, 1, color3GreenMeta}, // Green
+        		{6,0,9, 0, color3GreenMeta}, // Green
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -628,10 +632,10 @@ public class Thaumcraft {
 			{
     			for (int[] uvwohc : new int[][]{ // u, v, w, orientation, isHanging, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{5,4,0, 2, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-    				{4,3,6, 0, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-    				{5,3,6, 0, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-    				{6,3,6, 0, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+    				{5,4,0, 2, 1, color3GreenMeta}, // Green
+    				{4,3,6, 0, 1, color3GreenMeta}, // Green
+    				{5,3,6, 0, 1, color3GreenMeta}, // Green
+    				{6,3,6, 0, 1, color3GreenMeta}, // Green
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -846,6 +850,8 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3GreenMeta = GeneralConfig.useVillageColors ? this.townColor3 : 13;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -1085,24 +1091,24 @@ public class Thaumcraft {
         	Object[] tryGlazedTerracotta;
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
         		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-        		{2,0,3, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{3,0,3, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{3,0,2, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{2,0,2, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{2,0,3, 2, color3GreenMeta}, // Green
+        		{3,0,3, 3, color3GreenMeta}, // Green
+        		{3,0,2, 0, color3GreenMeta}, // Green
+        		{2,0,2, 1, color3GreenMeta}, // Green
         		
-        		{3,0,4, 3, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{4,0,4, 2, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{3,0,5, 0, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{4,0,5, 1, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{5,0,4, 3, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{6,0,4, 2, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{5,0,5, 0, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{6,0,5, 1, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
+        		{3,0,4, 3, color2YellowMeta}, // Yellow
+        		{4,0,4, 2, color2YellowMeta}, // Yellow
+        		{3,0,5, 0, color2YellowMeta}, // Yellow
+        		{4,0,5, 1, color2YellowMeta}, // Yellow
+        		{5,0,4, 3, color2YellowMeta}, // Yellow
+        		{6,0,4, 2, color2YellowMeta}, // Yellow
+        		{5,0,5, 0, color2YellowMeta}, // Yellow
+        		{6,0,5, 1, color2YellowMeta}, // Yellow
         		
-        		{2,0,7, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{3,0,7, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{3,0,6, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{2,0,6, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{2,0,7, 2, color3GreenMeta}, // Green
+        		{3,0,7, 3, color3GreenMeta}, // Green
+        		{3,0,6, 0, color3GreenMeta}, // Green
+        		{2,0,6, 1, color3GreenMeta}, // Green
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -1232,15 +1238,15 @@ public class Thaumcraft {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Front windows
-        		{2,4,2, 3,4,2, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{5,4,2, 5,5,2, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{7,4,2, 7,5,2, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{9,4,2, 10,4,2, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
+        		{2,4,2, 3,4,2, color3GreenMeta},
+        		{5,4,2, 5,5,2, color3GreenMeta},
+        		{7,4,2, 7,5,2, color3GreenMeta},
+        		{9,4,2, 10,4,2, color3GreenMeta},
         		// Back windows
-        		{2,4,7, 3,4,7, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{5,4,7, 5,5,7, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{7,4,7, 7,5,7, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{9,4,7, 10,4,7, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
+        		{2,4,7, 3,4,7, color3GreenMeta},
+        		{5,4,7, 5,5,7, color3GreenMeta},
+        		{7,4,7, 7,5,7, color3GreenMeta},
+        		{9,4,7, 10,4,7, color3GreenMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -1423,6 +1429,9 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3GreenMeta = GeneralConfig.useVillageColors ? this.townColor3 : 13;
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
+        	int color5LightBlueMeta = GeneralConfig.useVillageColors ? this.townColor5 : 3;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -1566,20 +1575,20 @@ public class Thaumcraft {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Left window
-        		{0,1,5, 0,1,5, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{0,2,4, 0,3,4, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{0,2,6, 0,3,6, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{0,4,5, 0,4,5, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{0,2,5, 0,3,5, (GeneralConfig.useVillageColors? this.townColor5 : 3)}, // Light Blue
+        		{0,1,5, 0,1,5, color3GreenMeta},
+        		{0,2,4, 0,3,4, color3GreenMeta},
+        		{0,2,6, 0,3,6, color3GreenMeta},
+        		{0,4,5, 0,4,5, color3GreenMeta},
+        		{0,2,5, 0,3,5, color5LightBlueMeta},
         		// Right window
-        		{8,1,5, 8,1,5, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{8,2,4, 8,3,4, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{8,2,6, 8,3,6, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{8,4,5, 8,4,5, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{8,2,5, 8,3,5, (GeneralConfig.useVillageColors? this.townColor5 : 3)}, // Light Blue
+        		{8,1,5, 8,1,5, color3GreenMeta},
+        		{8,2,4, 8,3,4, color3GreenMeta},
+        		{8,2,6, 8,3,6, color3GreenMeta},
+        		{8,4,5, 8,4,5, color3GreenMeta},
+        		{8,2,5, 8,3,5, color5LightBlueMeta},
         		// Back window
-        		{3,2,9, 3,3,9, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
-        		{5,2,9, 5,3,9, (GeneralConfig.useVillageColors? this.townColor3 : 13)}, // Green
+        		{3,2,9, 3,3,9, color3GreenMeta},
+        		{5,2,9, 5,3,9, color3GreenMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -1631,7 +1640,7 @@ public class Thaumcraft {
         		})
             {
         		// Cyan
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor4 : 9), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, color4CyanMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -1812,10 +1821,10 @@ public class Thaumcraft {
 			{
     			for (int[] uvwohc : new int[][]{ // u, v, w, orientation, isHanging, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{4,9,9, 0, 1, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-    				{0,9,5, 3, 1, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-    				{8,9,5, 1, 1, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-    				{4,9,1, 2, 1, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+    				{4,9,9, 0, 1, color4CyanMeta},
+    				{0,9,5, 3, 1, color4CyanMeta},
+    				{8,9,5, 1, 1, color4CyanMeta},
+    				{4,9,1, 2, 1, color4CyanMeta},
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -3750,6 +3759,8 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -3873,37 +3884,37 @@ public class Thaumcraft {
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{12,1,2, 12,2,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{14,1,2, 14,2,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,3,2, 14,4,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,5,2, 14,5,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{12,6,2, 14,6,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,9,2, 14,9,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{12,1,2, 12,2,2, color2YellowMeta}, // Yellow
+        		{14,1,2, 14,2,2, color2YellowMeta}, // Yellow
+        		{12,3,2, 14,4,2, color2YellowMeta}, // Yellow
+        		{12,5,2, 14,5,2, color1OrangeMeta}, 
+        		{12,6,2, 14,6,2, color2YellowMeta}, // Yellow
+        		{12,9,2, 14,9,2, color2YellowMeta}, // Yellow
         		// Right wall
-        		{10,1,4, 10,1,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,2,4, 10,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,2,6, 10,3,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,4,4, 10,4,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,5,4, 10,5,6, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,6,4, 10,7,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,6,6, 10,7,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,8,4, 10,9,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{10,1,4, 10,1,6, color2YellowMeta}, // Yellow
+        		{10,2,4, 10,3,4, color2YellowMeta}, // Yellow
+        		{10,2,6, 10,3,6, color2YellowMeta}, // Yellow
+        		{10,4,4, 10,4,6, color2YellowMeta}, // Yellow
+        		{10,5,4, 10,5,6, color1OrangeMeta},
+        		{10,6,4, 10,7,4, color2YellowMeta}, // Yellow
+        		{10,6,6, 10,7,6, color2YellowMeta}, // Yellow
+        		{10,8,4, 10,9,6, color2YellowMeta}, // Yellow
         		// Left wall
-        		{16,1,4, 16,1,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,2,4, 16,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,2,6, 16,3,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,4,4, 16,4,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,5,4, 16,5,6, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{16,6,4, 16,6,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,8,4, 16,9,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{16,1,4, 16,1,6, color2YellowMeta}, // Yellow
+        		{16,2,4, 16,3,4, color2YellowMeta}, // Yellow
+        		{16,2,6, 16,3,6, color2YellowMeta}, // Yellow
+        		{16,4,4, 16,4,6, color2YellowMeta}, // Yellow
+        		{16,5,4, 16,5,6, color1OrangeMeta},
+        		{16,6,4, 16,6,6, color2YellowMeta}, // Yellow
+        		{16,8,4, 16,9,6, color2YellowMeta}, // Yellow
         		// Back wall
-        		{12,1,8, 14,1,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,2,8, 12,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{14,2,8, 14,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,4,8, 14,4,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,5,8, 14,5,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{12,6,8, 14,6,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,9,8, 14,9,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{12,1,8, 14,1,8, color2YellowMeta}, // Yellow
+        		{12,2,8, 12,3,8, color2YellowMeta}, // Yellow
+        		{14,2,8, 14,3,8, color2YellowMeta}, // Yellow
+        		{12,4,8, 14,4,8, color2YellowMeta}, // Yellow
+        		{12,5,8, 14,5,8, color1OrangeMeta}, 
+        		{12,6,8, 14,6,8, color2YellowMeta}, // Yellow
+        		{12,9,8, 14,9,8, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -3914,17 +3925,17 @@ public class Thaumcraft {
             // Stained Glass Blocks
         	for(int[] uvwuvwm : new int[][]{
         		// Left tower
-        		{2,8,7, 4,8,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,8,4, 1,8,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,8,3, 4,8,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{2,8,7, 4,8,7, color2YellowMeta}, // Yellow
+        		{1,8,4, 1,8,6, color2YellowMeta}, // Yellow
+        		{2,8,3, 4,8,3, color2YellowMeta}, // Yellow
         		
         		// Right tower
-        		{12,7,2, 14,8,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{16,7,4, 16,8,6, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,7,8, 14,8,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,2,5, 10,3,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,2,8, 13,3,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{16,2,5, 16,3,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{12,7,2, 14,8,2, color1OrangeMeta},
+        		{16,7,4, 16,8,6, color1OrangeMeta},
+        		{12,7,8, 14,8,8, color1OrangeMeta},
+        		{10,2,5, 10,3,5, color1OrangeMeta},
+        		{13,2,8, 13,3,8, color1OrangeMeta},
+        		{16,2,5, 16,3,5, color1OrangeMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -4208,10 +4219,10 @@ public class Thaumcraft {
 			{
     			for (int[] uvwohc : new int[][]{ // u, v, w, orientation, isHanging, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{6,7,3, 2, 1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-    				{9,6,3, 2, 1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-    				{6,7,7, 0, 1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-    				{9,6,7, 0, 1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
+    				{6,7,3, 2, 1, color1OrangeMeta}, 
+    				{9,6,3, 2, 1, color1OrangeMeta}, 
+    				{6,7,7, 0, 1, color1OrangeMeta}, 
+    				{9,6,7, 0, 1, color1OrangeMeta}, 
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -4419,6 +4430,10 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4524,32 +4539,32 @@ public class Thaumcraft {
         		{2,0,3, 7,0,3, 12}, // Brown, doesn't change with village color
         		
         		// Front wall
-        		{2,1,3, 3,1,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{6,1,3, 7,1,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{3,2,3, 3,2,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{6,2,3, 6,2,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,3,3, 6,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,4,3, 7,4,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
+        		{2,1,3, 3,1,3, color1OrangeMeta}, 
+        		{6,1,3, 7,1,3, color1OrangeMeta}, 
+        		{3,2,3, 3,2,3, color2YellowMeta}, // Yellow
+        		{6,2,3, 6,2,3, color2YellowMeta}, // Yellow
+        		{3,3,3, 6,3,3, color2YellowMeta}, // Yellow
+        		{2,4,3, 7,4,3, color1OrangeMeta}, 
         		// Left wall
-        		{1,1,4, 1,1,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{1,2,5, 1,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,2,8, 1,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,4,4, 1,4,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
+        		{1,1,4, 1,1,9, color1OrangeMeta}, 
+        		{1,2,5, 1,3,5, color2YellowMeta}, // Yellow
+        		{1,2,8, 1,3,8, color2YellowMeta}, // Yellow
+        		{1,4,4, 1,4,9, color1OrangeMeta}, 
         		// Right wall
-        		{8,1,4, 8,1,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{8,2,5, 8,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{8,2,8, 8,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{8,4,4, 8,4,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
+        		{8,1,4, 8,1,9, color1OrangeMeta}, 
+        		{8,2,5, 8,3,5, color2YellowMeta}, // Yellow
+        		{8,2,8, 8,3,8, color2YellowMeta}, // Yellow
+        		{8,4,4, 8,4,9, color1OrangeMeta}, 
         		// Back wall
-        		{2,1,10, 2,1,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{2,2,10, 2,3,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,4,10, 2,4,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{2,4,11, 7,4,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{4,2,11, 5,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,1,11, 7,1,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{7,1,10, 7,1,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{7,2,10, 7,3,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,4,10, 7,4,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
+        		{2,1,10, 2,1,10, color1OrangeMeta}, 
+        		{2,2,10, 2,3,10, color2YellowMeta}, // Yellow
+        		{2,4,10, 2,4,10, color1OrangeMeta}, 
+        		{2,4,11, 7,4,11, color1OrangeMeta}, 
+        		{4,2,11, 5,3,11, color2YellowMeta}, // Yellow
+        		{2,1,11, 7,1,11, color1OrangeMeta}, 
+        		{7,1,10, 7,1,10, color1OrangeMeta}, 
+        		{7,2,10, 7,3,10, color2YellowMeta}, // Yellow
+        		{7,4,10, 7,4,10, color1OrangeMeta}, 
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -4745,12 +4760,12 @@ public class Thaumcraft {
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				
     				// Entryway
-    				{2,3,2, 3, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
-    				{7,3,2, 1, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
+    				{2,3,2, 3, 1, color3BrownMeta}, // Brown
+    				{7,3,2, 1, 1, color3BrownMeta}, // Brown
     				
     				// Counter
-    				{3,3,7, 2, 1, GeneralConfig.useVillageColors ? this.townColor4: 14}, // Red
-    				{6,3,7, 2, 1, GeneralConfig.useVillageColors ? this.townColor4: 14}, // Red
+    				{3,3,7, 2, 1, color4RedMeta}, // Red
+    				{6,3,7, 2, 1, color4RedMeta}, // Red
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -4899,6 +4914,8 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2WhiteMeta = GeneralConfig.useVillageColors ? this.townColor2 : 0;
+        	int color3RedMeta = GeneralConfig.useVillageColors ? this.townColor3 : 14;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -5028,7 +5045,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = GeneralConfig.useVillageColors ? this.townColor2 : 0; // White
+        	int tallowCandleColor = color2WhiteMeta; // White
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -5230,7 +5247,7 @@ public class Thaumcraft {
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{3,1,6, 3, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
+            	{3,1,6, 3, color3RedMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -6194,7 +6211,9 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
-
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color5YellowMeta = GeneralConfig.useVillageColors ? this.townColor5 : 4;
+        	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
@@ -6475,7 +6494,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = GeneralConfig.useVillageColors ? this.townColor : 0; // White
+        	int tallowCandleColor = color1WhiteMeta; // White
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -6565,26 +6584,26 @@ public class Thaumcraft {
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
         		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
         		// Downstairs
-        		{6,5,3, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{6,6,3, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{11,5,3, 0, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{11,6,3, 0, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{11,5,8, 3, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{11,6,8, 3, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
+        		{6,5,3, 2, color1WhiteMeta}, // White
+        		{6,6,3, 2, color1WhiteMeta}, // White
+        		{11,5,3, 0, color1WhiteMeta}, // White
+        		{11,6,3, 0, color1WhiteMeta}, // White
+        		{11,5,8, 3, color1WhiteMeta}, // White
+        		{11,6,8, 3, color1WhiteMeta}, // White
         		// In the wall
-        		{5,9,3, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,7,3, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,9,8, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,7,8, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
+        		{5,9,3, 2, color1WhiteMeta}, // White
+        		{5,7,3, 2, color1WhiteMeta}, // White
+        		{5,9,8, 1, color1WhiteMeta}, // White
+        		{5,7,8, 1, color1WhiteMeta}, // White
         		// In the upstairs room
-        		{5,11,4, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,11,5, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,11,6, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,11,7, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{2,12,4, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{2,12,5, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{2,12,6, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{2,12,7, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
+        		{5,11,4, 2, color1WhiteMeta}, // White
+        		{5,11,5, 2, color1WhiteMeta}, // White
+        		{5,11,6, 1, color1WhiteMeta}, // White
+        		{5,11,7, 1, color1WhiteMeta}, // White
+        		{2,12,4, 2, color1WhiteMeta}, // White
+        		{2,12,5, 2, color1WhiteMeta}, // White
+        		{2,12,6, 1, color1WhiteMeta}, // White
+        		{2,12,7, 1, color1WhiteMeta}, // White
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -6656,8 +6675,8 @@ public class Thaumcraft {
             
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
-        		{8,5,7, 9,5,7, (GeneralConfig.useVillageColors ? this.townColor5 : 4)}, // Yellow
-        		{8,5,4, 9,5,4, (GeneralConfig.useVillageColors ? this.townColor5 : 4)}, // Yellow
+        		{8,5,7, 9,5,7, color5YellowMeta},
+        		{8,5,4, 9,5,4, color5YellowMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -6671,17 +6690,17 @@ public class Thaumcraft {
     			for (int[] uvwohc : new int[][]{ // u, v, w, orientation, isHanging, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				// Front window
-    				{8,7,3, 0, 1, GeneralConfig.useVillageColors ? this.townColor5 : 4}, // Yellow
-    				{9,7,3, 0, 1, GeneralConfig.useVillageColors ? this.townColor5 : 4}, // Yellow
+    				{8,7,3, 0, 1, color5YellowMeta},
+    				{9,7,3, 0, 1, color5YellowMeta},
     				// Back window
-    				{8,7,8, 2, 1, GeneralConfig.useVillageColors ? this.townColor5 : 4}, // Yellow
-    				{9,7,8, 2, 1, GeneralConfig.useVillageColors ? this.townColor5 : 4}, // Yellow
+    				{8,7,8, 2, 1, color5YellowMeta},
+    				{9,7,8, 2, 1, color5YellowMeta},
     				// Between rooms
-    				{5,9,5, 0, 1, GeneralConfig.useVillageColors ? this.townColor5 : 4}, // Yellow
-    				{5,9,6, 2, 1, GeneralConfig.useVillageColors ? this.townColor5 : 4}, // Yellow
+    				{5,9,5, 0, 1, color5YellowMeta},
+    				{5,9,6, 2, 1, color5YellowMeta},
     				// Upstairs room
-    				{3,10,5, 1, 1, GeneralConfig.useVillageColors ? this.townColor5 : 4}, // Yellow
-    				{3,10,6, 1, 1, GeneralConfig.useVillageColors ? this.townColor5 : 4}, // Yellow
+    				{3,10,5, 1, 1, color5YellowMeta},
+    				{3,10,6, 1, 1, color5YellowMeta},
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -7035,6 +7054,8 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7161,46 +7182,46 @@ public class Thaumcraft {
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Left wall
-        		{1,2,2, 1,2,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,3,2, 1,4,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,3,4, 1,4,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,3,6, 1,4,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,6,2, 1,6,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,7,2, 1,8,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,7,4, 1,8,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,7,6, 1,8,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{1,2,2, 1,2,7, color1WhiteMeta},
+        		{1,3,2, 1,4,2, color1WhiteMeta},
+        		{1,3,4, 1,4,4, color1WhiteMeta},
+        		{1,3,6, 1,4,7, color1WhiteMeta},
+        		{1,6,2, 1,6,7, color1WhiteMeta},
+        		{1,7,2, 1,8,2, color1WhiteMeta},
+        		{1,7,4, 1,8,4, color1WhiteMeta},
+        		{1,7,6, 1,8,7, color1WhiteMeta},
         		
         		// Right wall
-        		{9,2,2, 9,2,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,3,2, 9,4,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,3,4, 9,4,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,3,6, 9,4,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,6,2, 9,6,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,7,2, 9,8,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,7,4, 9,8,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,7,6, 9,8,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{9,2,2, 9,2,7, color1WhiteMeta},
+        		{9,3,2, 9,4,2, color1WhiteMeta},
+        		{9,3,4, 9,4,4, color1WhiteMeta},
+        		{9,3,6, 9,4,7, color1WhiteMeta},
+        		{9,6,2, 9,6,7, color1WhiteMeta},
+        		{9,7,2, 9,8,2, color1WhiteMeta},
+        		{9,7,4, 9,8,4, color1WhiteMeta},
+        		{9,7,6, 9,8,7, color1WhiteMeta},
         		
         		// Front wall
-        		{2,2,2, 2,2,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{8,2,2, 8,2,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{2,6,2, 2,6,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{8,6,2, 8,6,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{4,6,2, 6,8,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,10,2, 7,10,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{5,11,2, 5,11,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{2,2,2, 2,2,2, color1WhiteMeta},
+        		{8,2,2, 8,2,2, color1WhiteMeta},
+        		{2,6,2, 2,6,2, color1WhiteMeta},
+        		{8,6,2, 8,6,2, color1WhiteMeta},
+        		{4,6,2, 6,8,2, color1WhiteMeta},
+        		{3,10,2, 7,10,2, color1WhiteMeta},
+        		{5,11,2, 5,11,2, color1WhiteMeta},
         		
         		// Back wall
-        		{2,2,7, 2,4,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,2,7, 3,4,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{7,2,7, 7,4,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{8,2,7, 8,4,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{2,6,7, 2,8,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{8,6,7, 8,8,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,10,7, 7,10,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{5,11,7, 5,11,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{2,2,7, 2,4,7, color1WhiteMeta},
+        		{3,2,7, 3,4,7, color1WhiteMeta},
+        		{7,2,7, 7,4,7, color1WhiteMeta},
+        		{8,2,7, 8,4,7, color1WhiteMeta},
+        		{2,6,7, 2,8,7, color1WhiteMeta},
+        		{8,6,7, 8,8,7, color1WhiteMeta},
+        		{3,10,7, 7,10,7, color1WhiteMeta},
+        		{5,11,7, 5,11,7, color1WhiteMeta},
         		
         		// Interior, over door
-        		{2,4,4, 2,4,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{2,4,4, 2,4,4, color1WhiteMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -7462,8 +7483,8 @@ public class Thaumcraft {
             
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
-        		{2,2,3, 7,2,3, (GeneralConfig.useVillageColors ? this.townColor4 : 9)}, // Cyan
-        		{4,2,2, 6,2,2, (GeneralConfig.useVillageColors ? this.townColor4 : 9)}, // Cyan
+        		{2,2,3, 7,2,3, color4CyanMeta},
+        		{4,2,2, 6,2,2, color4CyanMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -7560,33 +7581,33 @@ public class Thaumcraft {
         	Object[] tryGlazedTerracotta;
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
         		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-        		{2,5,3, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{3,5,3, 0, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{4,5,3, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,5,3, 0, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{6,5,3, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{7,5,3, 0, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
+        		{2,5,3, 1, color1WhiteMeta}, // White
+        		{3,5,3, 0, color1WhiteMeta}, // White
+        		{4,5,3, 1, color1WhiteMeta}, // White
+        		{5,5,3, 0, color1WhiteMeta}, // White
+        		{6,5,3, 1, color1WhiteMeta}, // White
+        		{7,5,3, 0, color1WhiteMeta}, // White
         		
-        		{2,5,4, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{3,5,4, 3, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{4,5,4, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,5,4, 3, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{6,5,4, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{7,5,4, 3, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
+        		{2,5,4, 2, color1WhiteMeta}, // White
+        		{3,5,4, 3, color1WhiteMeta}, // White
+        		{4,5,4, 2, color1WhiteMeta}, // White
+        		{5,5,4, 3, color1WhiteMeta}, // White
+        		{6,5,4, 2, color1WhiteMeta}, // White
+        		{7,5,4, 3, color1WhiteMeta}, // White
         		
-        		{2,5,5, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{3,5,5, 0, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{4,5,5, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,5,5, 0, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{6,5,5, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{7,5,5, 0, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
+        		{2,5,5, 1, color1WhiteMeta}, // White
+        		{3,5,5, 0, color1WhiteMeta}, // White
+        		{4,5,5, 1, color1WhiteMeta}, // White
+        		{5,5,5, 0, color1WhiteMeta}, // White
+        		{6,5,5, 1, color1WhiteMeta}, // White
+        		{7,5,5, 0, color1WhiteMeta}, // White
         		
-        		{2,5,6, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{3,5,6, 3, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{4,5,6, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{5,5,6, 3, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{6,5,6, 2, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-        		{7,5,6, 3, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
+        		{2,5,6, 2, color1WhiteMeta}, // White
+        		{3,5,6, 3, color1WhiteMeta}, // White
+        		{4,5,6, 2, color1WhiteMeta}, // White
+        		{5,5,6, 3, color1WhiteMeta}, // White
+        		{6,5,6, 2, color1WhiteMeta}, // White
+        		{7,5,6, 3, color1WhiteMeta}, // White
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -7856,6 +7877,7 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8247,7 +8269,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = GeneralConfig.useVillageColors ? this.townColor : 10; // Purple
+        	int tallowCandleColor = color1PurpleMeta; // Purple
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -8560,6 +8582,9 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2GreenMeta = GeneralConfig.useVillageColors ? this.townColor2 : 13;
+        	int color3BlackMeta = GeneralConfig.useVillageColors ? this.townColor3 : 15;
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8877,12 +8902,12 @@ public class Thaumcraft {
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
         		// Upstairs
-        		{4,7,5, 4,7,6, GeneralConfig.useVillageColors ? this.townColor3 : 15}, // Black
-        		{5,7,5, 5,7,6, GeneralConfig.useVillageColors ? this.townColor2 : 13}, // Green
-        		{6,7,5, 6,7,6, GeneralConfig.useVillageColors ? this.townColor3 : 15}, // Black
-        		{7,7,5, 7,7,6, GeneralConfig.useVillageColors ? this.townColor2 : 13}, // Green
+        		{4,7,5, 4,7,6, color3BlackMeta},
+        		{5,7,5, 5,7,6, color2GreenMeta},
+        		{6,7,5, 6,7,6, color3BlackMeta},
+        		{7,7,5, 7,7,6, color2GreenMeta},
         		// Basement
-        		{2,1,7, 3,1,8, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+        		{2,1,7, 3,1,8, color4RedMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -9097,6 +9122,9 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
+        	int color4YellowMeta = GeneralConfig.useVillageColors ? this.townColor4 : 4;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9528,8 +9556,9 @@ public class Thaumcraft {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Left
-        		{3,2,3, 3,2,4, (GeneralConfig.useVillageColors? this.townColor3 : 4)}, // Yellow
-        		{7,2,3, 7,2,4, (GeneralConfig.useVillageColors? this.townColor3 : 4)}, // Yellow
+        		{3,2,3, 3,2,4, color4YellowMeta},
+        		// Right
+        		{7,2,3, 7,2,4, color4YellowMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -9539,17 +9568,17 @@ public class Thaumcraft {
             // Stained Glass Blocks
         	for(int[] uvwuvwm : new int[][]{
         		// Left
-        		{3,7,8, 3,7,8, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
-        		{3,6,7, 3,6,9, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
-            	{3,5,8, 3,5,8, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
+        		{3,7,8, 3,7,8, color1WhiteMeta}, // White
+        		{3,6,7, 3,6,9, color1WhiteMeta}, // White
+            	{3,5,8, 3,5,8, color1WhiteMeta}, // White
         		// Right
-        		{7,7,8, 7,7,8, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
-        		{7,6,7, 7,6,9, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
-            	{7,5,8, 7,5,8, (GeneralConfig.useVillageColors? this.townColor : 0)}, // White
+        		{7,7,8, 7,7,8, color1WhiteMeta}, // White
+        		{7,6,7, 7,6,9, color1WhiteMeta}, // White
+            	{7,5,8, 7,5,8, color1WhiteMeta}, // White
         		// Back
-        		{5,7,10, 5,7,10, (GeneralConfig.useVillageColors? this.townColor3 : 4)}, // Yellow
-        		{4,6,10, 6,6,10, (GeneralConfig.useVillageColors? this.townColor3: 4)}, // Yellow
-            	{5,5,10, 5,5,10, (GeneralConfig.useVillageColors? this.townColor3 : 4)}, // Yellow
+        		{5,7,10, 5,7,10, color4YellowMeta},
+        		{4,6,10, 6,6,10, (GeneralConfig.useVillageColors ? this.townColor3: 4)}, // Yellow
+            	{5,5,10, 5,5,10, color4YellowMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -9558,7 +9587,7 @@ public class Thaumcraft {
             
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
-        		{5,6,1, 5,6,5, (GeneralConfig.useVillageColors ? this.townColor3 : 6)}, // Pink
+        		{5,6,1, 5,6,5, color3PinkMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -9592,7 +9621,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = GeneralConfig.useVillageColors ? this.townColor3 : 6; // Pink
+        	int tallowCandleColor = color3PinkMeta; // Pink
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -9634,37 +9663,37 @@ public class Thaumcraft {
         	Object[] tryGlazedTerracotta;
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
         		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-        		{4,0,2, 2, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{5,0,2, 3, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{6,0,2, 2, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
+        		{4,0,2, 2, color3PinkMeta}, // Pink
+        		{5,0,2, 3, color3PinkMeta}, // Pink
+        		{6,0,2, 2, color3PinkMeta}, // Pink
         		
-        		{4,0,3, 1, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{5,0,3, 0, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{6,0,3, 1, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
+        		{4,0,3, 1, color3PinkMeta}, // Pink
+        		{5,0,3, 0, color3PinkMeta}, // Pink
+        		{6,0,3, 1, color3PinkMeta}, // Pink
         		
-        		{4,0,4, 3, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{5,0,4, 2, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{6,0,4, 3, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
+        		{4,0,4, 3, color3PinkMeta}, // Pink
+        		{5,0,4, 2, color3PinkMeta}, // Pink
+        		{6,0,4, 3, color3PinkMeta}, // Pink
         		
-        		{4,0,5, 0, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{5,0,5, 1, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{6,0,5, 0, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
+        		{4,0,5, 0, color3PinkMeta}, // Pink
+        		{5,0,5, 1, color3PinkMeta}, // Pink
+        		{6,0,5, 0, color3PinkMeta}, // Pink
         		
-        		{4,0,6, 2, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{5,0,6, 3, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{6,0,6, 2, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
+        		{4,0,6, 2, color3PinkMeta}, // Pink
+        		{5,0,6, 3, color3PinkMeta}, // Pink
+        		{6,0,6, 2, color3PinkMeta}, // Pink
         		
-        		{4,0,7, 0, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{5,0,7, 1, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{6,0,7, 0, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
+        		{4,0,7, 0, color3PinkMeta}, // Pink
+        		{5,0,7, 1, color3PinkMeta}, // Pink
+        		{6,0,7, 0, color3PinkMeta}, // Pink
         		
-        		{4,0,8, 3, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{5,0,8, 2, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{6,0,8, 3, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
+        		{4,0,8, 3, color3PinkMeta}, // Pink
+        		{5,0,8, 2, color3PinkMeta}, // Pink
+        		{6,0,8, 3, color3PinkMeta}, // Pink
         		
-        		{4,0,9, 0, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{5,0,9, 1, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
-        		{6,0,9, 0, GeneralConfig.useVillageColors ? this.townColor3: 6}, // Pink
+        		{4,0,9, 0, color3PinkMeta}, // Pink
+        		{5,0,9, 1, color3PinkMeta}, // Pink
+        		{6,0,9, 0, color3PinkMeta}, // Pink
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -9685,9 +9714,9 @@ public class Thaumcraft {
 			{
     			for (int[] uvwohc : new int[][]{ // u, v, w, orientation, isHanging, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{4,3,6, 0, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-    				{5,3,6, 0, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
-    				{6,3,6, 0, 1, GeneralConfig.useVillageColors ? this.townColor: 0}, // White
+    				{4,3,6, 0, 1, color1WhiteMeta}, // White
+    				{5,3,6, 0, 1, color1WhiteMeta}, // White
+    				{6,3,6, 0, 1, color1WhiteMeta}, // White
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -9955,6 +9984,7 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3GreenMeta = GeneralConfig.useVillageColors ? this.townColor3 : 13;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10226,10 +10256,10 @@ public class Thaumcraft {
         		{5,0,5, 0, GeneralConfig.useVillageColors ? this.townColor2: 6}, // Pink
         		{6,0,5, 1, GeneralConfig.useVillageColors ? this.townColor2: 6}, // Pink
         		
-        		{2,0,7, 2, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{3,0,7, 3, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{3,0,6, 0, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
-        		{2,0,6, 1, GeneralConfig.useVillageColors ? this.townColor3: 13}, // Green
+        		{2,0,7, 2, color3GreenMeta}, // Green
+        		{3,0,7, 3, color3GreenMeta}, // Green
+        		{3,0,6, 0, color3GreenMeta}, // Green
+        		{2,0,6, 1, color3GreenMeta}, // Green
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));

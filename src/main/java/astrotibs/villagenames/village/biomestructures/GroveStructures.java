@@ -2123,6 +2123,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2433,8 +2434,8 @@ public class GroveStructures
     			for (int[] uvwohc : new int[][]{ // u, v, w, orientation, isHanging, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				// Front window
-    				{3,4,0, 2, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-    				{4,4,0, 2, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+    				{3,4,0, 2, 1, color1WhiteMeta},
+    				{4,4,0, 2, 1, color1WhiteMeta},
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -3162,6 +3163,8 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
+        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -3397,7 +3400,7 @@ public class GroveStructures
             for (int i=0; i<=7; i++)
             {
             	this.placeBlockAtCurrentPosition(world, Blocks.carpet, i%2==0?
-            			(GeneralConfig.useVillageColors ? this.townColor3 : 6):(GeneralConfig.useVillageColors ? this.townColor2 : 14), // Pink and Red
+            			color3PinkMeta:color2RedMeta, // Pink and Red
             			carpetU[i], 1, carpetW[i], structureBB);
             }
             
@@ -4066,6 +4069,8 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
+        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4377,7 +4382,7 @@ public class GroveStructures
         	this.placeBlockAtCurrentPosition(world, fletchingTableBlock, fletchingTableMeta, 2, 1, 6, structureBB);
             
             // Carpet
-            this.fillWithMetadataBlocks(world, structureBB, 4, 1, 5, 6, 1, 5, Blocks.carpet, (GeneralConfig.useVillageColors ? this.townColor3 : 6), Blocks.carpet, (GeneralConfig.useVillageColors ? this.townColor3 : 6), false); // Pink
+            this.fillWithMetadataBlocks(world, structureBB, 4, 1, 5, 6, 1, 5, Blocks.carpet, color3PinkMeta, Blocks.carpet, color3PinkMeta, false); // Pink
             
             
             // --- Front awning --- //
@@ -4390,8 +4395,8 @@ public class GroveStructures
                 this.fillWithMetadataBlocks(world, structureBB, u, 4, 0, u, 4, 1, biomeWoodSlabBottomBlock, biomeWoodSlabBottomMeta, biomeWoodSlabBottomBlock, biomeWoodSlabBottomMeta, false);
             }
             // Wool
-            this.placeBlockAtCurrentPosition(world, Blocks.wool, (GeneralConfig.useVillageColors ? this.townColor3 : 6), 5, 4, 0, structureBB); // Pink
-            this.placeBlockAtCurrentPosition(world, Blocks.wool, (GeneralConfig.useVillageColors ? this.townColor2 : 14), 5, 4, 1, structureBB); // Red
+            this.placeBlockAtCurrentPosition(world, Blocks.wool, color3PinkMeta, 5, 4, 0, structureBB); // Pink
+            this.placeBlockAtCurrentPosition(world, Blocks.wool, color2RedMeta, 5, 4, 1, structureBB); // Red
             
             // Clear path for easier entry
             for (int[] uvw : new int[][]{
@@ -5498,6 +5503,9 @@ public class GroveStructures
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
+        	int color4YellowMeta = GeneralConfig.useVillageColors ? this.townColor4 : 4;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -5803,10 +5811,10 @@ public class GroveStructures
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
         		// Attic
-        		{5,10,5, 6,10,6, (GeneralConfig.useVillageColors ? this.townColor4 : 4)}, // Yellow
+        		{5,10,5, 6,10,6, color4YellowMeta},
         		
         		// Bedroom
-        		{5,6,3, 7,6,4, (GeneralConfig.useVillageColors ? this.townColor2 : 14)}, // Red
+        		{5,6,3, 7,6,4, color2RedMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -6150,10 +6158,10 @@ public class GroveStructures
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
             	
-            	{4,6,4, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-            	{4,6,3, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+            	{4,6,4, 1, color1WhiteMeta},
+            	{4,6,3, 1, color1WhiteMeta},
             	
-            	{8,6,3, 2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+            	{8,6,3, 2, color1WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -6824,6 +6832,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7214,7 +7223,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
+                			color1WhiteMeta); // White
             	}
             }
             
@@ -7367,6 +7376,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7618,7 +7628,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor3 : 6);  // Pink
+                			color3PinkMeta);  // Pink
             	}
             }
             
@@ -7792,6 +7802,8 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
+        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8077,7 +8089,7 @@ public class GroveStructures
             	{7,0,4}, {8,0,3}, {9,0,4}, 
             })
             {
-            	this.placeBlockAtCurrentPosition(world, Blocks.wool, GeneralConfig.useVillageColors ? this.townColor3 : 6, uvw[0], uvw[1], uvw[2], structureBB); // Yellow
+            	this.placeBlockAtCurrentPosition(world, Blocks.wool, color3PinkMeta, uvw[0], uvw[1], uvw[2], structureBB); // Yellow
             }
             // Red
             for (int[] uvw : new int[][]{
@@ -8086,7 +8098,7 @@ public class GroveStructures
             	{7,0,3}, {8,0,4}, {9,0,3}, 
             })
             {
-            	this.placeBlockAtCurrentPosition(world, Blocks.wool, GeneralConfig.useVillageColors ? this.townColor2 : 14, uvw[0], uvw[1], uvw[2], structureBB); // White
+            	this.placeBlockAtCurrentPosition(world, Blocks.wool, color2RedMeta, uvw[0], uvw[1], uvw[2], structureBB); // White
             }
             
             
@@ -8234,6 +8246,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8453,7 +8466,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
+                			color1WhiteMeta); // White
             	}
             }
             
@@ -8577,6 +8590,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8894,7 +8908,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor3 : 6); // Pink
+                			color3PinkMeta); // Pink
             	}
             }
             
@@ -9019,6 +9033,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9242,7 +9257,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
+                			color1WhiteMeta); // White
             	}
             }
             
@@ -9363,6 +9378,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9619,7 +9635,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor2 : 14); // Red
+                			color2RedMeta); // Red
             	}
             }
             
@@ -9742,6 +9758,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4YellowMeta = GeneralConfig.useVillageColors ? this.townColor4 : 4;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10093,7 +10110,7 @@ public class GroveStructures
             
             
             // Carpet
-            this.fillWithMetadataBlocks(world, structureBB, 4,2,4, 5,2,4, Blocks.carpet, GeneralConfig.useVillageColors ? this.townColor4 : 4, Blocks.carpet, GeneralConfig.useVillageColors ? this.townColor4 : 4, false); // Yellow
+            this.fillWithMetadataBlocks(world, structureBB, 4,2,4, 5,2,4, Blocks.carpet, color4YellowMeta, Blocks.carpet, color4YellowMeta, false); // Yellow
             
             // Ladder
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.ladder, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLadderBlock = (Block)blockObject[0];
@@ -10115,7 +10132,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor4 : 4); // Yellow
+                			color4YellowMeta); // Yellow
             	}
             }
             
@@ -10245,6 +10262,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10502,7 +10520,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
+                			color1WhiteMeta); // White
             	}
             }
             
@@ -10658,6 +10676,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10937,7 +10956,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
+                			color1WhiteMeta); // White
             	}
             }
             
@@ -11070,6 +11089,7 @@ public class GroveStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -11354,7 +11374,7 @@ public class GroveStructures
                 			this.getYWithOffset(v),
                 			this.getZWithOffset(u, w),
                 			StructureVillageVN.getBedOrientationMeta(orientation, this.coordBaseMode, isHead),
-                			GeneralConfig.useVillageColors ? this.townColor : 0); // White
+                			color1WhiteMeta); // White
             	}
             }
             
@@ -14229,241 +14249,6 @@ public class GroveStructures
         @Override
         protected int getVillagerType (int number) {return 3;}
     }
-    
-    
-    // --- Torii Arch --- //
-    // designed by AstroTibs, THASSELHOFF, and Dakotah2468
-    // Removed because it breaks too often
-    
-//    public static class GroveRoadAccent extends StructureVillageVN.VNComponent
-//    {
-////    	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
-////    	private static final String[] foundationPattern = new String[]{
-////				"   ",
-////				"   ",
-////				"   ",
-////				"PPP",
-////				"PPP",
-////				"PPP",
-////				"   ",
-////				"   ",
-////				"   ",
-////    	};
-//    	// Here are values to assign to the bounding box
-//    	public static final int STRUCTURE_WIDTH = 1;//foundationPattern[0].length();
-//    	public static final int STRUCTURE_DEPTH = 3;//foundationPattern.length;
-//    	public static final int STRUCTURE_HEIGHT = 7;
-//    	// Values for lining things up
-//    	private static final int GROUND_LEVEL = 1; // Spaces above the bottom of the structure considered to be "ground level"
-//    	private static final int W_OFFSET = -6; // How much to shift the bounding box to ensure it is positioned onto the road
-//    	public static final byte MEDIAN_BORDERS = 1; // Sides of the bounding box to count toward ground level median. +1: front; +2: left; +4: back; +8: right;
-//    	private static final int INCREASE_MIN_U = 0;
-//    	private static final int DECREASE_MAX_U = 0;
-//    	private static final int INCREASE_MIN_W = -Reference.STREET_WIDTH-1;
-//    	private static final int DECREASE_MAX_W = STRUCTURE_DEPTH-1;
-//        
-////    	private int averageGroundLevel = -1;
-////    	private int otherSideOffset = 0; // Vertical offset of the other side of the road
-////    	// Range of U values to check the height of the opposite side
-////    	private static final int OTHERSIDE_MIN_U = 0;
-////    	private static final int OTHERSIDE_MAX_U = 0;
-//    	
-//        public GroveRoadAccent() {}
-//
-//        public GroveRoadAccent(StartVN start, int componentType, Random random, StructureBoundingBox boundingBox, int coordBaseMode)
-//        {
-//    		super();
-//    		this.coordBaseMode = coordBaseMode;
-//    		this.boundingBox = boundingBox;
-//            this.isDecoration = true;
-//    		
-//    		// Offset the bounding box to position it onto the street
-//    		this.boundingBox.offset(
-//    				this.coordBaseMode==1 ? -W_OFFSET : this.coordBaseMode==3 ? W_OFFSET : 0,
-//    				0,
-//    				this.coordBaseMode==0 ? W_OFFSET : this.coordBaseMode==2 ? -W_OFFSET: 0);
-//    		
-//    		// Additional stuff to be used in the construction
-//            this.ascertainVillageStatsFromStartPiece(start);
-//        }
-//        
-//        public static GroveRoadAccent buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
-//        {
-//			StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 
-//					0, 0, 0, 
-//					STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH+W_OFFSET, 
-//					coordBaseMode);
-//			
-//			// Bounding box on the other side of the road
-//			StructureBoundingBox structureBBOtherSide = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 
-//					0, -16, -Reference.STREET_WIDTH-1-STRUCTURE_DEPTH-W_OFFSET, 
-//					STRUCTURE_WIDTH, STRUCTURE_HEIGHT+16, -Reference.STREET_WIDTH-1, 
-//					coordBaseMode);
-//			
-//			if (canVillageGoDeeper(structureboundingbox)
-//            		&& StructureComponent.findIntersecting(pieces, structureboundingbox) == null
-//            		&& StructureComponent.findIntersecting(pieces, structureBBOtherSide) == null)
-//			{
-//				LogHelper.info("Torii arch placed at " + x + " " + y + " " + z + " with horizIndex " + coordBaseMode);
-//			}
-//			
-//            return canVillageGoDeeper(structureboundingbox)
-//            		&& StructureComponent.findIntersecting(pieces, structureboundingbox) == null
-//            		&& StructureComponent.findIntersecting(pieces, structureBBOtherSide) == null
-//            		? new GroveRoadAccent(villagePiece, componentType, random, structureboundingbox, coordBaseMode) : null;
-//        }
-//        
-//        
-//        @Override
-//        public boolean addComponentParts(World world, Random random, StructureBoundingBox structureBB)
-//        {
-//			if (this.averageGroundLevel < 0)
-//			{
-//				this.averageGroundLevel = StructureVillageVN.getMedianGroundLevel(world,
-//						// Set the bounding box version as this bounding box but with Y going from 0 to 512
-//						new StructureBoundingBox(
-//								this.boundingBox.minX+(new int[]{INCREASE_MIN_U,DECREASE_MAX_W,INCREASE_MIN_U,INCREASE_MIN_W}[this.coordBaseMode]), this.boundingBox.minZ+(new int[]{INCREASE_MIN_W,INCREASE_MIN_U,DECREASE_MAX_W,INCREASE_MIN_U}[this.coordBaseMode]),
-//								this.boundingBox.maxX-(new int[]{DECREASE_MAX_U,INCREASE_MIN_W,DECREASE_MAX_U,DECREASE_MAX_W}[this.coordBaseMode]), this.boundingBox.maxZ-(new int[]{DECREASE_MAX_W,DECREASE_MAX_U,INCREASE_MIN_W,DECREASE_MAX_U}[this.coordBaseMode])),
-//						true, MEDIAN_BORDERS, this.coordBaseMode);
-//				
-//				if (this.averageGroundLevel < 0) {return true;} // Do not construct in a void
-//				
-//				this.boundingBox.offset(0, this.averageGroundLevel - this.boundingBox.minY - GROUND_LEVEL, 0);
-//			}
-//        	
-////        	// Determine the median ground level offset of the portion to be placed on the other side of the road
-////        	ArrayList<Integer> otherSideRoadHeights = new ArrayList<Integer>();
-////        	for (int i=OTHERSIDE_MIN_U; i<=OTHERSIDE_MAX_U; i++)
-////        	{
-////        		int aboveTopLevel = StructureVillageVN.getAboveTopmostSolidOrLiquidBlockVN(world, this.getXWithOffset(i, -Reference.STREET_WIDTH-1), this.getZWithOffset(i, -Reference.STREET_WIDTH-1));
-////        		if (aboveTopLevel != -1) {otherSideRoadHeights.add(aboveTopLevel);}
-////        	}
-////        	if (FunctionsVN.medianIntArray(otherSideRoadHeights, true)>0) {this.otherSideOffset = FunctionsVN.medianIntArray(otherSideRoadHeights, true)-this.averageGroundLevel;}
-//        	
-//    		// In the event that this village construction is resuming after being unloaded
-//    		// you may need to reestablish the village name/color/type info
-//        	this.populateVillageFields(world);
-//        	
-//    		Object[] blockObject;
-//        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
-//    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
-//    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
-//    		// Establish top and filler blocks, substituting Grass and Dirt if they're null
-//    		Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
-//    		Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
-//        	
-////        	// Clear space above
-////        	this.clearSpaceAbove(world, structureBB, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, GROUND_LEVEL);
-////            
-////            // Follow the blueprint to set up the starting foundation
-////        	BiomeGenBase thisStructureBiome = world.getBiomeGenForCoords((this.boundingBox.minX+this.boundingBox.maxX)/2, (this.boundingBox.minZ+this.boundingBox.maxZ)/2);
-////            this.establishFoundation(world, structureBB, foundationPattern, GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome,
-////       				FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeTopBlock,
-////					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeTopMeta,
-////					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneBlock : biomeFillerBlock,
-////					FunctionsVN.shouldUseCobblestoneFoundation(thisStructureBiome) ? biomeCobblestoneMeta : biomeFillerMeta);
-//        	
-//    		// Foundation
-//    		
-//    		
-//    		// Cobblestone and foundation
-//    		for(int[] uvw : new int[][]{
-//    			// Under the torii gates
-////    			{4,0,2+W_OFFSET}, {4,0,6+W_OFFSET}, 
-//    			{4,0,2}, {4,0,6}, 
-//    			})
-//    		{
-//    			this.func_151554_b(world, biomeFillerBlock, biomeFillerMeta, uvw[0], uvw[1]-1, uvw[2], structureBB);
-//    			
-//            	this.placeBlockAtCurrentPosition(world, biomeCobblestoneBlock, biomeCobblestoneMeta, uvw[0], uvw[1], uvw[2], structureBB);
-//    			this.coordsCobblestone = FunctionsVN.addSingleCoordinate(biomeCobblestoneBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvw);
-//    		}
-//        	
-//        	
-//        	// Torii arches
-//        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
-//			BlockMetaPair blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, this.materialType, 0, false);
-//	    	Block biomeStrippedLogVerticBlock = blockMetaPair.getBlock(); int biomeStrippedLogVerticMeta = blockMetaPair.getMeta();
-//        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodSlabLowerBlock = (Block)blockObject[0]; int biomeWoodSlabLowerMeta = (Integer)blockObject[1];
-//        	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-//        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 4:0), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAlongBlock = (Block)blockObject[0]; int biomeLogHorAlongMeta = (Integer)blockObject[1];
-//    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 4+(this.coordBaseMode%2==0? 0:4), this.materialType, this.biome, this.disallowModSubs); Block biomeLogHorAcrossBlock = (Block)blockObject[0]; int biomeLogHorAcrossMeta = (Integer)blockObject[1];
-//        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, materialType, biome, disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0]; int biomeFenceMeta = (Integer)blockObject[1];
-//        	for (int[] uvwo : new int[][]{ // Orientation - 0:along, 1:across
-////        		{4,1,4+W_OFFSET, 0}, 
-//        		{4,1,4, 0}, 
-//           		})
-//        	{
-//        		boolean isAcross = uvwo[3]%2==1;
-//        		
-//        		// Symmetric parts
-//        		for(int offset : new int[]
-//                	{-2, 2} 
-//                	)
-//                {
-////        			// Stone Brick
-////        			this.placeBlockAtCurrentPosition(world, biomeStoneBrickBlock, biomeStoneBrickMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
-////                	this.coordsStoneBrick = FunctionsVN.addSingleCoordinate(biomeStoneBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, new int[] {uvwo[0], uvwo[1], uvwo[2]});
-//        			
-//        			// Log (Vertical)
-//        			this.placeBlockAtCurrentPosition(world, biomeLogVertBlock, biomeLogVertMeta, uvwo[0]+(isAcross ? offset : 0), uvwo[1], uvwo[2]+(!isAcross ? offset : 0), structureBB);
-//        			
-//        			// Stripped Log (Vertical)
-//        			this.fillWithMetadataBlocks(world, structureBB, 
-//        					uvwo[0]+(isAcross ? offset : 0), uvwo[1]+1, uvwo[2]+(!isAcross ? offset : 0), 
-//        					uvwo[0]+(isAcross ? offset : 0), uvwo[1]+4, uvwo[2]+(!isAcross ? offset : 0), 
-//        					biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, false);
-//        			
-//        			// Wood slab (lower)
-//        			this.placeBlockAtCurrentPosition(world, biomeWoodSlabLowerBlock, biomeWoodSlabLowerMeta, 
-//        					uvwo[0]+(isAcross ? offset-1 : 0), uvwo[1]+4, uvwo[2]+(!isAcross ? offset-1 : 0),
-//        					structureBB);
-//        			this.placeBlockAtCurrentPosition(world, biomeWoodSlabLowerBlock, biomeWoodSlabLowerMeta, 
-//        					uvwo[0]+(isAcross ? offset+1 : 0), uvwo[1]+4, uvwo[2]+(!isAcross ? offset+1 : 0),
-//        					structureBB);
-//        			
-//        			// Lantern (Hanging)
-//        			this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, 
-//        					uvwo[0]+(isAcross ? offset*3/2 : 0), uvwo[1]+3, uvwo[2]+(!isAcross ? offset*3/2 : 0),
-//        					structureBB);
-//                }
-//        		
-//    			// Logs (Horizontal)
-//        		Block biomeLogHorizBlock = isAcross ? biomeLogHorAcrossBlock : biomeLogHorAlongBlock;
-//        		int biomeLogHorizMeta = isAcross ? biomeLogHorAcrossMeta : biomeLogHorAlongMeta;
-//    			this.fillWithMetadataBlocks(world, structureBB, 
-//    					uvwo[0]+(isAcross ? -4 : 0), uvwo[1]+5, uvwo[2]+(!isAcross ? -4 : 0), 
-//    					uvwo[0]+(isAcross ?  4 : 0), uvwo[1]+5, uvwo[2]+(!isAcross ?  4 : 0), 
-//    					biomeLogHorizBlock, biomeLogHorizMeta, biomeLogHorizBlock, biomeLogHorizMeta, 
-//    					false);
-//    			
-//    			// Fence
-//    			this.fillWithMetadataBlocks(world, structureBB, 
-//    					uvwo[0]+(isAcross ? -1 : 0), uvwo[1]+3, uvwo[2]+(!isAcross ? -1 : 0), 
-//    					uvwo[0]+(isAcross ?  1 : 0), uvwo[1]+3, uvwo[2]+(!isAcross ?  1 : 0), 
-//    					biomeFenceBlock, biomeFenceMeta, biomeFenceBlock, biomeFenceMeta, 
-//    					false);
-//    			
-//    			// Central stripped log (vertical)
-//    			this.placeBlockAtCurrentPosition(world, biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, uvwo[0], uvwo[1]+4, uvwo[2], structureBB);
-//            }
-//            
-//    		
-//    		// Mossify
-//    		this.mossify_low(world);
-//            
-//            // Clean items
-//    		if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
-//    		return true;
-//        }
-//        
-//        /**
-//         * Returns the villager type to spawn in this component, based on the number
-//         * of villagers already spawned.
-//         */
-//        @Override
-//        protected int getVillagerType (int number) {return 0;}
-//    }
     
     
     

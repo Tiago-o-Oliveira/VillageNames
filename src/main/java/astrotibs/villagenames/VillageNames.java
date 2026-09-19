@@ -145,9 +145,9 @@ public final class VillageNames
 	public static ItemSpawnEggVN spawnEgg;
 	
 	// Loaded mods
+    public static boolean dragonQuestRespectModLoaded = false;
 	public static boolean growthcraftBeesLoaded = false;
 	public static boolean growthcraftCellarLoaded = false;
-	public static boolean dragonQuestRespectModLoaded = false;
 	public static boolean growthcraftGrapesLoaded = false;
 	public static boolean growthcraftHopsLoaded = false;
 	public static boolean growthcraftRiceLoaded = false;

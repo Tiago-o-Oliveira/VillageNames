@@ -2403,6 +2403,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2534,8 +2535,8 @@ public class SavannaStructures
             {
         		// Orange
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], uvwuvwo[3], uvwuvwo[4], uvwuvwo[5], 
-        				Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor : 1),
-        				Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor : 1), 
+        				Blocks.stained_hardened_clay, color1OrangeMeta,
+        				Blocks.stained_hardened_clay, color1OrangeMeta, 
         				false);
             }
         	
@@ -2544,7 +2545,7 @@ public class SavannaStructures
         	Object[] tryGlazedTerracotta;
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
         		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-        		{3,2,4, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{3,2,4, 2, color1OrangeMeta},
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -2695,6 +2696,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2859,23 +2862,23 @@ public class SavannaStructures
             // Stained terracotta
             for(int[] uvwc : new int[][]{
             	// Checkered floor
-            	{2,1,4, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
-            	{2,1,5, GeneralConfig.useVillageColors? this.townColor : 1}, // Orange
-            	{3,1,5, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
-            	{3,1,4, GeneralConfig.useVillageColors? this.townColor : 1}, // Orange
-            	{3,1,3, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
-            	{3,1,2, GeneralConfig.useVillageColors? this.townColor : 1}, // Orange
-            	{4,1,5, GeneralConfig.useVillageColors? this.townColor : 1}, // Orange
-            	{4,1,4, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
-            	{4,1,3, GeneralConfig.useVillageColors? this.townColor : 1}, // Orange
-            	{4,1,2, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
-            	{5,1,3, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
-            	{5,1,4, GeneralConfig.useVillageColors? this.townColor : 1}, // Orange
-            	{5,1,5, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
-            	{6,1,5, GeneralConfig.useVillageColors? this.townColor : 1}, // Orange
-            	{6,1,4, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
-            	{8,1,5, GeneralConfig.useVillageColors? this.townColor : 1}, // Orange
-            	{8,1,4, GeneralConfig.useVillageColors? this.townColor2  : 4}, // Yellow
+            	{2,1,4, color2YellowMeta}, // Yellow
+            	{2,1,5, color1OrangeMeta},
+            	{3,1,5, color2YellowMeta}, // Yellow
+            	{3,1,4, color1OrangeMeta},
+            	{3,1,3, color2YellowMeta}, // Yellow
+            	{3,1,2, color1OrangeMeta},
+            	{4,1,5, color1OrangeMeta},
+            	{4,1,4, color2YellowMeta}, // Yellow
+            	{4,1,3, color1OrangeMeta},
+            	{4,1,2, color2YellowMeta}, // Yellow
+            	{5,1,3, color2YellowMeta}, // Yellow
+            	{5,1,4, color1OrangeMeta},
+            	{5,1,5, color2YellowMeta}, // Yellow
+            	{6,1,5, color1OrangeMeta},
+            	{6,1,4, color2YellowMeta}, // Yellow
+            	{8,1,5, color1OrangeMeta},
+            	{8,1,4, color2YellowMeta}, // Yellow
             	})
             {
             	this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, uvwc[3], uvwc[0], uvwc[1], uvwc[2], structureBB);
@@ -3538,6 +3541,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -3752,7 +3756,7 @@ public class SavannaStructures
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				
     				{0,3,3, 3, GeneralConfig.useVillageColors ? this.townColor : 12}, // Brown
-    				{0,3,4, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{0,3,4, 3, color3BrownMeta},
     				{0,3,5, 3, GeneralConfig.useVillageColors ? this.townColor4 : 12}, // Brown
     				
     				{8,3,3, 1, GeneralConfig.useVillageColors ? this.townColor5 : 12}, // Brown 
@@ -4351,6 +4355,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4375,8 +4381,8 @@ public class SavannaStructures
             // Stained Terracotta, part 1
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,1,3, 4,4,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow 
-        		{6,1,3, 8,4,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow 
+        		{2,1,3, 4,4,3, color2YellowMeta},
+        		{6,1,3, 8,4,3, color2YellowMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -4409,12 +4415,12 @@ public class SavannaStructures
             // Stained Terracotta, part 2
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,1,7, 4,4,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow 
-        		{6,1,7, 8,4,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow  
+        		{2,1,7, 4,4,7, color2YellowMeta},
+        		{6,1,7, 8,4,7, color2YellowMeta}, 
         		// Left wall
-        		{1,1,4, 1,4,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow  
+        		{1,1,4, 1,4,6, color2YellowMeta}, 
         		// Right wall
-        		{9,1,4, 9,4,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow  
+        		{9,1,4, 9,4,6, color2YellowMeta}, 
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -4561,16 +4567,16 @@ public class SavannaStructures
     			for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				// Front
-    				{1,4,0, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{5,4,0, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{9,4,0, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{1,4,0, 2, color3BrownMeta},
+    				{5,4,0, 2, color3BrownMeta},
+    				{9,4,0, 2, color3BrownMeta},
     				// Back
-    				{3,4,8, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{7,4,8, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{3,4,8, 0, color3BrownMeta},
+    				{7,4,8, 0, color3BrownMeta},
     				// Left
-    				{0,4,5, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{0,4,5, 3, color3BrownMeta},
     				// Right
-    				{10,4,5, 1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{10,4,5, 1, color3BrownMeta},
     			})
     			{
         			int bannerXBB = uvwoc[0];
@@ -5297,6 +5303,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color5WhiteMeta = GeneralConfig.useVillageColors ? this.townColor5 : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -5365,14 +5373,14 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,3,3, 2,5,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
-        		{7,3,3, 7,5,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
+        		{2,3,3, 2,5,3, color1OrangeMeta}, 
+        		{7,3,3, 7,5,3, color1OrangeMeta}, 
         		// Left wall
-        		{1,3,4, 1,5,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
+        		{1,3,4, 1,5,5, color1OrangeMeta}, 
         		// Right wall
-        		{8,3,4, 8,5,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{8,3,4, 8,5,5, color1OrangeMeta},
         		// Back wall
-        		{2,3,6, 7,5,6, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange 
+        		{2,3,6, 7,5,6, color1OrangeMeta}, 
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -5478,10 +5486,10 @@ public class SavannaStructures
             
         	// Carpet
         	for(int[] uvwm : new int[][]{
-        		{4,3,4, (GeneralConfig.useVillageColors ? this.townColor : 1)}, // Orange
-        		{5,3,5, (GeneralConfig.useVillageColors ? this.townColor : 1)}, // Orange
-        		{5,3,4, (GeneralConfig.useVillageColors ? this.townColor5 : 0)}, // White
-        		{4,3,5, (GeneralConfig.useVillageColors ? this.townColor5 : 0)}, // White
+        		{4,3,4, color1OrangeMeta},
+        		{5,3,5, color1OrangeMeta},
+        		{5,3,4, color5WhiteMeta},
+        		{4,3,5, color5WhiteMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.carpet, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 
@@ -5685,6 +5693,10 @@ public class SavannaStructures
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
+        	int color5WhiteMeta = GeneralConfig.useVillageColors ? this.townColor5 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -5973,48 +5985,48 @@ public class SavannaStructures
         		{0,0,5, 2,0,8, 12}, // Brown, doesn't change with village color
         		{17,0,0, 18,0,1, 12}, // Brown, doesn't change with village color
         		// Front facade
-        		{11,1,2, 11,3,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,1,3, 12,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,3,3, 14,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,1,3, 14,1,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{15,1,3, 15,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,1,1, 16,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,3,1, 18,4,1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,1,1, 19,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{11,1,2, 11,3,3, color1OrangeMeta},
+        		{12,1,3, 12,3,3, color2YellowMeta}, // Yellow
+        		{13,3,3, 14,3,3, color2YellowMeta}, // Yellow
+        		{13,1,3, 14,1,3, color2YellowMeta}, // Yellow
+        		{15,1,3, 15,3,3, color2YellowMeta}, // Yellow
+        		{16,1,1, 16,3,3, color2YellowMeta}, // Yellow
+        		{17,3,1, 18,4,1, color2YellowMeta}, // Yellow
+        		{19,1,1, 19,3,3, color2YellowMeta}, // Yellow
         		// Left wall
-        		{2,3,5, 2,4,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{2,4,6, 2,4,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{2,3,8, 2,4,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{2,1,9, 2,3,12, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{2,3,5, 2,4,5, color1OrangeMeta},
+        		{2,4,6, 2,4,7, color1OrangeMeta},
+        		{2,3,8, 2,4,8, color1OrangeMeta},
+        		{2,1,9, 2,3,12, color1OrangeMeta},
         		// Back wall
-        		{3,1,12, 11,3,12, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{16,1,12, 16,3,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,3,12, 18,4,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,1,12, 18,1,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,1,12, 19,3,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,1,10, 12,3,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,3,10, 14,3,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,1,10, 14,1,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{15,1,10, 15,3,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{3,1,12, 11,3,12, color1OrangeMeta},
+        		{16,1,12, 16,3,12, color2YellowMeta}, // Yellow
+        		{17,3,12, 18,4,12, color2YellowMeta}, // Yellow
+        		{17,1,12, 18,1,12, color2YellowMeta}, // Yellow
+        		{19,1,12, 19,3,12, color2YellowMeta}, // Yellow
+        		{12,1,10, 12,3,10, color2YellowMeta}, // Yellow
+        		{13,3,10, 14,3,10, color2YellowMeta}, // Yellow
+        		{13,1,10, 14,1,10, color2YellowMeta}, // Yellow
+        		{15,1,10, 15,3,10, color2YellowMeta}, // Yellow
         		// Orange side
-        		{7,1,10, 7,3,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{11,1,10, 11,3,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{7,1,10, 7,3,11, color1OrangeMeta},
+        		{11,1,10, 11,3,11, color1OrangeMeta},
         		// Yellow side
-        		{11,1,4, 11,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{11,1,8, 11,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,1,10, 16,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,1,10, 19,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{11,4,5, 11,4,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,4,4, 12,4,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,4,8, 12,4,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,4,9, 14,4,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,4,9, 16,4,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,4,4, 16,4,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,4,2, 18,4,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,4,9, 18,4,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,4,4, 19,4,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,4,8, 19,4,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{20,4,5, 20,4,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{11,1,4, 11,3,5, color2YellowMeta}, // Yellow
+        		{11,1,8, 11,3,9, color2YellowMeta}, // Yellow
+        		{16,1,10, 16,3,11, color2YellowMeta}, // Yellow
+        		{19,1,10, 19,3,11, color2YellowMeta}, // Yellow
+        		{11,4,5, 11,4,8, color2YellowMeta}, // Yellow
+        		{12,4,4, 12,4,5, color2YellowMeta}, // Yellow
+        		{12,4,8, 12,4,9, color2YellowMeta}, // Yellow
+        		{13,4,9, 14,4,9, color2YellowMeta}, // Yellow
+        		{16,4,9, 16,4,9, color2YellowMeta}, // Yellow
+        		{13,4,4, 16,4,4, color2YellowMeta}, // Yellow
+        		{17,4,2, 18,4,4, color2YellowMeta}, // Yellow
+        		{17,4,9, 18,4,11, color2YellowMeta}, // Yellow
+        		{19,4,4, 19,4,5, color2YellowMeta}, // Yellow
+        		{19,4,8, 19,4,9, color2YellowMeta}, // Yellow
+        		{20,4,5, 20,4,8, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -6024,10 +6036,10 @@ public class SavannaStructures
             
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
-        		{13,2,10, 14,2,10, GeneralConfig.useVillageColors? this.townColor3 : 12}, // Brown
-        		{13,2,3, 14,2,3, GeneralConfig.useVillageColors? this.townColor3 : 12}, // Brown
-        		{17,2,12, 18,2,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{21,2,5, 21,2,8, GeneralConfig.useVillageColors? this.townColor3 : 12}, // Brown
+        		{13,2,10, 14,2,10, color3BrownMeta},
+        		{13,2,3, 14,2,3, color3BrownMeta},
+        		{17,2,12, 18,2,12, color3BrownMeta},
+        		{21,2,5, 21,2,8, color3BrownMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -6036,10 +6048,10 @@ public class SavannaStructures
             
             // Stained Glass Blocks
         	for(int[] uvwuvwm : new int[][]{
-        		{6,7,5, 7,7,8, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{19,5,6, 19,5,7, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{13,5,5, 18,5,8, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{12,5,6, 12,5,7, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{6,7,5, 7,7,8, color3BrownMeta},
+        		{19,5,6, 19,5,7, color3BrownMeta},
+        		{13,5,5, 18,5,8, color3BrownMeta},
+        		{12,5,6, 12,5,7, color3BrownMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -6049,9 +6061,9 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{5,1,7, 3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-            	{5,1,6, 3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-            	{19,1,6, 2, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
+            	{5,1,7, 3, color2YellowMeta}, // Yellow
+            	{5,1,6, 3, color2YellowMeta}, // Yellow
+            	{19,1,6, 2, color5WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -6172,13 +6184,13 @@ public class SavannaStructures
         	// Wool
         	for(int[] uvwm : new int[][]{
         		// Bed
-        		{7,1,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,1,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{7,1,6, color2YellowMeta}, // Yellow
+        		{7,1,7, color2YellowMeta}, // Yellow
         		// Couch
-        		{19,1,8, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{20,1,7, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{20,1,6, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{19,1,5, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
+        		{19,1,8, color5WhiteMeta},
+        		{20,1,7, color5WhiteMeta},
+        		{20,1,6, color5WhiteMeta},
+        		{19,1,5, color5WhiteMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.wool, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 
@@ -6277,15 +6289,15 @@ public class SavannaStructures
             // Stained Terracotta, part 2
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front facade
-        		{2,1,1, 11,3,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{20,1,3, 20,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{20,1,9, 20,3,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{21,1,4, 21,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{21,3,5, 21,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{21,1,5, 21,1,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{21,1,9, 21,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{2,1,1, 11,3,1, color1OrangeMeta},
+        		{20,1,3, 20,3,4, color2YellowMeta}, // Yellow
+        		{20,1,9, 20,3,10, color2YellowMeta}, // Yellow
+        		{21,1,4, 21,3,4, color2YellowMeta}, // Yellow
+        		{21,3,5, 21,3,8, color2YellowMeta}, // Yellow
+        		{21,1,5, 21,1,8, color2YellowMeta}, // Yellow
+        		{21,1,9, 21,3,9, color2YellowMeta}, // Yellow
         		// Left wall
-        		{2,1,2, 2,3,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{2,1,2, 2,3,4, color1OrangeMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -6520,6 +6532,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6600,12 +6613,12 @@ public class SavannaStructures
         	Object[] tryGlazedTerracotta;
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
         		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-        		{2,3,2, 1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,3,1, 1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,3,1, 0, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,3,1, 1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{6,3,1, 0, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,3,2, 0, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{2,3,2, 1, color2YellowMeta}, // Yellow
+        		{3,3,1, 1, color2YellowMeta}, // Yellow
+        		{4,3,1, 0, color2YellowMeta}, // Yellow
+        		{5,3,1, 1, color2YellowMeta}, // Yellow
+        		{6,3,1, 0, color2YellowMeta}, // Yellow
+        		{7,3,2, 0, color2YellowMeta}, // Yellow
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -6877,6 +6890,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7201,8 +7215,8 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-            	{12,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+            	{2,1,3, 2, color1OrangeMeta},
+            	{12,1,3, 2, color1OrangeMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -7349,6 +7363,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7624,8 +7639,8 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-            	{7,1,5, 1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+            	{2,1,3, 2, color1OrangeMeta},
+            	{7,1,5, 1, color1OrangeMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -8426,6 +8441,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8450,13 +8467,13 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,1,1, 4,3,1, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{2,1,1, 4,3,1, color2YellowMeta}, // Yellow
         		// Left wall
-        		{1,1,2, 1,3,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{1,1,2, 1,3,4, color2YellowMeta}, // Yellow
         		// Right wall
-        		{5,1,2, 5,3,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{5,1,2, 5,3,4, color2YellowMeta}, // Yellow
         		// Back wall
-        		{2,1,5, 4,3,5, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{2,1,5, 4,3,5, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -8551,7 +8568,7 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+            	{4,1,3, 2, color1OrangeMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -8731,6 +8748,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8755,13 +8773,13 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,1,1, 4,3,1, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+        		{2,1,1, 4,3,1, color4RedMeta},
         		// Left wall
-        		{1,1,2, 1,3,4, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+        		{1,1,2, 1,3,4, color4RedMeta},
         		// Right wall
-        		{5,1,2, 5,3,4, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+        		{5,1,2, 5,3,4, color4RedMeta},
         		// Back wall
-        		{2,1,5, 4,3,5, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+        		{2,1,5, 4,3,5, color4RedMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -8866,7 +8884,7 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,1,3, 2, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+            	{4,1,3, 2, color4RedMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9046,6 +9064,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9070,13 +9090,13 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,1,1, 4,3,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{2,1,1, 4,3,1, color1OrangeMeta},
         		// Left wall
-        		{1,1,2, 1,3,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{1,1,2, 1,3,4, color1OrangeMeta},
         		// Right wall
-        		{5,1,2, 5,3,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{5,1,2, 5,3,4, color1OrangeMeta},
         		// Back wall
-        		{2,1,5, 4,3,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{2,1,5, 4,3,5, color1OrangeMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -9164,7 +9184,7 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,1,3, 2, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+            	{2,1,3, 2, color4RedMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9343,6 +9363,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9517,19 +9539,19 @@ public class SavannaStructures
     			for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				
-    				{1,4,0, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{2,4,0, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{3,4,0, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{1,4,0, 2, color3BrownMeta},
+    				{2,4,0, 2, color3BrownMeta},
+    				{3,4,0, 2, color3BrownMeta},
     				
-    				{0,4,1, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{0,4,2, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{0,4,3, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{0,4,4, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{0,4,5, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{0,4,1, 3, color3BrownMeta},
+    				{0,4,2, 3, color3BrownMeta},
+    				{0,4,3, 3, color3BrownMeta},
+    				{0,4,4, 3, color3BrownMeta},
+    				{0,4,5, 3, color3BrownMeta},
     				
-    				{1,4,6, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{2,4,6, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{3,4,6, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{1,4,6, 0, color3BrownMeta},
+    				{2,4,6, 0, color3BrownMeta},
+    				{3,4,6, 0, color3BrownMeta},
     			})
     			{
         			int bannerXBB = uvwoc[0];
@@ -9594,7 +9616,7 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{7,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+            	{7,1,3, 2, color1OrangeMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9778,6 +9800,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9845,17 +9869,17 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,4,1, 4,4,1, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{2,5,2, 4,7,2, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{2,4,1, 4,4,1, color2YellowMeta}, // Yellow
+        		{2,5,2, 4,7,2, color2YellowMeta}, // Yellow
         		// Left wall
-        		{1,4,2, 1,4,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{2,5,3, 2,7,3, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{1,4,2, 1,4,4, color2YellowMeta}, // Yellow
+        		{2,5,3, 2,7,3, color2YellowMeta}, // Yellow
         		// Right wall
-        		{5,4,2, 5,4,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{4,5,3, 4,7,3, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{5,4,2, 5,4,4, color2YellowMeta}, // Yellow
+        		{4,5,3, 4,7,3, color2YellowMeta}, // Yellow
         		// Back wall
-        		{2,4,5, 4,4,5, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{2,5,4, 4,7,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{2,4,5, 4,4,5, color2YellowMeta}, // Yellow
+        		{2,5,4, 4,7,4, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -9969,7 +9993,7 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{3,1,4, 1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+            	{3,1,4, 1, color1OrangeMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -10148,6 +10172,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10296,7 +10321,7 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+            	{4,1,3, 2, color1OrangeMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -10471,6 +10496,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10618,7 +10644,7 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,1,3, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+            	{2,1,3, 2, color1OrangeMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -10796,6 +10822,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10897,18 +10925,18 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,1,1, 2,1,1, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{4,1,1, 4,1,1, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{2,3,1, 4,3,1, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{2,1,1, 2,1,1, color2YellowMeta}, // Yellow
+        		{4,1,1, 4,1,1, color2YellowMeta}, // Yellow
+        		{2,3,1, 4,3,1, color2YellowMeta}, // Yellow
         		// Left wall
-        		{1,1,2, 1,1,3, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{1,3,2, 1,3,3, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{1,1,2, 1,1,3, color2YellowMeta}, // Yellow
+        		{1,3,2, 1,3,3, color2YellowMeta}, // Yellow
         		// Right wall
-        		{5,1,2, 5,1,3, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{5,3,2, 5,3,3, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{5,1,2, 5,1,3, color2YellowMeta}, // Yellow
+        		{5,3,2, 5,3,3, color2YellowMeta}, // Yellow
         		// Back wall
-        		{2,1,4, 4,1,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-        		{2,3,4, 4,3,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{2,1,4, 4,1,4, color2YellowMeta}, // Yellow
+        		{2,3,4, 4,3,4, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -10976,7 +11004,7 @@ public class SavannaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,1,2, 2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+            	{2,1,2, 2, color1OrangeMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -11134,6 +11162,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -11191,13 +11221,13 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front wall
-        		{2,1,2, 6,3,2, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{2,1,2, 6,3,2, color2YellowMeta}, // Yellow
         		// Left wall
-        		{1,1,3, 1,3,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{1,1,3, 1,3,4, color2YellowMeta}, // Yellow
         		// Right wall
-        		{7,1,3, 7,3,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{7,1,3, 7,3,4, color2YellowMeta}, // Yellow
         		// Back wall
-        		{2,1,5, 6,3,5, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+        		{2,1,5, 6,3,5, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -11282,8 +11312,8 @@ public class SavannaStructures
 			{
     			for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{3,3,-1, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{5,3,-1, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{3,3,-1, 2, color3BrownMeta},
+    				{5,3,-1, 2, color3BrownMeta},
     			})
     			{
         			int bannerXBB = uvwoc[0];
@@ -11546,6 +11576,9 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -11626,17 +11659,17 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		
-            		{0,1,4, 0,2,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-            		{0,3,4, 0,3,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+            		{0,1,4, 0,2,4, color1OrangeMeta},
+            		{0,3,4, 0,3,4, color2YellowMeta}, // Yellow
         		
-            		{2,1,1, 2,2,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-            		{2,3,1, 2,3,1, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+            		{2,1,1, 2,2,1, color1OrangeMeta},
+            		{2,3,1, 2,3,1, color2YellowMeta}, // Yellow
             		
-            		{6,1,1, 6,2,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-            		{6,3,1, 6,3,1, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+            		{6,1,1, 6,2,1, color1OrangeMeta},
+            		{6,3,1, 6,3,1, color2YellowMeta}, // Yellow
         		
-            		{8,1,4, 8,2,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-            		{8,3,4, 8,3,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+            		{8,1,4, 8,2,4, color1OrangeMeta},
+            		{8,3,4, 8,3,4, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -11707,8 +11740,8 @@ public class SavannaStructures
         		{
         			this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane,
         					i==1 
-        						? (GeneralConfig.useVillageColors? this.townColor2  : 4)  // Yellow (Top pane)
-        						: (GeneralConfig.useVillageColors? this.townColor : 1), // Orange (Bottom pane)
+        						? color2YellowMeta  // Yellow (Top pane)
+        						: color1OrangeMeta, // Orange (Bottom pane)
         					uvw[0], uvw[1]+i, uvw[2], structureBB);
         		}
             }
@@ -11717,9 +11750,9 @@ public class SavannaStructures
         	// Carpet
         	for(int[] uvwm : new int[][]{
         		// Altar
-        		{2,2,8, (GeneralConfig.useVillageColors ? this.townColor4 : 14)}, // Red
-        		{2,2,9, (GeneralConfig.useVillageColors ? this.townColor4 : 14)}, // Red
-        		{6,2,9, (GeneralConfig.useVillageColors ? this.townColor4 : 14)}, // Red
+        		{2,2,8, color4RedMeta},
+        		{2,2,9, color4RedMeta},
+        		{6,2,9, color4RedMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.carpet, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 
@@ -11947,6 +11980,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -12018,20 +12053,20 @@ public class SavannaStructures
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Floor
-            	{4,0,2, 4,0,4, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+            	{4,0,2, 4,0,4, color4RedMeta},
             	// Decoration
-            	{3,4,1, 3,4,1, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
-            	{4,4,1, 4,4,1, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-            	{5,4,1, 5,4,1, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
-            	{5,4,2, 5,4,2, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-            	{5,4,3, 5,4,3, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
-            	{5,4,4, 5,4,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-            	{5,4,5, 5,4,5, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
-            	{4,4,5, 4,4,5, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-            	{3,4,5, 3,4,5, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
-            	{3,4,4, 3,4,4, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
-            	{3,4,3, 3,4,3, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
-            	{3,4,2, 3,4,2, GeneralConfig.useVillageColors ? this.townColor2  : 4}, // Yellow
+            	{3,4,1, 3,4,1, color4RedMeta},
+            	{4,4,1, 4,4,1, color2YellowMeta}, // Yellow
+            	{5,4,1, 5,4,1, color4RedMeta},
+            	{5,4,2, 5,4,2, color2YellowMeta}, // Yellow
+            	{5,4,3, 5,4,3, color4RedMeta},
+            	{5,4,4, 5,4,4, color2YellowMeta}, // Yellow
+            	{5,4,5, 5,4,5, color4RedMeta},
+            	{4,4,5, 4,4,5, color2YellowMeta}, // Yellow
+            	{3,4,5, 3,4,5, color4RedMeta},
+            	{3,4,4, 3,4,4, color2YellowMeta}, // Yellow
+            	{3,4,3, 3,4,3, color4RedMeta},
+            	{3,4,2, 3,4,2, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -12253,6 +12288,7 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -12404,27 +12440,27 @@ public class SavannaStructures
     				
     				// Left wing
     				// Front
-    				{1,4,1, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{2,4,1, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{1,4,1, 2, color3BrownMeta},
+    				{2,4,1, 2, color3BrownMeta},
     				// Side
-    				{0,4,2, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{0,4,3, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{0,4,4, 3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{0,4,2, 3, color3BrownMeta},
+    				{0,4,3, 3, color3BrownMeta},
+    				{0,4,4, 3, color3BrownMeta},
     				// Back
-    				{1,4,5, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{2,4,5, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{1,4,5, 0, color3BrownMeta},
+    				{2,4,5, 0, color3BrownMeta},
     				
     				// Right wing
     				// Front
-    				{8,4,1, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{9,4,1, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{8,4,1, 2, color3BrownMeta},
+    				{9,4,1, 2, color3BrownMeta},
     				// Side
-    				{10,4,2, 1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{10,4,3, 1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{10,4,4, 1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{10,4,2, 1, color3BrownMeta},
+    				{10,4,3, 1, color3BrownMeta},
+    				{10,4,4, 1, color3BrownMeta},
     				// Back
-    				{8,4,5, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{9,4,5, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{8,4,5, 0, color3BrownMeta},
+    				{9,4,5, 0, color3BrownMeta},
 
     			})
     			{
@@ -12647,6 +12683,8 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
+        	int color5WhiteMeta = GeneralConfig.useVillageColors ? this.townColor5 : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -12788,7 +12826,7 @@ public class SavannaStructures
         	// Carpet
         	for(int[] uvwm : new int[][]{
         		// Desktop
-        		{6,2,5, (GeneralConfig.useVillageColors ? this.townColor5 : 0)}, // White
+        		{6,2,5, color5WhiteMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.carpet, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 
@@ -12801,8 +12839,8 @@ public class SavannaStructures
 			{
     			for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{3,3,2, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-    				{5,3,2, 2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{3,3,2, 2, color3BrownMeta},
+    				{5,3,2, 2, color3BrownMeta},
     			})
     			{
         			int bannerXBB = uvwoc[0];
@@ -13855,6 +13893,9 @@ public class SavannaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
+        	int color5WhiteMeta = GeneralConfig.useVillageColors ? this.townColor5 : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];

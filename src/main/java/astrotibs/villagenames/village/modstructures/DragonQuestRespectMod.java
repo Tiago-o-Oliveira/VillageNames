@@ -1099,6 +1099,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -1310,13 +1311,13 @@ public class DragonQuestRespectMod {
             
             // Stained Glass Blocks
         	for(int[] uvwuvwm : new int[][]{
-        		{4,4,10, 5,4,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{6,5,7, 6,5,8, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,5,7, 3,5,8, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{4,6,6, 5,6,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{6,5,4, 6,5,5, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,5,4, 3,5,5, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{4,4,2, 5,4,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{4,4,10, 5,4,10, color1WhiteMeta},
+        		{6,5,7, 6,5,8, color1WhiteMeta},
+        		{3,5,7, 3,5,8, color1WhiteMeta},
+        		{4,6,6, 5,6,6, color1WhiteMeta},
+        		{6,5,4, 6,5,5, color1WhiteMeta},
+        		{3,5,4, 3,5,5, color1WhiteMeta},
+        		{4,4,2, 5,4,2, color1WhiteMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -1569,7 +1570,7 @@ public class DragonQuestRespectMod {
             	profession = 3; // Blacksmith
             	career = 2; // Weaponsmith
             	
-            	// Try to make an equipment dealer
+            	// Try to make a repair smith
             	testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_repair_smith_entity, world);}
     			catch (Exception e) {}
@@ -1673,6 +1674,8 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -1863,15 +1866,15 @@ public class DragonQuestRespectMod {
             
             // Stained Glass Blocks
         	for(int[] uvwm : new int[][]{
-        		{4,7,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,7,5, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{6,7,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,7,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{5,7,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{6,7,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{4,7,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,7,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{6,7,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{4,7,5, color2YellowMeta}, // Yellow
+        		{5,7,5, color1WhiteMeta},
+        		{6,7,5, color2YellowMeta}, // Yellow
+        		{4,7,6, color1WhiteMeta},
+        		{5,7,6, color2YellowMeta}, // Yellow
+        		{6,7,6, color1WhiteMeta},
+        		{4,7,7, color2YellowMeta}, // Yellow
+        		{5,7,7, color1WhiteMeta},
+        		{6,7,7, color2YellowMeta}, // Yellow
             	})
             {
     			this.placeBlockAtCurrentPosition(world, Blocks.stained_glass, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);
@@ -2124,7 +2127,7 @@ public class DragonQuestRespectMod {
             	int profession = ModConfigs.thaumcraftBankerID == -1 ? 1 : ModConfigs.thaumcraftBankerID;
             	int career = 0;
             	
-            	// Try to make an equipment dealer
+            	// Try to make a banker
             	EntityLiving testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_banker_entity, world);}
     			catch (Exception e) {}
@@ -2229,6 +2232,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2468,40 +2472,40 @@ public class DragonQuestRespectMod {
             // Stained Terracotta
         	for(int[] uvwuvwc : new int[][]{
         		// Front wall
-        		{2,1,2, 2,3,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,3,2, 3,3,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{4,1,2, 4,3,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{6,1,2, 6,3,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{7,1,2, 7,1,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{7,3,2, 7,3,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{8,1,2, 8,3,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{2,1,2, 2,3,2, color1WhiteMeta},
+        		{3,3,2, 3,3,2, color1WhiteMeta},
+        		{4,1,2, 4,3,2, color1WhiteMeta},
+        		{6,1,2, 6,3,2, color1WhiteMeta},
+        		{7,1,2, 7,1,2, color1WhiteMeta},
+        		{7,3,2, 7,3,2, color1WhiteMeta},
+        		{8,1,2, 8,3,2, color1WhiteMeta},
         		// Left wall
-        		{1,1,3, 1,3,3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,1,4, 1,1,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,3,4, 1,3,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,1,5, 1,3,5, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,1,7, 1,3,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,1,8, 1,1,8, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,3,8, 1,3,8, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{1,1,9, 1,3,9, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{1,1,3, 1,3,3, color1WhiteMeta},
+        		{1,1,4, 1,1,4, color1WhiteMeta},
+        		{1,3,4, 1,3,4, color1WhiteMeta},
+        		{1,1,5, 1,3,5, color1WhiteMeta},
+        		{1,1,7, 1,3,7, color1WhiteMeta},
+        		{1,1,8, 1,1,8, color1WhiteMeta},
+        		{1,3,8, 1,3,8, color1WhiteMeta},
+        		{1,1,9, 1,3,9, color1WhiteMeta},
         		// Right wall
-        		{9,1,3, 9,3,3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,1,4, 9,1,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,3,4, 9,3,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,1,5, 9,3,5, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,1,7, 9,3,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,1,8, 9,1,8, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,3,8, 9,3,8, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,1,9, 9,3,9, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{9,1,3, 9,3,3, color1WhiteMeta},
+        		{9,1,4, 9,1,4, color1WhiteMeta},
+        		{9,3,4, 9,3,4, color1WhiteMeta},
+        		{9,1,5, 9,3,5, color1WhiteMeta},
+        		{9,1,7, 9,3,7, color1WhiteMeta},
+        		{9,1,8, 9,1,8, color1WhiteMeta},
+        		{9,3,8, 9,3,8, color1WhiteMeta},
+        		{9,1,9, 9,3,9, color1WhiteMeta},
         		// Back wall
-        		{2,1,10, 2,3,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,1,10, 3,1,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,3,10, 3,3,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{4,1,10, 4,3,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{6,1,10, 6,3,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{7,1,10, 7,1,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{7,3,10, 7,3,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{8,1,10, 8,3,10, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{2,1,10, 2,3,10, color1WhiteMeta},
+        		{3,1,10, 3,1,10, color1WhiteMeta},
+        		{3,3,10, 3,3,10, color1WhiteMeta},
+        		{4,1,10, 4,3,10, color1WhiteMeta},
+        		{6,1,10, 6,3,10, color1WhiteMeta},
+        		{7,1,10, 7,1,10, color1WhiteMeta},
+        		{7,3,10, 7,3,10, color1WhiteMeta},
+        		{8,1,10, 8,3,10, color1WhiteMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -2678,11 +2682,11 @@ public class DragonQuestRespectMod {
                 	// Color meta
                 	
                 	// Downstairs
-                	{7,1,8, 3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-                	{7,1,4, 3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                	{7,1,8, 3, color1WhiteMeta},
+                	{7,1,4, 3, color1WhiteMeta},
                 	// Upstairs
-                	{3,5,8, 2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-                	{3,5,4, 0, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                	{3,5,8, 2, color1WhiteMeta},
+                	{3,5,4, 0, color1WhiteMeta},
                 })
                 {
                 	for (boolean isHead : new boolean[]{false, true})
@@ -2716,7 +2720,6 @@ public class DragonQuestRespectMod {
             	int profession = 2; // Priest
             	int career = 0;
             	
-            	// Try to make an equipment dealer
             	EntityLiving testEntity = null;
             	String[] DQclerics = new String[]{
             			ModObjects.DQRM_attribute_cleric_entity, 
@@ -3191,6 +3194,8 @@ public class DragonQuestRespectMod {
                 		
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -3227,6 +3232,8 @@ public class DragonQuestRespectMod {
                     			
                             	if (frameItem != null)
                             	{
+                                    // Ensure it's only one in the stack
+                                    if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                             		itemFrame.setDisplayedItem(frameItem);
                             		world.spawnEntityInWorld(itemFrame);
                             		break;
@@ -3853,7 +3860,7 @@ public class DragonQuestRespectMod {
             	profession = 3; // Blacksmith
             	career = 2; // Weaponsmith
             	
-            	// Try to make an equipment dealer
+            	// Try to make a repair smith
             	testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_repair_smith_entity, world);}
     			catch (Exception e) {}
@@ -3955,6 +3962,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4235,12 +4243,12 @@ public class DragonQuestRespectMod {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Front wall
-        		{3,2,3, 3,2,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{8,2,3, 8,2,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{3,2,3, 3,2,3, color4CyanMeta},
+        		{8,2,3, 8,2,3, color4CyanMeta},
         		// Left wall
-        		{1,2,5, 1,3,7, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{1,2,5, 1,3,7, color4CyanMeta},
         		// Right wall
-        		{10,2,5, 10,3,7, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{10,2,5, 10,3,7, color4CyanMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -4382,7 +4390,7 @@ public class DragonQuestRespectMod {
             	int profession = ModConfigs.thaumcraftBankerID == -1 ? 1 : ModConfigs.thaumcraftBankerID;
             	int career = 0;
             	
-            	// Try to make an equipment dealer
+            	// Try to make a banker
             	EntityLiving testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_banker_entity, world);}
     			catch (Exception e) {}
@@ -4485,6 +4493,8 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1LimeMeta = GeneralConfig.useVillageColors ? this.townColor : 5;
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4758,26 +4768,26 @@ public class DragonQuestRespectMod {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Front wall
-        		{2,2,5, 2,2,5, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{2,2,5, 2,2,5, color4CyanMeta},
         		
-        		{7,1,3, 7,2,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{9,1,3, 9,2,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{13,1,3, 13,2,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{15,1,3, 15,2,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{7,1,3, 7,2,3, color4CyanMeta},
+        		{9,1,3, 9,2,3, color4CyanMeta},
+        		{13,1,3, 13,2,3, color4CyanMeta},
+        		{15,1,3, 15,2,3, color4CyanMeta},
         		
-        		{10,4,3, 10,5,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{12,4,3, 12,5,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{10,4,3, 10,5,3, color4CyanMeta},
+        		{12,4,3, 12,5,3, color4CyanMeta},
         		// Left wall
-        		{1,2,7, 1,2,7, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{5,5,5, 5,5,5, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{5,5,7, 5,5,7, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{1,2,7, 1,2,7, color4CyanMeta},
+        		{5,5,5, 5,5,5, color4CyanMeta},
+        		{5,5,7, 5,5,7, color4CyanMeta},
         		// Right wall
-        		{17,5,5, 17,5,5, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{17,5,7, 17,5,7, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{17,2,5, 17,2,5, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{17,2,7, 17,2,7, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{17,5,5, 17,5,5, color4CyanMeta},
+        		{17,5,7, 17,5,7, color4CyanMeta},
+        		{17,2,5, 17,2,5, color4CyanMeta},
+        		{17,2,7, 17,2,7, color4CyanMeta},
         		// Back wall
-        		{3,2,9, 3,2,9, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{3,2,9, 3,2,9, color4CyanMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -4958,8 +4968,8 @@ public class DragonQuestRespectMod {
             
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
-        		{6,4,4, 8,4,5, (GeneralConfig.useVillageColors ? this.townColor : 5)}, // Lime
-        		{14,4,4, 16,4,5, (GeneralConfig.useVillageColors ? this.townColor : 5)}, // Lime
+        		{6,4,4, 8,4,5, color1LimeMeta},
+        		{14,4,4, 16,4,5, color1LimeMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -4991,11 +5001,11 @@ public class DragonQuestRespectMod {
                 	// Color meta
                 	
                 	// Downstairs
-                	{6,1,5, 2, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-                	{16,1,6, 2, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+                	{6,1,5, 2, color4CyanMeta},
+                	{16,1,6, 2, color4CyanMeta},
                 	// Upstairs
-                	{7,4,6, 2, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-                	{15,4,6, 2, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+                	{7,4,6, 2, color4CyanMeta},
+                	{15,4,6, 2, color4CyanMeta},
                 })
                 {
                 	for (boolean isHead : new boolean[]{false, true})
@@ -5139,7 +5149,6 @@ public class DragonQuestRespectMod {
             	int profession = 2; // Priest
             	int career = 0;
             	
-            	// Try to make an equipment dealer
             	EntityLiving testEntity = null;
             	String[] DQclerics = new String[]{
             			ModObjects.DQRM_attribute_cleric_entity, 
@@ -5641,6 +5650,8 @@ public class DragonQuestRespectMod {
                 		
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -5677,6 +5688,8 @@ public class DragonQuestRespectMod {
                     			
                             	if (frameItem != null)
                             	{
+                                    // Ensure it's only one in the stack
+                                    if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                             		itemFrame.setDisplayedItem(frameItem);
                             		world.spawnEntityInWorld(itemFrame);
                             		break;
@@ -5778,6 +5791,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6040,14 +6054,14 @@ public class DragonQuestRespectMod {
             // Stained Glass Panes
         	for(int[] uvwm : new int[][]{
         		// Front wall
-        		{4,4,5, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // Purple
-        		{8,4,5, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // Purple
-        		{3,2,5, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // Purple
-        		{9,2,5, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // Purple
+        		{4,4,5, color1PurpleMeta},
+        		{8,4,5, color1PurpleMeta},
+        		{3,2,5, color1PurpleMeta},
+        		{9,2,5, color1PurpleMeta},
         		// Left wall
-        		{1,2,7, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // Purple
+        		{1,2,7, color1PurpleMeta},
         		// Right wall
-        		{11,2,7, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // Purple
+        		{11,2,7, color1PurpleMeta},
             	})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);	
@@ -6354,7 +6368,7 @@ public class DragonQuestRespectMod {
             	profession = 3; // Blacksmith
             	career = 2; // Weaponsmith
             	
-            	// Try to make an equipment dealer
+            	// Try to make a repair smith
             	testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_repair_smith_entity, world);}
     			catch (Exception e) {}
@@ -6457,6 +6471,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6597,11 +6612,11 @@ public class DragonQuestRespectMod {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Left wall
-        		{3,2,3, 3,2,4, (GeneralConfig.useVillageColors? this.townColor : 10)}, // Purple
-        		{1,2,7, 1,3,9, (GeneralConfig.useVillageColors? this.townColor : 10)}, // Purple
+        		{3,2,3, 3,2,4, color1PurpleMeta}, // Purple
+        		{1,2,7, 1,3,9, color1PurpleMeta}, // Purple
         		// Right wall
-        		{7,2,3, 7,2,4, (GeneralConfig.useVillageColors? this.townColor : 10)}, // Purple
-        		{9,2,7, 9,3,9, (GeneralConfig.useVillageColors? this.townColor : 10)}, // Purple
+        		{7,2,3, 7,2,4, color1PurpleMeta}, // Purple
+        		{9,2,7, 9,3,9, color1PurpleMeta}, // Purple
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -6827,7 +6842,7 @@ public class DragonQuestRespectMod {
             	int profession = ModConfigs.thaumcraftBankerID == -1 ? 1 : ModConfigs.thaumcraftBankerID;
             	int career = 0;
             	
-            	// Try to make an equipment dealer
+            	// Try to make a banker
             	EntityLiving testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_banker_entity, world);}
     			catch (Exception e) {}
@@ -6935,6 +6950,8 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7173,19 +7190,19 @@ public class DragonQuestRespectMod {
             // Stained Glass Panes
         	for(int[] uvwm : new int[][]{
         		// Upstairs
-        		{2,5,8, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+        		{2,5,8, color1PurpleMeta},
         		// Downstairs
-        		{2,2,4, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{2,2,8, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{2,2,12, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+        		{2,2,4, color1PurpleMeta},
+        		{2,2,8, color1PurpleMeta},
+        		{2,2,12, color1PurpleMeta},
         		
-        		{4,2,2, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{6,2,4, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{12,2,6, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{14,2,8, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{12,2,10, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{6,2,12, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{4,2,14, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+        		{4,2,2, color1PurpleMeta},
+        		{6,2,4, color1PurpleMeta},
+        		{12,2,6, color1PurpleMeta},
+        		{14,2,8, color1PurpleMeta},
+        		{12,2,10, color1PurpleMeta},
+        		{6,2,12, color1PurpleMeta},
+        		{4,2,14, color1PurpleMeta},
             	})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);	
@@ -7424,14 +7441,14 @@ public class DragonQuestRespectMod {
                 	// Color meta
                 	
                 	// Upstairs
-                	{4,4,12, 3, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-                	{5,4,4, 0, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-                	{12,4,8, 3, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
+                	{4,4,12, 3, color4WhiteMeta},
+                	{5,4,4, 0, color4WhiteMeta},
+                	{12,4,8, 3, color4WhiteMeta},
                 	
                 	// Downstairs
-                	{4,1,12, 2, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-                	{4,1,4, 0, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-                	{12,1,8, 3, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
+                	{4,1,12, 2, color4WhiteMeta},
+                	{4,1,4, 0, color4WhiteMeta},
+                	{12,1,8, 3, color4WhiteMeta},
                 })
                 {
                 	for (boolean isHead : new boolean[]{false, true})
@@ -7509,7 +7526,6 @@ public class DragonQuestRespectMod {
             	int profession = 2; // Priest
             	int career = 0;
             	
-            	// Try to make an equipment dealer
             	EntityLiving testEntity = null;
             	String[] DQclerics = new String[]{
             			ModObjects.DQRM_attribute_cleric_entity, 
@@ -8079,6 +8095,8 @@ public class DragonQuestRespectMod {
                 		
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -8115,6 +8133,8 @@ public class DragonQuestRespectMod {
                     			
                             	if (frameItem != null)
                             	{
+                                    // Ensure it's only one in the stack
+                                    if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                             		itemFrame.setDisplayedItem(frameItem);
                             		world.spawnEntityInWorld(itemFrame);
                             		break;
@@ -8211,6 +8231,8 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8260,30 +8282,30 @@ public class DragonQuestRespectMod {
             // Stained Terracotta, part 1
         	for (int[] uvwuvwc : new int[][]{
         		// Left wall
-        		{1,1,3, 1,3,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,1,4, 1,1,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,3,4, 1,3,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,1,6, 1,3,6, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{1,1,3, 1,3,3, color1OrangeMeta},
+        		{1,1,4, 1,1,5, color1OrangeMeta},
+        		{1,3,4, 1,3,5, color1OrangeMeta},
+        		{1,1,6, 1,3,6, color1OrangeMeta},
         		// Front face
-        		{3,3,2, 4,3,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,1,2, 4,1,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{3,3,2, 4,3,2, color2YellowMeta}, // Yellow
+        		{3,1,2, 4,1,2, color2YellowMeta}, // Yellow
         		// Front door
-        		{11,1,2, 11,3,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,3,2, 13,3,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{14,1,2, 14,3,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{11,1,2, 11,3,2, color1OrangeMeta},
+        		{12,3,2, 13,3,2, color1OrangeMeta},
+        		{14,1,2, 14,3,2, color1OrangeMeta},
         		// Right wall
-        		{15,1,4, 15,1,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{15,3,4, 15,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{15,1,4, 15,1,5, color2YellowMeta}, // Yellow
+        		{15,3,4, 15,3,5, color2YellowMeta}, // Yellow
         		// Back wall
-        		{3,1,7, 4,1,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,3,7, 4,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,1,7, 13,1,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,3,7, 13,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{3,1,7, 4,1,7, color1OrangeMeta},
+        		{3,3,7, 4,3,7, color1OrangeMeta},
+        		{12,1,7, 13,1,7, color1OrangeMeta},
+        		{12,3,7, 13,3,7, color1OrangeMeta},
         		// Interior posts
-        		{6,1,6, 6,3,6, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{6,1,3, 6,3,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,1,6, 10,3,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,1,3, 10,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{6,1,6, 6,3,6, color1OrangeMeta},
+        		{6,1,3, 6,3,3, color1OrangeMeta},
+        		{10,1,6, 10,3,6, color2YellowMeta}, // Yellow
+        		{10,1,3, 10,3,3, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -8323,16 +8345,16 @@ public class DragonQuestRespectMod {
             // Stained Terracotta, part 2
         	for (int[] uvwuvwc : new int[][]{
         		// Front face
-        		{2,1,2, 2,3,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,1,2, 5,3,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{2,1,2, 2,3,2, color2YellowMeta}, // Yellow
+        		{5,1,2, 5,3,2, color2YellowMeta}, // Yellow
         		// Right wall
-        		{15,1,3, 15,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{15,1,6, 15,3,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{15,1,3, 15,3,3, color2YellowMeta}, // Yellow
+        		{15,1,6, 15,3,6, color2YellowMeta}, // Yellow
         		// Back wall
-        		{2,1,7, 2,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,1,7, 5,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{11,1,7, 11,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{14,1,7, 14,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{2,1,7, 2,3,7, color1OrangeMeta},
+        		{5,1,7, 5,3,7, color1OrangeMeta},
+        		{11,1,7, 11,3,7, color1OrangeMeta},
+        		{14,1,7, 14,3,7, color1OrangeMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -8719,7 +8741,7 @@ public class DragonQuestRespectMod {
             	profession = 3; // Blacksmith
             	career = 2; // Weaponsmith
             	
-            	// Try to make an equipment dealer
+            	// Try to make a repair smith
             	testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_repair_smith_entity, world);}
     			catch (Exception e) {}
@@ -8822,6 +8844,10 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8867,7 +8893,7 @@ public class DragonQuestRespectMod {
         		})
             {
         		// Yellow
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor2 : 4), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, color2YellowMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -8956,27 +8982,27 @@ public class DragonQuestRespectMod {
             // Stained Terracotta, part 2
         	for (int[] uvwuvwc : new int[][]{
         		// Front wall
-        		{3,4,3, 10,4,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,1,3, 7,1,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,1,3, 10,1,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,2,3, 3,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,3,3, 10,3,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{3,4,3, 10,4,3, color1OrangeMeta},
+        		{3,1,3, 7,1,3, color1OrangeMeta},
+        		{10,1,3, 10,1,3, color1OrangeMeta},
+        		{3,2,3, 3,3,3, color2YellowMeta}, // Yellow
+        		{7,3,3, 10,3,3, color2YellowMeta}, // Yellow
         		// Left wall
-        		{1,4,5, 1,4,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,2,5, 1,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,2,9, 1,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,1,5, 1,1,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{1,4,5, 1,4,9, color1OrangeMeta},
+        		{1,2,5, 1,3,5, color2YellowMeta}, // Yellow
+        		{1,2,9, 1,3,9, color2YellowMeta}, // Yellow
+        		{1,1,5, 1,1,9, color1OrangeMeta},
         		// Right wall
-        		{12,4,5, 12,4,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,2,5, 12,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,2,9, 12,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,1,5, 12,1,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{12,4,5, 12,4,9, color1OrangeMeta},
+        		{12,2,5, 12,3,5, color2YellowMeta}, // Yellow
+        		{12,2,9, 12,3,9, color2YellowMeta}, // Yellow
+        		{12,1,5, 12,1,9, color1OrangeMeta},
         		// Back wall
-        		{3,4,11, 10,4,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,3,11, 3,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,2,11, 7,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,2,11, 10,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,1,11, 10,1,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{3,4,11, 10,4,11, color1OrangeMeta},
+        		{3,3,11, 3,3,11, color2YellowMeta}, // Yellow
+        		{7,2,11, 7,3,11, color2YellowMeta}, // Yellow
+        		{10,2,11, 10,3,11, color2YellowMeta}, // Yellow
+        		{3,1,11, 10,1,11, color1OrangeMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -9059,24 +9085,24 @@ public class DragonQuestRespectMod {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Front wall
-        		{4,2,3, 4,3,3, GeneralConfig.useVillageColors? this.townColor2 : 4}, // Yellow
-        		{5,2,3, 5,3,3, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
-        		{6,2,3, 6,3,3, GeneralConfig.useVillageColors? this.townColor2 : 4}, // Yellow
+        		{4,2,3, 4,3,3, color2YellowMeta}, // Yellow
+        		{5,2,3, 5,3,3, color4RedMeta},
+        		{6,2,3, 6,3,3, color2YellowMeta}, // Yellow
         		// Left wall
-        		{1,2,6, 1,3,6, GeneralConfig.useVillageColors? this.townColor2 : 4}, // Yellow
-        		{1,2,7, 1,3,7, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
-        		{1,2,8, 1,3,8, GeneralConfig.useVillageColors? this.townColor2 : 4}, // Yellow
+        		{1,2,6, 1,3,6, color2YellowMeta}, // Yellow
+        		{1,2,7, 1,3,7, color4RedMeta},
+        		{1,2,8, 1,3,8, color2YellowMeta}, // Yellow
         		// Right wall
-        		{12,2,6, 12,3,6, GeneralConfig.useVillageColors? this.townColor2 : 4}, // Yellow
-        		{12,2,7, 12,3,7, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
-        		{12,2,8, 12,3,8, GeneralConfig.useVillageColors? this.townColor2 : 4}, // Yellow
+        		{12,2,6, 12,3,6, color2YellowMeta}, // Yellow
+        		{12,2,7, 12,3,7, color4RedMeta},
+        		{12,2,8, 12,3,8, color2YellowMeta}, // Yellow
         		// Back wall
-        		{4,2,11, 4,3,11, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
-        		{5,2,11, 5,3,11, GeneralConfig.useVillageColors? this.townColor2 : 4}, // Yellow
-        		{6,2,11, 6,3,11, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
+        		{4,2,11, 4,3,11, color4RedMeta},
+        		{5,2,11, 5,3,11, color2YellowMeta}, // Yellow
+        		{6,2,11, 6,3,11, color4RedMeta},
         		
-        		{8,2,11, 8,3,11, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
-        		{9,2,11, 9,3,11, GeneralConfig.useVillageColors? this.townColor2 : 4}, // Yellow
+        		{8,2,11, 8,3,11, color4RedMeta},
+        		{9,2,11, 9,3,11, color2YellowMeta}, // Yellow
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -9250,14 +9276,14 @@ public class DragonQuestRespectMod {
     				// color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				// Entry
-    				{6,3,2, 3, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
-    				{11,3,2, 1, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
+    				{6,3,2, 3, 1, color3BrownMeta}, // Brown
+    				{11,3,2, 1, 1, color3BrownMeta}, // Brown
     				// Behind the counter
-    				{4,3,10, 2, 1, GeneralConfig.useVillageColors ? this.townColor4: 14}, // Red
-    				{5,3,10, 2, 1, GeneralConfig.useVillageColors ? this.townColor4: 14}, // Red
-    				{6,3,10, 2, 1, GeneralConfig.useVillageColors ? this.townColor4: 14}, // Red
-    				{8,3,10, 2, 1, GeneralConfig.useVillageColors ? this.townColor4: 14}, // Red
-    				{9,3,10, 2, 1, GeneralConfig.useVillageColors ? this.townColor4: 14}, // Red
+    				{4,3,10, 2, 1, color4RedMeta}, // Red
+    				{5,3,10, 2, 1, color4RedMeta}, // Red
+    				{6,3,10, 2, 1, color4RedMeta}, // Red
+    				{8,3,10, 2, 1, color4RedMeta}, // Red
+    				{9,3,10, 2, 1, color4RedMeta}, // Red
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -9321,7 +9347,7 @@ public class DragonQuestRespectMod {
             	int profession = ModConfigs.thaumcraftBankerID == -1 ? 1 : ModConfigs.thaumcraftBankerID;
             	int career = 0;
             	
-            	// Try to make an equipment dealer
+            	// Try to make a banker
             	EntityLiving testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_banker_entity, world);}
     			catch (Exception e) {}
@@ -9430,6 +9456,11 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
+        	int color4RedMeta = GeneralConfig.useVillageColors ? this.townColor4 : 14;
+        	int color5WhiteMeta = GeneralConfig.useVillageColors ? this.townColor5 : 0;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9497,13 +9528,13 @@ public class DragonQuestRespectMod {
             // Stained Terracotta, part 1
         	for(int[] uvwuvwc : new int[][]{
         		// Front-left building
-        		{2,3,5, 2,3,5, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
+        		{2,3,5, 2,3,5, color2YellowMeta}, // Yellow
         		// Front-center building
-        		{11,1,2, 11,1,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{11,1,2, 11,1,2, color1OrangeMeta},
         		// Back-left building
-        		{9,3,12, 9,3,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{9,3,12, 9,3,12, color3BrownMeta},
         		// Back-right building
-        		{17,1,12, 17,1,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{17,1,12, 17,1,14, color3BrownMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -9586,58 +9617,58 @@ public class DragonQuestRespectMod {
             // Stained Terracotta, part 2
         	for(int[] uvwuvwc : new int[][]{
         		// Front-left building
-        		{1,1,4, 1,2,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,1,3, 4,2,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,1,7, 4,2,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,1,4, 5,2,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,1,6, 5,2,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,3,6, 4,3,6, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{4,3,5, 4,3,5, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
-        		{2,3,4, 4,3,4, GeneralConfig.useVillageColors ? this.townColor2: 4}, // Yellow
+        		{1,1,4, 1,2,6, color2YellowMeta}, // Yellow
+        		{2,1,3, 4,2,3, color2YellowMeta}, // Yellow
+        		{2,1,7, 4,2,7, color2YellowMeta}, // Yellow
+        		{5,1,4, 5,2,4, color2YellowMeta}, // Yellow
+        		{5,1,6, 5,2,6, color2YellowMeta}, // Yellow
+        		{2,3,6, 4,3,6, color2YellowMeta}, // Yellow
+        		{4,3,5, 4,3,5, color2YellowMeta}, // Yellow
+        		{2,3,4, 4,3,4, color2YellowMeta}, // Yellow
         		// Front-center building
-        		{9,1,3, 9,2,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{9,1,4, 9,1,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{9,1,5, 9,2,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,1,2, 10,2,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,1,2, 12,2,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,1,3, 13,2,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,1,4, 13,1,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,1,5, 13,2,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,1,6, 10,2,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,1,6, 12,2,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{9,1,3, 9,2,3, color1OrangeMeta},
+        		{9,1,4, 9,1,4, color1OrangeMeta},
+        		{9,1,5, 9,2,5, color1OrangeMeta},
+        		{10,1,2, 10,2,2, color1OrangeMeta},
+        		{12,1,2, 12,2,2, color1OrangeMeta},
+        		{13,1,3, 13,2,3, color1OrangeMeta},
+        		{13,1,4, 13,1,4, color1OrangeMeta},
+        		{13,1,5, 13,2,5, color1OrangeMeta},
+        		{10,1,6, 10,2,7, color1OrangeMeta},
+        		{12,1,6, 12,2,7, color1OrangeMeta},
         		// Front-right building
-        		{19,3,8, 21,3,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{21,2,8, 21,2,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,2,8, 19,2,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,1,8, 21,1,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{22,3,5, 22,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{22,2,7, 22,2,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{22,2,5, 22,2,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{22,1,5, 22,1,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{19,3,4, 21,3,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{21,2,4, 21,2,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,2,4, 19,2,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,1,4, 21,1,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{19,3,8, 21,3,8, color1OrangeMeta},
+        		{21,2,8, 21,2,8, color2YellowMeta}, // Yellow
+        		{19,2,8, 19,2,8, color2YellowMeta}, // Yellow
+        		{19,1,8, 21,1,8, color1OrangeMeta},
+        		{22,3,5, 22,3,7, color1OrangeMeta},
+        		{22,2,7, 22,2,7, color2YellowMeta}, // Yellow
+        		{22,2,5, 22,2,5, color2YellowMeta}, // Yellow
+        		{22,1,5, 22,1,7, color1OrangeMeta},
+        		{19,3,4, 21,3,4, color1OrangeMeta},
+        		{21,2,4, 21,2,4, color2YellowMeta}, // Yellow
+        		{19,2,4, 19,2,4, color2YellowMeta}, // Yellow
+        		{19,1,4, 21,1,4, color1OrangeMeta},
         		// Back-left building
-        		{5,1,13, 5,3,13, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,1,12, 5,1,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,3,12, 5,3,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,1,11, 5,3,11, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{6,1,10, 6,3,10, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{7,1,10, 7,1,10, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{7,3,10, 7,3,10, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{8,1,10, 8,3,10, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{6,1,14, 6,3,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{7,1,14, 7,1,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{7,3,14, 7,3,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{8,1,14, 8,3,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{9,1,11, 9,3,11, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{9,1,13, 9,3,13, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{5,1,13, 5,3,13, color3BrownMeta},
+        		{5,1,12, 5,1,12, color3BrownMeta},
+        		{5,3,12, 5,3,12, color3BrownMeta},
+        		{5,1,11, 5,3,11, color3BrownMeta},
+        		{6,1,10, 6,3,10, color3BrownMeta},
+        		{7,1,10, 7,1,10, color3BrownMeta},
+        		{7,3,10, 7,3,10, color3BrownMeta},
+        		{8,1,10, 8,3,10, color3BrownMeta},
+        		{6,1,14, 6,3,14, color3BrownMeta},
+        		{7,1,14, 7,1,14, color3BrownMeta},
+        		{7,3,14, 7,3,14, color3BrownMeta},
+        		{8,1,14, 8,3,14, color3BrownMeta},
+        		{9,1,11, 9,3,11, color3BrownMeta},
+        		{9,1,13, 9,3,13, color3BrownMeta},
         		// Back-right building
-        		{13,1,12, 13,1,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{14,1,11, 14,1,11, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{16,1,11, 16,1,11, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{14,1,15, 16,1,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{13,1,12, 13,1,14, color3BrownMeta},
+        		{14,1,11, 14,1,11, color3BrownMeta},
+        		{16,1,11, 16,1,11, color3BrownMeta},
+        		{14,1,15, 16,1,15, color3BrownMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -9766,9 +9797,9 @@ public class DragonQuestRespectMod {
             
             // Stained Glass Panes
         	for(int[] uvwm : new int[][]{
-        		{20,2,4, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
-        		{22,2,6, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
-        		{20,2,8, GeneralConfig.useVillageColors? this.townColor4 : 14}, // Red
+        		{20,2,4, color4RedMeta},
+        		{22,2,6, color4RedMeta},
+        		{20,2,8, color4RedMeta},
             	})
             {
             	this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);
@@ -9877,13 +9908,13 @@ public class DragonQuestRespectMod {
                 	// Color meta
                 	
                 	// Front-left building
-                	{3,1,5, 1, GeneralConfig.useVillageColors ? this.townColor4 : 14}, // Red
+                	{3,1,5, 1, color4RedMeta},
                 	// Front-center building
-                	{11,1,4, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+                	{11,1,4, 0, color3BrownMeta},
                 	// Back-left building
-                	{7,1,12, 1, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
+                	{7,1,12, 1, color5WhiteMeta},
                 	// Back-right building
-                	{15,1,13, 3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+                	{15,1,13, 3, color1OrangeMeta},
                 })
                 {
                 	for (boolean isHead : new boolean[]{false, true})
@@ -10040,7 +10071,6 @@ public class DragonQuestRespectMod {
             	int profession = 2; // Priest
             	int career = 0;
             	
-            	// Try to make an equipment dealer
             	EntityLiving testEntity = null;
             	String[] DQclerics = new String[]{
             			ModObjects.DQRM_attribute_cleric_entity, 
@@ -10146,6 +10176,8 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10207,23 +10239,23 @@ public class DragonQuestRespectMod {
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{
         		// Back wall
-        		{5,2,9, 5,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,2,9, 4,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,1,9, 4,1,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,1,9, 2,1,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{5,2,9, 5,3,9, color2YellowMeta}, // Yellow
+        		{3,2,9, 4,3,9, color2YellowMeta}, // Yellow
+        		{4,1,9, 4,1,9, color2YellowMeta}, // Yellow
+        		{2,1,9, 2,1,9, color2YellowMeta}, // Yellow
         		// Left wall
-        		{1,1,5, 1,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,1,6, 1,1,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,3,6, 1,3,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{1,1,5, 1,3,5, color2YellowMeta}, // Yellow
+        		{1,1,6, 1,1,6, color2YellowMeta}, // Yellow
+        		{1,3,6, 1,3,7, color2YellowMeta}, // Yellow
         		// Right wall
-        		{7,2,7, 7,2,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,1,6, 7,1,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,3,6, 7,3,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,1,5, 7,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{7,2,7, 7,2,7, color2YellowMeta}, // Yellow
+        		{7,1,6, 7,1,8, color2YellowMeta}, // Yellow
+        		{7,3,6, 7,3,6, color2YellowMeta}, // Yellow
+        		{7,1,5, 7,3,5, color2YellowMeta}, // Yellow
         		// Front wall
-        		{2,1,4, 3,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,3,4, 4,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,1,4, 6,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{2,1,4, 3,3,4, color2YellowMeta}, // Yellow
+        		{4,3,4, 4,3,4, color2YellowMeta}, // Yellow
+        		{5,1,4, 6,3,4, color2YellowMeta}, // Yellow
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -10422,10 +10454,10 @@ public class DragonQuestRespectMod {
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
     				// isHanging
     				// color
-    				{2,3,3, 3, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
-    				{5,3,1, 2, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
-    				{6,3,2, 1, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
-    				{6,3,3, 1, 1, GeneralConfig.useVillageColors ? this.townColor3: 12}, // Brown
+    				{2,3,3, 3, 1, color3BrownMeta}, // Brown
+    				{5,3,1, 2, 1, color3BrownMeta}, // Brown
+    				{6,3,2, 1, 1, color3BrownMeta}, // Brown
+    				{6,3,3, 1, 1, color3BrownMeta}, // Brown
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -10523,6 +10555,8 @@ public class DragonQuestRespectMod {
                 		
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -10559,6 +10593,8 @@ public class DragonQuestRespectMod {
                     			
                             	if (frameItem != null)
                             	{
+                                    // Ensure it's only one in the stack
+                                    if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                             		itemFrame.setDisplayedItem(frameItem);
                             		world.spawnEntityInWorld(itemFrame);
                             		break;
@@ -11284,7 +11320,7 @@ public class DragonQuestRespectMod {
             	profession = 3; // Blacksmith
             	career = 2; // Weaponsmith
             	
-            	// Try to make an equipment dealer
+            	// Try to make a repair smith
             	testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_repair_smith_entity, world);}
     			catch (Exception e) {}
@@ -11858,7 +11894,7 @@ public class DragonQuestRespectMod {
             	int profession = ModConfigs.thaumcraftBankerID == -1 ? 1 : ModConfigs.thaumcraftBankerID;
             	int career = 0;
             	
-            	// Try to make an equipment dealer
+            	// Try to make a banker
             	EntityLiving testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_banker_entity, world);}
     			catch (Exception e) {}
@@ -11968,6 +12004,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3RedMeta = GeneralConfig.useVillageColors ? this.townColor3 : 14;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -12601,13 +12638,13 @@ public class DragonQuestRespectMod {
                 	// Color meta
                 	
                 	// Upstairs
-                	{4,4,10, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-                	{8,4,14, 2, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-                	{12,4,14, 2, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
+                	{4,4,10, 1, color3RedMeta},
+                	{8,4,14, 2, color3RedMeta},
+                	{12,4,14, 2, color3RedMeta},
                 	// Downstairs
-                	{4,1,10, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-                	{8,1,14, 2, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-                	{12,1,14, 2, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
+                	{4,1,10, 1, color3RedMeta},
+                	{8,1,14, 2, color3RedMeta},
+                	{12,1,14, 2, color3RedMeta},
                 })
                 {
                 	for (boolean isHead : new boolean[]{false, true})
@@ -12713,7 +12750,6 @@ public class DragonQuestRespectMod {
             	int profession = 2; // Priest
             	int career = 0;
             	
-            	// Try to make an equipment dealer
             	EntityLiving testEntity = null;
             	String[] DQclerics = new String[]{
             			ModObjects.DQRM_attribute_cleric_entity, 
@@ -13175,6 +13211,8 @@ public class DragonQuestRespectMod {
                 		
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -13211,6 +13249,8 @@ public class DragonQuestRespectMod {
                     			
                             	if (frameItem != null)
                             	{
+                                    // Ensure it's only one in the stack
+                                    if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                             		itemFrame.setDisplayedItem(frameItem);
                             		world.spawnEntityInWorld(itemFrame);
                             		break;
@@ -13311,6 +13351,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -13626,7 +13667,7 @@ public class DragonQuestRespectMod {
         		{5,5,3}, {7,5,3}, 
             	})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass, GeneralConfig.useVillageColors ? this.townColor : 0, uvwm[0], uvwm[1], uvwm[2], structureBB);	
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass, color1WhiteMeta, uvwm[0], uvwm[1], uvwm[2], structureBB);	
             }
         	
         	
@@ -13867,7 +13908,7 @@ public class DragonQuestRespectMod {
             	profession = 3; // Blacksmith
             	career = 2; // Weaponsmith
             	
-            	// Try to make an equipment dealer
+            	// Try to make a repair smith
             	testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_repair_smith_entity, world);}
     			catch (Exception e) {}
@@ -13969,6 +14010,9 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color3OrangeMeta = GeneralConfig.useVillageColors ? this.townColor3 : 1;
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -14138,112 +14182,112 @@ public class DragonQuestRespectMod {
             // Stained Terracotta
         	for (int[] uvwm : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Entry steps
-        		{3,1,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,1,7, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{5,1,6, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{3,1,6, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,1,5, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{3,1,4, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{3,1,7, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{4,1,6, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{3,1,5, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{3,1,8, color4CyanMeta},
+        		{4,1,7, color4CyanMeta},
+        		{5,1,6, color4CyanMeta},
+        		{3,1,6, color4CyanMeta},
+        		{4,1,5, color4CyanMeta},
+        		{3,1,4, color4CyanMeta},
+        		{3,1,7, color3OrangeMeta},
+        		{4,1,6, color3OrangeMeta},
+        		{3,1,5, color3OrangeMeta},
         		
         		// Ceiling
-        		{3,5,4, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,5,4, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{5,5,4, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{6,5,4, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{7,5,4, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{3,5,4, color4CyanMeta},
+        		{4,5,4, color4CyanMeta},
+        		{5,5,4, color4CyanMeta},
+        		{6,5,4, color4CyanMeta},
+        		{7,5,4, color4CyanMeta},
         		
-        		{7,5,3, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{8,5,3, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{9,5,3, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{10,5,3, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{11,5,3, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{12,5,3, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{13,5,3, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{13,5,4, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{13,5,5, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{13,5,6, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{7,5,3, color4CyanMeta},
+        		{8,5,3, color4CyanMeta},
+        		{9,5,3, color4CyanMeta},
+        		{10,5,3, color4CyanMeta},
+        		{11,5,3, color4CyanMeta},
+        		{12,5,3, color4CyanMeta},
+        		{13,5,3, color4CyanMeta},
+        		{13,5,4, color4CyanMeta},
+        		{13,5,5, color4CyanMeta},
+        		{13,5,6, color4CyanMeta},
         		
-        		{3,5,5, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,5,5, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{3,5,6, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,5,6, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{3,5,5, color4CyanMeta},
+        		{4,5,5, color4CyanMeta},
+        		{3,5,6, color4CyanMeta},
+        		{4,5,6, color4CyanMeta},
         		//
-        		{3,5,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,5,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{5,5,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{6,5,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{7,5,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{3,5,8, color4CyanMeta},
+        		{4,5,8, color4CyanMeta},
+        		{5,5,8, color4CyanMeta},
+        		{6,5,8, color4CyanMeta},
+        		{7,5,8, color4CyanMeta},
         		
-        		{7,5,9, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{8,5,9, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{9,5,9, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{10,5,9, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{11,5,9, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{12,5,9, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{13,5,9, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{13,5,8, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{13,5,7, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{7,5,9, color4CyanMeta},
+        		{8,5,9, color4CyanMeta},
+        		{9,5,9, color4CyanMeta},
+        		{10,5,9, color4CyanMeta},
+        		{11,5,9, color4CyanMeta},
+        		{12,5,9, color4CyanMeta},
+        		{13,5,9, color4CyanMeta},
+        		{13,5,8, color4CyanMeta},
+        		{13,5,7, color4CyanMeta},
         		
-        		{3,5,7, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,5,7, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{3,5,7, color4CyanMeta},
+        		{4,5,7, color4CyanMeta},
         		
         		// Front face
-        		{5,3,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{6,4,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{7,3,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{7,4,3, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{9,4,3, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{11,4,3, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{13,4,3, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{5,3,4, color3OrangeMeta},
+        		{6,4,4, color3OrangeMeta},
+        		{7,3,4, color3OrangeMeta},
+        		{7,4,3, color3OrangeMeta},
+        		{9,4,3, color3OrangeMeta},
+        		{11,4,3, color3OrangeMeta},
+        		{13,4,3, color3OrangeMeta},
         		// Back face
-        		{5,3,8, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{6,4,8, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{7,3,8, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{7,4,9, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{9,4,9, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{11,4,9, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{13,4,9, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{5,3,8, color3OrangeMeta},
+        		{6,4,8, color3OrangeMeta},
+        		{7,3,8, color3OrangeMeta},
+        		{7,4,9, color3OrangeMeta},
+        		{9,4,9, color3OrangeMeta},
+        		{11,4,9, color3OrangeMeta},
+        		{13,4,9, color3OrangeMeta},
         		// Right face
-        		{13,4,5, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{13,3,6, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{13,4,7, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{13,4,5, color3OrangeMeta},
+        		{13,3,6, color3OrangeMeta},
+        		{13,4,7, color3OrangeMeta},
         		
         		// Floor
-        		{8,1,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{9,1,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{10,1,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{11,1,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{12,1,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{8,1,4, color3OrangeMeta},
+        		{9,1,4, color3OrangeMeta},
+        		{10,1,4, color3OrangeMeta},
+        		{11,1,4, color3OrangeMeta},
+        		{12,1,4, color3OrangeMeta},
         		
-        		{6,1,5, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{7,1,5, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{8,1,5, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{9,1,5, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{10,1,5, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,1,5, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{6,1,5, color3OrangeMeta},
+        		{7,1,5, color3OrangeMeta},
+        		{8,1,5, color3OrangeMeta},
+        		{9,1,5, color1WhiteMeta},
+        		{10,1,5, color1WhiteMeta},
+        		{11,1,5, color1WhiteMeta},
         		
-        		{6,1,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{7,1,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{8,1,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{9,1,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{10,1,6, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{11,1,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{6,1,6, color1WhiteMeta},
+        		{7,1,6, color1WhiteMeta},
+        		{8,1,6, color1WhiteMeta},
+        		{9,1,6, color1WhiteMeta},
+        		{10,1,6, color4CyanMeta},
+        		{11,1,6, color1WhiteMeta},
         		
-        		{6,1,7, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{7,1,7, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{8,1,7, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{9,1,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{10,1,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,1,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{6,1,7, color3OrangeMeta},
+        		{7,1,7, color3OrangeMeta},
+        		{8,1,7, color3OrangeMeta},
+        		{9,1,7, color1WhiteMeta},
+        		{10,1,7, color1WhiteMeta},
+        		{11,1,7, color1WhiteMeta},
         		
-        		{8,1,8, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{9,1,8, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{10,1,8, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{11,1,8, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{12,1,8, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{8,1,8, color3OrangeMeta},
+        		{9,1,8, color3OrangeMeta},
+        		{10,1,8, color3OrangeMeta},
+        		{11,1,8, color3OrangeMeta},
+        		{12,1,8, color3OrangeMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);
@@ -14394,7 +14438,7 @@ public class DragonQuestRespectMod {
         		{8,3,3}, {10,3,3}, {12,3,3}, {13,3,4}, 
             	})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, GeneralConfig.useVillageColors ? this.townColor4 : 9, uvwm[0], uvwm[1], uvwm[2], structureBB);	
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, color4CyanMeta, uvwm[0], uvwm[1], uvwm[2], structureBB);	
             }
             
             
@@ -14532,7 +14576,7 @@ public class DragonQuestRespectMod {
             	int profession = ModConfigs.thaumcraftBankerID == -1 ? 1 : ModConfigs.thaumcraftBankerID;
             	int career = 0;
             	
-            	// Try to make an equipment dealer
+            	// Try to make a banker
             	EntityLiving testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_banker_entity, world);}
     			catch (Exception e) {}
@@ -14639,6 +14683,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -14879,13 +14924,13 @@ public class DragonQuestRespectMod {
                 	// Color meta
                 	
                 	// Upstairs
-                	{2,6,8, 2, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
-                	{3,6,8, 2, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
+                	{2,6,8, 2, color2RedMeta},
+                	{3,6,8, 2, color2RedMeta},
                 	
-                	{9,6,7, 2, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
+                	{9,6,7, 2, color2RedMeta},
                 	// Downstairs
-                	{2,2,10, 2, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
-                	{3,2,10, 2, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
+                	{2,2,10, 2, color2RedMeta},
+                	{3,2,10, 2, color2RedMeta},
                 })
                 {
                 	for (boolean isHead : new boolean[]{false, true})
@@ -15245,7 +15290,6 @@ public class DragonQuestRespectMod {
             	int profession = 2; // Priest
             	int career = 0;
             	
-            	// Try to make an equipment dealer
             	EntityLiving testEntity = null;
             	String[] DQclerics = new String[]{
             			ModObjects.DQRM_attribute_cleric_entity, 
@@ -15739,6 +15783,8 @@ public class DragonQuestRespectMod {
                 		
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -15775,6 +15821,8 @@ public class DragonQuestRespectMod {
                     			
                             	if (frameItem != null)
                             	{
+                                    // Ensure it's only one in the stack
+                                    if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                             		itemFrame.setDisplayedItem(frameItem);
                             		world.spawnEntityInWorld(itemFrame);
                             		break;
@@ -16386,7 +16434,7 @@ public class DragonQuestRespectMod {
             	profession = 3; // Blacksmith
             	career = 2; // Weaponsmith
             	
-            	// Try to make an equipment dealer
+            	// Try to make a repair smith
             	testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_repair_smith_entity, world);}
     			catch (Exception e) {}
@@ -16921,7 +16969,7 @@ public class DragonQuestRespectMod {
             	int profession = ModConfigs.thaumcraftBankerID == -1 ? 1 : ModConfigs.thaumcraftBankerID;
             	int career = 0;
             	
-            	// Try to make an equipment dealer
+            	// Try to make a banker
             	EntityLiving testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_banker_entity, world);}
     			catch (Exception e) {}
@@ -17030,6 +17078,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -17487,10 +17536,10 @@ public class DragonQuestRespectMod {
     		// Wool
     		for (int[] uvwo : new int[][] {
     			// Couch
-    			{8,2,8, GeneralConfig.useVillageColors ? this.townColor : 10 }, // Purple
-    			{7,2,7, GeneralConfig.useVillageColors ? this.townColor : 10 }, // Purple
-    			{7,2,6, GeneralConfig.useVillageColors ? this.townColor : 10 }, // Purple
-    			{8,2,5, GeneralConfig.useVillageColors ? this.townColor : 10 }, // Purple
+    			{8,2,8, color1PurpleMeta},
+    			{7,2,7, color1PurpleMeta},
+    			{7,2,6, color1PurpleMeta},
+    			{8,2,5, color1PurpleMeta},
     			})
     		{
     			placeBlockAtCurrentPosition(world, Blocks.wool, uvwo[3], uvwo[0], uvwo[1], uvwo[2], structureBB);
@@ -17592,13 +17641,13 @@ public class DragonQuestRespectMod {
                 	// Color meta
                 	
                 	// Upstairs
-                	{8,5,11, 3, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-                	{8,5,7, 3, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+                	{8,5,11, 3, color1PurpleMeta},
+                	{8,5,7, 3, color1PurpleMeta},
                 	// Downstairs
-                	{4,2,12, 2, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-                	{8,2,12, 2, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-                	{10,2,12, 2, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-                	{4,2,6, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+                	{4,2,12, 2, color1PurpleMeta},
+                	{8,2,12, 2, color1PurpleMeta},
+                	{10,2,12, 2, color1PurpleMeta},
+                	{4,2,6, 1, color1PurpleMeta},
                 })
                 {
                 	for (boolean isHead : new boolean[]{false, true})
@@ -17703,7 +17752,6 @@ public class DragonQuestRespectMod {
             	int profession = 2; // Priest
             	int career = 0;
             	
-            	// Try to make an equipment dealer
             	EntityLiving testEntity = null;
             	String[] DQclerics = new String[]{
             			ModObjects.DQRM_attribute_cleric_entity, 
@@ -17809,6 +17857,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2GreenMeta = GeneralConfig.useVillageColors ? this.townColor2 : 13;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -18038,7 +18087,7 @@ public class DragonQuestRespectMod {
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
-        				Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor2 : 13, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor2 : 9, false);
+        				Blocks.stained_hardened_clay, color2GreenMeta, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor2 : 9, false);
             }
             
             
@@ -18115,7 +18164,7 @@ public class DragonQuestRespectMod {
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
-        				Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor2 : 13, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor2 : 9, false);
+        				Blocks.stained_hardened_clay, color2GreenMeta, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor2 : 9, false);
             }
             
             
@@ -18298,6 +18347,8 @@ public class DragonQuestRespectMod {
                 		
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -18334,6 +18385,8 @@ public class DragonQuestRespectMod {
                     			
                             	if (frameItem != null)
                             	{
+                                    // Ensure it's only one in the stack
+                                    if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                             		itemFrame.setDisplayedItem(frameItem);
                             		world.spawnEntityInWorld(itemFrame);
                             		break;
@@ -18435,6 +18488,7 @@ public class DragonQuestRespectMod {
             // In the event that this village construction is resuming after being unloaded
             // you may need to reestablish the village name/color/type info
             this.populateVillageFields(world);
+        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
             
             Object[] blockObject;
             blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -18665,13 +18719,13 @@ public class DragonQuestRespectMod {
             
             // Stained Glass Blocks
             for(int[] uvwuvwm : new int[][]{
-                {4,4,10, 5,4,10, GeneralConfig.useVillageColors ? this.townColor3 : 6}, // Pink
-                {6,5,7, 6,5,8, GeneralConfig.useVillageColors ? this.townColor3 : 6}, // Pink
-                {3,5,7, 3,5,8, GeneralConfig.useVillageColors ? this.townColor3 : 6}, // Pink
-                {4,6,6, 5,6,6, GeneralConfig.useVillageColors ? this.townColor3 : 6}, // Pink
-                {6,5,4, 6,5,5, GeneralConfig.useVillageColors ? this.townColor3 : 6}, // Pink
-                {3,5,4, 3,5,5, GeneralConfig.useVillageColors ? this.townColor3 : 6}, // Pink
-                {4,4,2, 5,4,2, GeneralConfig.useVillageColors ? this.townColor3 : 6}, // Pink
+                {4,4,10, 5,4,10, color3PinkMeta},
+                {6,5,7, 6,5,8, color3PinkMeta},
+                {3,5,7, 3,5,8, color3PinkMeta},
+                {4,6,6, 5,6,6, color3PinkMeta},
+                {6,5,4, 6,5,5, color3PinkMeta},
+                {3,5,4, 3,5,5, color3PinkMeta},
+                {4,4,2, 5,4,2, color3PinkMeta},
                 })
             {
                 this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -18932,7 +18986,7 @@ public class DragonQuestRespectMod {
                 profession = 3; // Blacksmith
                 career = 2; // Weaponsmith
                 
-                // Try to make an equipment dealer
+                // Try to make a repair smith
                 testEntity = null;
                 try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_repair_smith_entity, world);}
                 catch (Exception e) {}
@@ -19574,7 +19628,7 @@ public class DragonQuestRespectMod {
             	int profession = ModConfigs.thaumcraftBankerID == -1 ? 1 : ModConfigs.thaumcraftBankerID;
             	int career = 0;
             	
-            	// Try to make an equipment dealer
+            	// Try to make a banker
             	EntityLiving testEntity = null;
             	try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.DQRM_banker_entity, world);}
     			catch (Exception e) {}
@@ -20118,6 +20172,8 @@ public class DragonQuestRespectMod {
                 		
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -20154,6 +20210,8 @@ public class DragonQuestRespectMod {
                     			
                             	if (frameItem != null)
                             	{
+                                    // Ensure it's only one in the stack
+                                    if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                             		itemFrame.setDisplayedItem(frameItem);
                             		world.spawnEntityInWorld(itemFrame);
                             		break;
@@ -20263,6 +20321,11 @@ public class DragonQuestRespectMod {
             // In the event that this village construction is resuming after being unloaded
             // you may need to reestablish the village name/color/type info
             this.populateVillageFields(world);
+            int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
+        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
+        	int color4YellowMeta = GeneralConfig.useVillageColors ? this.townColor4 : 4;
+        	int color5GrayMeta = GeneralConfig.useVillageColors ? this.townColor5 : 7;
             
             Object[] blockObject;
             blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -20415,7 +20478,7 @@ public class DragonQuestRespectMod {
                 })
             {
                 this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
-                        Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor : 0, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor : 0, false);
+                        Blocks.stained_hardened_clay, color1WhiteMeta, Blocks.stained_hardened_clay, color1WhiteMeta, false);
             }
             
             
@@ -20428,7 +20491,7 @@ public class DragonQuestRespectMod {
                 })
             {
                 this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
-                        Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor5 : 7, Blocks.stained_hardened_clay, GeneralConfig.useVillageColors ? this.townColor5 : 7, false);
+                        Blocks.stained_hardened_clay, color5GrayMeta, Blocks.stained_hardened_clay, color5GrayMeta, false);
             }
             
             
@@ -20527,8 +20590,8 @@ public class DragonQuestRespectMod {
             Object[] tryGlazedTerracotta;
             for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
                 // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-                {8,13,5, 3, GeneralConfig.useVillageColors ? this.townColor4 : 4}, // Yellow
-                {9,13,5, 2, GeneralConfig.useVillageColors ? this.townColor4 : 4}, // Yellow
+                {8,13,5, 3, color4YellowMeta},
+                {9,13,5, 2, color4YellowMeta},
                 })
             {
                 tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -20814,7 +20877,7 @@ public class DragonQuestRespectMod {
             
             
             // Stained Glass Blocks (yellow)
-            int glassColor = GeneralConfig.useVillageColors ? this.townColor4 : 4; // Yellow
+            int glassColor = color4YellowMeta; // Yellow
             for(int[] uvwuvw : new int[][]{
                 // Front windows
                 {1,4,3, 1,4,4}, {16,4,3, 16,4,4}, 
@@ -20846,7 +20909,7 @@ public class DragonQuestRespectMod {
             
             
             // Stained Glass Panes (red)
-            glassColor = GeneralConfig.useVillageColors ? this.townColor2 : 14; // Red
+            glassColor = color2RedMeta; // Red
             for(int[] uvwuvwm : new int[][]{
                 // Office divider
                 {8,6,6, 9,8,6}, 
@@ -21096,11 +21159,11 @@ public class DragonQuestRespectMod {
                     // Color meta
                     
                     // Upstairs
-                    {6,5,16, 3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-                    {11,5,15, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                    {6,5,16, 3, color1WhiteMeta},
+                    {11,5,15, 1, color1WhiteMeta},
                     // Downstairs
-                    {6,2,16, 3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-                    {11,2,15, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                    {6,2,16, 3, color1WhiteMeta},
+                    {11,2,15, 1, color1WhiteMeta},
                 })
                 {
                     for (boolean isHead : new boolean[]{false, true})
@@ -21122,7 +21185,7 @@ public class DragonQuestRespectMod {
             
             // Patterned banners
             Block testForBanner = ModObjects.chooseModBannerBlock(); // Checks to see if supported mod banners are available. Will be null if there aren't any.
-            int bannerColor = GeneralConfig.useVillageColors ? this.townColor3 : 6; // Pink
+            int bannerColor = color3PinkMeta; // Pink
             if (testForBanner!=null)
             {
                 for (int[] uvwoc : new int[][]{
@@ -21238,7 +21301,6 @@ public class DragonQuestRespectMod {
                 int profession = 2; // Priest
                 int career = 0;
                 
-                // Try to make an equipment dealer
                 EntityLiving testEntity = null;
                 String[] DQclerics = new String[]{
                         ModObjects.DQRM_attribute_cleric_entity, 

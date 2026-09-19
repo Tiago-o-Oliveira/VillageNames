@@ -145,6 +145,7 @@ public class Reference
 	VN_TANNERY = "vn_tannery",
 	VN_TEMPLE = "vn_temple",
 	VN_TOOLSMITH = "vn_toolsmith",
+//  VN_WEAPONSMITH = "vn_weaponsmith" // This is just the vanilla blacksmith chest
 	DQRM_PAWN_SHOP = "dqrm_pawn_shop", 
 	GC_APIARIST = "gc_apiarist",
 	IE_CRATE = "ieVillageCrates",
@@ -156,7 +157,6 @@ public class Reference
 	WY_BOOK_STORE = "wy_book_store",
 	WY_KEEP = "wy_keep", 
 	WY_WITCH_SHACK = "wy_witch_shack", // Supposed to be used for random field houses but can be repurposed for villages
-//	VN_WEAPONSMITH = "vn_weaponsmith" // This is just the vanilla blacksmith chest
 
 	// Professions
 	PROFESSION_Armorer = "Armorer",

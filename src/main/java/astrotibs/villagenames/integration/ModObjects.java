@@ -169,7 +169,10 @@ public class ModObjects {
 	PMSheepmanUnlocalized = "entity.primitivemobs.Sheepman.name",
 	PMSheepmanUnlocalizedModern = "entity.primitivemobs.sheepman.name",
 	PMSheepmanSmithUnlocalized = "entity.primitivemobs.SheepmanSmith.name",
-
+	
+	// Rats
+    plagueDoctor_Rats = (new StringBuilder()).append(DOM_RATS).append(":plague_doctor").toString(),
+	
 	// Witchery
 	Wtc_guard_entity = "witchery.villageguard",
 	
@@ -1358,7 +1361,6 @@ public class ModObjects {
 	ratCage_Rats = (new StringBuilder()).append(DOM_RATS).append(":rat_cage").toString(),
 	ratPelt_Rats = (new StringBuilder()).append(DOM_RATS).append(":rat_pelt").toString(),
 	ratTrap_Rats = (new StringBuilder()).append(DOM_RATS).append(":rattrap").toString(),
-	plagueDoctor_Rats = (new StringBuilder()).append(DOM_RATS).append(":plague_doctor").toString(),
 	
 	// Thaumcraft
 	blockCosmeticSolid_Thc = (new StringBuilder()).append(DOM_THAUMCRAFT).append(":blockCosmeticSolid").toString(),

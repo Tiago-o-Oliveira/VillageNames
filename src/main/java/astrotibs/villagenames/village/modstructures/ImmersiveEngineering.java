@@ -3,23 +3,19 @@ package astrotibs.villagenames.village.modstructures;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
-import astrotibs.villagenames.banner.TileEntityBanner;
 import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.utility.FunctionsVN;
-import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.FunctionsVN.BlockMetaPair;
 import astrotibs.villagenames.utility.FunctionsVN.MaterialType;
 import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.StructureVillageVN;
 import astrotibs.villagenames.village.StructureVillageVN.StartVN;
 import astrotibs.villagenames.village.biomestructures.BlueprintData;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.passive.EntityVillager;
@@ -35,7 +31,6 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
-import net.minecraft.world.gen.structure.StructureVillagePieces;
 import net.minecraftforge.common.ChestGenHooks;
 
 public class ImmersiveEngineering {
@@ -117,6 +112,7 @@ public class ImmersiveEngineering {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3GreenMeta = GeneralConfig.useVillageColors ? this.townColor3 : 13;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -545,7 +541,7 @@ public class ImmersiveEngineering {
             
             
             // Wool
-            Block woolBlock = Blocks.wool; int woolMeta = (GeneralConfig.useVillageColors ? this.townColor3 : 13); // Green
+            Block woolBlock = Blocks.wool; int woolMeta = color3GreenMeta; // Green
             for (int[] uvwuvw : new int[][]{
             	{3,0,8, 3,0,8}, 
             	{2,0,4, 8,0,7}, 
@@ -558,9 +554,9 @@ public class ImmersiveEngineering {
             
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
-        		{3,5,7, 4,5,7, (GeneralConfig.useVillageColors ? this.townColor3 : 13)}, // Green
-        		{3,5,6, 6,5,6, (GeneralConfig.useVillageColors ? this.townColor3 : 13)}, // Green
-        		{6,5,5, 8,5,5, (GeneralConfig.useVillageColors ? this.townColor3 : 13)}, // Green
+        		{3,5,7, 4,5,7, color3GreenMeta},
+        		{3,5,6, 6,5,6, color3GreenMeta},
+        		{6,5,5, 8,5,5, color3GreenMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -884,6 +880,7 @@ public class ImmersiveEngineering {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3GreenMeta = GeneralConfig.useVillageColors ? this.townColor3 : 13;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -1166,7 +1163,7 @@ public class ImmersiveEngineering {
             
             
             // Wool
-            Block woolBlock = Blocks.wool; int woolMeta = (GeneralConfig.useVillageColors ? this.townColor3 : 13); // Green
+            Block woolBlock = Blocks.wool; int woolMeta = color3GreenMeta; // Green
             for (int[] uvwuvw : new int[][]{
             	{2,0,3, 8,0,7}, 
         		})
@@ -2494,6 +2491,8 @@ public class ImmersiveEngineering {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2642,72 +2641,72 @@ public class ImmersiveEngineering {
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{
         		// Entry
-        		{7,1,0, 7,1,0, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,1,0, 10,1,0, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,2,1, 7,2,1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,2,1, 10,2,1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{7,1,0, 7,1,0, color2YellowMeta}, // Yellow
+        		{10,1,0, 10,1,0, color2YellowMeta}, // Yellow
+        		{7,2,1, 7,2,1, color2YellowMeta}, // Yellow
+        		{10,2,1, 10,2,1, color2YellowMeta}, // Yellow
         		// Front wall
-        		{7,3,2, 7,3,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,3,2, 10,3,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,4,2, 7,5,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,4,2, 10,5,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{7,6,2, 7,6,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{8,6,2, 9,6,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,6,2, 10,6,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{6,4,3, 6,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{6,3,3, 6,3,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{11,4,3, 11,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{11,3,3, 11,3,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{7,3,2, 7,3,2, color2YellowMeta}, // Yellow
+        		{10,3,2, 10,3,2, color2YellowMeta}, // Yellow
+        		{7,4,2, 7,5,2, color1OrangeMeta},
+        		{10,4,2, 10,5,2, color1OrangeMeta},
+        		{7,6,2, 7,6,2, color2YellowMeta}, // Yellow
+        		{8,6,2, 9,6,2, color1OrangeMeta},
+        		{10,6,2, 10,6,2, color2YellowMeta}, // Yellow
+        		{6,4,3, 6,6,3, color2YellowMeta}, // Yellow
+        		{6,3,3, 6,3,3, color1OrangeMeta},
+        		{11,4,3, 11,6,3, color2YellowMeta}, // Yellow
+        		{11,3,3, 11,3,3, color1OrangeMeta},
         		// Left wall
-        		{5,4,9, 5,6,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,3,9, 5,3,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,4,8, 4,6,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,3,8, 4,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,6,6, 4,6,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,4,6, 4,4,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,3,6, 4,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,4,5, 4,6,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,3,5, 4,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,4,4, 5,6,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,3,4, 5,3,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{5,4,9, 5,6,9, color2YellowMeta}, // Yellow
+        		{5,3,9, 5,3,9, color1OrangeMeta},
+        		{4,4,8, 4,6,8, color1OrangeMeta},
+        		{4,3,8, 4,3,8, color2YellowMeta}, // Yellow
+        		{4,6,6, 4,6,7, color2YellowMeta}, // Yellow
+        		{4,4,6, 4,4,7, color2YellowMeta}, // Yellow
+        		{4,3,6, 4,3,7, color1OrangeMeta},
+        		{4,4,5, 4,6,5, color1OrangeMeta},
+        		{4,3,5, 4,3,5, color2YellowMeta}, // Yellow
+        		{5,4,4, 5,6,4, color2YellowMeta}, // Yellow
+        		{5,3,4, 5,3,4, color1OrangeMeta},
         		// Right wall
-        		{12,4,9, 12,6,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,3,9, 12,3,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,4,8, 13,6,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,3,8, 13,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,6,6, 13,6,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,4,6, 13,4,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{13,3,6, 13,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,4,5, 13,6,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,3,5, 13,3,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,4,4, 12,6,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,3,4, 12,3,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{12,4,9, 12,6,9, color2YellowMeta}, // Yellow
+        		{12,3,9, 12,3,9, color1OrangeMeta},
+        		{13,4,8, 13,6,8, color1OrangeMeta},
+        		{13,3,8, 13,3,8, color2YellowMeta}, // Yellow
+        		{13,6,6, 13,6,7, color2YellowMeta}, // Yellow
+        		{13,4,6, 13,4,7, color2YellowMeta}, // Yellow
+        		{13,3,6, 13,3,7, color1OrangeMeta},
+        		{13,4,5, 13,6,5, color1OrangeMeta},
+        		{13,3,5, 13,3,5, color2YellowMeta}, // Yellow
+        		{12,4,4, 12,6,4, color2YellowMeta}, // Yellow
+        		{12,3,4, 12,3,4, color1OrangeMeta},
         		// Back wall
-        		{6,3,10, 6,3,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{6,4,10, 6,6,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,3,11, 7,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,4,11, 7,6,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{8,6,11, 9,6,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{8,4,11, 9,4,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{8,3,11, 9,3,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,3,11, 10,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,4,11, 10,6,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{11,3,10, 11,3,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{11,4,10, 11,6,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{6,3,10, 6,3,10, color1OrangeMeta},
+        		{6,4,10, 6,6,10, color2YellowMeta}, // Yellow
+        		{7,3,11, 7,3,11, color2YellowMeta}, // Yellow
+        		{7,4,11, 7,6,11, color1OrangeMeta},
+        		{8,6,11, 9,6,11, color2YellowMeta}, // Yellow
+        		{8,4,11, 9,4,11, color2YellowMeta}, // Yellow
+        		{8,3,11, 9,3,11, color1OrangeMeta},
+        		{10,3,11, 10,3,11, color2YellowMeta}, // Yellow
+        		{10,4,11, 10,6,11, color1OrangeMeta},
+        		{11,3,10, 11,3,10, color1OrangeMeta},
+        		{11,4,10, 11,6,10, color2YellowMeta}, // Yellow
         		// Behind the roof
-        		{6,7,3, 6,7,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{7,7,2, 10,7,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{11,7,3, 11,7,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,7,4, 12,7,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,7,5, 13,7,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,7,9, 12,7,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{11,7,10, 11,7,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{7,7,11, 10,7,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{6,7,10, 6,7,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,7,9, 5,7,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,7,5, 4,7,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,7,4, 5,7,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{6,7,3, 6,7,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{6,7,3, 6,7,3, color1OrangeMeta},
+        		{7,7,2, 10,7,2, color1OrangeMeta},
+        		{11,7,3, 11,7,3, color1OrangeMeta},
+        		{12,7,4, 12,7,4, color1OrangeMeta},
+        		{13,7,5, 13,7,8, color1OrangeMeta},
+        		{12,7,9, 12,7,9, color1OrangeMeta},
+        		{11,7,10, 11,7,10, color1OrangeMeta},
+        		{7,7,11, 10,7,11, color1OrangeMeta},
+        		{6,7,10, 6,7,10, color1OrangeMeta},
+        		{5,7,9, 5,7,9, color1OrangeMeta},
+        		{4,7,5, 4,7,8, color1OrangeMeta},
+        		{5,7,4, 5,7,4, color1OrangeMeta},
+        		{6,7,3, 6,7,3, color1OrangeMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -3934,6 +3933,7 @@ public class ImmersiveEngineering {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4013,30 +4013,30 @@ public class ImmersiveEngineering {
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{
         		// Back wall
-        		{12,5,7, 13,5,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,4,7, 11,4,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{14,4,7, 14,4,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,3,7, 14,3,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,2,7, 11,2,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{14,2,7, 14,2,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,1,7, 14,1,7, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{12,5,7, 13,5,7, color1WhiteMeta},
+        		{11,4,7, 11,4,7, color1WhiteMeta},
+        		{14,4,7, 14,4,7, color1WhiteMeta},
+        		{11,3,7, 14,3,7, color1WhiteMeta},
+        		{11,2,7, 11,2,7, color1WhiteMeta},
+        		{14,2,7, 14,2,7, color1WhiteMeta},
+        		{11,1,7, 14,1,7, color1WhiteMeta},
         		// Front wall
-        		{12,5,1, 13,5,1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,4,1, 11,4,1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{14,4,1, 14,4,1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,3,1, 14,3,1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,2,1, 11,2,1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{14,2,1, 14,2,1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{11,1,1, 14,1,1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{12,5,1, 13,5,1, color1WhiteMeta},
+        		{11,4,1, 11,4,1, color1WhiteMeta},
+        		{14,4,1, 14,4,1, color1WhiteMeta},
+        		{11,3,1, 14,3,1, color1WhiteMeta},
+        		{11,2,1, 11,2,1, color1WhiteMeta},
+        		{14,2,1, 14,2,1, color1WhiteMeta},
+        		{11,1,1, 14,1,1, color1WhiteMeta},
         		// Left wall
-        		{10,1,2, 10,2,3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{10,3,2, 10,3,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{10,1,5, 10,2,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{10,1,2, 10,2,3, color1WhiteMeta},
+        		{10,3,2, 10,3,6, color1WhiteMeta},
+        		{10,1,5, 10,2,6, color1WhiteMeta},
         		// Right wall
-        		{15,3,2, 15,3,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{15,2,2, 15,2,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{15,2,6, 15,2,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{15,1,2, 15,2,6, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{15,3,2, 15,3,6, color1WhiteMeta},
+        		{15,2,2, 15,2,4, color1WhiteMeta},
+        		{15,2,6, 15,2,6, color1WhiteMeta},
+        		{15,1,2, 15,2,6, color1WhiteMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 

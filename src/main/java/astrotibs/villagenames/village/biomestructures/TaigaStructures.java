@@ -3083,6 +3083,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -3254,7 +3255,7 @@ public class TaigaStructures
         		{6,2,7, 6,2,7}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, GeneralConfig.useVillageColors ? this.townColor : 10, Blocks.carpet, GeneralConfig.useVillageColors ? this.townColor : 10, false); // 10 is purple
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, color1PurpleMeta, Blocks.carpet, color1PurpleMeta, false);
             }
             
             
@@ -4043,6 +4044,8 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
+        	int color3RedMeta = GeneralConfig.useVillageColors ? this.townColor3 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4234,9 +4237,9 @@ public class TaigaStructures
             // Carpet
             for (int[] uvwuvw : new int[][]{
             	// Downstairs
-        		{3,1,3, 3,1,5, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // 14 is red
+        		{3,1,3, 3,1,5, color3RedMeta},
         		// Upstairs
-        		{3,4,3, 4,4,5, GeneralConfig.useVillageColors ? this.townColor : 10}, // 10 is purple
+        		{3,4,3, 4,4,5, color1PurpleMeta},
         		})
             {
             	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);
@@ -4498,6 +4501,9 @@ public class TaigaStructures
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
+        	int color2BlueMeta = GeneralConfig.useVillageColors ? this.townColor2 : 11;
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4786,18 +4792,18 @@ public class TaigaStructures
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Front
-        		{3,2,2, 3,3,2, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
-        		{3,6,2, 3,6,2, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
-        		{8,4,5, 9,4,5, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
-        		{14,2,2, 14,3,2, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
-        		{14,6,2, 14,6,2, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
+        		{3,2,2, 3,3,2, color4WhiteMeta},
+        		{3,6,2, 3,6,2, color4WhiteMeta},
+        		{8,4,5, 9,4,5, color4WhiteMeta},
+        		{14,2,2, 14,3,2, color4WhiteMeta},
+        		{14,6,2, 14,6,2, color4WhiteMeta},
         		// Left
-        		{1,2,5, 1,3,7, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
+        		{1,2,5, 1,3,7, color4WhiteMeta},
         		// Right
-        		{16,2,7, 16,3,7, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
-        		{16,2,5, 16,3,5, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
+        		{16,2,7, 16,3,7, color4WhiteMeta},
+        		{16,2,5, 16,3,5, color4WhiteMeta},
         		// Back
-        		{2,2,9, 4,3,9, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
+        		{2,2,9, 4,3,9, color4WhiteMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -4807,8 +4813,8 @@ public class TaigaStructures
             // Stained Glass Blocks
         	for(int[] uvwuvwm : new int[][]{
         		// Left
-        		{6,7,6, 7,7,8, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
-        		{10,7,6, 11,7,8, GeneralConfig.useVillageColors? this.townColor4 : 0}, // White
+        		{6,7,6, 7,7,8, color4WhiteMeta},
+        		{10,7,6, 11,7,8, color4WhiteMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -4877,7 +4883,7 @@ public class TaigaStructures
         		{12,1,4}, {13,1,3}, 
         		})
             {
-        		this.placeBlockAtCurrentPosition(world, Blocks.wool, GeneralConfig.useVillageColors ? this.townColor2 : 11, uvwm[0], uvwm[1], uvwm[2], structureBB); 
+        		this.placeBlockAtCurrentPosition(world, Blocks.wool, color2BlueMeta, uvwm[0], uvwm[1], uvwm[2], structureBB); 
             }
         	
         	
@@ -4980,8 +4986,8 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{3,5,7, 2, GeneralConfig.useVillageColors ? this.townColor2 : 11}, // Blue
-            	{4,5,7, 2, GeneralConfig.useVillageColors ? this.townColor2 : 11}, // Blue
+            	{3,5,7, 2, color2BlueMeta}, // Blue
+            	{4,5,7, 2, color2BlueMeta}, // Blue
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -5131,11 +5137,11 @@ public class TaigaStructures
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
         		// Entry
-        		{7,1,6, 7,1,7, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-        		{8,1,6, 9,1,7, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{10,1,6, 10,1,7, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
+        		{7,1,6, 7,1,7, color4WhiteMeta},
+        		{8,1,6, 9,1,7, color1PurpleMeta},
+        		{10,1,6, 10,1,7, color4WhiteMeta},
         		// Living
-        		{13,1,5, 15,1,7, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+        		{13,1,5, 15,1,7, color1PurpleMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -5669,6 +5675,8 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
+        	int color2BlueMeta = GeneralConfig.useVillageColors ? this.townColor2 : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -5964,8 +5972,8 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,0,5, 2, GeneralConfig.useVillageColors ? this.townColor : 10}, // 10 is purple
-            	{2,6,3, 0, GeneralConfig.useVillageColors ? this.townColor2 : 11}, // 11 is blue
+            	{4,0,5, 2, color1PurpleMeta},
+            	{2,6,3, 0, color2BlueMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -6130,6 +6138,8 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
+        	int color2BlueMeta = GeneralConfig.useVillageColors ? this.townColor2 : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6305,8 +6315,8 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{3,1,5, 1, GeneralConfig.useVillageColors ? this.townColor2 : 11}, // 11 is blue
-            	{3,5,4, 3, GeneralConfig.useVillageColors ? this.townColor : 10}, // 10 is purple
+            	{3,1,5, 1, color2BlueMeta},
+            	{3,5,4, 3, color1PurpleMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -6477,6 +6487,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2BlueMeta = GeneralConfig.useVillageColors ? this.townColor2 : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6727,8 +6738,8 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,1,4, 2, GeneralConfig.useVillageColors ? this.townColor2 : 11}, // 11 is blue
-            	{10,1,4, 2, GeneralConfig.useVillageColors ? this.townColor2 : 11}, // 11 is blue
+            	{2,1,4, 2, color2BlueMeta},
+            	{10,1,4, 2, color2BlueMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -6929,6 +6940,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7156,8 +7168,8 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{3,1,6, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // 10 is purple
-            	{5,1,6, 3, GeneralConfig.useVillageColors ? this.townColor : 10}, // 10 is purple
+            	{3,1,6, 1, color1PurpleMeta},
+            	{5,1,6, 3, color1PurpleMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -7304,6 +7316,8 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7581,12 +7595,12 @@ public class TaigaStructures
             
         	// Carpet
         	for(int[] uvwm : new int[][]{
-        		{4,2,3, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // 10 is purple
-        		{5,2,4, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // 10 is purple
-        		{6,2,3, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // 10 is purple
-        		{4,2,4, (GeneralConfig.useVillageColors ? this.townColor4 : 0)}, // 0 is white
-        		{5,2,3, (GeneralConfig.useVillageColors ? this.townColor4 : 0)}, // 0 is white
-        		{6,2,4, (GeneralConfig.useVillageColors ? this.townColor4 : 0)}, // 0 is white
+        		{4,2,3, color1PurpleMeta},
+        		{5,2,4, color1PurpleMeta},
+        		{6,2,3, color1PurpleMeta},
+        		{4,2,4, color4WhiteMeta},
+        		{5,2,3, color4WhiteMeta},
+        		{6,2,4, color4WhiteMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.carpet, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 
@@ -8010,6 +8024,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8202,7 +8217,7 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,2,4, 2, GeneralConfig.useVillageColors ? this.townColor : 10}, // 10 is purple
+            	{4,2,4, 2, color1PurpleMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -8345,6 +8360,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8510,7 +8526,7 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,2,3, 2, GeneralConfig.useVillageColors ? this.townColor : 10}, // 10 is purple
+            	{2,2,3, 2, color1PurpleMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -8671,6 +8687,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2BlueMeta = GeneralConfig.useVillageColors ? this.townColor2 : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8843,7 +8860,7 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,1,3, 2, GeneralConfig.useVillageColors ? this.townColor2 : 11}, // 11 is blue
+            	{4,1,3, 2, color2BlueMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9013,6 +9030,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2BlueMeta = GeneralConfig.useVillageColors ? this.townColor2 : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9199,7 +9217,7 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,1,4, 2, GeneralConfig.useVillageColors ? this.townColor2 : 11}, // 11 is blue
+            	{4,1,4, 2, color2BlueMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9349,6 +9367,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9497,7 +9516,7 @@ public class TaigaStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,2,4, 2, GeneralConfig.useVillageColors ? this.townColor : 10}, // 10 is purple
+            	{2,2,4, 2, color1PurpleMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9995,6 +10014,7 @@ public class TaigaStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10280,11 +10300,11 @@ public class TaigaStructures
             
         	// Carpet
         	for(int[] uvwm : new int[][]{
-        		{8,1,5, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // 10 is purple
-        		{8,1,6, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // 10 is purple
-        		{8,1,7, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // 10 is purple
-        		{9,1,7, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // 10 is purple
-        		{9,1,5, (GeneralConfig.useVillageColors ? this.townColor : 10)}, // 10 is purple
+        		{8,1,5, color1PurpleMeta},
+        		{8,1,6, color1PurpleMeta},
+        		{8,1,7, color1PurpleMeta},
+        		{9,1,7, color1PurpleMeta},
+        		{9,1,5, color1PurpleMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.carpet, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 

@@ -4428,6 +4428,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1BlueMeta = GeneralConfig.useVillageColors ? this.townColor : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4554,7 +4555,7 @@ public class SnowyStructures
         	// Carpet
         	for(int[] uvwm : new int[][]{
         		// Table top
-        		{2,3,3, (GeneralConfig.useVillageColors ? this.townColor  : 11)}, // 11 is Blue
+        		{2,3,3, color1BlueMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.carpet, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 
@@ -5145,6 +5146,9 @@ public class SnowyStructures
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2WhiteMeta = GeneralConfig.useVillageColors ? this.townColor2 : 0;
+        	int color3RedMeta = GeneralConfig.useVillageColors ? this.townColor3 : 14;
+        	int color4LightGrayMeta = GeneralConfig.useVillageColors ? this.townColor4 : 8;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -5217,7 +5221,7 @@ public class SnowyStructures
             
             
             // Wool
-            Block woolBlock = Blocks.wool; int woolMeta = GeneralConfig.useVillageColors ? this.townColor4 : 8; // Light gray
+            Block woolBlock = Blocks.wool; int woolMeta = color4LightGrayMeta; // Light gray
             for (int[] uvwuvw : new int[][]{
             	{8,1,13, 9,1,15}, 
             	{9,1,12, 9,1,12}, 
@@ -5545,8 +5549,8 @@ public class SnowyStructures
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{9,2,14, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-            	{9,2,4, 0, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{9,2,14, 2, color2WhiteMeta},
+            	{9,2,4, 0, color2WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -5786,12 +5790,12 @@ public class SnowyStructures
     				// isHanging
     				// color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{4,6,17, 0, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{6,8,17, 0, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{8,6,17, 0, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{4,6,1, 2, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{6,8,1, 2, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{8,6,1, 2, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
+    				{4,6,17, 0, 1, color3RedMeta},
+    				{6,8,17, 0, 1, color3RedMeta},
+    				{8,6,17, 0, 1, color3RedMeta},
+    				{4,6,1, 2, 1, color3RedMeta},
+    				{6,8,1, 2, 1, color3RedMeta},
+    				{8,6,1, 2, 1, color3RedMeta},
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -6037,6 +6041,8 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1BlueMeta = GeneralConfig.useVillageColors ? this.townColor : 11;
+        	int color3RedMeta = GeneralConfig.useVillageColors ? this.townColor3 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6136,12 +6142,12 @@ public class SnowyStructures
             
         	// Carpet
         	for(int[] uvwm : new int[][]{
-        		{4,3,3, (GeneralConfig.useVillageColors ? this.townColor  : 11)}, // Blue
-        		{5,3,3, (GeneralConfig.useVillageColors ? this.townColor3 : 14)}, // Red
-        		{4,3,4, (GeneralConfig.useVillageColors ? this.townColor3 : 14)}, // Red
-        		{5,3,4, (GeneralConfig.useVillageColors ? this.townColor  : 11)}, // Blue
-        		{4,3,5, (GeneralConfig.useVillageColors ? this.townColor  : 11)}, // Blue
-        		{5,3,5, (GeneralConfig.useVillageColors ? this.townColor3 : 14)}, // Red
+        		{4,3,3, color1BlueMeta}, // Blue
+        		{5,3,3, color3RedMeta},
+        		{4,3,4, color3RedMeta},
+        		{5,3,4, color1BlueMeta}, // Blue
+        		{4,3,5, color1BlueMeta}, // Blue
+        		{5,3,5, color3RedMeta},
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.carpet, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 
@@ -6742,6 +6748,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2WhiteMeta = GeneralConfig.useVillageColors ? this.townColor2 : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6819,8 +6826,8 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{3,1,4, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-            	{5,1,4, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{3,1,4, 2, color2WhiteMeta},
+            	{5,1,4, 2, color2WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -6978,6 +6985,8 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1BlueMeta = GeneralConfig.useVillageColors ? this.townColor : 11;
+        	int color3RedMeta = GeneralConfig.useVillageColors ? this.townColor3 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7200,8 +7209,8 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{3,2,2, 2, GeneralConfig.useVillageColors ? this.townColor  : 11}, // Blue
-            	{9,2,2, 2, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
+            	{3,2,2, 2, color1BlueMeta}, // Blue
+            	{9,2,2, 2, color3RedMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -7359,6 +7368,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1BlueMeta = GeneralConfig.useVillageColors ? this.townColor : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7454,8 +7464,8 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{1,1,2, 2, GeneralConfig.useVillageColors ? this.townColor  : 11}, // Blue
-            	{5,1,2, 2, GeneralConfig.useVillageColors ? this.townColor  : 11}, // Blue
+            	{1,1,2, 2, color1BlueMeta}, // Blue
+            	{5,1,2, 2, color1BlueMeta}, // Blue
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -8005,6 +8015,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1BlueMeta = GeneralConfig.useVillageColors ? this.townColor : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8118,7 +8129,7 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,1,4, 1, GeneralConfig.useVillageColors ? this.townColor  : 11}, // Blue
+            	{4,1,4, 1, color1BlueMeta}, // Blue
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -8284,6 +8295,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1BlueMeta = GeneralConfig.useVillageColors ? this.townColor : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8446,7 +8458,7 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,2,3, 2, GeneralConfig.useVillageColors ? this.townColor  : 11}, // Blue
+            	{4,2,3, 2, color1BlueMeta}, // Blue
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -8653,6 +8665,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1BlueMeta = GeneralConfig.useVillageColors ? this.townColor : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8834,7 +8847,7 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,2,3, 2, GeneralConfig.useVillageColors ? this.townColor  : 11}, // Blue
+            	{2,2,3, 2, color1BlueMeta}, // Blue
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9007,6 +9020,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2WhiteMeta = GeneralConfig.useVillageColors ? this.townColor2 : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9128,7 +9142,7 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,1,3, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{2,1,3, 2, color2WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9285,6 +9299,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3RedMeta = GeneralConfig.useVillageColors ? this.townColor3 : 14;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9385,7 +9400,7 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{1,1,3, 2, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
+            	{1,1,3, 2, color3RedMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9563,6 +9578,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1BlueMeta = GeneralConfig.useVillageColors ? this.townColor : 11;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9734,7 +9750,7 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,2,3, 2, GeneralConfig.useVillageColors ? this.townColor  : 11}, // Blue
+            	{4,2,3, 2, color1BlueMeta}, // Blue
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -9958,6 +9974,7 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2WhiteMeta = GeneralConfig.useVillageColors ? this.townColor2 : 0;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10134,7 +10151,7 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{2,2,2, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{2,2,2, 2, color2WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -10301,6 +10318,8 @@ public class SnowyStructures
         	// In the event that this village construction is resuming after being unloaded
         	// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2WhiteMeta = GeneralConfig.useVillageColors ? this.townColor2 : 0;
+        	int color4LightGrayMeta = GeneralConfig.useVillageColors ? this.townColor4 : 8;
         	
             Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10331,7 +10350,7 @@ public class SnowyStructures
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.wool, 
-        				(GeneralConfig.useVillageColors ? this.townColor4 : 8), // Light Gray
+        				color4LightGrayMeta, // Light Gray
         				uvwm[0], uvwm[1], uvwm[2], structureBB); 
             }
             
@@ -10393,7 +10412,7 @@ public class SnowyStructures
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{3,1,2, 2, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{3,1,2, 2, color2WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})

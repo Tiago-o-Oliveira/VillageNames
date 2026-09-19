@@ -547,6 +547,8 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+            int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -752,17 +754,17 @@ public class Witchery {
             
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
-        		{2,1,5, 2,1,5, (GeneralConfig.useVillageColors ? this.townColor2 : 4)}, // Yellow
-        		{3,1,5, 4,1,5, (GeneralConfig.useVillageColors ? this.townColor : 0)}, // White
-        		{5,1,5, 5,1,5, (GeneralConfig.useVillageColors ? this.townColor2 : 4)}, // Yellow
+        		{2,1,5, 2,1,5, color2YellowMeta}, // Yellow
+        		{3,1,5, 4,1,5, color1WhiteMeta},
+        		{5,1,5, 5,1,5, color2YellowMeta}, // Yellow
         		
-        		{2,1,3, 2,1,4, (GeneralConfig.useVillageColors ? this.townColor : 0)}, // White
-        		{3,1,3, 4,1,4, (GeneralConfig.useVillageColors ? this.townColor2 : 4)}, // Yellow
-        		{5,1,3, 5,1,4, (GeneralConfig.useVillageColors ? this.townColor : 0)}, // White
+        		{2,1,3, 2,1,4, color1WhiteMeta},
+        		{3,1,3, 4,1,4, color2YellowMeta}, // Yellow
+        		{5,1,3, 5,1,4, color1WhiteMeta},
         		
-        		{2,1,2, 2,1,2, (GeneralConfig.useVillageColors ? this.townColor2 : 4)}, // Yellow
-        		{3,1,2, 4,1,2, (GeneralConfig.useVillageColors ? this.townColor : 0)}, // White
-        		{5,1,2, 5,1,2, (GeneralConfig.useVillageColors ? this.townColor2 : 4)}, // Yellow
+        		{2,1,2, 2,1,2, color2YellowMeta}, // Yellow
+        		{3,1,2, 4,1,2, color1WhiteMeta},
+        		{5,1,2, 5,1,2, color2YellowMeta}, // Yellow
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -1307,6 +1309,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_BOOK_STORE : Reference.VN_LIBRARY, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -1402,6 +1406,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3GreenMeta = GeneralConfig.useVillageColors ? this.townColor3 : 13;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -1785,8 +1790,8 @@ public class Witchery {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{6,1,7, 1, GeneralConfig.useVillageColors ? this.townColor3 : 13}, // Green
-            	{6,1,5, 1, GeneralConfig.useVillageColors ? this.townColor3 : 13}, // Green
+            	{6,1,7, 1, color3GreenMeta},
+            	{6,1,5, 1, color3GreenMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -2963,6 +2968,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -3135,13 +3141,13 @@ public class Witchery {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Front wall
-        		{3,2,2, 3,2,2, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{3,2,2, 3,2,2, color4CyanMeta},
         		// Left wall
-        		{1,2,5, 1,2,5, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{1,2,5, 1,2,5, color4CyanMeta},
         		// Right wall
-        		{7,2,4, 7,2,6, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{7,2,4, 7,2,6, color4CyanMeta},
         		// Back wall
-        		{3,2,8, 5,2,8, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{3,2,8, 5,2,8, color4CyanMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -3232,7 +3238,7 @@ public class Witchery {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{3,1,4, 1, GeneralConfig.useVillageColors ? this.townColor3 : 9}, // Cyan
+            	{3,1,4, 1, color4CyanMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -3471,6 +3477,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -3601,7 +3608,7 @@ public class Witchery {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Front wall
-        		{1,2,2, 3,3,2, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{1,2,2, 3,3,2, color4CyanMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -3893,6 +3900,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4017,14 +4025,14 @@ public class Witchery {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Front wall
-        		{8,2,2, 8,2,2, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{8,2,2, 8,2,2, color4CyanMeta},
         		// Left wall
-        		{1,2,5, 1,2,6, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{1,2,5, 1,2,6, color4CyanMeta},
         		// Right wall
-        		{11,2,5, 11,2,5, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{11,2,5, 11,2,5, color4CyanMeta},
         		// Back wall
-        		{4,2,8, 4,2,8, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
-        		{8,2,8, 8,2,8, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{4,2,8, 4,2,8, color4CyanMeta},
+        		{8,2,8, 8,2,8, color4CyanMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -4288,6 +4296,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_BOOK_STORE : Reference.VN_LIBRARY, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -4379,6 +4389,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4596,7 +4607,7 @@ public class Witchery {
         		})
             {
         		// Cyan
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor4 : 9), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, color4CyanMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
         	
@@ -4952,6 +4963,8 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3GreenMeta = GeneralConfig.useVillageColors ? this.townColor3 : 13;
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -5624,7 +5637,7 @@ public class Witchery {
         		})
             {
         		// Cyan
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor4 : 9), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, color4CyanMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
     		
     		
@@ -5808,8 +5821,8 @@ public class Witchery {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{3,1,16, 1, GeneralConfig.useVillageColors ? this.townColor3 : 13}, // Green
-            	{4,1,15, 0, GeneralConfig.useVillageColors ? this.townColor3 : 13}, // Green
+            	{3,1,16, 1, color3GreenMeta},
+            	{4,1,15, 0, color3GreenMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -6063,6 +6076,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6290,8 +6304,8 @@ public class Witchery {
             // Stained Glass Panes
         	for(int[] uvwm : new int[][]{
         		// Back windows
-        		{3,7,2, (GeneralConfig.useVillageColors ? this.townColor4 : 0)}, // White
-        		{3,7,6, (GeneralConfig.useVillageColors ? this.townColor4 : 0)}, // White
+        		{3,7,2, color4WhiteMeta},
+        		{3,7,6, color4WhiteMeta},
             	})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);	
@@ -6572,6 +6586,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6748,9 +6763,9 @@ public class Witchery {
             // Stained Glass Panes
         	for(int[] uvwm : new int[][]{
         		// Back windows
-        		{1,3,6, (GeneralConfig.useVillageColors ? this.townColor4 : 0)}, // White
-        		{7,3,6, (GeneralConfig.useVillageColors ? this.townColor4 : 0)}, // White
-        		{5,3,3, (GeneralConfig.useVillageColors ? this.townColor4 : 0)}, // White
+        		{1,3,6, color4WhiteMeta},
+        		{7,3,6, color4WhiteMeta},
+        		{5,3,3, color4WhiteMeta},
             	})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);	
@@ -7078,6 +7093,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -7294,12 +7310,12 @@ public class Witchery {
             
             // Stained Glass Blocks
         	for(int[] uvwuvwm : new int[][]{
-        		{3,7,9, 5,7,9, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-        		{4,8,9, 4,8,9, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-        		{4,8,7, 4,8,7, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-        		{4,8,5, 4,8,5, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-        		{4,8,3, 4,8,3, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-        		{3,7,3, 5,7,3, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
+        		{3,7,9, 5,7,9, color4WhiteMeta},
+        		{4,8,9, 4,8,9, color4WhiteMeta},
+        		{4,8,7, 4,8,7, color4WhiteMeta},
+        		{4,8,5, 4,8,5, color4WhiteMeta},
+        		{4,8,3, 4,8,3, color4WhiteMeta},
+        		{3,7,3, 5,7,3, color4WhiteMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -7471,6 +7487,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_BOOK_STORE : Reference.VN_LIBRARY, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -8171,6 +8189,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -8825,7 +8844,7 @@ public class Witchery {
             
             
             // Wool
-            Block woolBlock = Blocks.wool; int woolMeta = (GeneralConfig.useVillageColors ? this.townColor : 10); // Purple
+            Block woolBlock = Blocks.wool; int woolMeta = color1PurpleMeta; // Purple
             for (int[] uvwuvw : new int[][]{
             	{13,2,15, 16,2,15}, 
             	{13,3,14, 16,3,14}, 
@@ -9769,6 +9788,8 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color5WhiteMeta = GeneralConfig.useVillageColors ? this.townColor5 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -9885,77 +9906,77 @@ public class Witchery {
             // Stained Terracotta
         	for(int[] uvwuvwc : new int[][]{
         		// Foundation
-        		{5,0,13, 9,0,13, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{4,0,12, 5,0,12, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{9,0,12, 10,0,12, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{3,0,11, 3,0,12, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{11,0,11, 11,0,12, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{2,0,9, 2,0,11, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{12,0,9, 12,0,11, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{1,0,5, 1,0,9, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{13,0,5, 13,0,9, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{2,0,4, 2,0,5, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{12,0,4, 12,0,5, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{2,0,3, 3,0,3, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{11,0,3, 12,0,3, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{3,0,2, 5,0,2, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{9,0,2, 11,0,2, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{5,0,1, 9,0,1, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{6,0,0, 8,0,0, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
+        		{5,0,13, 9,0,13, color5WhiteMeta},
+        		{4,0,12, 5,0,12, color5WhiteMeta},
+        		{9,0,12, 10,0,12, color5WhiteMeta},
+        		{3,0,11, 3,0,12, color5WhiteMeta},
+        		{11,0,11, 11,0,12, color5WhiteMeta},
+        		{2,0,9, 2,0,11, color5WhiteMeta},
+        		{12,0,9, 12,0,11, color5WhiteMeta},
+        		{1,0,5, 1,0,9, color5WhiteMeta},
+        		{13,0,5, 13,0,9, color5WhiteMeta},
+        		{2,0,4, 2,0,5, color5WhiteMeta},
+        		{12,0,4, 12,0,5, color5WhiteMeta},
+        		{2,0,3, 3,0,3, color5WhiteMeta},
+        		{11,0,3, 12,0,3, color5WhiteMeta},
+        		{3,0,2, 5,0,2, color5WhiteMeta},
+        		{9,0,2, 11,0,2, color5WhiteMeta},
+        		{5,0,1, 9,0,1, color5WhiteMeta},
+        		{6,0,0, 8,0,0, color5WhiteMeta},
         		// Columns
-        		{5,1,14, 5,3,14, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{9,1,14, 9,3,14, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{2,1,12, 2,3,12, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{12,1,12, 12,3,12, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{0,1,9, 0,3,9, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{14,1,9, 14,3,9, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{0,1,5, 0,3,5, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{14,1,5, 14,3,5, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{2,1,2, 2,3,2, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{12,1,2, 12,3,2, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{5,1,0, 5,3,0, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{9,1,0, 9,3,0, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
+        		{5,1,14, 5,3,14, color5WhiteMeta},
+        		{9,1,14, 9,3,14, color5WhiteMeta},
+        		{2,1,12, 2,3,12, color5WhiteMeta},
+        		{12,1,12, 12,3,12, color5WhiteMeta},
+        		{0,1,9, 0,3,9, color5WhiteMeta},
+        		{14,1,9, 14,3,9, color5WhiteMeta},
+        		{0,1,5, 0,3,5, color5WhiteMeta},
+        		{14,1,5, 14,3,5, color5WhiteMeta},
+        		{2,1,2, 2,3,2, color5WhiteMeta},
+        		{12,1,2, 12,3,2, color5WhiteMeta},
+        		{5,1,0, 5,3,0, color5WhiteMeta},
+        		{9,1,0, 9,3,0, color5WhiteMeta},
         		// Rim
-        		{6,1,14, 8,1,14, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{3,1,13, 4,1,13, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{10,1,13, 11,1,13, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{1,1,10, 1,1,11, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{13,1,10, 13,1,11, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{0,1,6, 0,1,8, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{14,1,6, 14,1,8, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{1,1,3, 1,1,4, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{13,1,3, 13,1,4, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{3,1,1, 4,1,1, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{10,1,1, 11,1,1, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
+        		{6,1,14, 8,1,14, color5WhiteMeta},
+        		{3,1,13, 4,1,13, color5WhiteMeta},
+        		{10,1,13, 11,1,13, color5WhiteMeta},
+        		{1,1,10, 1,1,11, color5WhiteMeta},
+        		{13,1,10, 13,1,11, color5WhiteMeta},
+        		{0,1,6, 0,1,8, color5WhiteMeta},
+        		{14,1,6, 14,1,8, color5WhiteMeta},
+        		{1,1,3, 1,1,4, color5WhiteMeta},
+        		{13,1,3, 13,1,4, color5WhiteMeta},
+        		{3,1,1, 4,1,1, color5WhiteMeta},
+        		{10,1,1, 11,1,1, color5WhiteMeta},
         		
         		// Walls
-        		{6,1,12, 6,6,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{8,1,12, 8,6,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,6,12, 7,6,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,3,12, 7,4,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,1,12, 7,1,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,1,11, 5,6,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{9,1,11, 10,6,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,1,9, 3,6,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{11,1,9, 11,6,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,1,8, 2,6,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,1,8, 12,6,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,6,7, 2,6,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,6,7, 12,6,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,3,7, 2,4,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,3,7, 12,4,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,1,7, 2,1,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,1,7, 12,1,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,1,6, 2,6,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,1,6, 12,6,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,1,4, 3,6,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{11,1,4, 11,6,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,1,3, 5,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{9,1,3, 10,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{6,1,2, 6,6,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{8,1,2, 8,6,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,6,2, 7,6,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{7,3,2, 7,4,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{6,1,12, 6,6,12, color2YellowMeta}, // Yellow
+        		{8,1,12, 8,6,12, color2YellowMeta}, // Yellow
+        		{7,6,12, 7,6,12, color2YellowMeta}, // Yellow
+        		{7,3,12, 7,4,12, color2YellowMeta}, // Yellow
+        		{7,1,12, 7,1,12, color2YellowMeta}, // Yellow
+        		{4,1,11, 5,6,11, color2YellowMeta}, // Yellow
+        		{9,1,11, 10,6,11, color2YellowMeta}, // Yellow
+        		{3,1,9, 3,6,10, color2YellowMeta}, // Yellow
+        		{11,1,9, 11,6,10, color2YellowMeta}, // Yellow
+        		{2,1,8, 2,6,8, color2YellowMeta}, // Yellow
+        		{12,1,8, 12,6,8, color2YellowMeta}, // Yellow
+        		{2,6,7, 2,6,7, color2YellowMeta}, // Yellow
+        		{12,6,7, 12,6,7, color2YellowMeta}, // Yellow
+        		{2,3,7, 2,4,7, color2YellowMeta}, // Yellow
+        		{12,3,7, 12,4,7, color2YellowMeta}, // Yellow
+        		{2,1,7, 2,1,7, color2YellowMeta}, // Yellow
+        		{12,1,7, 12,1,7, color2YellowMeta}, // Yellow
+        		{2,1,6, 2,6,6, color2YellowMeta}, // Yellow
+        		{12,1,6, 12,6,6, color2YellowMeta}, // Yellow
+        		{3,1,4, 3,6,5, color2YellowMeta}, // Yellow
+        		{11,1,4, 11,6,5, color2YellowMeta}, // Yellow
+        		{4,1,3, 5,6,3, color2YellowMeta}, // Yellow
+        		{9,1,3, 10,6,3, color2YellowMeta}, // Yellow
+        		{6,1,2, 6,6,2, color2YellowMeta}, // Yellow
+        		{8,1,2, 8,6,2, color2YellowMeta}, // Yellow
+        		{7,6,2, 7,6,2, color2YellowMeta}, // Yellow
+        		{7,3,2, 7,4,2, color2YellowMeta}, // Yellow
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -10256,6 +10277,8 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10294,10 +10317,10 @@ public class Witchery {
             // Stained Terracotta, part 1
         	for(int[] uvwuvwc : new int[][]{
         		// Front wall
-        		{8,3,3, 10,3,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{8,1,3, 10,1,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{8,3,5, 10,3,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{8,1,5, 10,1,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{8,3,3, 10,3,3, color1OrangeMeta},
+        		{8,1,3, 10,1,3, color1OrangeMeta},
+        		{8,3,5, 10,3,5, color1OrangeMeta},
+        		{8,1,5, 10,1,5, color1OrangeMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -10346,7 +10369,7 @@ public class Witchery {
         		})
             {
         		// Yellow
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor2 : 4), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, color2YellowMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -10580,6 +10603,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_BOOK_STORE : Reference.VN_LIBRARY, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -10671,6 +10696,9 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -10695,57 +10723,57 @@ public class Witchery {
             // Stained Terracotta, part 1
         	for(int[] uvwuvwc : new int[][]{
         		// Ground
-        		{2,0,4, 4,0,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,0,3, 2,0,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,0,3, 3,0,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,0,3, 4,0,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,0,2, 4,0,2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,0,4, 4,0,4, color3BrownMeta},
+        		{2,0,3, 2,0,3, color3BrownMeta},
+        		{3,0,3, 3,0,3, color2YellowMeta}, // Yellow
+        		{4,0,3, 4,0,3, color3BrownMeta},
+        		{2,0,2, 4,0,2, color3BrownMeta},
         		// Front wall
-        		{2,6,1, 2,6,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,7,1, 3,7,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{4,6,1, 4,6,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,4,1, 2,5,1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,4,1, 4,5,1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,3,1, 3,4,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,2,1, 4,2,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,1,1, 4,1,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,6,1, 2,6,1, color3BrownMeta},
+        		{3,7,1, 3,7,1, color3BrownMeta},
+        		{4,6,1, 4,6,1, color3BrownMeta},
+        		{2,4,1, 2,5,1, color2YellowMeta}, // Yellow
+        		{4,4,1, 4,5,1, color2YellowMeta}, // Yellow
+        		{3,3,1, 3,4,1, color1OrangeMeta},
+        		{3,2,1, 4,2,1, color1OrangeMeta},
+        		{3,1,1, 4,1,1, color3BrownMeta},
         		// Left wall
-        		{1,6,4, 1,6,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{1,7,3, 1,7,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{1,6,2, 1,6,2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{1,4,4, 1,5,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,5,3, 1,6,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,4,2, 1,5,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,3,3, 1,4,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,2,3, 1,2,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,1,3, 1,1,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{1,6,4, 1,6,4, color3BrownMeta},
+        		{1,7,3, 1,7,3, color3BrownMeta},
+        		{1,6,2, 1,6,2, color3BrownMeta},
+        		{1,4,4, 1,5,4, color2YellowMeta}, // Yellow
+        		{1,5,3, 1,6,3, color2YellowMeta}, // Yellow
+        		{1,4,2, 1,5,2, color2YellowMeta}, // Yellow
+        		{1,3,3, 1,4,3, color1OrangeMeta},
+        		{1,2,3, 1,2,4, color1OrangeMeta},
+        		{1,1,3, 1,1,4, color3BrownMeta},
         		// Right wall
-        		{5,6,4, 5,6,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,7,3, 5,7,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,6,2, 5,6,2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,4,2, 5,5,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,4,4, 5,5,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,2,4, 5,2,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,3,3, 5,4,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,2,2, 5,2,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,2,3, 5,2,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,1,2, 5,1,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{5,6,4, 5,6,4, color3BrownMeta},
+        		{5,7,3, 5,7,3, color3BrownMeta},
+        		{5,6,2, 5,6,2, color3BrownMeta},
+        		{5,4,2, 5,5,2, color2YellowMeta}, // Yellow
+        		{5,4,4, 5,5,4, color2YellowMeta}, // Yellow
+        		{5,2,4, 5,2,4, color1OrangeMeta},
+        		{5,3,3, 5,4,3, color1OrangeMeta},
+        		{5,2,2, 5,2,2, color1OrangeMeta},
+        		{5,2,3, 5,2,3, color3BrownMeta},
+        		{5,1,2, 5,1,4, color3BrownMeta},
         		// Back wall
-        		{2,6,5, 2,6,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,7,5, 3,7,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{4,6,5, 4,6,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{4,4,5, 4,5,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,4,5, 2,5,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,2,5, 2,2,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,3,5, 3,4,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{4,2,5, 4,2,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,2,5, 3,2,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,1,5, 4,1,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,6,5, 2,6,5, color3BrownMeta},
+        		{3,7,5, 3,7,5, color3BrownMeta},
+        		{4,6,5, 4,6,5, color3BrownMeta},
+        		{4,4,5, 4,5,5, color2YellowMeta}, // Yellow
+        		{2,4,5, 2,5,5, color2YellowMeta}, // Yellow
+        		{2,2,5, 2,2,5, color3BrownMeta},
+        		{3,3,5, 3,4,5, color3BrownMeta},
+        		{4,2,5, 4,2,5, color3BrownMeta},
+        		{3,2,5, 3,2,5, color3BrownMeta},
+        		{2,1,5, 4,1,5, color3BrownMeta},
         		// Top Crenelations
-        		{2,8,5, 2,9,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,8,5, 4,9,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{2,8,1, 2,9,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,8,1, 4,9,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{2,8,5, 2,9,5, color1OrangeMeta},
+        		{4,8,5, 4,9,5, color1OrangeMeta},
+        		{2,8,1, 2,9,1, color1OrangeMeta},
+        		{4,8,1, 4,9,1, color1OrangeMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -10769,10 +10797,10 @@ public class Witchery {
             // Stained Terracotta, part 2
         	for(int[] uvwuvwc : new int[][]{
         		// Top Crenelations
-        		{1,8,4, 1,9,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,8,4, 5,9,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,8,2, 1,9,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,8,2, 5,9,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{1,8,4, 1,9,4, color1OrangeMeta},
+        		{5,8,4, 5,9,4, color1OrangeMeta},
+        		{1,8,2, 1,9,2, color1OrangeMeta},
+        		{5,8,2, 5,9,2, color1OrangeMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -10873,7 +10901,7 @@ public class Witchery {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{3,5,4, 1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+            	{3,5,4, 1, color3BrownMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -11112,6 +11140,10 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1OrangeMeta = GeneralConfig.useVillageColors ? this.townColor : 1;
+        	int color2YellowMeta = GeneralConfig.useVillageColors ? this.townColor2 : 4;
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
+        	int color5WhiteMeta = GeneralConfig.useVillageColors ? this.townColor5 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -11136,255 +11168,255 @@ public class Witchery {
             // Stained Terracotta, part 1
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Front-left tower
-        		{2,5,5, 2,6,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,5,5, 4,6,5, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,4,5, 4,4,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,4,5, 3,5,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{2,3,5, 2,4,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,3,5, 3,3,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,1,5, 3,2,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,5,5, 2,6,5, color2YellowMeta}, // Yellow
+        		{4,5,5, 4,6,5, color2YellowMeta}, // Yellow
+        		{4,4,5, 4,4,5, color1OrangeMeta},
+        		{3,4,5, 3,5,5, color1OrangeMeta},
+        		{2,3,5, 2,4,5, color1OrangeMeta},
+        		{3,3,5, 3,3,5, color3BrownMeta},
+        		{2,1,5, 3,2,5, color3BrownMeta},
         		
-        		{1,5,4, 1,6,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,5,2, 1,6,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{1,3,4, 1,3,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,4,3, 1,5,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,3,2, 1,3,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,3,3, 1,3,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{1,1,2, 1,2,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{1,5,4, 1,6,4, color2YellowMeta}, // Yellow
+        		{1,5,2, 1,6,2, color2YellowMeta}, // Yellow
+        		{1,3,4, 1,3,4, color1OrangeMeta},
+        		{1,4,3, 1,5,3, color1OrangeMeta},
+        		{1,3,2, 1,3,2, color1OrangeMeta},
+        		{1,3,3, 1,3,3, color3BrownMeta},
+        		{1,1,2, 1,2,4, color3BrownMeta},
         		
-        		{5,5,4, 5,6,4, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,5,2, 5,6,2, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{5,4,4, 5,4,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,4,3, 5,5,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,3,2, 5,4,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,3,3, 5,3,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,1,2, 5,2,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{5,5,4, 5,6,4, color2YellowMeta}, // Yellow
+        		{5,5,2, 5,6,2, color2YellowMeta}, // Yellow
+        		{5,4,4, 5,4,4, color1OrangeMeta},
+        		{5,4,3, 5,5,3, color1OrangeMeta},
+        		{5,3,2, 5,4,2, color1OrangeMeta},
+        		{5,3,3, 5,3,3, color3BrownMeta},
+        		{5,1,2, 5,2,3, color3BrownMeta},
         		
-        		{2,5,1, 2,6,1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,5,1, 4,6,1, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{2,3,1, 2,3,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,4,1, 3,5,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,3,1, 4,3,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,3,1, 3,3,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,1,1, 4,2,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,5,1, 2,6,1, color2YellowMeta}, // Yellow
+        		{4,5,1, 4,6,1, color2YellowMeta}, // Yellow
+        		{2,3,1, 2,3,1, color1OrangeMeta},
+        		{3,4,1, 3,5,1, color1OrangeMeta},
+        		{4,3,1, 4,3,1, color1OrangeMeta},
+        		{3,3,1, 3,3,1, color3BrownMeta},
+        		{2,1,1, 4,2,1, color3BrownMeta},
         		
-        		{2,0,4, 4,0,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,0,3, 2,0,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,0,3, 3,0,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,0,3, 4,0,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,0,2, 4,0,2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,0,4, 4,0,4, color3BrownMeta},
+        		{2,0,3, 2,0,3, color3BrownMeta},
+        		{3,0,3, 3,0,3, color1OrangeMeta},
+        		{4,0,3, 4,0,3, color3BrownMeta},
+        		{2,0,2, 4,0,2, color3BrownMeta},
         		
         		// Left wall
-        		{3,4,10, 3,4,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,4,8, 3,4,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,4,6, 3,4,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,3,11, 3,3,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,3,9, 3,3,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{3,3,7, 3,3,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
+        		{3,4,10, 3,4,10, color2YellowMeta}, // Yellow
+        		{3,4,8, 3,4,8, color2YellowMeta}, // Yellow
+        		{3,4,6, 3,4,6, color2YellowMeta}, // Yellow
+        		{3,3,11, 3,3,11, color2YellowMeta}, // Yellow
+        		{3,3,9, 3,3,9, color2YellowMeta}, // Yellow
+        		{3,3,7, 3,3,7, color2YellowMeta}, // Yellow
         		
-        		{3,3,10, 3,3,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,3,8, 3,3,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,3,6, 3,3,6, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,2,11, 3,2,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,2,9, 3,2,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,2,7, 3,2,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,2,10, 3,2,10, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,2,8, 3,2,8, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,2,6, 3,2,6, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,1,6, 3,1,11, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{3,3,10, 3,3,10, color1OrangeMeta},
+        		{3,3,8, 3,3,8, color1OrangeMeta},
+        		{3,3,6, 3,3,6, color1OrangeMeta},
+        		{3,2,11, 3,2,11, color1OrangeMeta},
+        		{3,2,9, 3,2,9, color1OrangeMeta},
+        		{3,2,7, 3,2,7, color1OrangeMeta},
+        		{3,2,10, 3,2,10, color3BrownMeta},
+        		{3,2,8, 3,2,8, color3BrownMeta},
+        		{3,2,6, 3,2,6, color3BrownMeta},
+        		{3,1,6, 3,1,11, color3BrownMeta},
         		
         		// Back-left tower
-        		{2,9,16, 2,10,16, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,8,16, 3,8,16, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,9,16, 4,10,16, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{2,6,16, 2,7,16, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{4,6,16, 4,7,16, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{4,5,16, 4,5,16, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{2,5,16, 2,5,16, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{2,2,16, 2,3,16, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,3,16, 3,4,16, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,2,16, 4,3,16, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,2,16, 3,2,16, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,1,16, 4,1,16, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,9,16, 2,10,16, color1OrangeMeta},
+        		{3,8,16, 3,8,16, color1OrangeMeta},
+        		{4,9,16, 4,10,16, color1OrangeMeta},
+        		{2,6,16, 2,7,16, color3BrownMeta},
+        		{4,6,16, 4,7,16, color3BrownMeta},
+        		{4,5,16, 4,5,16, color5WhiteMeta},
+        		{2,5,16, 2,5,16, color5WhiteMeta},
+        		{2,2,16, 2,3,16, color1OrangeMeta},
+        		{3,3,16, 3,4,16, color1OrangeMeta},
+        		{4,2,16, 4,3,16, color1OrangeMeta},
+        		{3,2,16, 3,2,16, color3BrownMeta},
+        		{2,1,16, 4,1,16, color3BrownMeta},
         		
-        		{5,9,15, 5,10,15, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,9,13, 5,10,13, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,8,14, 5,8,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,7,14, 5,7,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,6,15, 5,6,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,6,14, 5,6,14, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{5,5,14, 5,5,15, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{5,4,14, 5,4,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,3,15, 5,3,15, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{5,3,14, 5,3,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{5,1,14, 5,2,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{5,9,15, 5,10,15, color1OrangeMeta},
+        		{5,9,13, 5,10,13, color1OrangeMeta},
+        		{5,8,14, 5,8,14, color1OrangeMeta},
+        		{5,7,14, 5,7,15, color3BrownMeta},
+        		{5,6,15, 5,6,15, color3BrownMeta},
+        		{5,6,14, 5,6,14, color5WhiteMeta},
+        		{5,5,14, 5,5,15, color5WhiteMeta},
+        		{5,4,14, 5,4,14, color1OrangeMeta},
+        		{5,3,15, 5,3,15, color1OrangeMeta},
+        		{5,3,14, 5,3,14, color3BrownMeta},
+        		{5,1,14, 5,2,15, color3BrownMeta},
         		
-        		{1,9,15, 1,10,15, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,9,13, 1,10,13, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,8,14, 1,8,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,6,15, 1,7,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{1,6,13, 1,7,13, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{1,5,15, 1,5,15, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{1,5,13, 1,5,13, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{1,2,15, 1,3,15, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,3,14, 1,4,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,2,13, 1,3,13, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{1,2,14, 1,2,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{1,1,13, 1,1,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{1,9,15, 1,10,15, color1OrangeMeta},
+        		{1,9,13, 1,10,13, color1OrangeMeta},
+        		{1,8,14, 1,8,14, color1OrangeMeta},
+        		{1,6,15, 1,7,15, color3BrownMeta},
+        		{1,6,13, 1,7,13, color3BrownMeta},
+        		{1,5,15, 1,5,15, color5WhiteMeta},
+        		{1,5,13, 1,5,13, color5WhiteMeta},
+        		{1,2,15, 1,3,15, color1OrangeMeta},
+        		{1,3,14, 1,4,14, color1OrangeMeta},
+        		{1,2,13, 1,3,13, color1OrangeMeta},
+        		{1,2,14, 1,2,14, color3BrownMeta},
+        		{1,1,13, 1,1,15, color3BrownMeta},
         		
-        		{2,9,12, 2,10,12, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{4,9,12, 4,10,12, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,8,12, 3,8,12, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{2,6,12, 2,7,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{4,6,12, 4,7,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{4,4,12, 4,5,12, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{2,5,12, 2,5,12, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{3,4,12, 3,4,12, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{3,3,12, 3,3,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,3,12, 2,3,12, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{2,1,12, 3,2,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,9,12, 2,10,12, color1OrangeMeta},
+        		{4,9,12, 4,10,12, color1OrangeMeta},
+        		{3,8,12, 3,8,12, color1OrangeMeta},
+        		{2,6,12, 2,7,12, color3BrownMeta},
+        		{4,6,12, 4,7,12, color3BrownMeta},
+        		{4,4,12, 4,5,12, color5WhiteMeta},
+        		{2,5,12, 2,5,12, color5WhiteMeta},
+        		{3,4,12, 3,4,12, color1OrangeMeta},
+        		{3,3,12, 3,3,12, color3BrownMeta},
+        		{2,3,12, 2,3,12, color1OrangeMeta},
+        		{2,1,12, 3,2,12, color3BrownMeta},
         		
-        		{2,0,15, 4,0,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,0,14, 2,0,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{3,0,14, 3,0,14, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{4,0,14, 4,0,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{2,0,13, 4,0,13, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{2,0,15, 4,0,15, color3BrownMeta},
+        		{2,0,14, 2,0,14, color3BrownMeta},
+        		{3,0,14, 3,0,14, color2YellowMeta}, // Yellow
+        		{4,0,14, 4,0,14, color3BrownMeta},
+        		{2,0,13, 4,0,13, color3BrownMeta},
         		
         		// Back wall
-        		{14,4,14, 14,4,14, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{14,2,14, 14,3,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,4,14, 13,4,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{12,4,14, 12,4,14, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{12,2,14, 12,3,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{11,3,14, 11,4,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,4,14, 10,4,14, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{10,2,14, 10,2,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{9,3,14, 9,4,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{8,4,14, 8,4,14, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{6,4,14, 6,4,14, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{8,2,14, 8,3,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{7,4,14, 7,4,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{6,2,14, 6,3,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{13,2,14, 13,2,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{11,2,14, 11,2,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{9,2,14, 9,2,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{7,2,14, 7,2,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{6,1,14, 14,1,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{14,4,14, 14,4,14, color2YellowMeta}, // Yellow
+        		{14,2,14, 14,3,14, color1OrangeMeta},
+        		{13,4,14, 13,4,14, color1OrangeMeta},
+        		{12,4,14, 12,4,14, color2YellowMeta}, // Yellow
+        		{12,2,14, 12,3,14, color1OrangeMeta},
+        		{11,3,14, 11,4,14, color1OrangeMeta},
+        		{10,4,14, 10,4,14, color2YellowMeta}, // Yellow
+        		{10,2,14, 10,2,14, color1OrangeMeta},
+        		{9,3,14, 9,4,14, color1OrangeMeta},
+        		{8,4,14, 8,4,14, color2YellowMeta}, // Yellow
+        		{6,4,14, 6,4,14, color2YellowMeta}, // Yellow
+        		{8,2,14, 8,3,14, color1OrangeMeta},
+        		{7,4,14, 7,4,14, color1OrangeMeta},
+        		{6,2,14, 6,3,14, color1OrangeMeta},
+        		{13,2,14, 13,2,14, color3BrownMeta},
+        		{11,2,14, 11,2,14, color3BrownMeta},
+        		{9,2,14, 9,2,14, color3BrownMeta},
+        		{7,2,14, 7,2,14, color3BrownMeta},
+        		{6,1,14, 14,1,14, color3BrownMeta},
         		
         		// Back-right tower
-        		{18,4,15, 18,5,15, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,4,15, 16,5,15, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,3,15, 17,4,15, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{18,2,15, 18,2,15, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{16,2,15, 16,2,15, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,2,15, 17,2,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{16,1,15, 18,1,15, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{18,4,15, 18,5,15, color2YellowMeta}, // Yellow
+        		{16,4,15, 16,5,15, color2YellowMeta}, // Yellow
+        		{17,3,15, 17,4,15, color1OrangeMeta},
+        		{18,2,15, 18,2,15, color1OrangeMeta},
+        		{16,2,15, 16,2,15, color1OrangeMeta},
+        		{17,2,15, 17,2,15, color3BrownMeta},
+        		{16,1,15, 18,1,15, color3BrownMeta},
         		
-        		{19,4,14, 19,5,14, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,4,12, 19,5,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{19,2,14, 19,2,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{19,3,13, 19,4,13, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{19,2,12, 19,2,12, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{19,2,13, 19,2,13, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{19,1,12, 19,1,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{19,4,14, 19,5,14, color2YellowMeta}, // Yellow
+        		{19,4,12, 19,5,12, color2YellowMeta}, // Yellow
+        		{19,2,14, 19,2,14, color1OrangeMeta},
+        		{19,3,13, 19,4,13, color1OrangeMeta},
+        		{19,2,12, 19,2,12, color1OrangeMeta},
+        		{19,2,13, 19,2,13, color3BrownMeta},
+        		{19,1,12, 19,1,14, color3BrownMeta},
         		
-        		{15,4,14, 15,5,14, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{15,4,12, 15,5,12, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{15,4,13, 15,4,13, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{15,3,13, 15,3,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{15,2,14, 15,2,14, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{15,2,13, 15,2,13, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{15,1,13, 15,1,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{15,4,14, 15,5,14, color2YellowMeta}, // Yellow
+        		{15,4,12, 15,5,12, color2YellowMeta}, // Yellow
+        		{15,4,13, 15,4,13, color1OrangeMeta},
+        		{15,3,13, 15,3,14, color1OrangeMeta},
+        		{15,2,14, 15,2,14, color1OrangeMeta},
+        		{15,2,13, 15,2,13, color3BrownMeta},
+        		{15,1,13, 15,1,14, color3BrownMeta},
         		
-        		{16,4,11, 16,5,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{18,4,11, 18,5,11, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,4,11, 17,4,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,3,11, 18,3,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{18,2,11, 18,2,11, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,2,11, 17,2,11, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{17,1,11, 18,1,11, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{16,4,11, 16,5,11, color2YellowMeta}, // Yellow
+        		{18,4,11, 18,5,11, color2YellowMeta}, // Yellow
+        		{17,4,11, 17,4,11, color1OrangeMeta},
+        		{17,3,11, 18,3,11, color1OrangeMeta},
+        		{18,2,11, 18,2,11, color1OrangeMeta},
+        		{17,2,11, 17,2,11, color3BrownMeta},
+        		{17,1,11, 18,1,11, color3BrownMeta},
         		
-        		{16,0,14, 18,0,14, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{18,0,13, 18,0,13, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{17,0,13, 17,0,13, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,0,13, 16,0,13, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{16,0,12, 18,0,12, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{16,0,14, 18,0,14, color3BrownMeta},
+        		{18,0,13, 18,0,13, color3BrownMeta},
+        		{17,0,13, 17,0,13, color2YellowMeta}, // Yellow
+        		{16,0,13, 16,0,13, color3BrownMeta},
+        		{16,0,12, 18,0,12, color3BrownMeta},
         		
         		// Right wall
-        		{17,4,7, 17,4,7, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,4,9, 17,4,9, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,3,6, 17,3,6, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,3,8, 17,3,8, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,3,10, 17,3,10, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{17,3,7, 17,3,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,3,9, 17,3,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,2,6, 17,2,6, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,2,8, 17,2,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,2,10, 17,2,10, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,2,7, 17,2,7, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{17,2,9, 17,2,9, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{17,1,6, 17,1,10, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{17,4,7, 17,4,7, color2YellowMeta}, // Yellow
+        		{17,4,9, 17,4,9, color2YellowMeta}, // Yellow
+        		{17,3,6, 17,3,6, color2YellowMeta}, // Yellow
+        		{17,3,8, 17,3,8, color2YellowMeta}, // Yellow
+        		{17,3,10, 17,3,10, color2YellowMeta}, // Yellow
+        		{17,3,7, 17,3,7, color1OrangeMeta},
+        		{17,3,9, 17,3,9, color1OrangeMeta},
+        		{17,2,6, 17,2,6, color1OrangeMeta},
+        		{17,2,8, 17,2,8, color1OrangeMeta},
+        		{17,2,10, 17,2,10, color1OrangeMeta},
+        		{17,2,7, 17,2,7, color3BrownMeta},
+        		{17,2,9, 17,2,9, color3BrownMeta},
+        		{17,1,6, 17,1,10, color3BrownMeta},
         		
         		// Front-right tower
-        		{18,8,5, 18,9,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{16,8,5, 16,9,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,7,5, 17,7,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{18,6,5, 18,6,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{16,6,5, 16,6,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{17,5,5, 17,6,5, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{18,4,5, 18,5,5, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{16,4,5, 16,5,5, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{17,4,5, 17,4,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,2,5, 18,3,5, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,1,5, 18,1,5, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{18,8,5, 18,9,5, color1OrangeMeta},
+        		{16,8,5, 16,9,5, color1OrangeMeta},
+        		{17,7,5, 17,7,5, color3BrownMeta},
+        		{18,6,5, 18,6,5, color3BrownMeta},
+        		{16,6,5, 16,6,5, color3BrownMeta},
+        		{17,5,5, 17,6,5, color5WhiteMeta},
+        		{18,4,5, 18,5,5, color5WhiteMeta},
+        		{16,4,5, 16,5,5, color5WhiteMeta},
+        		{17,4,5, 17,4,5, color1OrangeMeta},
+        		{17,2,5, 18,3,5, color1OrangeMeta},
+        		{17,1,5, 18,1,5, color3BrownMeta},
         		
-        		{19,8,4, 19,9,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{19,7,3, 19,7,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{19,6,4, 19,6,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{19,6,2, 19,6,2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{19,4,4, 19,5,4, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{19,4,2, 19,5,2, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{19,3,3, 19,4,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{19,2,4, 19,2,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{19,2,2, 19,2,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{19,2,3, 19,2,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{19,1,2, 19,1,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{19,8,4, 19,9,4, color1OrangeMeta},
+        		{19,7,3, 19,7,3, color3BrownMeta},
+        		{19,6,4, 19,6,4, color3BrownMeta},
+        		{19,6,2, 19,6,2, color3BrownMeta},
+        		{19,4,4, 19,5,4, color5WhiteMeta},
+        		{19,4,2, 19,5,2, color5WhiteMeta},
+        		{19,3,3, 19,4,3, color1OrangeMeta},
+        		{19,2,4, 19,2,4, color1OrangeMeta},
+        		{19,2,2, 19,2,2, color1OrangeMeta},
+        		{19,2,3, 19,2,3, color3BrownMeta},
+        		{19,1,2, 19,1,4, color3BrownMeta},
         		
-        		{15,8,4, 15,9,4, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{15,8,2, 15,9,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{15,7,3, 15,7,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{15,6,4, 15,6,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{15,6,2, 15,6,2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{15,4,4, 15,5,4, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{15,4,2, 15,5,2, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{15,3,3, 15,3,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{15,2,2, 15,3,3, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{15,1,2, 15,1,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{15,8,4, 15,9,4, color1OrangeMeta},
+        		{15,8,2, 15,9,2, color1OrangeMeta},
+        		{15,7,3, 15,7,3, color3BrownMeta},
+        		{15,6,4, 15,6,4, color3BrownMeta},
+        		{15,6,2, 15,6,2, color3BrownMeta},
+        		{15,4,4, 15,5,4, color5WhiteMeta},
+        		{15,4,2, 15,5,2, color5WhiteMeta},
+        		{15,3,3, 15,3,3, color1OrangeMeta},
+        		{15,2,2, 15,3,3, color1OrangeMeta},
+        		{15,1,2, 15,1,3, color3BrownMeta},
         		
-        		{18,8,1, 18,9,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{16,8,1, 16,9,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{18,6,1, 18,6,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{17,7,1, 17,7,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{16,6,1, 16,6,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{18,4,1, 18,5,1, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{16,4,1, 16,5,1, GeneralConfig.useVillageColors ? this.townColor5 : 0}, // White
-        		{17,3,1, 17,4,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{18,2,1, 18,2,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{16,2,1, 16,2,1, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{17,2,1, 17,2,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{16,1,1, 18,1,1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{18,8,1, 18,9,1, color1OrangeMeta},
+        		{16,8,1, 16,9,1, color1OrangeMeta},
+        		{18,6,1, 18,6,1, color3BrownMeta},
+        		{17,7,1, 17,7,1, color3BrownMeta},
+        		{16,6,1, 16,6,1, color3BrownMeta},
+        		{18,4,1, 18,5,1, color5WhiteMeta},
+        		{16,4,1, 16,5,1, color5WhiteMeta},
+        		{17,3,1, 17,4,1, color1OrangeMeta},
+        		{18,2,1, 18,2,1, color1OrangeMeta},
+        		{16,2,1, 16,2,1, color1OrangeMeta},
+        		{17,2,1, 17,2,1, color3BrownMeta},
+        		{16,1,1, 18,1,1, color3BrownMeta},
         		
-        		{16,0,4, 18,0,4, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{18,0,3, 18,0,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{17,0,3, 17,0,3, GeneralConfig.useVillageColors ? this.townColor2 : 4}, // Yellow
-        		{16,0,3, 16,0,3, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-        		{16,0,2, 18,0,2, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+        		{16,0,4, 18,0,4, color3BrownMeta},
+        		{18,0,3, 18,0,3, color3BrownMeta},
+        		{17,0,3, 17,0,3, color2YellowMeta}, // Yellow
+        		{16,0,3, 16,0,3, color3BrownMeta},
+        		{16,0,2, 18,0,2, color3BrownMeta},
         		
         		// Central well
-        		{8,4,8, 8,4,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{9,4,7, 9,4,7, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{9,4,9, 9,4,9, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
-        		{10,4,8, 10,4,8, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{8,4,8, 8,4,8, color1OrangeMeta},
+        		{9,4,7, 9,4,7, color1OrangeMeta},
+        		{9,4,9, 9,4,9, color1OrangeMeta},
+        		{10,4,8, 10,4,8, color1OrangeMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -11452,7 +11484,7 @@ public class Witchery {
         	
             // Stained Terracotta, part 2
         	for (int[] uvwuvwc : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
-        		{19,8,2, 19,9,2, GeneralConfig.useVillageColors ? this.townColor : 1}, // Orange
+        		{19,8,2, 19,9,2, color1OrangeMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -11531,9 +11563,9 @@ public class Witchery {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{2,1,3, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-            	{4,1,3, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
-            	{18,5,3, 0, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+            	{2,1,3, 0, color3BrownMeta},
+            	{4,1,3, 0, color3BrownMeta},
+            	{18,5,3, 0, color3BrownMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -13562,6 +13594,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_BOOK_STORE : Reference.VN_LIBRARY, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -14307,6 +14341,9 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2WhiteMeta = GeneralConfig.useVillageColors ? this.townColor2 : 0;
+        	int color3RedMeta = GeneralConfig.useVillageColors ? this.townColor3 : 14;
+        	int color4LightGrayMeta = GeneralConfig.useVillageColors ? this.townColor4 : 8;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -14799,10 +14836,10 @@ public class Witchery {
             
             // Stained Glass Panes
         	for(int[] uvwm : new int[][]{
-        		{4,3,16, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-        		{14,3,16, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-        		{4,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-        		{14,3,4, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+        		{4,3,16, color2WhiteMeta},
+        		{14,3,16, color2WhiteMeta},
+        		{4,3,4, color2WhiteMeta},
+        		{14,3,4, color2WhiteMeta},
             	})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.stained_glass_pane, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB);	
@@ -14900,13 +14937,13 @@ public class Witchery {
         	// Wool - carpet prevented villagers from going through the door
         	for(int[] uvwm : new int[][]{
         		// Back-left
-        		{14,2,5, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-        		{15,2,5, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-        		{15,3,5, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-        		{15,2,7, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-        		{14,2,6, GeneralConfig.useVillageColors ? this.townColor4 : 8}, // Light Gray
-        		{15,2,6, GeneralConfig.useVillageColors ? this.townColor4 : 8}, // Light Gray
-        		{15,3,7, GeneralConfig.useVillageColors ? this.townColor4 : 8}, // Light Gray
+        		{14,2,5, color2WhiteMeta},
+        		{15,2,5, color2WhiteMeta},
+        		{15,3,5, color3RedMeta},
+        		{15,2,7, color3RedMeta},
+        		{14,2,6, color4LightGrayMeta}, // Light Gray
+        		{15,2,6, color4LightGrayMeta}, // Light Gray
+        		{15,3,7, color4LightGrayMeta}, // Light Gray
         		})
             {
         		this.placeBlockAtCurrentPosition(world, Blocks.wool, uvwm[3], uvwm[0], uvwm[1], uvwm[2], structureBB); 
@@ -14916,9 +14953,9 @@ public class Witchery {
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{4,4,9, 1, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-            	{4,3,9, 1, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
-            	{4,2,9, 1, GeneralConfig.useVillageColors ? this.townColor2 : 0}, // White
+            	{4,4,9, 1, color2WhiteMeta},
+            	{4,3,9, 1, color2WhiteMeta},
+            	{4,2,9, 1, color2WhiteMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -15161,12 +15198,12 @@ public class Witchery {
     				// isHanging
     				// color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{8,7,5, 0, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{9,7,5, 0, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{10,7,5, 0, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{8,7,15, 2, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{9,7,15, 2, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
-    				{10,7,15, 2, 1, GeneralConfig.useVillageColors ? this.townColor3 : 14}, // Red
+    				{8,7,5, 0, 1, color3RedMeta},
+    				{9,7,5, 0, 1, color3RedMeta},
+    				{10,7,5, 0, 1, color3RedMeta},
+    				{8,7,15, 2, 1, color3RedMeta},
+    				{9,7,15, 2, 1, color3RedMeta},
+    				{10,7,15, 2, 1, color3RedMeta},
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -15352,6 +15389,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_KEEP : ChestGenHooks.VILLAGE_BLACKSMITH, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -15443,6 +15482,10 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
+        	int color3OrangeMeta = GeneralConfig.useVillageColors ? this.townColor3 : 1;
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -15574,24 +15617,24 @@ public class Witchery {
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{
         		// Front wall
-        		{2,2,1, 2,2,1, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{3,0,1, 3,0,1, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,2,1, 4,2,1, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
+        		{2,2,1, 2,2,1, color4CyanMeta},
+        		{3,0,1, 3,0,1, color4CyanMeta},
+        		{4,2,1, 4,2,1, color4CyanMeta},
         		// Back wall
-        		{2,2,5, 2,3,5, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{4,2,5, 4,3,5, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{2,2,5, 2,3,5, color3OrangeMeta},
+        		{4,2,5, 4,3,5, color3OrangeMeta},
         		// Left wall
-        		{1,2,2, 1,3,2, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{1,2,4, 1,3,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{1,2,2, 1,3,2, color3OrangeMeta},
+        		{1,2,4, 1,3,4, color3OrangeMeta},
         		// Right wall
-        		{5,2,2, 5,3,2, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
-        		{5,2,4, 5,3,4, GeneralConfig.useVillageColors ? this.townColor3 : 1}, // Orange
+        		{5,2,2, 5,3,2, color3OrangeMeta},
+        		{5,2,4, 5,3,4, color3OrangeMeta},
         		// Floor
-        		{2,0,4, 4,0,4, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{2,0,3, 2,0,3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{3,0,3, 3,0,3, GeneralConfig.useVillageColors ? this.townColor4 : 9}, // Cyan
-        		{4,0,3, 4,0,3, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-        		{2,0,2, 4,0,2, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+        		{2,0,4, 4,0,4, color1WhiteMeta},
+        		{2,0,3, 2,0,3, color1WhiteMeta},
+        		{3,0,3, 3,0,3, color4CyanMeta},
+        		{4,0,3, 4,0,3, color1WhiteMeta},
+        		{2,0,2, 4,0,2, color1WhiteMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -15735,11 +15778,11 @@ public class Witchery {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Left wall
-        		{1,2,3, 1,3,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{1,2,3, 1,3,3, color4CyanMeta},
         		// Right wall
-        		{5,2,3, 5,3,3, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{5,2,3, 5,3,3, color4CyanMeta},
         		// Back wall
-        		{3,2,5, 3,3,5, (GeneralConfig.useVillageColors? this.townColor4 : 9)}, // Cyan
+        		{3,2,5, 3,3,5, color4CyanMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -15828,7 +15871,7 @@ public class Witchery {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{4,1,2, 2, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
+            	{4,1,2, 2, color2RedMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -17069,6 +17112,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_BOOK_STORE : Reference.VN_LIBRARY, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -17160,6 +17205,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -17316,7 +17362,7 @@ public class Witchery {
     		}
         	
         	
-            // Stained Terracotta
+            // Stained Terracotta - Cyan
         	for (int[] uvw : new int[][]{ // Orientation - 0: leftward, 1: rightward, 3:backward, 2:forward
         		// Back wall
         		{6,6,4}, {7,6,4}, {8,6,4}, 
@@ -17342,7 +17388,7 @@ public class Witchery {
         		})
             {
         		// Cyan
-        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor4 : 9), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.stained_hardened_clay, color4CyanMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
     		
     		
@@ -17670,6 +17716,8 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color2RedMeta = GeneralConfig.useVillageColors ? this.townColor2 : 14;
+        	int color4CyanMeta = GeneralConfig.useVillageColors ? this.townColor4 : 9;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -17869,7 +17917,7 @@ public class Witchery {
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
-        				Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor4 : 9), Blocks.stained_hardened_clay, (GeneralConfig.useVillageColors ? this.townColor4 : 9), false);
+        				Blocks.stained_hardened_clay, color4CyanMeta, Blocks.stained_hardened_clay, color4CyanMeta, false);
             }
     		
     		
@@ -18134,9 +18182,9 @@ public class Witchery {
             	// u, v, w of foot
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
             	// Color meta
-            	{1,1,9, 0, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
-            	{1,1,10, 2, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
-            	{4,1,10, 2, GeneralConfig.useVillageColors ? this.townColor2 : 14}, // Red
+            	{1,1,9, 0, color2RedMeta},
+            	{1,1,10, 2, color2RedMeta},
+            	{4,1,10, 2, color2RedMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -18378,6 +18426,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_KEEP : ChestGenHooks.VILLAGE_BLACKSMITH, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -18473,6 +18523,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -18692,7 +18743,7 @@ public class Witchery {
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
         		// Upstairs
-        		{4,6,5, 6,6,7, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+        		{4,6,5, 6,6,7, color1PurpleMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
@@ -18702,7 +18753,7 @@ public class Witchery {
             // Beds
             for (int[] uvwoc : new int[][]{ // u, v, w, orientation, color meta
             	// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-            	{6,6,8, 3, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+            	{6,6,8, 3, color1PurpleMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -20077,6 +20128,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_BOOK_STORE : Reference.VN_LIBRARY, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -20173,6 +20226,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -20250,9 +20304,9 @@ public class Witchery {
             // Stained Terracotta
         	for(int[] uvwuvwc : new int[][]{
         		// Foundation
-        		{5,2,8, 5,2,9, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{2,2,6, 8,2,7, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{5,2,3, 5,2,5, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+        		{5,2,8, 5,2,9, color1PurpleMeta},
+        		{2,2,6, 8,2,7, color1PurpleMeta},
+        		{5,2,3, 5,2,5, color1PurpleMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -20523,8 +20577,8 @@ public class Witchery {
     				// isHanging
     				// color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{4,2,1, 2, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-    				{6,2,1, 2, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+    				{4,2,1, 2, 1, color1PurpleMeta},
+    				{6,2,1, 2, 1, color1PurpleMeta},
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -20750,6 +20804,7 @@ public class Witchery {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -20903,9 +20958,9 @@ public class Witchery {
         	
             // Stained Terracotta
         	for (int[] uvwuvwc : new int[][]{
-        		{18,1,17, 18,1,17, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{17,1,15, 19,1,16, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-        		{18,1,14, 18,1,14, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+        		{18,1,17, 18,1,17, color1PurpleMeta},
+        		{17,1,15, 19,1,16, color1PurpleMeta},
+        		{18,1,14, 18,1,14, color1PurpleMeta},
         		})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwc[0], uvwuvwc[1], uvwuvwc[2], uvwuvwc[3], uvwuvwc[4], uvwuvwc[5], 
@@ -21067,7 +21122,7 @@ public class Witchery {
             
             
             // Wool
-            Block woolBlock = Blocks.wool; int woolMeta = (GeneralConfig.useVillageColors ? this.townColor : 10); // Purple
+            Block woolBlock = Blocks.wool; int woolMeta = color1PurpleMeta; // Purple
             for (int[] uvwuvw : new int[][]{
             	{18,2,8, 21,2,8}, 
             	{18,3,7, 21,3,7}, 
@@ -21359,12 +21414,12 @@ public class Witchery {
             	// Color meta
             	
             	// Tent
-            	{20,1,7, 3, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-            	{20,1,5, 3, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+            	{20,1,7, 3, color1PurpleMeta},
+            	{20,1,5, 3, color1PurpleMeta},
             	// Tower
-            	{4,10,17, 0, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-            	{4,9,17, 0, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-            	{4,8,17, 0, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+            	{4,10,17, 0, color1PurpleMeta},
+            	{4,9,17, 0, color1PurpleMeta},
+            	{4,8,17, 0, color1PurpleMeta},
             })
             {
             	for (boolean isHead : new boolean[]{false, true})
@@ -23047,6 +23102,8 @@ public class Witchery {
                 		ItemStack frameItem = ChestGenHooks.getOneItem(VillageNames.witcheryLoaded ? Reference.WY_BOOK_STORE : Reference.VN_LIBRARY, random);
                     	if (frameItem != null)
                     	{
+                            // Ensure it's only one in the stack
+                            if (frameItem.stackSize > 1) {frameItem = new ItemStack(frameItem.getItem(), 1, frameItem.getItemDamage());}
                     		itemFrame.setDisplayedItem(frameItem);
                     		world.spawnEntityInWorld(itemFrame);
                     	}
@@ -23141,6 +23198,7 @@ public class Witchery {
             // In the event that this village construction is resuming after being unloaded
             // you may need to reestablish the village name/color/type info
             this.populateVillageFields(world);
+        	int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
 
             Object[] blockObject;
             blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -23587,8 +23645,8 @@ public class Witchery {
                 // u, v, w of foot
                 // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
                 // Color meta
-                {5,1,4, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
-                {5,1,2, 1, GeneralConfig.useVillageColors ? this.townColor : 0}, // White
+                {5,1,4, 1, color1WhiteMeta},
+                {5,1,2, 1, color1WhiteMeta},
             })
             {
                 for (boolean isHead : new boolean[]{false, true})
@@ -24324,19 +24382,6 @@ public class Witchery {
                 })
             {
                 this.placeBlockAtCurrentPosition(world, biomeTrapdoorBlock, StructureVillageVN.getTrapdoorMeta(uvwomv[3], this.coordBaseMode, uvwomv[4]==1, uvwomv[5]==1), uvwomv[0], uvwomv[1], uvwomv[2], structureBB);
-            }
-            
-            
-            // Fence
-            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0]; int biomeFenceMeta = (Integer)blockObject[1]; 
-            for(int[] uvwuvw : new int[][]{
-                // Awning
-//                {7,3,13, 7,4,13}, {11,3,13, 11,4,13}, 
-                // Tower cap
-//                {14,26,16, 14,27,16}, 
-                })
-            {
-                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeFenceBlock, biomeFenceMeta, biomeFenceBlock, biomeFenceMeta, false);
             }
             
             

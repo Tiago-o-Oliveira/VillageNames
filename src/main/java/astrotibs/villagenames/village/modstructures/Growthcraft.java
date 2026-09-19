@@ -12,7 +12,6 @@ import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.utility.CropAndSoilBlockstates;
 import astrotibs.villagenames.utility.FunctionsVN;
-import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.FunctionsVN.BlockMetaPair;
 import astrotibs.villagenames.utility.FunctionsVN.MaterialType;
 import astrotibs.villagenames.utility.Reference;
@@ -2174,6 +2173,7 @@ public class Growthcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1LimeMeta = GeneralConfig.useVillageColors ? this.townColor : 5;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -2542,14 +2542,14 @@ public class Growthcraft {
         	Object[] tryGlazedTerracotta;
         	for (int[] uvwoc : new int[][]{ // u,v,w, orientation, dye color
         		// Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
-        		{1,4,6, 3, GeneralConfig.useVillageColors ? this.townColor: 5}, // Lime
-        		{1,4,5, 0, GeneralConfig.useVillageColors ? this.townColor: 5}, // Lime	
-        		{1,3,6, 2, GeneralConfig.useVillageColors ? this.townColor: 5}, // Lime
-        		{1,3,5, 1, GeneralConfig.useVillageColors ? this.townColor: 5}, // Lime
-        		{1,2,6, 3, GeneralConfig.useVillageColors ? this.townColor: 5}, // Lime
-        		{1,2,5, 0, GeneralConfig.useVillageColors ? this.townColor: 5}, // Lime
-        		{1,1,6, 2, GeneralConfig.useVillageColors ? this.townColor: 5}, // Lime
-        		{1,1,5, 1, GeneralConfig.useVillageColors ? this.townColor: 5}, // Lime
+        		{1,4,6, 3, color1LimeMeta}, // Lime
+        		{1,4,5, 0, color1LimeMeta}, // Lime	
+        		{1,3,6, 2, color1LimeMeta}, // Lime
+        		{1,3,5, 1, color1LimeMeta}, // Lime
+        		{1,2,6, 3, color1LimeMeta}, // Lime
+        		{1,2,5, 0, color1LimeMeta}, // Lime
+        		{1,1,6, 2, color1LimeMeta}, // Lime
+        		{1,1,5, 1, color1LimeMeta}, // Lime
            		})
         	{
         		tryGlazedTerracotta = ModObjects.chooseModGlazedTerracotta(uvwoc[4], StructureVillageVN.chooseGlazedTerracottaMeta(uvwoc[3], this.coordBaseMode));
@@ -4263,6 +4263,7 @@ public class Growthcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -4553,9 +4554,9 @@ public class Growthcraft {
             // Stained Glass Blocks
         	for(int[] uvwuvwm : new int[][]{
         		// Left tower
-        		{2,7,7, 4,7,7, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-        		{6,7,7, 8,7,7, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
-        		{10,7,7, 12,7,7, GeneralConfig.useVillageColors ? this.townColor4 : 0}, // White
+        		{2,7,7, 4,7,7, color4WhiteMeta},
+        		{6,7,7, 8,7,7, color4WhiteMeta},
+        		{10,7,7, 12,7,7, color4WhiteMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass, uvwuvwm[6], Blocks.stained_glass, uvwuvwm[6], false);
@@ -4890,6 +4891,7 @@ public class Growthcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -5128,15 +5130,15 @@ public class Growthcraft {
             // Stained Glass Panes
         	for(int[] uvwuvwm : new int[][]{
         		// Back windows
-        		{7,2,10, 8,2,10, (GeneralConfig.useVillageColors? this.townColor4 : 0)}, // White
+        		{7,2,10, 8,2,10, color4WhiteMeta},
         		// Left windows
-        		{3,2,5, 3,2,5, (GeneralConfig.useVillageColors? this.townColor4 : 0)}, // White
-        		{3,2,8, 3,2,8, (GeneralConfig.useVillageColors? this.townColor4 : 0)}, // White
+        		{3,2,5, 3,2,5, color4WhiteMeta},
+        		{3,2,8, 3,2,8, color4WhiteMeta},
         		// Right windows
-        		{9,2,5, 9,2,5, (GeneralConfig.useVillageColors? this.townColor4 : 0)}, // White
-        		{9,2,8, 9,2,8, (GeneralConfig.useVillageColors? this.townColor4 : 0)}, // White
+        		{9,2,5, 9,2,5, color4WhiteMeta},
+        		{9,2,8, 9,2,8, color4WhiteMeta},
         		// Front windows
-        		{4,2,3, 5,2,3, (GeneralConfig.useVillageColors? this.townColor4 : 0)}, // White
+        		{4,2,3, 5,2,3, color4WhiteMeta},
             	})
             {
         		this.fillWithMetadataBlocks(world, structureBB, uvwuvwm[0], uvwuvwm[1], uvwuvwm[2], uvwuvwm[3], uvwuvwm[4], uvwuvwm[5], Blocks.stained_glass_pane, uvwuvwm[6], Blocks.stained_glass_pane, uvwuvwm[6], false);
@@ -6513,6 +6515,7 @@ public class Growthcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color3BrownMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -6600,7 +6603,7 @@ public class Growthcraft {
             
         	
             // Stained Terracotta
-        	int colorMeta = GeneralConfig.useVillageColors ? this.townColor3 : 12; // brown
+        	int colorMeta = color3BrownMeta; // brown
         	for (int[] uvw : new int[][]{
         		{3,0,8}, {5,0,8}, 
         		{2,0,7}, {4,0,7}, {6,0,7}, 
@@ -6819,7 +6822,7 @@ public class Growthcraft {
 			{
     			for (int[] uvwohc : new int[][]{ // u, v, w, orientation, isHanging, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{4,3,0, 2, 1, GeneralConfig.useVillageColors ? this.townColor3 : 12}, // Brown
+    				{4,3,0, 2, 1, color3BrownMeta},
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -13258,6 +13261,7 @@ public class Growthcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -13649,11 +13653,11 @@ public class Growthcraft {
 			{
     			for (int[] uvwohc : new int[][]{ // u, v, w, orientation, isHanging, color
     				// 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
-    				{11,7,10, 0, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-    				{12,7,10, 0, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-    				{13,7,10, 0, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-    				{14,7,10, 0, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
-    				{15,7,10, 0, 1, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+    				{11,7,10, 0, 1, color1PurpleMeta},
+    				{12,7,10, 0, 1, color1PurpleMeta},
+    				{13,7,10, 0, 1, color1PurpleMeta},
+    				{14,7,10, 0, 1, color1PurpleMeta},
+    				{15,7,10, 0, 1, color1PurpleMeta},
     			})
     			{
         			int bannerXBB = uvwohc[0];
@@ -13813,6 +13817,7 @@ public class Growthcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+        	int color1PurpleMeta = GeneralConfig.useVillageColors ? this.townColor : 10;
 
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -14121,7 +14126,7 @@ public class Growthcraft {
             
         	// Carpet
         	for(int[] uvwuvw : new int[][]{
-        		{4,2,6, 5,2,8, GeneralConfig.useVillageColors ? this.townColor : 10}, // Purple
+        		{4,2,6, 5,2,8, color1PurpleMeta},
         		})
             {
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], Blocks.carpet, uvwuvw[6], Blocks.carpet, uvwuvw[6], false);	
