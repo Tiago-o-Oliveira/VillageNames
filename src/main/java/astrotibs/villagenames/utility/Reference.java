@@ -114,7 +114,12 @@ public class Reference
 	DESCRIPTION_NEWLINE_BAR_WEIGHTING_INSTRUCTIONS = "\nEntries have a weight of 1 unless a bar and number is added specifying a different weight (e.g. | 1.4)",
 	DESCRIPTION_PREFIXES = "Prefixes that can occur before the core name."+DESCRIPTION_NEWLINE_BAR_WEIGHTING_INSTRUCTIONS,
 	DESCRIPTION_ROOT_INITIAL = "Core names begin with one of these half-syllables. Use _ to represent a space."+DESCRIPTION_NEWLINE_BAR_WEIGHTING_INSTRUCTIONS,
-	DESCRIPTION_ROOT_SYLLABLES = "Core names insert zero or more of these elements to build to their target lengths. Use _ to represent a space, and ^ for a blank entry."+DESCRIPTION_NEWLINE_BAR_WEIGHTING_INSTRUCTIONS,
+	DESCRIPTION_ROOT_SYLLABLES = "Core names insert zero or more of these elements to build to their target lengths. Use _ to represent a space, and ^ for a blank entry."
+	        + "\nWeighting depends on whether a bar and numbers are included after the element:"
+	        + "\nnhi - has a weighting of 1 for the first possible position, and 0 for all later positions."
+	        + "\nsca | 2 - has a weighting of 2 for the first possible position, and 0 for all later positions."
+	        + "\nya | 5 0 1 - has a weighting of 5 for the first position, 0 for the second, 1 for the third, and 0 for all later positions."
+	        + "\nIf a position has 0 for all elements, one will be chosen weighted-randomly from all possible positions.",
 	DESCRIPTION_ROOT_TERMINAL = "Core names end with one of these half-syllables. Use _ to represent a space, and ^ for a blank entry.\nThe raw number of ^ entries will be used to determine how frequently a name ends in a vowel sound. Modify with care."+DESCRIPTION_NEWLINE_BAR_WEIGHTING_INSTRUCTIONS,
 	DESCRIPTION_SUFFIXES = "Suffixes that can occur after the core name."+DESCRIPTION_NEWLINE_BAR_WEIGHTING_INSTRUCTIONS,
 	DESCRIPTION_SYLLABLE_COUNT_WEIGHTING = "How often core names of various lengths are generated. The number in the Nth row is the weighting for N-syllable names.",
