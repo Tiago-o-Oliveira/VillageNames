@@ -46,29 +46,32 @@ public class NameGenerator {
 	 * [3] suffix
 	 */
 	
-	private static LinkedHashMap<String, Float> master_prefix_weight_map = new LinkedHashMap<String, Float>();
-	private static LinkedHashMap<String, Float> master_root_initial_weight_map = new LinkedHashMap<String, Float>();
-	private static LinkedHashMap<String, Float> master_root_middle_weight_map = new LinkedHashMap<String, Float>();
-	private static LinkedHashMap<String, Float> master_root_terminal_weight_map = new LinkedHashMap<String, Float>();
-	private static LinkedHashMap<String, Float> master_suffix_weight_map = new LinkedHashMap<String, Float>();
-	private static LinkedHashMap<Integer, Float> master_middle_syllable_count_weight_map = new LinkedHashMap<Integer, Float>();
+	private static LinkedHashMap<String, Double> master_prefix_weight_map = new LinkedHashMap<String, Double>();
+	private static LinkedHashMap<String, Double> master_root_initial_weight_map = new LinkedHashMap<String, Double>();
+	private static LinkedHashMap<String, double[]> master_root_middle_weight_per_position_map = new LinkedHashMap<String, double[]>();
+    private static LinkedHashMap<String, Double> master_root_middle_weight_map_position_agnostic = new LinkedHashMap<String, Double>();
+	private static LinkedHashMap<String, Double> master_root_terminal_weight_map = new LinkedHashMap<String, Double>();
+	private static LinkedHashMap<String, Double> master_suffix_weight_map = new LinkedHashMap<String, Double>();
+	private static LinkedHashMap<Integer, Double> master_middle_syllable_count_weight_map = new LinkedHashMap<Integer, Double>();
 	
 	private static float master_prefix_chance_weighted_sum = 0F;
 	private static float master_suffix_chance_weighted_sum = 0F;
 	private static float master_root_initial_sum_of_weights = 0F;
 	
 	public static void prepareSyllablePool(
-			LinkedHashMap<String, Float> prefix_weight_map,
-			LinkedHashMap<String, Float> root_initial_weight_map,
-			LinkedHashMap<String, Float> root_middle_weight_map,
-			LinkedHashMap<String, Float> root_terminal_weight_map,
-			LinkedHashMap<String, Float> suffix_weight_map,
+			LinkedHashMap<String, Double> prefix_weight_map,
+			LinkedHashMap<String, Double> root_initial_weight_map,
+			LinkedHashMap<String, double[]> root_middle_weight_per_position_map,
+			LinkedHashMap<String, Double> root_terminal_weight_map,
+			LinkedHashMap<String, Double> suffix_weight_map,
 			float prefix_chance,
 			float suffix_chance,
-			float[] syllable_count_weighting
+			double[] syllable_count_weighting
 			)
 	{
-		float weight=0;
+	    // Re-usable worker variables
+		double weight = 0;
+		double[] weight_array = new double[6];
 		
 		// Add syllables to the master maps
 		for (String entry : prefix_weight_map.keySet())
@@ -76,40 +79,43 @@ public class NameGenerator {
 			weight = prefix_weight_map.get(entry);
 			master_prefix_weight_map.put(entry, weight + (master_prefix_weight_map.keySet().contains(entry) ? master_prefix_weight_map.get(entry) : 0));
 		}
-		
-		int root_initial_sum_of_weights = 0;
+
+        float root_initial_sum_of_weights = 0;
 		for (String entry : root_initial_weight_map.keySet())
 		{
-			weight = root_initial_weight_map.get(entry);
-			master_root_initial_weight_map.put(entry, weight + (master_root_initial_weight_map.keySet().contains(entry) ? master_root_initial_weight_map.get(entry) : 0));
-			root_initial_sum_of_weights += weight;
+            weight = root_initial_weight_map.get(entry);
+            master_root_initial_weight_map.put(entry, weight + (master_root_initial_weight_map.keySet().contains(entry) ? master_root_initial_weight_map.get(entry) : 0));
+            root_initial_sum_of_weights += weight;
 		}
-		master_prefix_chance_weighted_sum += root_initial_sum_of_weights * prefix_chance;
-		master_suffix_chance_weighted_sum += root_initial_sum_of_weights * suffix_chance;
-		master_root_initial_sum_of_weights += root_initial_sum_of_weights;
+        master_prefix_chance_weighted_sum += root_initial_sum_of_weights * prefix_chance;
+        master_suffix_chance_weighted_sum += root_initial_sum_of_weights * suffix_chance;
+        master_root_initial_sum_of_weights += root_initial_sum_of_weights;
 		
-		for (String entry : root_middle_weight_map.keySet())
+        // Middle syllables on a per-position basis
+		for (String entry : root_middle_weight_per_position_map.keySet())
 		{
-			weight = root_middle_weight_map.get(entry);
-			master_root_middle_weight_map.put(entry, weight + (master_root_middle_weight_map.keySet().contains(entry) ? master_root_middle_weight_map.get(entry) : 0));
+		    weight_array = root_middle_weight_per_position_map.get(entry);
+            master_root_middle_weight_per_position_map.put(entry, FunctionsVN.sumTwoArraysElementWise(weight_array, master_root_middle_weight_per_position_map.keySet().contains(entry) ? master_root_middle_weight_per_position_map.get(entry) : new double[6]));
+            // Middle syllables when ignoring position. Used as a fallback in case a position's weighting is zero.
+            master_root_middle_weight_map_position_agnostic.put(entry, FunctionsVN.sumArray(weight_array) + (master_root_middle_weight_map_position_agnostic.keySet().contains(entry) ? master_root_middle_weight_map_position_agnostic.get(entry) : 0));
 		}
 		
 		for (String entry : root_terminal_weight_map.keySet())
 		{
-			weight = root_terminal_weight_map.get(entry);
-			master_root_terminal_weight_map.put(entry, weight + (master_root_terminal_weight_map.keySet().contains(entry) ? master_root_terminal_weight_map.get(entry) : 0));
-		}
+            weight = root_terminal_weight_map.get(entry);
+            master_root_terminal_weight_map.put(entry, weight + (master_root_terminal_weight_map.keySet().contains(entry) ? master_root_terminal_weight_map.get(entry) : 0));
+        }
 		
 		for (String entry : suffix_weight_map.keySet())
 		{
-			weight = suffix_weight_map.get(entry);
-			master_suffix_weight_map.put(entry, weight + (master_suffix_weight_map.keySet().contains(entry) ? master_suffix_weight_map.get(entry) : 0));
-		}
+            weight = suffix_weight_map.get(entry);
+            master_suffix_weight_map.put(entry, weight + (master_suffix_weight_map.keySet().contains(entry) ? master_suffix_weight_map.get(entry) : 0));
+        }
 		
 		// Update the distribution of syllables
 		for (int i=0; i < syllable_count_weighting.length; i++)
 		{
-			float syllableWeight = syllable_count_weighting[i] * root_initial_sum_of_weights;
+			double syllableWeight = syllable_count_weighting[i];// * root_initial_sum_of_weights[i];
 			master_middle_syllable_count_weight_map.put(i, syllableWeight + (master_middle_syllable_count_weight_map.keySet().contains(i) ? master_middle_syllable_count_weight_map.get(i) : 0));
 		}
 	}
@@ -128,7 +134,7 @@ public class NameGenerator {
 		// Step 0: initialize empty syllable pools, into which will be added specific source pools
 		master_prefix_weight_map.clear();
 		master_root_initial_weight_map.clear();
-		master_root_middle_weight_map.clear();
+		master_root_middle_weight_per_position_map.clear();
 		master_root_terminal_weight_map.clear();
 		master_suffix_weight_map.clear();
 		master_middle_syllable_count_weight_map.clear();
@@ -388,17 +394,18 @@ public class NameGenerator {
 		float prefix_chance = master_prefix_chance_weighted_sum / master_root_initial_sum_of_weights;
 		float suffix_chance = master_suffix_chance_weighted_sum / master_root_initial_sum_of_weights;
 		
-		float master_prefix_weight_map_total = 0F;					for (float f : master_prefix_weight_map.values()) {master_prefix_weight_map_total += f;}
-		float master_root_initial_weight_map_total = 0F;		 	for (float f : master_root_initial_weight_map.values()) {master_root_initial_weight_map_total += f;}
-		float master_root_middle_weight_map_total = 0F; 			for (float f : master_root_middle_weight_map.values()) {master_root_middle_weight_map_total += f;}
-		float master_root_terminal_weight_map_total = 0F;			for (float f : master_root_terminal_weight_map.values()) {master_root_terminal_weight_map_total += f;}
-		float master_suffix_weight_map_total = 0F;					for (float f : master_suffix_weight_map.values()) {master_suffix_weight_map_total += f;}
-		float master_middle_syllable_count_weight_map_total = 0F;	for (float f : master_middle_syllable_count_weight_map.values()) {master_middle_syllable_count_weight_map_total += f;}
+		double master_prefix_weight_map_total = 0D;                                for (double d : master_prefix_weight_map.values()) {master_prefix_weight_map_total += d;}
+		double master_root_initial_weight_map_total = 0D;                          for (double d : master_root_initial_weight_map.values()) {master_root_initial_weight_map_total += d;}
+        double[] master_root_middle_weight_map_per_position_total = new double[6]; for (double[] da : master_root_middle_weight_per_position_map.values()) {master_root_middle_weight_map_per_position_total = FunctionsVN.sumTwoArraysElementWise(master_root_middle_weight_map_per_position_total, da);}
+        double master_root_middle_weight_map_total_pos_agn = 0D;                   for (double d : master_root_middle_weight_map_position_agnostic.values()) {master_root_middle_weight_map_total_pos_agn += d;}
+		double master_root_terminal_weight_map_total = 0D;                         for (double d : master_root_terminal_weight_map.values()) {master_root_terminal_weight_map_total += d;}
+		double master_suffix_weight_map_total = 0D;                                for (double d : master_suffix_weight_map.values()) {master_suffix_weight_map_total += d;}
+		double master_middle_syllable_count_weight_map_total = 0D;                 for (double d : master_middle_syllable_count_weight_map.values()) {master_middle_syllable_count_weight_map_total += d;}
 		
 
 		// Convert the linked hashmaps into weight double[]s for use in the weighted random selector
 		
-		int master_prefix_weight_map_size = master_prefix_weight_map.values().size();
+		int master_prefix_weight_map_size = master_prefix_weight_map.keySet().size();
 		String[] master_prefix_keyset = new String[master_prefix_weight_map_size];
 		double[] master_prefix_weights = new double[master_prefix_weight_map_size];
 		for (int i=0; i<master_prefix_weight_map_size; i++)
@@ -407,7 +414,7 @@ public class NameGenerator {
 			master_prefix_weights[i] = master_prefix_weight_map.get(master_prefix_keyset[i]);
 		}
 
-		int master_root_initial_weight_map_size = master_root_initial_weight_map.values().size();
+		int master_root_initial_weight_map_size = master_root_initial_weight_map.keySet().size();
 		String[] master_root_initial_keyset = new String[master_root_initial_weight_map_size];
 		double[] master_root_initial_weights = new double[master_root_initial_weight_map_size];
 		for (int i=0; i<master_root_initial_weight_map_size; i++)
@@ -416,16 +423,18 @@ public class NameGenerator {
 			master_root_initial_weights[i] = master_root_initial_weight_map.get(master_root_initial_keyset[i]);
 		}
 
-		int master_root_middle_weight_map_size = master_root_middle_weight_map.values().size();
+		int master_root_middle_weight_map_size = master_root_middle_weight_per_position_map.keySet().size();
 		String[] master_root_middle_keyset = new String[master_root_middle_weight_map_size];
-		double[] master_root_middle_weights = new double[master_root_middle_weight_map_size];
+		ArrayList<double[]> master_root_middle_per_position_weights = new ArrayList<double[]>();
+		double[] master_root_initial_weights_position_agnostic = new double[master_root_middle_weight_map_size];
 		for (int i=0; i<master_root_middle_weight_map_size; i++)
 		{
-			master_root_middle_keyset[i] = (String) master_root_middle_weight_map.keySet().toArray()[i];
-			master_root_middle_weights[i] = master_root_middle_weight_map.get(master_root_middle_keyset[i]);
+			master_root_middle_keyset[i] = (String) master_root_middle_weight_per_position_map.keySet().toArray()[i];
+			master_root_middle_per_position_weights.add(i, master_root_middle_weight_per_position_map.get(master_root_middle_keyset[i]));
+			master_root_initial_weights_position_agnostic[i] = master_root_middle_weight_map_position_agnostic.get(master_root_middle_keyset[i]);
 		}
 
-		int master_root_terminal_weight_map_size = master_root_terminal_weight_map.values().size();
+		int master_root_terminal_weight_map_size = master_root_terminal_weight_map.keySet().size();
 		String[] master_root_terminal_keyset = new String[master_root_terminal_weight_map_size];
 		double[] master_root_terminal_weights = new double[master_root_terminal_weight_map_size];
 		for (int i=0; i<master_root_terminal_weight_map_size; i++)
@@ -434,7 +443,7 @@ public class NameGenerator {
 			master_root_terminal_weights[i] = master_root_terminal_weight_map.get(master_root_terminal_keyset[i]);
 		}
 		
-		int master_suffix_weight_map_size = master_suffix_weight_map.values().size();
+		int master_suffix_weight_map_size = master_suffix_weight_map.keySet().size();
 		String[] master_suffix_keyset = new String[master_suffix_weight_map_size];
 		double[] master_suffix_weights = new double[master_suffix_weight_map_size];
 		for (int i=0; i<master_suffix_weight_map_size; i++)
@@ -443,7 +452,7 @@ public class NameGenerator {
 			master_suffix_weights[i] = master_suffix_weight_map.get(master_suffix_keyset[i]);
 		}
 		
-		int master_middle_syllable_count_weight_map_size = master_middle_syllable_count_weight_map.values().size();
+		int master_middle_syllable_count_weight_map_size = master_middle_syllable_count_weight_map.keySet().size();
 		int[] master_middle_syllable_count_keyset = new int[master_middle_syllable_count_weight_map_size];
 		double[] master_middle_syllable_count_weights = new double[master_middle_syllable_count_weight_map_size];
 		for (int i=0; i<master_middle_syllable_count_weight_map_size; i++)
@@ -529,43 +538,45 @@ public class NameGenerator {
 			rootname_syllable_inserts = (Integer) FunctionsVN.weightedRandom(master_middle_syllable_count_keyset, master_middle_syllable_count_weights, random);
 			
     		// Step 2.1: Generate the beginning sound of the name
-			if (master_root_initial_weight_map_total <= 0)
+			if (master_root_initial_weight_map_total > 0)
 			{
-				String errorMessage = "Name type " + nameType + " has no root-initial entries! No name can be constructed!";
-				LogHelper.fatal(errorMessage);
-				throw new RuntimeException(errorMessage);
+			    sb.delete(0, sb.length());
+                sb.append(((String)FunctionsVN.weightedRandom(master_root_initial_keyset, master_root_initial_weights, random)).trim());
 			}
 			else
 			{
-				sb.delete(0, sb.length());
-				sb.append(((String)FunctionsVN.weightedRandom(master_root_initial_keyset, master_root_initial_weights, random)).trim());
+			    String errorMessage = "Name type " + nameType + " has no root-initial entries! No name can be constructed!";
+                LogHelper.fatal(errorMessage);
+                throw new RuntimeException(errorMessage);
 			}
 			
 			// Step 2.2: Generate some number of inserted syllables
-			for (int i=0; i<rootname_syllable_inserts; i++)
+			for (int internal_syllable_i=0; internal_syllable_i<rootname_syllable_inserts; internal_syllable_i++)
 			{
-				if (master_root_middle_weight_map_total <= 0)
+				if (master_root_middle_weight_map_per_position_total[internal_syllable_i] > 0)
 				{
-					String errorMessage = "Name type " + nameType + " has no root-middle entries! You need at least one, even if it's the blank entry character: ^";
-					LogHelper.error(errorMessage);
-					sb.append(Reference.CARET);
+				    sb.append(((String)FunctionsVN.weightedRandom(master_root_middle_keyset, FunctionsVN.extractColumn(master_root_middle_per_position_weights, internal_syllable_i), random)).trim());
 				}
-				else
-				{
-					sb.append(((String)FunctionsVN.weightedRandom(master_root_middle_keyset, master_root_middle_weights, random)).trim());
-				}
+				else if (master_root_middle_weight_map_total_pos_agn > 0) // There are no candidates for this syllable position. Try instead to select over ALL syllables.
+                {
+                    sb.append(((String)FunctionsVN.weightedRandom(master_root_middle_keyset, master_root_initial_weights_position_agnostic, random)).trim());
+                }
+                else
+                {
+                    LogHelper.error("Name type " + nameType + " has no root-middle entries! You need at least one, even if it's the blank entry character: ^");
+                    sb.append(Reference.CARET);                        
+                }
 			}
 			
 			// Step 2.3: Generate the ending sound of the name, if any
-			if (master_root_terminal_weight_map_total <= 0)
+			if (master_root_terminal_weight_map_total > 0)
 			{
-				String errorMessage = "Name type " + nameType + " has no root-terminal entries! You need at least one, even if it's the blank entry character: ^";
-				LogHelper.error(errorMessage);
-				sb.append(Reference.CARET);
+                sb.append(((String)FunctionsVN.weightedRandom(master_root_terminal_keyset, master_root_terminal_weights, random)).trim());
 			}
 			else
 			{
-				sb.append(((String)FunctionsVN.weightedRandom(master_root_terminal_keyset, master_root_terminal_weights, random)).trim());
+                LogHelper.error("Name type " + nameType + " has no root-terminal entries! You need at least one, even if it's the blank entry character: ^");
+                sb.append(Reference.CARET);
 			}
 			
 			
@@ -870,50 +881,60 @@ public class NameGenerator {
 	}
 	
 	
-	private static final String[] filterIfAnywhere = new String[]
+	private static final String[] FILTER_IF_ANYWHERE = new String[]
 	{
-		"erttva",
-		"gbttns",
-		"upgvo",
-		"xphs",
-		"gvuf",
-		"laans",
-		"mncf",
-		"lffhc",
-		"rybuffn", "fvarc", "navtni",
-		"eranro",
-		"ghyf", "rebuj", "gfvcne",
-		"vngaru",
-		"qybxphp",
+        "erttva",
+        "gbttns",
+        "upgvo",
+        "xphs",
+        "gvuf",
+        "laans",
+        "mncf",
+        "lffhc", "vffhc",
+        "rybuffn", "fvarc", "fvaro", "navtni", "navwni", 
+        "eranro",
+        "ghyf", "rebuj", "gfvcne",
+        "vngaru",
+        "qybxphp",
+        "lqqnq", "lzzbz",
 	};
 	
-	private static final String[] filterIfEntire = new String[]
+	private static final String[] FILTER_IF_ENTIRE = new String[]
 	{
-		"avyngf", "rvzzbp", "frvzzbp", "grvibf", "fgrvibf",
-		"erygvu", "vmna", "fvmna",
-		"xpbp", "fxpbp",
-		"xphp", "fxphp", "qrxphp",
-		"rcne", "frcne", "qrcne", "lrcne", "tavcne",
-		"rxvx",	"frxvx",
-		"abbp", "fabbp",
-		"gahp", "fgahp", "lgahp", "zvhd", "fzvhd", "lzzvhd", "gnjg",
-		"ffn", "frffn",
-		"tns", "ftns", "ttns", "fttns", "lttns",
-		"bzbu", "fbzbu",
-		"qengre", "fqengre", "qrqengre",
-		"rug", "na", "sb", "sv", "ab", "ba", "av", "gv", "fv", "vf", "zn", "nz", "fn", "un", "ah", "vu", "frl",
-		"rz", "lz", "ub", "eb", "ro", "jb", "zh", "rj", "jr", "jn", "bl", "hu", "fh", "ch", "bg",
-		"anz", "arz", "lbo", "flbo", "anzbj", "arzbj", "yevt", "fyevt", "ru", "ur",
-		"cnep", "fcnep", "lccnep", "qrccnep",
-		"aznq", "faznq", "ynan", "fhan", "frfhan",
-		"zhp", "fzhp", "lzzhp", "trzf", "mmvw", "zfvw", "zbz", "jbj",
-		"rrc",
-		"ffvc", "lffvc", "qrffvc", "erffvc", "frffvc",
-		"lan", "nunu",
-		"rynz", "rynzrs",
-		"rvq",
-		"arzrf",
-		"krf", "lkrf",
+        "avyngf", "rvzzbp", "frvzzbp", "grvibf", "fgrvibf",
+        "erygvu", "vmna", "fvmna",
+        "xpbp", "fxpbp",
+        "xphp", "fxphp", "qrxphp",
+        "rcne", "frcne", "qrcne", "lrcne", "tavcne",
+        "rxvx", "frxvx",
+        "abbp", "fabbp",
+        "gahp", "fgahp", "lgahp", "zvhd", "fzvhd", "lzzvhd", "gnjg",
+        "gahx", "fgahx", "lgahx",
+        "ffn", "frffn",
+        "tns", "ftns", "ttns", "fttns", "lttns",
+        "bzbu", "fbzbu",
+        "qengre", "fqengre", "qrqengre",
+        "lan", "nunu",
+        "rynz", "rynzrs",
+        "rvq",
+        "arzrf",
+        "krf", "lkrf",
+        "avrgfcr",
+        "nznz", "fnznz", "nzznz", "fnzznz", "zbzzn", "fzbzzn",
+        "nqqnq", "fnqqnq", "nqnq", "fnqnq",
+        "jrw", "fjrw", "ljrw",
+        "bqyvq",
+        // particips
+        "rug", "na", "an", "sb", "sv", "ab", "ba", "av", "gv", "fv", "vf", "zn", "nz", "fn", "un", "ah", "vu", "frl",
+        "rz", "lz", "ub", "eb", "ro", "jb", "zh", "rj", "jr", "jn", "bl", "uh", "fh", "ch", "bg",
+        "anz", "arz", "lbo", "flbo", "anzbj", "arzbj", "yevt", "fyevt", "ru", "ur",
+        "cnep", "fcnep", "lccnep", "qrccnep",
+        "aznq", "faznq", "ynan", "fhan", "frfhan",
+        "zhp", "fzhp", "lzzhp", "trzf", "mmvw", "zfvw", "zbz", "jbj",
+        "rrc",
+        "ffvc", "lffvc", "qrffvc", "erffvc", "frffvc",
+        "yyn", "nu",
+        "nnz", "xb", "dv", "bz",
 	};
 	
 	/**
@@ -923,12 +944,12 @@ public class NameGenerator {
 	private static boolean contentScan(String inputString)
 	{
 		// Scan string for match anywhere 
-		for (String s : filterIfAnywhere)
+		for (String s : FILTER_IF_ANYWHERE)
 		{
 			if ((inputString).trim().toLowerCase().contains((new StringBuilder(rot13(s))).reverse().toString())) {return true;}
 		}
 		// Return true if entire string matches
-		for (String s : filterIfEntire)
+		for (String s : FILTER_IF_ENTIRE)
 		{
 			if ((inputString).trim().toLowerCase().equals((new StringBuilder(rot13(s))).reverse().toString())) {return true;}
 		}

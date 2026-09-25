@@ -13,15 +13,15 @@ public class AlienConfigHandler
 {
 	public static ConfigurationVN config;
 	
-	public static LinkedHashMap<String, Float> prefix_weight_map = new LinkedHashMap<String, Float>();
-	public static LinkedHashMap<String, Float> root_initial_weight_map = new LinkedHashMap<String, Float>();
-	public static LinkedHashMap<String, Float> root_middle_weight_map = new LinkedHashMap<String, Float>();
-	public static LinkedHashMap<String, Float> root_terminal_weight_map = new LinkedHashMap<String, Float>();
-	public static LinkedHashMap<String, Float> suffix_weight_map = new LinkedHashMap<String, Float>();
+	public static LinkedHashMap<String, Double> prefix_weight_map = new LinkedHashMap<String, Double>();
+	public static LinkedHashMap<String, Double> root_initial_weight_map = new LinkedHashMap<String, Double>();
+	public static LinkedHashMap<String, double[]> root_middle_weight_map = new LinkedHashMap<String, double[]>();
+	public static LinkedHashMap<String, Double> root_terminal_weight_map = new LinkedHashMap<String, Double>();
+	public static LinkedHashMap<String, Double> suffix_weight_map = new LinkedHashMap<String, Double>();
 	
 	public static float prefix_chance;
 	public static float suffix_chance;
-	public static float[] syllable_count_weighting;
+	public static double[] syllable_count_weighting;
 	
 	
 	public static void init(File configFile)
@@ -43,7 +43,7 @@ public class AlienConfigHandler
 				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_INITIAL_PIECES, Reference.CATEGORY_ALIEN_SYLLABLE_POOL, NamePieces.ALIEN_ROOT_INITIAL_DEFAULT, Reference.DESCRIPTION_ROOT_INITIAL)
 				);
 		
-		root_middle_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+		root_middle_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoListMap(
 				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_MIDDLE_PIECES, Reference.CATEGORY_ALIEN_SYLLABLE_POOL, NamePieces.ALIEN_ROOT_SYLLABLES_DEFAULT, Reference.DESCRIPTION_ROOT_SYLLABLES)
 				);
 		
@@ -56,24 +56,24 @@ public class AlienConfigHandler
 				);
 		
 		String [] syllable_count_weighting_unparsed = config.getStringListWithoutDefaultsInComment(Reference.NAME_SYLLABLE_NUMBER_WEIGHTING, Reference.CATEGORY_ALIEN_SYLLABLE_POOL, NamePieces.ALIEN_SYLLABLE_COUNT_WEIGHTS, Reference.DESCRIPTION_SYLLABLE_COUNT_WEIGHTING);
-		syllable_count_weighting = new float[syllable_count_weighting_unparsed.length];
+		syllable_count_weighting = new double[syllable_count_weighting_unparsed.length];
 		for (int i=0; i<syllable_count_weighting_unparsed.length; i++) {syllable_count_weighting[i] = Math.max(0, Float.parseFloat(syllable_count_weighting_unparsed[i].trim()));}
 		
-		float root_initial_weights_total = 0;
-		for (float weight : root_initial_weight_map.values()) {root_initial_weights_total += weight;}
+		double root_initial_weights_total = 0;
+		for (double weight : root_initial_weight_map.values()) {root_initial_weights_total += weight;}
 		
-		float prefix_weights_total = 0; 
-		for (float weight : prefix_weight_map.values()) {prefix_weights_total += weight;}
+		double prefix_weights_total = 0; 
+		for (double weight : prefix_weight_map.values()) {prefix_weights_total += weight;}
 		
 		prefix_chance = config.getFloat(Reference.NAME_PREFIX_CHANCE, Reference.CATEGORY_ALIEN_SYLLABLE_POOL,
-				MathHelper.clamp_float(root_initial_weights_total <= 0 ? 0 : (float) prefix_weights_total / root_initial_weights_total, 0F, 1F), 0.0F, 1.0F,
+				MathHelper.clamp_float((float) (root_initial_weights_total <= 0 ? 0 : (float) prefix_weights_total / root_initial_weights_total), 0F, 1F), 0.0F, 1.0F,
 				Reference.DESCRIPTION_PREFIX_CHANCE);
 		
-		float suffix_weights_total = 0; 
-		for (float weight : suffix_weight_map.values()) {suffix_weights_total += weight;}
+		double suffix_weights_total = 0; 
+		for (double weight : suffix_weight_map.values()) {suffix_weights_total += weight;}
 		
 		suffix_chance = config.getFloat(Reference.NAME_SUFFIX_CHANCE, Reference.CATEGORY_ALIEN_SYLLABLE_POOL,
-				MathHelper.clamp_float(root_initial_weights_total <= 0 ? 0 : (float) suffix_weights_total / root_initial_weights_total, 0F, 1F), 0.0F, 1.0F,
+				MathHelper.clamp_float((float) (root_initial_weights_total <= 0 ? 0 : (float) suffix_weights_total / root_initial_weights_total), 0F, 1F), 0.0F, 1.0F,
 				Reference.DESCRIPTION_SUFFIX_CHANCE);
 		
 		if (config.hasChanged()) config.save();

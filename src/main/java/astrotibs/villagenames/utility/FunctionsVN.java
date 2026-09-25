@@ -2229,6 +2229,36 @@ public class FunctionsVN
 	}
 	
 	/**
+	 * Sum an array element-wise
+	 */
+	public static int sumArray(int[] arr)
+	{
+	    int sum = 0;
+	    for (int i = 0; i < arr.length; i++) {sum += arr[i];}
+	    return sum;
+	}
+    public static double sumArray(double[] arr)
+    {
+        int sum = 0;
+        for (int i = 0; i < arr.length; i++) {sum += arr[i];}
+        return sum;
+    }
+    
+    /**
+     * Extract all values at a given index across all double[]s in an ArrayList and return them as a new double[] 
+     */
+    public static double[] extractColumn(List<double[]> matrix, int columnIndex)
+    {
+        int size = matrix.size();
+        double[] doubleArrayFromColumn = new double[size];
+
+        for (int i = 0; i < size; i++){doubleArrayFromColumn[i] = matrix.get(i)[columnIndex];}
+
+        return doubleArrayFromColumn;
+    }
+
+	
+	/**
 	 * Generates an NBTTagCompound parsed from a banner item to then be set on a placed banner
 	 */
 	public static NBTTagCompound setBannerItemValues(ItemStack stack, NBTTagCompound bannerTag) {
@@ -2421,18 +2451,52 @@ public class FunctionsVN
 	    return new ArrayList<int[]>(coordList.subList(0, listSubsetSize));
 	}
 	
-	public static LinkedHashMap<String, Float> parseStringListWithBarWeightsIntoMap(String[] stringListToParse)
+	public static LinkedHashMap<String, Double> parseStringListWithBarWeightsIntoMap(String[] stringListToParse)
 	{
-		LinkedHashMap<String, Float> map_to_export = new LinkedHashMap<String, Float>();
+		LinkedHashMap<String, Double> map_to_export = new LinkedHashMap<String, Double>();
 		
 		for (String entry : stringListToParse)
 		{
 			String[] split_entry = entry.split(Reference.ESCAPED_PIPE);
-			map_to_export.put(split_entry[0].trim(), split_entry.length == 1 ? 1F : Math.max(0, Float.parseFloat(split_entry[1].trim())));
+			map_to_export.put(split_entry[0].trim(), split_entry.length == 1 ? 1D : Math.max(0, Double.parseDouble(split_entry[1].trim())));
 		}
 		
 		return map_to_export;
 	}
+    
+    public static LinkedHashMap<String, double[]> parseStringListWithBarWeightsIntoListMap(String[] stringListToParse)
+    {
+        LinkedHashMap<String, double[]> map_to_export = new LinkedHashMap<String, double[]>();
+
+        for (String entry : stringListToParse) {
+            if (entry == null || entry.isEmpty()) {continue;}
+
+            String[] parts = entry.split("\\|");
+            String key = parts[0].trim();
+            double[] doubleValues = new double[6];
+
+            if (parts.length == 1) {doubleValues[0] = 1;} // Assign 1 0 0 0 0 0
+            else if (parts.length == 2)
+            {
+                String postBarStringValues = parts[1].trim();
+                String[] splitPostBarValues = postBarStringValues.split(" +");
+                
+                int count = Math.min(splitPostBarValues.length, 6);
+                for (int i = 0; i < count; i++)
+                {
+                    doubleValues[i] = Double.parseDouble(splitPostBarValues[i]);
+                }
+            }
+            else
+            {
+                throw new IllegalArgumentException("Invalid entry format: " + entry);
+            }
+
+            map_to_export.put(key, doubleValues);
+        }
+
+        return map_to_export;
+    }
 	
 	public static NBTTagCompound getPlayerSkullNBT(NBTTagCompound NBTTagCompound, String userUUID, String userValue, String assignedName)
 	{
