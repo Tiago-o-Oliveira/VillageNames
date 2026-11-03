@@ -719,7 +719,7 @@ public class Witchery {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{6,2,4}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -1745,11 +1745,11 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	{7,10,7}, 
             	{5,6,5}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -1774,14 +1774,14 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{11,2,7, 0}, 
     			{10,1,7, 0}, {11,1,7, 0}, 
     			{11,1,6, 0}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
             
             
@@ -2362,7 +2362,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
             
     		
@@ -2583,14 +2583,14 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{8,4,16, 0}, 
     			{8,3,16, 0}, {9,3,16, 2}, 
     			{8,3,15, 1}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
         	
         	
@@ -3617,11 +3617,11 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	{2,3,0}, 
             	{3,4,5}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
         	
@@ -4152,7 +4152,7 @@ public class Witchery {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{2,2,5}, {10,2,5}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -4654,12 +4654,12 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{2,1,4, 1}, {3,1,4, 1}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
         	
             
@@ -5642,14 +5642,14 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{16,2,11, 1}, 
     			{15,1,11, 0}, {16,1,11, 0}, 
     			{16,1,10, 0}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
             
             
@@ -6140,7 +6140,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
             
     		
@@ -7324,7 +7324,7 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Front wall
             	{2,3,2}, {6,3,2}, 
             	// Rear wall
@@ -7336,17 +7336,17 @@ public class Witchery {
             	// Interior
             	{5,3,6}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
             
             // Lantern (Sitting)
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Interior
             	{2,6,8}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -7661,7 +7661,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
             
             
@@ -7907,7 +7907,7 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Awning
             	{3,16,5}, {5,16,5}, 
     			{3,16,3}, {5,16,3}, 
@@ -7915,7 +7915,7 @@ public class Witchery {
     			{2,3,6}, {6,3,6}, 
     			{2,3,2}, {6,3,2}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
             
@@ -8498,7 +8498,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
         	
         	
@@ -8880,7 +8880,7 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
     			// -- LEFT TOWER -- //
             	// Awning
             	{3,16,6}, {5,16,6}, 
@@ -8897,7 +8897,7 @@ public class Witchery {
     			{2+12,3,7}, {6+12,3,7}, 
     			{2+12,3,3}, {6+12,3,3}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
             
@@ -11529,13 +11529,13 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{16,2,8, 2}, 
     			{16,1,7, 2}, {16,1,8, 2}, {16,1,9, 2}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
             
             
@@ -12437,13 +12437,13 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	{5,4,11}, 
             	{5,4,7}, 
             	{5,4,4}, 
             	{5,4,0}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -12862,7 +12862,7 @@ public class Witchery {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		// Desk
         		{4,2,6}, {8,2,6}, 
         		// Entrance
@@ -13391,7 +13391,7 @@ public class Witchery {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{5,2,8}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -13400,11 +13400,11 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Planter
             	{2,3,11}, {6,3,11}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
         	
@@ -14975,13 +14975,13 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{15,3,15, 2}, 
     			{14,2,15, 2}, {15,2,15, 0}, {15,2,14, 0}, {15,2,13, 0}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
             
         	
@@ -15033,7 +15033,7 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Front entry
             	{9,5,2}, 
             	// Front-left tower
@@ -15057,13 +15057,13 @@ public class Witchery {
             	// Back entry
             	{7,4,17}, {11,4,17}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		// Storage room
         		{3,5,5}, 
             	}) {
@@ -15594,7 +15594,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
         	
         	
@@ -15837,10 +15837,10 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	{3,4,3}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
         	
@@ -17324,7 +17324,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		
@@ -17336,7 +17336,7 @@ public class Witchery {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
     		
     		
@@ -17479,12 +17479,12 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{1,2,5, 0}, {3,2,5, 0}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
             
             
@@ -17894,7 +17894,7 @@ public class Witchery {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	{2,2,11}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -18112,14 +18112,14 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{6,2,10, 0}, 
     			{6,1,10, 0}, {7,1,10, 0}, 
     			{6,1,9, 1}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
         	
             
@@ -20028,19 +20028,19 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	{6,3,1}, {7,3,1}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
             
             // Lantern (Sitting)
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	{4,2,5}, {8,2,9}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
         	
@@ -21189,7 +21189,7 @@ public class Witchery {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
             	// Scarecrows
     			{11,2,17, 0}, 
@@ -21202,7 +21202,7 @@ public class Witchery {
             	{6,5,16, 0}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
             
             
@@ -21774,10 +21774,10 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	{5,3,4}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
     		
     		
@@ -22463,17 +22463,17 @@ public class Witchery {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	{5,6,7}, 
             	{5,6,5}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
         	
         	// Lanterns (Sitting)
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{3,2,6}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -22902,7 +22902,7 @@ public class Witchery {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		// Building interior
         		{8,5,4}, 
         		// Front walkway
@@ -23423,19 +23423,19 @@ public class Witchery {
             
             // Lantern (Hanging)
             blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
                 // Upper awning
                 {6,14,3}, 
                 // Ground floor
                 {8,3,3}, 
                 }) {
-                this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
             // Lantern (Sitting)
             blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
                 // In the windows
                 {3,9,2}, {7,9,6}, {9,9,4}, 
                 // Middle floor
@@ -24400,14 +24400,14 @@ public class Witchery {
             
             
             // Hay bales
-            for(int[] uvw : new int[][]{
+            for(int[] uvwo : new int[][]{
                 // Orientation: 0=vertical, 1=along, 2=across
                 {8,4,16, 0}, 
                 {8,3,16, 0}, {9,3,16, 2}, 
                 {8,3,15, 1}, 
                 })
             {
-                this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+                this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
             }
             
             
@@ -24556,7 +24556,7 @@ public class Witchery {
             
             // Sitting Lanterns
             blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
                 // Atop side walls
                 {3,8,10}, {15,8,10}, 
                 // Left-back wall

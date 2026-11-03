@@ -2228,7 +2228,7 @@ public class JungleStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	// On the couch ends
             	{10,3,12}, {13,3,9}, 
             	}) {
@@ -3728,7 +3728,7 @@ public class JungleStructures
         	
         	// Cartography Table
         	blockObject = ModObjects.chooseModCartographyTable(this.materialType.woodMeta); Block cartographyTableBlock = (Block) blockObject[0]; int cartographyTableMeta = (Integer) blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{5,3,5}, 
            		})
         	{
@@ -3784,7 +3784,7 @@ public class JungleStructures
         	
         	// Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{5,2,2}, 
            		})
         	{
@@ -3793,7 +3793,7 @@ public class JungleStructures
             
     		
             // Flower Pot
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{3,4,6}, 
         		{6,4,3}, 
            		})
@@ -4170,7 +4170,7 @@ public class JungleStructures
         	
         	
     		// Potted sapling
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{8,2,1}, 
            		})
         	{
@@ -4183,7 +4183,7 @@ public class JungleStructures
         	
         	// Cartography Table
         	blockObject = ModObjects.chooseModCartographyTable(this.materialType.woodMeta); Block cartographyTableBlock = (Block) blockObject[0]; int cartographyTableMeta = (Integer) blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{1,1,7}, 
            		})
         	{
@@ -4481,7 +4481,7 @@ public class JungleStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	// Outside
             	{9,1,4}, 
             	}) {
@@ -5422,7 +5422,7 @@ public class JungleStructures
         	
             // Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{1,1,4}, 
            		})
         	{
@@ -5960,7 +5960,7 @@ public class JungleStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	{14,6,12}, 
             	{8,2,12}, {14,2,12},
             	{19,3,4}, 
@@ -6078,7 +6078,7 @@ public class JungleStructures
         	
             // Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{17,1,7}, 
            		})
         	{
@@ -6097,7 +6097,7 @@ public class JungleStructures
         	
         	
             // Cake
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{12,2,9}, 
            		})
         	{
@@ -7114,7 +7114,7 @@ public class JungleStructures
         	
         	// Cartography Table
         	blockObject = ModObjects.chooseModCartographyTable(this.materialType.woodMeta); Block cartographyTableBlock = (Block) blockObject[0]; int cartographyTableMeta = (Integer) blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{4,5,5}, 
            		})
         	{
@@ -8178,7 +8178,7 @@ public class JungleStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	// On the table
             	{8,4,8}, 
             	}) {
@@ -8810,7 +8810,7 @@ public class JungleStructures
         	
             // Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{4,2,9}, 
            		})
         	{
@@ -9283,7 +9283,7 @@ public class JungleStructures
         	
             // Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{1,1,9}, 
            		})
         	{
@@ -9651,7 +9651,7 @@ public class JungleStructures
         	
             // Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{7,2,4}, 
            		})
         	{
@@ -12705,7 +12705,7 @@ public class JungleStructures
         	
         	// Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{4,2,6}, 
            		})
         	{
@@ -16667,7 +16667,7 @@ public class JungleStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	// On the workbench
         		{7,2,3}, 
         		// Upstairs

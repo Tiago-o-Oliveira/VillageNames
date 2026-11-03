@@ -1705,7 +1705,7 @@ public class ImmersiveEngineering {
     			})
     		{
     			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, false);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw, biomeCobblestoneSlabUpperMeta);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addRangeOfCoordinates(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvwuvw, biomeCobblestoneSlabUpperMeta);
     		}
     		
     		

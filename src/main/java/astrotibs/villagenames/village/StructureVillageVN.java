@@ -1102,7 +1102,7 @@ public class StructureVillageVN
         	if (block == Blocks.cobblestone)                   {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.mossy_cobblestone)             {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.planks)                        {block=Blocks.brown_mushroom_block; meta=0; break;} // Pores on all six sides
-        	if (block == Blocks.stonebrick && meta==3)        {block=Blocks.brown_mushroom_block; meta=14; break;} // Chiseled stone brick into cap on all sides
+        	if (block == Blocks.stonebrick && meta==3)         {block=Blocks.brown_mushroom_block; meta=14; break;} // Chiseled stone brick into cap on all sides
         	if (block == Blocks.stonebrick)                    {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.sandstone && meta==2)          {block=Blocks.brown_mushroom_block; meta=14; break;} // Cap on all six sides
         	if (block == Blocks.sandstone && meta==1)          {block=Blocks.brown_mushroom_block; meta=14; break;} // Chiseled sandstone into cap on all sides

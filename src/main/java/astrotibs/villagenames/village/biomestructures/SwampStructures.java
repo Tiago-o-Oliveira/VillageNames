@@ -2648,7 +2648,7 @@ public class SwampStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{7,2,2}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -3439,7 +3439,7 @@ public class SwampStructures
         	
         	// Cartography Table
         	blockObject = ModObjects.chooseModCartographyTable(this.materialType.woodMeta); Block cartographyTableBlock = (Block) blockObject[0]; int cartographyTableMeta = (Integer) blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{1,4,7}, 
            		})
         	{
@@ -4389,7 +4389,7 @@ public class SwampStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	{6,4,8}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -4817,7 +4817,7 @@ public class SwampStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	{1,3,3}, {3,3,1}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -6084,7 +6084,7 @@ public class SwampStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	{2,2,9}, {6,2,5}, 
             	{1,7,10}, {7,7,4}, 
             	{7,10,10}, {1,10,4}, 
@@ -7370,7 +7370,7 @@ public class SwampStructures
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabUpperBlock, biomeCobblestoneSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabTop  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
+    			this.coordsCobblestoneSlabTop = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabUpperBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabTop, uvw, biomeCobblestoneSlabUpperMeta);
     		}
             
             
@@ -7703,7 +7703,7 @@ public class SwampStructures
             
         	
         	// Note Blocks
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{10,1,6}, 
            		})
         	{
@@ -7828,7 +7828,7 @@ public class SwampStructures
         	
         	// Cartography Table
         	blockObject = ModObjects.chooseModCartographyTable(this.materialType.woodMeta); Block cartographyTableBlock = (Block) blockObject[0]; int cartographyTableMeta = (Integer) blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{10,1,7}, 
            		})
         	{
@@ -8399,7 +8399,7 @@ public class SwampStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	{7,3,7}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -8894,7 +8894,7 @@ public class SwampStructures
         	
         	// Crafting Table
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCraftingTableBlock = (Block)blockObject[0]; int biomeCraftingTableMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{2,2,6}, 
            		})
         	{
@@ -11117,7 +11117,7 @@ public class SwampStructures
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{2,4,1}, {6,4,1}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);

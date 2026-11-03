@@ -755,10 +755,10 @@ public class DragonQuestRespectMod {
                 
             	
             	// Quartz block
-            	for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            	for (int[] uvw : new int[][]{
             		{3,4,4}, {5,4,4}, 
                 	}) {
-                	this.placeBlockAtCurrentPosition(world, Blocks.quartz_block, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, Blocks.quartz_block, 0, uvw[0], uvw[1], uvw[2], structureBB);
                 }
             	
             	
@@ -777,11 +777,11 @@ public class DragonQuestRespectMod {
                 
                 // Lantern (Hanging)
             	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-                for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+                for (int[] uvw : new int[][]{
                 	{4,4,9}, 
                 	{4,4,7}, 
                 	}) {
-                	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
                 }
                 
                 
@@ -2565,7 +2565,7 @@ public class DragonQuestRespectMod {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		// Exterior
         		{3,5,11}, {7,5,11}, 
         		{3,5,1}, {7,5,1}, 
@@ -4133,13 +4133,13 @@ public class DragonQuestRespectMod {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Front porch
             	{2,2,1}, {9,2,1}, 
             	// Behind counter
             	{4,4,8}, {7,4,8}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
         	
@@ -7075,7 +7075,7 @@ public class DragonQuestRespectMod {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		// Downstairs
         		{13,2,9}, 
         		{5,2,3}, 
@@ -11038,7 +11038,7 @@ public class DragonQuestRespectMod {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		// Front walkway
         		{7,3,2}, {13,3,2}, 
             	}) {
@@ -11173,13 +11173,13 @@ public class DragonQuestRespectMod {
             
             
             // Blast Furnace - this is a TileEntity and needs to have its meta assigned manually
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
+        	for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward
         		{10,3,9, 2}, 
         		})
             {
-        		blockObject = ModObjects.chooseModBlastFurnaceBlock(uvw[3], this.coordBaseMode); Block blastFurnaceBlock = (Block) blockObject[0]; int blastFurnaceMeta = (Integer) blockObject[1];
-                this.placeBlockAtCurrentPosition(world, blastFurnaceBlock, 0, uvw[0], uvw[1], uvw[2], structureBB);
-                world.setBlockMetadataWithNotify(this.getXWithOffset(uvw[0], uvw[2]), this.getYWithOffset(uvw[1]), this.getZWithOffset(uvw[0], uvw[2]), blastFurnaceMeta, 2);
+        		blockObject = ModObjects.chooseModBlastFurnaceBlock(uvwo[3], this.coordBaseMode); Block blastFurnaceBlock = (Block) blockObject[0]; int blastFurnaceMeta = (Integer) blockObject[1];
+                this.placeBlockAtCurrentPosition(world, blastFurnaceBlock, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), blastFurnaceMeta, 2);
             }
             
             
@@ -12416,7 +12416,7 @@ public class DragonQuestRespectMod {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{10,2,12}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -13048,7 +13048,7 @@ public class DragonQuestRespectMod {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	{1,3,3}, {6,3,3}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
@@ -14791,14 +14791,14 @@ public class DragonQuestRespectMod {
             
             // Lantern (Hanging)
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Upstairs ceiling
             	{5,9,9}, {6,9,9}, 
             	{5,9,8}, {6,9,8}, 
             	// Patio
             	{1,4,5}, {4,4,5}, {7,4,5}, {10,4,5}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -15019,7 +15019,7 @@ public class DragonQuestRespectMod {
     			})
     		{
     			this.placeBlockAtCurrentPosition(world, biomeCobblestoneSlabLowerBlock, biomeCobblestoneSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);	
-    			this.coordsCobblestoneSlabBottom  = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
+    			this.coordsCobblestoneSlabBottom = FunctionsVN.addSingleCoordinate(biomeCobblestoneSlabLowerBlock, Blocks.stone_slab, null, this.coordsCobblestoneSlabBottom, uvw, biomeCobblestoneSlabLowerMeta);
     		}
             
         	
@@ -15475,7 +15475,7 @@ public class DragonQuestRespectMod {
         		{1,1,6}, {3,1,6}, {4,1,6}, 
             	})
             {
-        		this.placeBlockAtCurrentPosition(world, biomeCrackedStoneBrickBlock, StructureVillageVN.getMetadataWithOffset(biomeCrackedStoneBrickBlock, biomeCrackedStoneBrickMeta, this.coordBaseMode), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, biomeCrackedStoneBrickBlock, biomeCrackedStoneBrickMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
         	
@@ -17278,7 +17278,7 @@ public class DragonQuestRespectMod {
             
             // Lantern (Hanging), part 1
         	blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Upstairs
             	{7,7,10}, 
             	{7,7,8}, 
@@ -17286,7 +17286,7 @@ public class DragonQuestRespectMod {
             	{4,4,12}, 
             	{4,4,6}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
         	
@@ -17694,11 +17694,11 @@ public class DragonQuestRespectMod {
         	
             
             // Lantern (Hanging), part 2
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Downstairs
             	{9,4,12}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
     		
             
@@ -18488,7 +18488,8 @@ public class DragonQuestRespectMod {
             // In the event that this village construction is resuming after being unloaded
             // you may need to reestablish the village name/color/type info
             this.populateVillageFields(world);
-        	int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
+            int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+            int color3PinkMeta = GeneralConfig.useVillageColors ? this.townColor3 : 6;
             
             Object[] blockObject;
             blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -18590,19 +18591,6 @@ public class DragonQuestRespectMod {
             }
             
             
-            // Wood slab (upper)
-            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 8, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodSlabUpperBlock = (Block)blockObject[0]; int biomeWoodSlabUpperMeta = (Integer)blockObject[1];
-            for(int[] uvwuvw : new int[][]{
-                // Counter
-                {2,1,8, 7,1,8}, 
-                // Above counter
-                {3,3,8, 6,3,8}, 
-                })
-            {
-                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeWoodSlabUpperBlock, biomeWoodSlabUpperMeta, biomeWoodSlabUpperBlock, biomeWoodSlabUpperMeta, false); 
-            }
-            
-            
             // Planks
             blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.planks, 0, this.materialType, this.biome, this.disallowModSubs); Block biomePlankBlock = (Block)blockObject[0]; int biomePlankMeta = (Integer)blockObject[1];
             for(int[] uvwuvw : new int[][]{
@@ -18620,6 +18608,10 @@ public class DragonQuestRespectMod {
             // Wood slab (upper)
             blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.wooden_slab, 8, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodSlabBottomBlock = (Block)blockObject[0]; int biomeWoodSlabBottomMeta = (Integer)blockObject[1];
             for(int[] uvwuvw : new int[][]{
+                // Counter
+                {2,1,8, 7,1,8}, 
+                // Above counter
+                {3,3,8, 6,3,8}, 
                 // Ceiling
                 {4,4,9, 5,4,9}, 
                 {2,4,6, 2,4,6}, {7,4,6, 7,4,6}, 
@@ -18752,8 +18744,8 @@ public class DragonQuestRespectMod {
             
             
             // Stained Terracotta, or Concrete if white
-            Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-            Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+            Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = color1WhiteMeta; // White
+            Object[] tryConcrete = ModObjects.chooseModConcrete(color1WhiteMeta); // White
             if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
             for(int[] uvwuvw : new int[][]{
                 // Front wall
@@ -19091,6 +19083,7 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+            int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -19228,7 +19221,6 @@ public class DragonQuestRespectMod {
     		
     		
     		// Nether Brick Slab (lower)
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(groveRoofSlabLowerBlockMetaPair.getBlock(), groveRoofSlabLowerBlockMetaPair.getMeta(), this.materialType, this.biome, this.disallowModSubs); Block biomeBrickSlabLowerBlock = (Block)blockObject[0]; int biomeBrickSlabLowerMeta = (Integer)blockObject[1];
     		for(int[] uvwuvw : new int[][]{
     			// Roof spine
     			{2,8,6, 10,8,6}, 
@@ -19252,7 +19244,7 @@ public class DragonQuestRespectMod {
     			{0,5,0, 0,5,0}, {12,5,0, 12,5,0}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickSlabLowerBlock, biomeBrickSlabLowerMeta, biomeBrickSlabLowerBlock, biomeBrickSlabLowerMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], groveRoofSlabLowerBlockMetaPair.getBlock(), groveRoofSlabLowerBlockMetaPair.getMeta(), groveRoofSlabLowerBlockMetaPair.getBlock(), groveRoofSlabLowerBlockMetaPair.getMeta(), false);	
     		}
     		
     		
@@ -19469,8 +19461,8 @@ public class DragonQuestRespectMod {
     		
 
     		// Stained Terracotta, or Concrete if white
-        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor : 0; // White
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = color1WhiteMeta; // White
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(color1WhiteMeta); // White
         	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Back wall
@@ -19731,6 +19723,8 @@ public class DragonQuestRespectMod {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
+            int color1WhiteMeta = GeneralConfig.useVillageColors ? this.townColor : 0;
+            int color4YellowMeta = GeneralConfig.useVillageColors ? this.townColor4 : 4;
         	
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -19827,8 +19821,8 @@ public class DragonQuestRespectMod {
     		
 
     		// Stained Terracotta, or Concrete if white, part 1
-        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor4 : 4; // Yellow
-    		Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor4: 4); // Yellow
+        	Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = color4YellowMeta; // Yellow
+    		Object[] tryConcrete = ModObjects.chooseModConcrete(color4YellowMeta); // Yellow
         	if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
     		for(int[] uvwuvw : new int[][]{
             	// Back wall
@@ -19867,8 +19861,8 @@ public class DragonQuestRespectMod {
             
 
             // Stained Terracotta, or Concrete if white, part 3 (a different color)
-            concreteOrTerracottaBlock = Blocks.stained_hardened_clay; concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor: 0; // White
-            tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor : 0); // White
+            concreteOrTerracottaBlock = Blocks.stained_hardened_clay; concreteOrTerracottaMeta = color1WhiteMeta; // White
+            tryConcrete = ModObjects.chooseModConcrete(color1WhiteMeta); // White
             if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
             for(int[] uvwuvw : new int[][]{
                 // Left wall
@@ -20330,9 +20324,9 @@ public class DragonQuestRespectMod {
             Object[] blockObject;
             blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
 //            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
-            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
+//            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
             // Establish top and filler blocks, substituting Grass and Dirt if they're null
-            Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+//            Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
 //            Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
             
             // Clear space above
@@ -20421,9 +20415,9 @@ public class DragonQuestRespectMod {
             
 
             // Stained Terracotta, or concrete if white
-            Block concreteBlock = Blocks.stained_hardened_clay; int concreteMeta = GeneralConfig.useVillageColors ? townColor2 : 14; // Red
+            Block concreteOrTerracottaBlock = Blocks.stained_hardened_clay; int concreteOrTerracottaMeta = GeneralConfig.useVillageColors ? townColor2 : 14; // Red
             Object[] tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor2 : 14); // Red
-            if (concreteMeta==0 && tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            if (concreteOrTerracottaMeta==0 && tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
             for(int[] uvwuvw : new int[][]{
                 // Back wall
                 {2,7,17, 15,8,17}, 
@@ -20460,7 +20454,7 @@ public class DragonQuestRespectMod {
                 {7,7,5, 7,8,5}, {10,7,5, 10,8,5}, 
                 })
             {
-                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteBlock, concreteMeta, concreteBlock, concreteMeta, false); 
+                this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], concreteOrTerracottaBlock, concreteOrTerracottaMeta, concreteOrTerracottaBlock, concreteOrTerracottaMeta, false); 
             }
             
             
@@ -20496,9 +20490,9 @@ public class DragonQuestRespectMod {
             
             
             // Yellow Concrete
-            tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors ? townColor4 : 4); 
-            concreteBlock = Blocks.stained_hardened_clay; concreteMeta = GeneralConfig.useVillageColors ? townColor4 : 4; 
-            if (tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            tryConcrete = ModObjects.chooseModConcrete(color4YellowMeta); 
+            concreteOrTerracottaBlock = Blocks.stained_hardened_clay; concreteOrTerracottaMeta = color4YellowMeta; 
+            if (tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
             for(int[] uvw : new int[][]{
                 // Chimney
                                                                        {8,13,14}, {9,13,14}, 
@@ -20530,15 +20524,16 @@ public class DragonQuestRespectMod {
                 {5,2,7}, {6,2,7},                           {11,2,7}, {12,2,7}, 
                 })
             {
-                this.placeBlockAtCurrentPosition(world, concreteBlock, concreteMeta, uvw[0], uvw[1], uvw[2], structureBB); 
+                this.placeBlockAtCurrentPosition(world, concreteOrTerracottaBlock, concreteOrTerracottaMeta, uvw[0], uvw[1], uvw[2], structureBB); 
             }
             
             
             // Brown Concrete, but switches to Gray Terracotta instead if the main wall color is brown
-            tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors && townColor4==12 ? 7 : 12); 
-            concreteBlock = Blocks.stained_hardened_clay; 
-            concreteMeta = GeneralConfig.useVillageColors && townColor4==12 ? 7 : 12; 
-            if (tryConcrete != null && GeneralConfig.useVillageColors && townColor4!=12) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            boolean muralBackgroundColorIsBrown = GeneralConfig.useVillageColors && townColor4==12;
+            tryConcrete = ModObjects.chooseModConcrete(muralBackgroundColorIsBrown ? 7 : 12); 
+            concreteOrTerracottaBlock = Blocks.stained_hardened_clay; 
+            concreteOrTerracottaMeta = muralBackgroundColorIsBrown ? 7 : 12; 
+            if (tryConcrete != null && GeneralConfig.useVillageColors && townColor4!=12) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
             for(int[] uvw : new int[][]{
                 // Bath back wall
                                                                                                         {11,7,14},  
@@ -20555,14 +20550,15 @@ public class DragonQuestRespectMod {
                                                           {12,2,9},
                 })
             {
-                this.placeBlockAtCurrentPosition(world, concreteBlock, concreteMeta, uvw[0], uvw[1], uvw[2], structureBB); 
+                this.placeBlockAtCurrentPosition(world, concreteOrTerracottaBlock, concreteOrTerracottaMeta, uvw[0], uvw[1], uvw[2], structureBB); 
             }
             
             
             // Green Concrete, but switches to Pink instead if the main wall color is green
-            tryConcrete = ModObjects.chooseModConcrete(GeneralConfig.useVillageColors && townColor4==13 ? 6 : 13); 
-            concreteBlock = Blocks.stained_hardened_clay; concreteMeta = GeneralConfig.useVillageColors && townColor4==13 ? 6 : 13; 
-            if (tryConcrete != null) {concreteBlock = (Block) tryConcrete[0]; concreteMeta = (Integer) tryConcrete[1];}
+            boolean muralBackgroundColorIsGreen = GeneralConfig.useVillageColors && townColor4==13;
+            tryConcrete = ModObjects.chooseModConcrete(muralBackgroundColorIsGreen ? 6 : 13); 
+            concreteOrTerracottaBlock = Blocks.stained_hardened_clay; concreteOrTerracottaMeta = muralBackgroundColorIsGreen ? 6 : 13; 
+            if (tryConcrete != null) {concreteOrTerracottaBlock = (Block) tryConcrete[0]; concreteOrTerracottaMeta = (Integer) tryConcrete[1];}
             for(int[] uvw : new int[][]{
                 // Bath back wall
                                                                                                          {11,8,14},  
@@ -20582,7 +20578,7 @@ public class DragonQuestRespectMod {
                 {12,2,13}, 
                 })
             {
-                this.placeBlockAtCurrentPosition(world, concreteBlock, concreteMeta, uvw[0], uvw[1], uvw[2], structureBB); 
+                this.placeBlockAtCurrentPosition(world, concreteOrTerracottaBlock, concreteOrTerracottaMeta, uvw[0], uvw[1], uvw[2], structureBB); 
             }
             
             
@@ -20976,7 +20972,7 @@ public class DragonQuestRespectMod {
             
             // Lantern (Hanging)
             blockObject = ModObjects.chooseModLanternBlock(true); Block biomeHangingLanternBlock = (Block)blockObject[0]; int biomeHangingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvwo : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
                 // High ceiling above bath
                 {7,11,11}, {10,11,11}, 
                 {7,11,9}, {10,11,9}, 
@@ -20987,7 +20983,7 @@ public class DragonQuestRespectMod {
                 {3,8,7}, {14,8,7}, 
                 {5,8,5}, {12,8,5}, 
                 }) {
-                this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                this.placeBlockAtCurrentPosition(world, biomeHangingLanternBlock, biomeHangingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
             
             
@@ -21080,7 +21076,7 @@ public class DragonQuestRespectMod {
             
             
             // Standing Sign (Blank)
-            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.standing_sign, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWallSignBlock = (Block)blockObject[0];
+            blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.standing_sign, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeStandingSignBlock = (Block)blockObject[0];
             for (int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 4=right-facing; 8=back-facing (toward you); 12=left-facing
                 // Counter
                 {8,9,7, 0}, 
@@ -21091,7 +21087,7 @@ public class DragonQuestRespectMod {
                 int signY = this.getYWithOffset(uvwo[1]);
                 int signZ = this.getZWithOffset(uvwo[0], uvwo[2]);
                 
-                world.setBlock(signX, signY, signZ, biomeWallSignBlock, StructureVillageVN.getSignRotationMeta(uvwo[3], this.coordBaseMode, false), 2);
+                world.setBlock(signX, signY, signZ, biomeStandingSignBlock, StructureVillageVN.getSignRotationMeta(uvwo[3], this.coordBaseMode, false), 2);
             }
             
             

@@ -12,16 +12,16 @@ import net.minecraft.util.MathHelper;
 public class CustomConfigHandler
 {
 	public static ConfigurationVN config;
-	
-	public static LinkedHashMap<String, Double> prefix_weight_map = new LinkedHashMap<String, Double>();
-	public static LinkedHashMap<String, Double> root_initial_weight_map = new LinkedHashMap<String, Double>();
-	public static LinkedHashMap<String, double[]> root_middle_weight_map = new LinkedHashMap<String, double[]>();
-	public static LinkedHashMap<String, Double> root_terminal_weight_map = new LinkedHashMap<String, Double>();
-	public static LinkedHashMap<String, Double> suffix_weight_map = new LinkedHashMap<String, Double>();
-	
-	public static float prefix_chance;
-	public static float suffix_chance;
-	public static double[] syllable_count_weighting;
+
+    public static LinkedHashMap<String, Double> prefix_weight_map = new LinkedHashMap<String, Double>();
+    public static LinkedHashMap<String, Double> root_initial_weight_map = new LinkedHashMap<String, Double>();
+    public static LinkedHashMap<String, double[]> root_middle_weight_map = new LinkedHashMap<String, double[]>();
+    public static LinkedHashMap<String, double[]> root_terminal_weight_map = new LinkedHashMap<String, double[]>();
+    public static LinkedHashMap<String, Double> suffix_weight_map = new LinkedHashMap<String, Double>();
+    
+    public static float prefix_chance;
+    public static float suffix_chance;
+    public static double[] syllable_count_weighting;
 	
 	
 	public static void init(File configFile)
@@ -44,11 +44,11 @@ public class CustomConfigHandler
 				);
 		
 		root_middle_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoListMap(
-				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_MIDDLE_PIECES, Reference.CATEGORY_CUSTOM_SYLLABLE_POOL, NamePieces.CUSTOM_ROOT_SYLLABLES_DEFAULT, Reference.DESCRIPTION_ROOT_SYLLABLES)
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_MIDDLE_PIECES, Reference.CATEGORY_CUSTOM_SYLLABLE_POOL, NamePieces.CUSTOM_ROOT_SYLLABLES_DEFAULT, Reference.DESCRIPTION_ROOT_SYLLABLES), 6
 				);
 		
-		root_terminal_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
-				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_TERMINAL_PIECES, Reference.CATEGORY_CUSTOM_SYLLABLE_POOL, NamePieces.CUSTOM_ROOT_TERMINAL_DEFAULT, Reference.DESCRIPTION_ROOT_TERMINAL)
+		root_terminal_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoListMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_TERMINAL_PIECES, Reference.CATEGORY_CUSTOM_SYLLABLE_POOL, NamePieces.CUSTOM_ROOT_TERMINAL_DEFAULT, Reference.DESCRIPTION_ROOT_TERMINAL), 7
 				);
 		
 		suffix_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(

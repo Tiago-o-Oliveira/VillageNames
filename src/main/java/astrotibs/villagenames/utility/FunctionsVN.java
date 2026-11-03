@@ -2221,7 +2221,7 @@ public class FunctionsVN
 	}
 	public static double[] sumTwoArraysElementWise(double[] array1, double[] array2)
 	{
-		if (array1.length != array2.length) {throw new IllegalArgumentException("Arrays must be of the same length.");}
+        if (array1.length != array2.length) {throw new IllegalArgumentException("Arrays must be of the same length.");}
 		
 		double[] output = new double[array1.length];
 		for (int i=0; i< array1.length; i++) {output[i] = array1[i] + array2[i];}
@@ -2464,7 +2464,7 @@ public class FunctionsVN
 		return map_to_export;
 	}
     
-    public static LinkedHashMap<String, double[]> parseStringListWithBarWeightsIntoListMap(String[] stringListToParse)
+    public static LinkedHashMap<String, double[]> parseStringListWithBarWeightsIntoListMap(String[] stringListToParse, int arraySize)
     {
         LinkedHashMap<String, double[]> map_to_export = new LinkedHashMap<String, double[]>();
 
@@ -2473,7 +2473,7 @@ public class FunctionsVN
 
             String[] parts = entry.split("\\|");
             String key = parts[0].trim();
-            double[] doubleValues = new double[6];
+            double[] doubleValues = new double[arraySize];
 
             if (parts.length == 1) {doubleValues[0] = 1;} // Assign 1 0 0 0 0 0
             else if (parts.length == 2)
@@ -2481,7 +2481,7 @@ public class FunctionsVN
                 String postBarStringValues = parts[1].trim();
                 String[] splitPostBarValues = postBarStringValues.split(" +");
                 
-                int count = Math.min(splitPostBarValues.length, 6);
+                int count = Math.min(splitPostBarValues.length, arraySize);
                 for (int i = 0; i < count; i++)
                 {
                     doubleValues[i] = Double.parseDouble(splitPostBarValues[i]);

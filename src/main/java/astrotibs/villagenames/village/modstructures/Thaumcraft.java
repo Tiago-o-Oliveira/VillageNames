@@ -693,7 +693,7 @@ public class Thaumcraft {
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{5,1,8}, 
            		})
         	{
@@ -713,7 +713,7 @@ public class Thaumcraft {
     		}
     		if (wardedJarBlock != null)
     		{
-    			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    			for (int[] uvw : new int[][]{
             		{4,6,7}, 
                		})
             	{
@@ -1694,7 +1694,7 @@ public class Thaumcraft {
     		Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{1,1,7}, 
            		})
         	{
@@ -1714,7 +1714,7 @@ public class Thaumcraft {
     		}
     		if (wardedJarBlock != null)
     		{
-    			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    			for (int[] uvw : new int[][]{
             		{6,2,8}, 
             		{1,2,3}, 
                		})
@@ -1729,7 +1729,7 @@ public class Thaumcraft {
     		trymodblock = Block.getBlockFromName(ModObjects.blockCosmeticSolid_Thc); // Meta 7 for Arcane Stone Bricks
 			if (trymodblock != null) {arcaneStoneBrickBlock = trymodblock; arcaneStoneBrickMeta = 7;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{3,6,6}, {5,6,6}, 
         		{3,6,4}, {5,6,4}, 
            		})
@@ -1743,7 +1743,7 @@ public class Thaumcraft {
     		trymodblock = Block.getBlockFromName(ModObjects.blockCosmeticSolid_Thc); // Meta 6 for Arcane Stone Block
 			if (trymodblock != null) {arcaneStoneBlockBlock = trymodblock; arcaneStoneBlockMeta = 6;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{3,7,6}, {5,7,6}, 
         		{3,7,4}, {5,7,4},  
            		})
@@ -1757,7 +1757,7 @@ public class Thaumcraft {
     		trymodblock = Block.getBlockFromName(ModObjects.blockStoneDevice_Thc); // Meta 1 for Arcane Pedestal
 			if (trymodblock != null) {arcanePedestalBlock = trymodblock; arcanePedestalMeta = 1;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
     			{4,6,7}, 
     			{2,6,5}, {4,6,5}, {6,6,5}, 
     			{4,6,3}, 
@@ -2967,7 +2967,7 @@ public class Thaumcraft {
     		}
     		if (wardedJarBlock != null)
     		{
-    			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    			for (int[] uvw : new int[][]{
             		{6,10,3}, {6,11,5}, {5,13,3}, {7,15,3}, 
                		})
             	{
@@ -3063,7 +3063,7 @@ public class Thaumcraft {
         	{
         		blockObject = ModObjects.chooseModLanternBlock(false); candleOrLanternOrTorchBlock = (Block)blockObject[0]; candleOrLanternOrTorchMeta = (Integer)blockObject[1];
         	}
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
         		{5,22,5}, {7,22,5}, 
         		{5,22,3}, {7,22,3}, 
             	}) {
@@ -3088,14 +3088,14 @@ public class Thaumcraft {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{2,3,4, 0}, 
     			{2,2,4, 0}, {2,2,5, 0}, 
     			{1,2,4, 2}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
             
             
@@ -4183,7 +4183,7 @@ public class Thaumcraft {
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{3,7,5}, 
            		})
         	{
@@ -4691,14 +4691,14 @@ public class Thaumcraft {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			             {6,2,10, 0}, 
     			{5,1,10, 0}, {6,1,10, 0}, 
     			             {6,1,9, 0}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
     		
     		
@@ -5317,7 +5317,7 @@ public class Thaumcraft {
             trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{6,5,3}, 
            		})
         	{
@@ -5337,7 +5337,7 @@ public class Thaumcraft {
     		}
     		if (wardedJarBlock != null)
     		{
-    			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    			for (int[] uvw : new int[][]{
             		{7,6,4}, 
                		})
             	{
@@ -5927,12 +5927,12 @@ public class Thaumcraft {
     		
     		
     		// Hay bales
-    		for(int[] uvw : new int[][]{
+    		for(int[] uvwo : new int[][]{
     			// Orientation: 0=vertical, 1=along, 2=across
     			{4,4,11, 0}, 
     			})
     		{
-        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvw[3]==0 ? 0 : 4 + (uvw[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, Blocks.hay_block, uvwo[3]==0 ? 0 : 4 + (uvwo[3]==1 ? (this.coordBaseMode%2!=0? 0:4) : (this.coordBaseMode%2==0? 0:4)), uvwo[0], uvwo[1], uvwo[2], structureBB);
     		}
         	
         	
@@ -6736,7 +6736,7 @@ public class Thaumcraft {
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{6,5,4}, 
            		})
         	{
@@ -6756,7 +6756,7 @@ public class Thaumcraft {
     		}
     		if (wardedJarBlock != null)
     		{
-    			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    			for (int[] uvw : new int[][]{
             		// Downstairs
     				{6,7,3}, {6,9,4}, 
             		{7,5,8}, 
@@ -7975,7 +7975,7 @@ public class Thaumcraft {
         		{4,3,1}, {6,4,1}, {5,9,1}, 
             	})
             {
-        		this.placeBlockAtCurrentPosition(world, biomeCrackedStoneBrickBlock, StructureVillageVN.getMetadataWithOffset(biomeCrackedStoneBrickBlock, biomeCrackedStoneBrickMeta, this.coordBaseMode), uvw[0], uvw[1], uvw[2], structureBB);
+        		this.placeBlockAtCurrentPosition(world, biomeCrackedStoneBrickBlock, biomeCrackedStoneBrickMeta, uvw[0], uvw[1], uvw[2], structureBB);
             }
     		
     		
@@ -8175,7 +8175,7 @@ public class Thaumcraft {
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{8,7,5}, 
            		})
         	{
@@ -8195,7 +8195,7 @@ public class Thaumcraft {
     		}
     		if (wardedJarBlock != null)
     		{
-    			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    			for (int[] uvw : new int[][]{
             		{2,8,5}, 
                		})
             	{
@@ -8209,7 +8209,7 @@ public class Thaumcraft {
     		trymodblock = Block.getBlockFromName(ModObjects.blockCosmeticSolid_Thc); // Meta 7 for Arcane Stone Bricks
 			if (trymodblock != null) {arcaneStoneBrickBlock = trymodblock; arcaneStoneBrickMeta = 7;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{4,12,4}, {6,12,4}, {6,12,6}, 
            		})
         	{
@@ -8222,7 +8222,7 @@ public class Thaumcraft {
     		trymodblock = Block.getBlockFromName(ModObjects.blockCosmeticSolid_Thc); // Meta 6 for Arcane Stone Block
 			if (trymodblock != null) {arcaneStoneBlockBlock = trymodblock; arcaneStoneBlockMeta = 6;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{6,13,4}, 
            		})
         	{
@@ -8235,7 +8235,7 @@ public class Thaumcraft {
     		trymodblock = Block.getBlockFromName(ModObjects.blockStoneDevice_Thc); // Meta 1 for Arcane Pedestal
 			if (trymodblock != null) {arcanePedestalBlock = trymodblock; arcanePedestalMeta = 1;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
     			{5,12,2}, {5,12,5}, 
     			{7,12,3}, {8,12,5}, 
            		})
@@ -8851,7 +8851,7 @@ public class Thaumcraft {
     		}
     		if (wardedJarBlock != null)
     		{
-    			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    			for (int[] uvw : new int[][]{
             		{4,2,8}, 
                		})
             	{
@@ -9826,7 +9826,7 @@ public class Thaumcraft {
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
     		
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{5,1,8}, 
            		})
         	{
@@ -9846,7 +9846,7 @@ public class Thaumcraft {
     		}
     		if (wardedJarBlock != null)
     		{
-    			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    			for (int[] uvw : new int[][]{
             		{4,6,7}, 
                		})
             	{
@@ -10348,7 +10348,7 @@ public class Thaumcraft {
         	
         	// Sitting Lanterns
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-        	for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+        	for (int[] uvw : new int[][]{
             	{4,2,0}, {6,2,0}, 
             	}) {
             	this.placeBlockAtCurrentPosition(world, biomeSittingLanternBlock, biomeSittingLanternMeta, uvw[0], uvw[1], uvw[2], structureBB);

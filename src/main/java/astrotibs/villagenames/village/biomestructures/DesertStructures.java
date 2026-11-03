@@ -963,7 +963,7 @@ public class DesertStructures
         	
             
         	// Set sandstone in certain places
-			for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+			for (int[] uvw : new int[][]{
         		{7, 0, 0},
         		{7, 0, 2}, 
         		{10, 0, 0}, 
@@ -997,7 +997,7 @@ public class DesertStructures
     		this.placeBlockAtCurrentPosition(world, biomeLogVertBlock, biomeLogVertMeta, 12, 1, 8, structureBB);
     		this.placeBlockAtCurrentPosition(world, biomeLogVertBlock, biomeLogVertMeta, 12, 1, 5, structureBB);
         	// Top the corners
-    		for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+    		for (int[] uvw : new int[][]{
         		{9, 2, 5},
         		{9, 2, 8}, 
         		{12, 2, 8}, 
@@ -2580,7 +2580,7 @@ public class DesertStructures
             
         	
         	// Cartography Table
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
         		{2,2,3}, 
            		})
         	{
@@ -5065,7 +5065,7 @@ public class DesertStructures
             
             // Lantern (Sitting)
         	blockObject = ModObjects.chooseModLanternBlock(false); Block biomeSittingLanternBlock = (Block)blockObject[0]; int biomeSittingLanternMeta = (Integer)blockObject[1];
-            for (int[] uvw : new int[][]{ // Orientation - 0:forward, 1:rightward, 2:backward (toward you), 3:leftward, -1:upright;
+            for (int[] uvw : new int[][]{
             	// Front-left office
             	{1,6,5}, 
             	// Back-left office
