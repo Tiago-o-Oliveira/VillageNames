@@ -16135,7 +16135,7 @@ public class Witchery {
         		{5,8,6}, 
             	})
             {
-            	this.placeBlockAtCurrentPosition(world, biomeStoneBrickWallBlock,  biomeStoneBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeStoneBrickWallBlock, biomeStoneBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
             	if (isStoneBrickWall)
             	{
             		this.coordsStoneBrickWall = FunctionsVN.addSingleCoordinate(biomeStoneBrickWallBlock, (Block)ModObjects.chooseModStoneBrickWallBlock()[0], null, this.coordsStoneBrickWall, uvw);

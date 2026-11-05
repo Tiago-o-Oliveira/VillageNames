@@ -82,6 +82,7 @@ public class ModObjects {
 	DOM_THAUMCRAFT = "Thaumcraft",
 	DOM_TROPICRAFT = "tropicraft",
 	DOM_UPTODATE = "uptodate",
+	DOM_WITCHERY = "witchery",
 	DOM_WOODSTUFF = "woodstuff",
 	MFQM_CLASS_ROOT = "MoreFunQuicksandMod.main",
 	
@@ -125,7 +126,6 @@ public class ModObjects {
 	MOD_KEY_THERMALFOUNDATION = "thermalfoundation",
 	MOD_KEY_TINKERSCONSTRUCT = "tinkersconstruct",
 	MOD_KEY_TROPICRAFT_VIA_WOODSTUFF = "tropicraft_via_woodstuff",
-	MOD_KEY_WITCHERY = "witchery",
 	MOD_KEY_ZOOCRAFTDISCOVERIES = "zoocraftdiscoveries",
 	
     // ---------------- //
@@ -752,12 +752,12 @@ public class ModObjects {
     cropTaroHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamtaroCrop").toString(),
     cropTomatilloHC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":pamtomatilloCrop").toString(),
 	
-    cropArtichoke_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":artichoke").toString(),
-    cropBelladonna_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":belladonna").toString(),
-    cropGarlic_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":garlicplant").toString(),
+    cropArtichoke_Wi = (new StringBuilder()).append(DOM_WITCHERY).append(":artichoke").toString(),
+    cropBelladonna_Wi = (new StringBuilder()).append(DOM_WITCHERY).append(":belladonna").toString(),
+    cropGarlic_Wi = (new StringBuilder()).append(DOM_WITCHERY).append(":garlicplant").toString(),
 //    cropMandrake_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":mandrake").toString(),
-    cropSnowbell_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":snowbell").toString(),
-    cropWolfsbane_Wi = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":wolfsbane").toString(),
+    cropSnowbell_Wi = (new StringBuilder()).append(DOM_WITCHERY).append(":snowbell").toString(),
+    cropWolfsbane_Wi = (new StringBuilder()).append(DOM_WITCHERY).append(":wolfsbane").toString(),
 	
 	// Desk
 	deskBC = "BiblioCraft:BiblioDesk",
@@ -1308,8 +1308,8 @@ public class ModObjects {
 	grapeBlock_Grc_Gr = (new StringBuilder()).append(DOM_GROWTHCRAFT_GRAPES).append(":grc.grapeBlock").toString(),
 	grapeLeaves_Grc_Gr = (new StringBuilder()).append(DOM_GROWTHCRAFT_GRAPES).append(":grc.grapeLeaves").toString(),
 	grapeTrunk_Grc_Gr = (new StringBuilder()).append(DOM_GROWTHCRAFT_GRAPES).append(":grc.grapeVine1").toString(),
-	honey_Grc_Be = (new StringBuilder()).append(DOM_GROWTHCRAFT_BEES).append(":grc.honeyJar").toString(),
 	honeycomb_Grc_Be = (new StringBuilder()).append(DOM_GROWTHCRAFT_BEES).append(":grc.honeyCombFilled").toString(),
+	honeyJar_Grc_Be = (new StringBuilder()).append(DOM_GROWTHCRAFT_BEES).append(":grc.honeyJar").toString(),
 	hopBlock_Grc_Ho = (new StringBuilder()).append(DOM_GROWTHCRAFT_HOPS).append(":grc.hopVine").toString(),
 	riceBlock_Grc_Ri = (new StringBuilder()).append(DOM_GROWTHCRAFT_RICE).append(":grc.riceBlock").toString(),
 	// 7 = fully matured
@@ -1402,21 +1402,21 @@ public class ModObjects {
 	// 0 = Iron cap
 	
 	// Witchery
-	cauldron_Wy = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":cauldron").toString(),
-	covenWitch_Wy = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(".covenwitch").toString(),
-	ingredient_Wy = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":ingredient").toString(),
+	cauldron_Wy = (new StringBuilder()).append(DOM_WITCHERY).append(":cauldron").toString(),
+	covenWitch_Wy = (new StringBuilder()).append(DOM_WITCHERY).append(".covenwitch").toString(),
+	ingredient_Wy = (new StringBuilder()).append(DOM_WITCHERY).append(":ingredient").toString(),
 	// 14 = Mutandis
 	// 24 = Wool of Bat
 	// 25 = Tongue of Dog
 	// 63 = Rowan Berries
 	// 66 = Spectral Dust
 	// 160 = Torn Page
-	poppet_Wy = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":poppet").toString(),
+	poppet_Wy = (new StringBuilder()).append(DOM_WITCHERY).append(":poppet").toString(),
 	// 3 = Fire Protection Poppet
 	// 8 = Voodoo Poppet
-	vampirebook_Wy = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":vampirebook").toString(),
-	waterDiviner_Wy = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":divinerwater").toString(),
-	witchlog_Wt = (new StringBuilder()).append(MOD_KEY_WITCHERY).append(":witchlog").toString();
+	vampirebook_Wy = (new StringBuilder()).append(DOM_WITCHERY).append(":vampirebook").toString(),
+	waterDiviner_Wy = (new StringBuilder()).append(DOM_WITCHERY).append(":divinerwater").toString(),
+	witchlog_Wt = (new StringBuilder()).append(DOM_WITCHERY).append(":witchlog").toString();
 	// 0, 4, 8 = Rowan Wood
 	// 1, 5, 9 = Alder Wood
 	// 2, 5, 10 = Hawthorn Wood

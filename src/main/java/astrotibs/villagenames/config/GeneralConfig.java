@@ -784,7 +784,7 @@ public class GeneralConfig {
  				);
 	    
 	    modFrog = config.getStringListWithoutDefaultsInComment("Mod Priority: Frog", Reference.CATEGORY_MOD_INTEGRATION, new String[]{
-	    		ModObjects.MOD_KEY_WITCHERY,
+	    		ModObjects.DOM_WITCHERY,
 	    		ModObjects.MOD_KEY_BETWEENLANDS,
 	    		ModObjects.MOD_KEY_ZOOCRAFTDISCOVERIES,
  				},

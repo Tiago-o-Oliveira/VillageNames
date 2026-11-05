@@ -138,7 +138,7 @@ public class ModConfigs
 		if (witchery_config == null)
 		{
 			File file = new File(configDirectory, "witchery.cfg");
-			if (Loader.isModLoaded(ModObjects.MOD_KEY_WITCHERY) && file.exists())
+			if (Loader.isModLoaded(ModObjects.DOM_WITCHERY) && file.exists())
 			{
 				witchery_config = new Configuration(file);
 				loadWitcheryConfigs();
@@ -153,6 +153,6 @@ public class ModConfigs
 		if (event.modID.equalsIgnoreCase(ModObjects.DOM_GROWTHCRAFT_CELLAR)) {ModConfigs.loadGrowthcraftCellarConfigs();}
 		if (event.modID.equalsIgnoreCase(ModObjects.DOM_IMMERSIVEENGINEERING)) {ModConfigs.loadImmersiveEngineeringConfigs();}
 		if (event.modID.equalsIgnoreCase(ModObjects.DOM_THAUMCRAFT)) {ModConfigs.loadThaumcraftConfigs();}
-		if (event.modID.equalsIgnoreCase(ModObjects.MOD_KEY_WITCHERY)) {ModConfigs.loadWitcheryConfigs();}
+		if (event.modID.equalsIgnoreCase(ModObjects.DOM_WITCHERY)) {ModConfigs.loadWitcheryConfigs();}
 	}
 }

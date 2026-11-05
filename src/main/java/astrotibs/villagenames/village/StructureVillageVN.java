@@ -3600,7 +3600,7 @@ public class StructureVillageVN
 				{
 					EntityLiving testEntity = null;
 					
-					if (mod.toLowerCase().trim().equals(ModObjects.MOD_KEY_WITCHERY))
+					if (mod.toLowerCase().trim().equals(ModObjects.DOM_WITCHERY))
 					{
 						try {testEntity = (EntityLiving)EntityList.createEntityByName(ModObjects.toad_Wtc, world);}
 		    			catch (Exception e) {}

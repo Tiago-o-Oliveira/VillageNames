@@ -168,7 +168,7 @@ public class VNGuiConfig extends GuiConfig
 		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
 		subCats.add( new ConfigElement(cc) );
 
-		cc = ModComponentConfigHandler.config.getCategory(ModObjects.MOD_KEY_WITCHERY);
+		cc = ModComponentConfigHandler.config.getCategory(ModObjects.DOM_WITCHERY);
 		cc.setComment("Witchery building control");
 		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
 		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect

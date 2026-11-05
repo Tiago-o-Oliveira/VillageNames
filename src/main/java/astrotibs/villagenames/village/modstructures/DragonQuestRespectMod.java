@@ -515,7 +515,7 @@ public class DragonQuestRespectMod {
             	Block biomePolishedDioriteStairsBlock;
             	Block biomePolishedDioriteSlabUpperBlock; int biomePolishedDioriteSlabUpperMeta;
             	
-        		boolean useOnlyStone = false; // This flag will indicate to use stone instead of diorite, should we need to.
+                boolean useOnlyStone = false; // This flag will indicate to use stone instead of diorite, should we need to.
             	while (true)
             	{
                 	// Polished diorite stairs
@@ -523,7 +523,7 @@ public class DragonQuestRespectMod {
                 	else
                 	{
                 		biomePolishedDioriteStairsBlock = ModObjects.chooseModPolishedDioriteStairsBlock(); 
-                    	if (biomePolishedDioriteStairsBlock==null) // Try regular diorite stairs
+                    	if (biomePolishedDioriteStairsBlock==null)
                     	{
                     		// Trigger flag and reset
                     		useOnlyStone=true; 
@@ -536,7 +536,7 @@ public class DragonQuestRespectMod {
                 	else
                 	{
                 		blockObject = ModObjects.chooseModPolishedDioriteSlabBlock(true);
-                    	if (blockObject==null) // Try regular diorite block
+                    	if (blockObject==null)
                     	{
                     		// Trigger flag and reset
                     		useOnlyStone=true; 
@@ -13604,7 +13604,7 @@ public class DragonQuestRespectMod {
         		{3,1,0}, {5,1,0}, {7,1,0}, {9,1,0}, 
             	})
             {
-            	this.placeBlockAtCurrentPosition(world, biomeStoneBrickWallBlock,  biomeStoneBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeStoneBrickWallBlock, biomeStoneBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
             	if (isStoneBrickWall)
             	{
             		this.coordsStoneBrickWall = FunctionsVN.addSingleCoordinate(biomeStoneBrickWallBlock, (Block)ModObjects.chooseModStoneBrickWallBlock()[0], null, this.coordsStoneBrickWall, uvw);
@@ -13630,12 +13630,12 @@ public class DragonQuestRespectMod {
     		
     		
     		// Brick Slab (upper)
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 4+8, this.materialType, this.biome, this.disallowModSubs); Block biomeBrickSlabLowerBlock = (Block)blockObject[0]; int biomeBrickSlabLowerMeta = (Integer)blockObject[1];
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 4+8, this.materialType, this.biome, this.disallowModSubs); Block biomeBrickSlabUpperBlock = (Block)blockObject[0]; int biomeBrickSlabUpperMeta = (Integer)blockObject[1];
     		for(int[] uvwuvw : new int[][]{
     			{3,1,8, 4,1,8}, {8,1,8, 9,1,8}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickSlabLowerBlock, biomeBrickSlabLowerMeta, biomeBrickSlabLowerBlock, biomeBrickSlabLowerMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickSlabUpperBlock, biomeBrickSlabUpperMeta, biomeBrickSlabUpperBlock, biomeBrickSlabUpperMeta, false);	
     		}
         	
             
@@ -15564,12 +15564,12 @@ public class DragonQuestRespectMod {
     		
     		
     		// Brick Slab (upper)
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 4+8, this.materialType, this.biome, this.disallowModSubs); Block biomeBrickSlabLowerBlock = (Block)blockObject[0]; int biomeBrickSlabLowerMeta = (Integer)blockObject[1];
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.stone_slab, 4+8, this.materialType, this.biome, this.disallowModSubs); Block biomeBrickSlabUpperBlock = (Block)blockObject[0]; int biomeBrickSlabUpperMeta = (Integer)blockObject[1];
     		for(int[] uvw : new int[][]{
     			{3,1,4}, 
     			})
     		{
-    			this.placeBlockAtCurrentPosition(world, biomeBrickSlabLowerBlock, biomeBrickSlabLowerMeta, uvw[0], uvw[1], uvw[2], structureBB);
+    			this.placeBlockAtCurrentPosition(world, biomeBrickSlabUpperBlock, biomeBrickSlabUpperMeta, uvw[0], uvw[1], uvw[2], structureBB);
     		}
             
             

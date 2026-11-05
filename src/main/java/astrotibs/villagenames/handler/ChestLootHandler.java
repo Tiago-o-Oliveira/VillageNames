@@ -822,7 +822,7 @@ public class ChestLootHandler {
 		Item bee_Gc = FunctionsVN.getItemFromName(ModObjects.bee_Grc_Be);
 		Item emptyHoneycomb_Gc = FunctionsVN.getItemFromName(ModObjects.emptyHoneycomb_Grc_Be);
 		Item honeycomb_Gc = FunctionsVN.getItemFromName(ModObjects.honeycomb_Grc_Be);
-		Item honey_Gc = FunctionsVN.getItemFromName(ModObjects.honey_Grc_Be);
+		Item honey_Gc = FunctionsVN.getItemFromName(ModObjects.honeyJar_Grc_Be);
 		Item beeBox_Gc = FunctionsVN.getItemFromName(ModObjects.beeBox_Grc_Be);
 		
 		for (Object[] chestItemObject : new Object[][]{
@@ -909,12 +909,12 @@ public class ChestLootHandler {
 		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
 		
 		// Register chest entries: ItemStack, stackMin, stackMax, weight
-		Item resource_Thc = FunctionsVN.getItemFromName(ModObjects.ItemResource_Thc);
-		Item thaumonomicon_Thc = FunctionsVN.getItemFromName(ModObjects.ItemThaumonomicon_Thc);
-		Item nugget_Thc = FunctionsVN.getItemFromName(ModObjects.ItemNugget_Thc);
-		Item shard_Thc = FunctionsVN.getItemFromName(ModObjects.ItemShard_Thc);
-		Item wandcap_Thc = FunctionsVN.getItemFromName(ModObjects.WandCap_Thc);
 		Item blockJar_Thc = FunctionsVN.getItemFromName(ModObjects.blockJar_Thc);
+		Item nugget_Thc = FunctionsVN.getItemFromName(ModObjects.ItemNugget_Thc);
+		Item resource_Thc = FunctionsVN.getItemFromName(ModObjects.ItemResource_Thc);
+		Item shard_Thc = FunctionsVN.getItemFromName(ModObjects.ItemShard_Thc);
+		Item thaumonomicon_Thc = FunctionsVN.getItemFromName(ModObjects.ItemThaumonomicon_Thc);
+		Item wandcap_Thc = FunctionsVN.getItemFromName(ModObjects.WandCap_Thc);
 		
 		for (Object[] chestItemObject : new Object[][]{
 			{new ItemStack(Items.glowstone_dust), 1, 3, 3},
@@ -1046,7 +1046,7 @@ public class ChestLootHandler {
 			{new ItemStack(Items.gold_ingot), 1, 3, 5},
 			{new ItemStack(Items.bread), 1, 3, 15},
 			{new ItemStack(Items.apple), 1, 3, 15},
-			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 63), 1, 5, 5}, // 14 is Mutandis
+			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 14), 1, 5, 5}, // 14 is Mutandis
 			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 24), 1, 5, 5}, // 24 is Wool of Bat
 			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 25), 1, 5, 5}, // 25 is Tongue of Dog
 			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 63), 1, 5, 5}, // 63 is Rowan Berries
@@ -1077,6 +1077,7 @@ public class ChestLootHandler {
 		for (Object[] chestItemObject : new Object[][]{
 			{new ItemStack(Items.book), 1, 1, 1},
 			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 160), 1, 1, 3}, // 160 is Torn Page
+			// Suppress Torn Page if this option is on
 			{ingredient_Wy==null || ModComponentConfigHandler.witcherySuppressVampireBook ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 160), 1, 1, 2}, // 160 is Torn Page
 			{ingredient_Wy==null || ModComponentConfigHandler.witcherySuppressVampireBook ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 160), 1, 1, 1}, // 160 is Torn Page
 		})

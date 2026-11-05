@@ -6757,7 +6757,7 @@ public class JungleStructures
         		{5,9,3}, {7,9,3}, {9,9,3}, 
             	})
             {
-            	this.placeBlockAtCurrentPosition(world, biomeStoneBrickWallBlock,  biomeStoneBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, biomeStoneBrickWallBlock, biomeStoneBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
             	if (isStoneBrickWall)
             	{
             		this.coordsStoneBrickWall = FunctionsVN.addSingleCoordinate(biomeStoneBrickWallBlock, (Block)ModObjects.chooseModStoneBrickWallBlock()[0], null, this.coordsStoneBrickWall, uvw);

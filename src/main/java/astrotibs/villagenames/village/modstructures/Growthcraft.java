@@ -922,11 +922,12 @@ public class Growthcraft {
             Block beeHive = Block.getBlockFromName(ModObjects.beeHive_Grc_Be);
             if (beeHive != null)
             {
-            	for(int[] uvw : new int[][]{
-                	{5,2,10}, 
+            	for(int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                	{5,2,10, 2}, 
                 	})
                 {
-                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                    world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
                 }
             }
         	
@@ -957,9 +958,9 @@ public class Growthcraft {
             Block beeBoxBlock = null; int beeBoxMeta = 0;
             Object[] beeBoxObject = ModObjects.chooseModBeeBoxBlockObject(this.materialType.woodMeta);
             if (beeBoxObject!=null) {beeBoxBlock = (Block)beeBoxObject[0]; beeBoxMeta = (Integer)beeBoxObject[1];}
-            for(int[] uvw : new int[][]{
-            	{3,1,9}, 
-            	{5,1,9}, 
+            for(int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+            	{3,1,9, 2}, 
+            	{5,1,9, 2}, 
             	})
             {
         		if (beeBoxBlock!=null)
@@ -2356,12 +2357,12 @@ public class Growthcraft {
     		
     		
     		// Brick Stairs - not biome adjusted
-    		for (int[] uvwuvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
+    		for (int[] uvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
     			{0,5,7, 3}, {0,5,9, 2}, 
     			{0,5,2, 3}, {0,5,4, 2}, 
     			})
     		{
-    			this.placeBlockAtCurrentPosition(world, Blocks.brick_stairs, this.getMetadataWithOffset(Blocks.stone_stairs, uvwuvwo[3]%4)+(uvwuvwo[3]/4)*4, uvwuvwo[0], uvwuvwo[1], uvwuvwo[2], structureBB);	
+    			this.placeBlockAtCurrentPosition(world, Blocks.brick_stairs, this.getMetadataWithOffset(Blocks.stone_stairs, uvwo[3]%4)+(uvwo[3]/4)*4, uvwo[0], uvwo[1], uvwo[2], structureBB);	
     		}
             
             
@@ -3009,11 +3010,12 @@ public class Growthcraft {
             Block beeHive = Block.getBlockFromName(ModObjects.beeHive_Grc_Be);
             if (beeHive != null)
             {
-            	for(int[] uvw : new int[][]{
-                	{3,2,10}, 
+            	for(int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                	{3,2,10, 1}, 
                 	})
                 {
-                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                    world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
                 }
             }
             
@@ -3054,8 +3056,8 @@ public class Growthcraft {
             Block beeBoxBlock = null; int beeBoxMeta = 0;
             Object[] beeBoxObject = ModObjects.chooseModBeeBoxBlockObject(this.materialType.woodMeta);
             if (beeBoxObject!=null) {beeBoxBlock = (Block)beeBoxObject[0]; beeBoxMeta = (Integer)beeBoxObject[1];}
-            for(int[] uvw : new int[][]{
-            	{2,1,8}, 
+            for(int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+            	{2,1,8, 1}, 
             	})
             {
             	if (beeBoxBlock!=null)
@@ -5225,11 +5227,12 @@ public class Growthcraft {
             Block beeHive = Block.getBlockFromName(ModObjects.beeHive_Grc_Be);
             if (beeHive != null)
             {
-            	for(int[] uvw : new int[][]{
-                	{9,3,14}, 
+            	for(int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                	{9,3,14, 3}, 
                 	})
                 {
-                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                    world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
                 }
             }
             
@@ -5275,8 +5278,8 @@ public class Growthcraft {
             Block beeBoxBlock = null; int beeBoxMeta = 0;
             Object[] beeBoxObject = ModObjects.chooseModBeeBoxBlockObject(this.materialType.woodMeta);
             if (beeBoxObject!=null) {beeBoxBlock = (Block)beeBoxObject[0]; beeBoxMeta = (Integer)beeBoxObject[1];}
-            for(int[] uvw : new int[][]{
-        		{8,1,13}, 
+            for(int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+        		{8,1,13, 3}, 
             	})
             {
             	if (beeBoxBlock!=null)
@@ -7347,11 +7350,12 @@ public class Growthcraft {
             Block beeHive = Block.getBlockFromName(ModObjects.beeHive_Grc_Be);
             if (beeHive != null)
             {
-            	for(int[] uvw : new int[][]{
-                	{5,3,15}, 
-                	})
+            	for(int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                	{5,3,15, 2}, 
+                	}) 
                 {
-                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                    world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
                 }
             }
             
@@ -7395,8 +7399,9 @@ public class Growthcraft {
             Block beeBoxBlock = null; int beeBoxMeta = 0;
             Object[] beeBoxObject = ModObjects.chooseModBeeBoxBlockObject(this.materialType.woodMeta);
             if (beeBoxObject!=null) {beeBoxBlock = (Block)beeBoxObject[0]; beeBoxMeta = (Integer)beeBoxObject[1];}
-            for(int[] uvw : new int[][]{
-        		{3,2,13}, {7,2,13}, 
+            for(int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+        		{3,2,13, 1}, 
+        		{7,2,13, 3}, 
             	})
             {
             	if (beeBoxBlock!=null)
@@ -9546,11 +9551,12 @@ public class Growthcraft {
             Block beeHive = Block.getBlockFromName(ModObjects.beeHive_Grc_Be);
             if (beeHive != null)
             {
-            	for(int[] uvw : new int[][]{
-                	{3,2,4}, 
+            	for(int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                	{3,2,4, 1}, 
                 	})
                 {
-                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                    world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
                 }
             }
             
@@ -9593,8 +9599,9 @@ public class Growthcraft {
             Block beeBoxBlock = null; int beeBoxMeta = 0;
             Object[] beeBoxObject = ModObjects.chooseModBeeBoxBlockObject(this.materialType.woodMeta);
             if (beeBoxObject!=null) {beeBoxBlock = (Block)beeBoxObject[0]; beeBoxMeta = (Integer)beeBoxObject[1];}
-            for(int[] uvw : new int[][]{
-        		{3,1,3}, {3,1,5}, 
+            for(int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+        		{3,1,3, 1}, 
+        		{3,1,5, 1}, 
             	})
             {
             	if (beeBoxBlock!=null)
@@ -11834,11 +11841,12 @@ public class Growthcraft {
             Block beeHive = Block.getBlockFromName(ModObjects.beeHive_Grc_Be);
             if (beeHive != null)
             {
-            	for(int[] uvw : new int[][]{
-                	{13,2,11}, 
+            	for(int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                	{13,2,11, 2}, 
                 	})
                 {
-                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                    world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
                 }
             }
             
@@ -11889,8 +11897,9 @@ public class Growthcraft {
             Block beeBoxBlock = null; int beeBoxMeta = 0;
             Object[] beeBoxObject = ModObjects.chooseModBeeBoxBlockObject(this.materialType.woodMeta);
             if (beeBoxObject!=null) {beeBoxBlock = (Block)beeBoxObject[0]; beeBoxMeta = (Integer)beeBoxObject[1];}
-            for(int[] uvw : new int[][]{
-        		{12,1,8}, {14,1,8}, 
+            for(int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+        		{12,1,8, 0}, 
+        		{14,1,8, 0}, 
             	})
             {
             	if (beeBoxBlock!=null)
@@ -14230,11 +14239,12 @@ public class Growthcraft {
             Block beeHive = Block.getBlockFromName(ModObjects.beeHive_Grc_Be);
             if (beeHive != null)
             {
-            	for(int[] uvw : new int[][]{
-                	{10,2,6}, 
+            	for(int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                	{10,2,6, 3}, 
                 	})
                 {
-                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                    world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
                 }
             }
             
@@ -14277,8 +14287,8 @@ public class Growthcraft {
             Block beeBoxBlock = null; int beeBoxMeta = 0;
             Object[] beeBoxObject = ModObjects.chooseModBeeBoxBlockObject(this.materialType.woodMeta);
             if (beeBoxObject!=null) {beeBoxBlock = (Block)beeBoxObject[0]; beeBoxMeta = (Integer)beeBoxObject[1];}
-            for(int[] uvw : new int[][]{
-        		{8,1,6}, 
+            for(int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+        		{8,1,6, 1}, 
             	})
             {
             	if (beeBoxBlock!=null)
@@ -16986,11 +16996,12 @@ public class Growthcraft {
             Block beeHive = Block.getBlockFromName(ModObjects.beeHive_Grc_Be);
             if (beeHive != null)
             {
-            	for(int[] uvw : new int[][]{
-                	{9,3,14}, 
+            	for(int[] uvwo : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                	{9,3,14, 3}, 
                 	})
                 {
-                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvw[0], uvw[1], uvw[2], structureBB);
+                	this.placeBlockAtCurrentPosition(world, beeHive, 0, uvwo[0], uvwo[1], uvwo[2], structureBB);
+                    world.setBlockMetadataWithNotify(this.getXWithOffset(uvwo[0], uvwo[2]), this.getYWithOffset(uvwo[1]), this.getZWithOffset(uvwo[0], uvwo[2]), StructureVillageVN.chooseFurnaceMeta(uvwo[3], this.coordBaseMode), 2);
                 }
             }
             
@@ -17036,8 +17047,8 @@ public class Growthcraft {
             Block beeBoxBlock = null; int beeBoxMeta = 0;
             Object[] beeBoxObject = ModObjects.chooseModBeeBoxBlockObject(this.materialType.woodMeta);
             if (beeBoxObject!=null) {beeBoxBlock = (Block)beeBoxObject[0]; beeBoxMeta = (Integer)beeBoxObject[1];}
-            for(int[] uvw : new int[][]{
-        		{8,1,13}, 
+            for(int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+        		{8,1,13, 3}, 
             	})
             {
             	if (beeBoxBlock!=null)

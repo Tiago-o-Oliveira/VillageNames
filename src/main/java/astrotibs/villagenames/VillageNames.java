@@ -717,8 +717,8 @@ public final class VillageNames
 	        
 	        // Witchery
 	        
-	        witcheryLoaded = Loader.isModLoaded(ModObjects.MOD_KEY_WITCHERY);
-	        if (witcheryLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.MOD_KEY_WITCHERY);}
+	        witcheryLoaded = Loader.isModLoaded(ModObjects.DOM_WITCHERY);
+	        if (witcheryLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_WITCHERY);}
 	        if (witcheryLoaded || ModComponentConfigHandler.witcheryAlwaysAllowWitchHut) {
 	        	registerVillageComponentBuilding(Witchery.PlainsWitchHut.class, "WyPlWtHut", new StructureCreationHandlers.witcheryPlainsWitchHut_Handler());
 	        	registerVillageComponentBuilding(Witchery.DesertWitchHut.class, "WyDeWtHut", new StructureCreationHandlers.witcheryDesertWitchHut_Handler());
