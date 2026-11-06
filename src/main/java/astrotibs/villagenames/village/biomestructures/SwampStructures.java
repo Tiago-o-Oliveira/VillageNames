@@ -6937,13 +6937,13 @@ public class SwampStructures
     		{
     			blockObject = ModObjects.chooseModSmoothStoneBlockObject(); // Guarantees a vanilla stone if this fails
     		};
-    		Block biomePolishedAndesiteBlock = (Block)blockObject[0]; int biomePolishedAndesiteMeta = (Integer)blockObject[1];
+    		Block polishedAndesiteBlock = (Block)blockObject[0]; int polishedAndesiteMeta = (Integer)blockObject[1];
     		for (int[] uvw : new int[][]{
     			// Central platform
     			{4,1,3}, 
     			})
     		{
-    			this.placeBlockAtCurrentPosition(world, biomePolishedAndesiteBlock, biomePolishedAndesiteMeta, uvw[0], uvw[1], uvw[2], structureBB);
+    			this.placeBlockAtCurrentPosition(world, polishedAndesiteBlock, polishedAndesiteMeta, uvw[0], uvw[1], uvw[2], structureBB);
     		}
     		
     		
@@ -6953,23 +6953,23 @@ public class SwampStructures
     		{
     			blockObject = new Object[]{Blocks.stone, 0}; // Guarantees a vanilla stone if this fails
     		};
-    		Block biomeAndesiteBlock = (Block)blockObject[0]; int biomeAndesiteMeta = (Integer)blockObject[1];
+    		Block andesiteBlock = (Block)blockObject[0]; int andesiteMeta = (Integer)blockObject[1];
     		for (int[] uvw : new int[][]{
     			// Central platform
     			{1,1,9},  
     			})
     		{
-    			this.placeBlockAtCurrentPosition(world, biomeAndesiteBlock, biomeAndesiteMeta, uvw[0], uvw[1], uvw[2], structureBB);
+    			this.placeBlockAtCurrentPosition(world, andesiteBlock, andesiteMeta, uvw[0], uvw[1], uvw[2], structureBB);
     		}
     		
     		
     		// Stone Brick Slab (lower) - not biome adjusted
-    		Block biomeStoneBrickSlabLowerBlock = Blocks.stone_slab; int biomeStoneBrickSlabLowerMeta = 5;
+    		Block stoneBrickSlabLowerBlock = Blocks.stone_slab; int stoneBrickSlabLowerMeta = 5;
     		for(int[] uvwuvw : new int[][]{
     			{2,1,5, 2,1,5}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, biomeStoneBrickSlabLowerBlock, biomeStoneBrickSlabLowerMeta, false);	
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], stoneBrickSlabLowerBlock, stoneBrickSlabLowerMeta, stoneBrickSlabLowerBlock, stoneBrickSlabLowerMeta, false);	
     		}
     		
     		

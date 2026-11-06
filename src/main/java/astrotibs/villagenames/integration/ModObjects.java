@@ -927,9 +927,6 @@ public class ModObjects {
 	grassPath_MM = (new StringBuilder()).append(DOM_MANAMETAL).append(":BlockGrassPaths").toString(),
 	grassPathUTD = (new StringBuilder()).append(DOM_UPTODATE).append(":grass_path").toString(),
 	
-	// Greenhouse Glass
-	greenhouseGlass_SS = "sereneseasons:greenhouse_glass",
-	
 	// Iron Nuggets
 	// Mariculture nugget is Mariculture:materials:33
 	nuggetRC = "Railcraft:nugget", // Iron Nugget is 0
@@ -1361,7 +1358,10 @@ public class ModObjects {
 	ratCage_Rats = (new StringBuilder()).append(DOM_RATS).append(":rat_cage").toString(),
 	ratPelt_Rats = (new StringBuilder()).append(DOM_RATS).append(":rat_pelt").toString(),
 	ratTrap_Rats = (new StringBuilder()).append(DOM_RATS).append(":rattrap").toString(),
-	
+
+    // Serene Seasons
+    greenhouseGlass_SS = "sereneseasons:greenhouse_glass",
+    
 	// Thaumcraft
 	blockCosmeticSolid_Thc = (new StringBuilder()).append(DOM_THAUMCRAFT).append(":blockCosmeticSolid").toString(),
 	// 6 = Arcane Stone Block

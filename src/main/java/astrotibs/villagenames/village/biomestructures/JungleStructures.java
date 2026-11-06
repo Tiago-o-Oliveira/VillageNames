@@ -7017,16 +7017,16 @@ public class JungleStructures
     		
     		
     		// Brick walls - not biome adjusted
-    		Block biomeBrickWallBlock = Blocks.cobblestone_wall; int biomeBrickWallMeta = 0;
+    		Block brickWallBlock = Blocks.cobblestone_wall; int brickWallMeta = 0;
     		blockObject = ModObjects.chooseModBrickWall();
-    		if (blockObject != null) {biomeBrickWallBlock = (Block) blockObject[0]; biomeBrickWallMeta = (Integer) blockObject[1];}
+    		if (blockObject != null) {brickWallBlock = (Block) blockObject[0]; brickWallMeta = (Integer) blockObject[1];}
         	for(int[] uvw : new int[][]{
     			{5,3,9}, 
     			{5,2,9}, 
     			})
     		{
-    			this.placeBlockAtCurrentPosition(world, biomeBrickWallBlock, biomeBrickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
-                this.coordsCobblestoneWall = FunctionsVN.addSingleCoordinate(biomeBrickWallBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, uvw);
+    			this.placeBlockAtCurrentPosition(world, brickWallBlock, brickWallMeta, uvw[0], uvw[1], uvw[2], structureBB);
+                this.coordsCobblestoneWall = FunctionsVN.addSingleCoordinate(brickWallBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, uvw);
     		}
             
             

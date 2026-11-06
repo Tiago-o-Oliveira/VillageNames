@@ -10950,12 +10950,12 @@ public class Growthcraft {
     		{
     			blockObject = new Object[]{Blocks.stone, 0}; // Guarantees a vanilla stone if this fails
     		};
-    		Block biomeAndesiteBlock = (Block)blockObject[0]; int biomeAndesiteMeta = (Integer)blockObject[1];
+    		Block andesiteBlock = (Block)blockObject[0]; int andesiteMeta = (Integer)blockObject[1];
     		for (int[] uvwuvw : new int[][]{
     			{3,5,3, 8,5,10}, 
         		})
             {
-            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeAndesiteBlock, biomeAndesiteMeta, biomeAndesiteBlock, biomeAndesiteMeta, false);
+            	this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], andesiteBlock, andesiteMeta, andesiteBlock, andesiteMeta, false);
             }
             
             
