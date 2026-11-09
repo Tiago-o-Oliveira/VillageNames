@@ -10,6 +10,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Random;
 
 import javax.annotation.Nullable;
@@ -35,8 +36,10 @@ import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
@@ -2619,5 +2622,48 @@ public class FunctionsVN
         catch (Exception e) {}
         
         return false;
+    }
+    
+    /**
+     * Helper function to modify modded tile entities, since vanilla strictly rejects non-standard key values
+     */
+    public static void modifyTileEntityTag(World world, int x, int y, int z, String key, Object value)
+    {
+        modifyTileEntityTag(world, x, y, z, null, key, value);
+    }
+    public static void modifyTileEntityTag(World world, int x, int y, int z, String tileEntityID, String key, Object value)
+    {
+        TileEntity te = world.getTileEntity(x, y, z);
+        if (te==null) {throw new NoSuchElementException("No TileEntity at " + x + " " + y + " " + z);}
+        
+        NBTTagCompound nbttc = new NBTTagCompound();
+        te.writeToNBT(nbttc);
+        
+        if (tileEntityID!=null && !nbttc.getString(Reference.KEY_id).equals(tileEntityID))
+        {
+            throw new IllegalArgumentException(
+                    "TileEntity at " + x + " " + y + " " + z + " is " + nbttc.getString(Reference.KEY_id) + ", which does not match " + tileEntityID);
+        }
+        
+        if (value instanceof NBTBase) {nbttc.setTag(key, (NBTBase) value);} // Mostly used to store tag lists
+        else if (value instanceof Byte) {nbttc.setByte(key, (Byte) value);}
+        else if (value instanceof Short) {nbttc.setShort(key, (Short) value);}
+        else if (value instanceof Integer) {nbttc.setInteger(key, (Integer) value);}
+        else if (value instanceof Long) {nbttc.setLong(key, (Long) value);}
+        else if (value instanceof Float) {nbttc.setFloat(key, (Float) value);}
+        else if (value instanceof Double) {nbttc.setDouble(key, (Double) value);}
+        else if (value instanceof String) {nbttc.setString(key, (String) value);}
+        else if (value instanceof byte[]) {nbttc.setByteArray(key, (byte[]) value);}
+        else if (value instanceof int[]) {nbttc.setIntArray(key, (int[]) value);}
+        else if (value instanceof Boolean) {nbttc.setBoolean(key, (Boolean) value);}
+        else {
+            throw new IllegalArgumentException(
+                "Unsupported NBT value type: " + value.getClass().getName());
+        }
+        
+        // Set the tile entity here
+        te.readFromNBT(nbttc);
+        te.markDirty();
+        world.setTileEntity(x, y, z, te);
     }
 }

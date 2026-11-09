@@ -1343,8 +1343,8 @@ public class ModObjects {
 	// 4 = Wooden Storage Crate
 	// 5 = Engineer's Workbench
 	woodenStairs_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenStairs").toString(), // Horizontal Planks
-	woodenStairs1_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenStairs1").toString(), // Vertical Planks
-	woodenStairs2_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenStairs2").toString(), // Packaged Planks
+//	woodenStairs1_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenStairs1").toString(), // Vertical Planks
+//	woodenStairs2_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenStairs2").toString(), // Packaged Planks
 	
 	// Rats
 	bundleOfSweetSmellingHerbs_Rats = (new StringBuilder()).append(DOM_RATS).append(":herb_bundle").toString(),

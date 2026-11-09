@@ -493,7 +493,7 @@ public class ImmersiveEngineering {
             // Treated wood stairs
             Block treatedWoodenStairsBlock = biomeWoodStairsBlock;
             trymodblock = Block.getBlockFromName(ModObjects.woodenStairs_IE);
-			if (trymodblock != null) {treatedWoodenStairsBlock = trymodblock;} // Meta 0 for Treated Horizontal Planks
+			if (trymodblock != null) {treatedWoodenStairsBlock = trymodblock;}
         	for (int[] uvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
         		// Stairwell
         		{8,1,6, 3}, {7,2,7, 1}, {6,3,7, 1}, {5,4,7, 1}, 
@@ -1086,7 +1086,7 @@ public class ImmersiveEngineering {
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.oak_stairs, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodStairsBlock = (Block)blockObject[0];
             Block treatedWoodenStairsBlock = biomeWoodStairsBlock;
             trymodblock = Block.getBlockFromName(ModObjects.woodenStairs_IE);
-			if (trymodblock != null) {treatedWoodenStairsBlock = trymodblock;} // Meta 0 for Treated Horizontal Planks
+			if (trymodblock != null) {treatedWoodenStairsBlock = trymodblock;}
         	for (int[] uvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
         		// Balcony
         		{1,3,1, 2+4}, {9,3,1, 2+4}, 
@@ -1745,7 +1745,7 @@ public class ImmersiveEngineering {
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.oak_stairs, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeWoodStairsBlock = (Block)blockObject[0];
         	Block treatedWoodenStairsBlock = biomeWoodStairsBlock;
             trymodblock = Block.getBlockFromName(ModObjects.woodenStairs_IE);
-			if (trymodblock != null) {treatedWoodenStairsBlock = trymodblock;} // Meta 0 for Treated Horizontal Planks
+			if (trymodblock != null) {treatedWoodenStairsBlock = trymodblock;}
         	for (int[] uvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
         		// Stairwell
         		{12,1,4, 0}, {13,2,5, 3}, {13,3,7, 3}, {12,4,8, 1}, 
@@ -5647,7 +5647,7 @@ public class ImmersiveEngineering {
             // Treated wood stairs
             Block treatedWoodenStairsBlock = biomeWoodStairsBlock;
             trymodblock = Block.getBlockFromName(ModObjects.woodenStairs_IE);
-			if (trymodblock != null) {treatedWoodenStairsBlock = trymodblock;} // Meta 0 for Treated Horizontal Planks
+			if (trymodblock != null) {treatedWoodenStairsBlock = trymodblock;}
         	for (int[] uvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
         		// Stairwell
         		{9,1,7, 3}, {8,2,8, 1}, {7,3,8, 1}, {6,4,8, 1}, 
