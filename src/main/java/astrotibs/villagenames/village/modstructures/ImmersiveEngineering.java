@@ -2118,6 +2118,7 @@ public class ImmersiveEngineering {
     		}
     		
     		// Brick walls
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(biomeBrickWallBlock, biomeBrickWallMeta, this.materialType, this.biome, this.disallowModSubs); biomeBrickSlabLowerBlock = (Block)blockObject[0]; biomeBrickWallMeta = (Integer)blockObject[1];
         	for(int[] uvwuvw : new int[][]{
     			{6,11,7, 6,12,7}, 
     			})
