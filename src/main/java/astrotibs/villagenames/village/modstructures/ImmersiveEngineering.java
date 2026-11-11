@@ -17,6 +17,7 @@ import astrotibs.villagenames.village.StructureVillageVN;
 import astrotibs.villagenames.village.StructureVillageVN.StartVN;
 import astrotibs.villagenames.village.biomestructures.BlueprintData;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Blocks;
@@ -363,7 +364,7 @@ public class ImmersiveEngineering {
 					tileEntity.writeToNBT(NBTTagCompound);
 					// Set the information here. May be redundant, but better safe than sorry
 				    NBTTagCompound.setInteger(Reference.KEY_facing, 1-uvwh[3]);
-				    NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_Lantern);
+				    NBTTagCompound.setString(Reference.KEY_id, ModObjects.lantern_TileEntity_IE);
 				    NBTTagCompound.setInteger(Reference.KEY_x, posX);
 				    NBTTagCompound.setInteger(Reference.KEY_y, posY);
 				    NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -706,7 +707,7 @@ public class ImmersiveEngineering {
             		NBTTagCompound.setInteger(Reference.KEY_dummyOffset, dummyOffset);
             		
             		NBTTagCompound.setInteger(Reference.KEY_facing, facing);
-            		NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_ModWorkbench);
+            		NBTTagCompound.setString(Reference.KEY_id, ModObjects.modWorkbench_TileEntity_IE);
             		NBTTagCompound.setInteger(Reference.KEY_x, posX);
             		NBTTagCompound.setInteger(Reference.KEY_y, posY);
             		NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -920,7 +921,7 @@ public class ImmersiveEngineering {
             // Cut Sandstone which defaults to Logs (Vertical)
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
     		// If it winds up being a log, switch it to Treated Packaged Planks
-        	if (biomeLogVertBlock == Blocks.log || biomeLogVertBlock == Blocks.log2)
+    	    if (biomeLogVertBlock.getMaterial() == Material.wood)
     		{
     			Block tryIETreatedWood = Block.getBlockFromName(ModObjects.treatedWood_IE);
         		boolean usingIETreatedWoodPlanks = tryIETreatedWood != null;
@@ -1029,7 +1030,7 @@ public class ImmersiveEngineering {
 					tileEntity.writeToNBT(NBTTagCompound);
 					// Set the information here. May be redundant, but better safe than sorry
 				    NBTTagCompound.setInteger(Reference.KEY_facing, 1-uvwh[3]);
-				    NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_Lantern);
+				    NBTTagCompound.setString(Reference.KEY_id, ModObjects.lantern_TileEntity_IE);
 				    NBTTagCompound.setInteger(Reference.KEY_x, posX);
 				    NBTTagCompound.setInteger(Reference.KEY_y, posY);
 				    NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -1368,7 +1369,7 @@ public class ImmersiveEngineering {
             		NBTTagCompound.setInteger(Reference.KEY_dummyOffset, dummyOffset);
             		
             		NBTTagCompound.setInteger(Reference.KEY_facing, facing);
-            		NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_ModWorkbench);
+            		NBTTagCompound.setString(Reference.KEY_id, ModObjects.modWorkbench_TileEntity_IE);
             		NBTTagCompound.setInteger(Reference.KEY_x, posX);
             		NBTTagCompound.setInteger(Reference.KEY_y, posY);
             		NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -1819,7 +1820,7 @@ public class ImmersiveEngineering {
 					tileEntity.writeToNBT(NBTTagCompound);
 					// Set the information here. May be redundant, but better safe than sorry
 				    NBTTagCompound.setInteger(Reference.KEY_facing, 1-uvwh[3]);
-				    NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_Lantern);
+				    NBTTagCompound.setString(Reference.KEY_id, ModObjects.lantern_TileEntity_IE);
 				    NBTTagCompound.setInteger(Reference.KEY_x, posX);
 				    NBTTagCompound.setInteger(Reference.KEY_y, posY);
 				    NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -1976,7 +1977,7 @@ public class ImmersiveEngineering {
     		
     		// == Brick stuff that gets turned into stone brick otherwise == //
     		
-    		Block biomeBrickBlock = Blocks.brick_block; int biomeBrickMeta = 0;
+    		Block biomeBrickBlockBlock = Blocks.brick_block; int biomeBrickBlockMeta = 0;
     		Block biomeBrickSlabUpperBlock = Blocks.stone_slab; int biomeBrickSlabUpperMeta = 4+8;
     		Block biomeBrickSlabLowerBlock = Blocks.stone_slab; int biomeBrickSlabLowerMeta = 4;
     		Block biomeBrickStairsBlock = Blocks.brick_stairs;
@@ -1996,7 +1997,7 @@ public class ImmersiveEngineering {
         		if (blockObject==null)
             	{
         			// Cobblestone
-            		biomeBrickBlock = Blocks.cobblestone; biomeBrickMeta = 0;
+            		biomeBrickBlockBlock = Blocks.cobblestone; biomeBrickBlockMeta = 0;
             		biomeBrickSlabUpperBlock = Blocks.stone_slab; biomeBrickSlabUpperMeta = 3+8;
             		biomeBrickSlabLowerBlock = Blocks.stone_slab; biomeBrickSlabLowerMeta = 3;
             		biomeBrickStairsBlock = Blocks.stone_stairs;
@@ -2005,7 +2006,7 @@ public class ImmersiveEngineering {
             	{
             		// Stone brick
             		useStoneBrick = true;
-            		biomeBrickBlock = Blocks.stonebrick; biomeBrickMeta = 0;
+            		biomeBrickBlockBlock = Blocks.stonebrick; biomeBrickBlockMeta = 0;
             		biomeBrickSlabUpperBlock = Blocks.stone_slab; biomeBrickSlabUpperMeta = 5+8;
             		biomeBrickSlabLowerBlock = Blocks.stone_slab; biomeBrickSlabLowerMeta = 5;
             		biomeBrickStairsBlock = Blocks.stone_brick_stairs;
@@ -2021,19 +2022,19 @@ public class ImmersiveEngineering {
         	// Finally, convert the blocks by biome and place them
         	
     		// Brick Blocks, part 1
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(biomeBrickBlock, biomeBrickMeta, this.materialType, this.biome, this.disallowModSubs); biomeBrickBlock = (Block)blockObject[0]; biomeBrickMeta = (Integer)blockObject[1];
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(biomeBrickBlockBlock, biomeBrickBlockMeta, this.materialType, this.biome, this.disallowModSubs); biomeBrickBlockBlock = (Block)blockObject[0]; biomeBrickBlockMeta = (Integer)blockObject[1];
         	for(int[] uvwuvw : new int[][]{
         		{6,0,7, 7,0,7}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickBlock, biomeBrickMeta, biomeBrickBlock, biomeBrickMeta, false);
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickBlockBlock, biomeBrickBlockMeta, biomeBrickBlockBlock, biomeBrickBlockMeta, false);
     			if (useStoneBrick)
     			{
-        			this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
+        			this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeBrickBlockBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
     			}
     			else if (!useBrick)
     			{
-    				this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeBrickBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);	
+    				this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeBrickBlockBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);	
     			}
     		}
         	
@@ -2047,20 +2048,19 @@ public class ImmersiveEngineering {
             }
         	
     		// Brick Blocks, part 2
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(biomeBrickBlock, biomeBrickMeta, this.materialType, this.biome, this.disallowModSubs); biomeBrickBlock = (Block)blockObject[0]; biomeBrickMeta = (Integer)blockObject[1];
         	for(int[] uvwuvw : new int[][]{
         		{6,3,7, 6,10,7}, 
         		{5,1,6, 5,2,8}, {5,3,7, 5,3,7}, {6,1,6, 6,2,6}, {7,1,6, 7,1,6}, {6,1,8, 6,2,8}, {7,1,8, 7,1,8}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickBlock, biomeBrickMeta, biomeBrickBlock, biomeBrickMeta, false);
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickBlockBlock, biomeBrickBlockMeta, biomeBrickBlockBlock, biomeBrickBlockMeta, false);
     			if (useStoneBrick)
     			{
-        			this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
+        			this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeBrickBlockBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
     			}
     			else if (!useBrick)
     			{
-    				this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeBrickBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);	
+    				this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeBrickBlockBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);	
     			}
     		}
     		
@@ -2100,6 +2100,7 @@ public class ImmersiveEngineering {
     		}
     		
     		// Brick stairs
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(biomeBrickStairsBlock, 0, this.materialType, this.biome, this.disallowModSubs); biomeBrickStairsBlock = (Block)blockObject[0];
     		for (int[] uvwo : new int[][]{ // Orientation - 0: leftward, 1: rightward, 2:forward, 3:backward
     			{5,3,6, 3}, {5,3,8, 2}, 
     			{7,2,6, 3}, {7,2,8, 2}, 
@@ -2317,7 +2318,7 @@ public class ImmersiveEngineering {
             		NBTTagCompound.setInteger(Reference.KEY_dummyOffset, dummyOffset);
             		
             		NBTTagCompound.setInteger(Reference.KEY_facing, facing);
-            		NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_ModWorkbench);
+            		NBTTagCompound.setString(Reference.KEY_id, ModObjects.modWorkbench_TileEntity_IE);
             		NBTTagCompound.setInteger(Reference.KEY_x, posX);
             		NBTTagCompound.setInteger(Reference.KEY_y, posY);
             		NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -2622,7 +2623,7 @@ public class ImmersiveEngineering {
 					tileEntity.writeToNBT(NBTTagCompound);
 					// Set the information here. May be redundant, but better safe than sorry
 				    NBTTagCompound.setInteger(Reference.KEY_facing, 1-uvwh[3]);
-				    NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_Lantern);
+				    NBTTagCompound.setString(Reference.KEY_id, ModObjects.lantern_TileEntity_IE);
 				    NBTTagCompound.setInteger(Reference.KEY_x, posX);
 				    NBTTagCompound.setInteger(Reference.KEY_y, posY);
 				    NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -2954,7 +2955,7 @@ public class ImmersiveEngineering {
             		NBTTagCompound.setInteger(Reference.KEY_dummyOffset, dummyOffset);
             		
             		NBTTagCompound.setInteger(Reference.KEY_facing, facing);
-            		NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_ModWorkbench);
+            		NBTTagCompound.setString(Reference.KEY_id, ModObjects.modWorkbench_TileEntity_IE);
             		NBTTagCompound.setInteger(Reference.KEY_x, posX);
             		NBTTagCompound.setInteger(Reference.KEY_y, posY);
             		NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -3506,7 +3507,7 @@ public class ImmersiveEngineering {
 					tileEntity.writeToNBT(NBTTagCompound);
 					// Set the information here. May be redundant, but better safe than sorry
 				    NBTTagCompound.setInteger(Reference.KEY_facing, 1-uvwh[3]);
-				    NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_Lantern);
+				    NBTTagCompound.setString(Reference.KEY_id, ModObjects.lantern_TileEntity_IE);
 				    NBTTagCompound.setInteger(Reference.KEY_x, posX);
 				    NBTTagCompound.setInteger(Reference.KEY_y, posY);
 				    NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -3640,7 +3641,7 @@ public class ImmersiveEngineering {
             		NBTTagCompound.setInteger(Reference.KEY_dummyOffset, dummyOffset);
             		
             		NBTTagCompound.setInteger(Reference.KEY_facing, facing);
-            		NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_ModWorkbench);
+            		NBTTagCompound.setString(Reference.KEY_id, ModObjects.modWorkbench_TileEntity_IE);
             		NBTTagCompound.setInteger(Reference.KEY_x, posX);
             		NBTTagCompound.setInteger(Reference.KEY_y, posY);
             		NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -4231,7 +4232,7 @@ public class ImmersiveEngineering {
 					tileEntity.writeToNBT(NBTTagCompound);
 					// Set the information here. May be redundant, but better safe than sorry
 				    NBTTagCompound.setInteger(Reference.KEY_facing, 1-uvwh[3]);
-				    NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_Lantern);
+				    NBTTagCompound.setString(Reference.KEY_id, ModObjects.lantern_TileEntity_IE);
 				    NBTTagCompound.setInteger(Reference.KEY_x, posX);
 				    NBTTagCompound.setInteger(Reference.KEY_y, posY);
 				    NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -4319,7 +4320,7 @@ public class ImmersiveEngineering {
             		NBTTagCompound.setInteger(Reference.KEY_dummyOffset, dummyOffset);
             		
             		NBTTagCompound.setInteger(Reference.KEY_facing, facing);
-            		NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_ModWorkbench);
+            		NBTTagCompound.setString(Reference.KEY_id, ModObjects.modWorkbench_TileEntity_IE);
             		NBTTagCompound.setInteger(Reference.KEY_x, posX);
             		NBTTagCompound.setInteger(Reference.KEY_y, posY);
             		NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -4813,7 +4814,7 @@ public class ImmersiveEngineering {
 					tileEntity.writeToNBT(NBTTagCompound);
 					// Set the information here. May be redundant, but better safe than sorry
 				    NBTTagCompound.setInteger(Reference.KEY_facing, 1-uvwh[3]);
-				    NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_Lantern);
+				    NBTTagCompound.setString(Reference.KEY_id, ModObjects.lantern_TileEntity_IE);
 				    NBTTagCompound.setInteger(Reference.KEY_x, posX);
 				    NBTTagCompound.setInteger(Reference.KEY_y, posY);
 				    NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -4889,7 +4890,7 @@ public class ImmersiveEngineering {
             		NBTTagCompound.setInteger(Reference.KEY_dummyOffset, dummyOffset);
             		
             		NBTTagCompound.setInteger(Reference.KEY_facing, facing);
-            		NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_ModWorkbench);
+            		NBTTagCompound.setString(Reference.KEY_id, ModObjects.modWorkbench_TileEntity_IE);
             		NBTTagCompound.setInteger(Reference.KEY_x, posX);
             		NBTTagCompound.setInteger(Reference.KEY_y, posY);
             		NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -5518,7 +5519,7 @@ public class ImmersiveEngineering {
 					tileEntity.writeToNBT(NBTTagCompound);
 					// Set the information here. May be redundant, but better safe than sorry
 				    NBTTagCompound.setInteger(Reference.KEY_facing, 1-uvwh[3]);
-				    NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_Lantern);
+				    NBTTagCompound.setString(Reference.KEY_id, ModObjects.lantern_TileEntity_IE);
 				    NBTTagCompound.setInteger(Reference.KEY_x, posX);
 				    NBTTagCompound.setInteger(Reference.KEY_y, posY);
 				    NBTTagCompound.setInteger(Reference.KEY_z, posZ);
@@ -5765,8 +5766,7 @@ public class ImmersiveEngineering {
     				}
             	}
             }
-    		
-    		
+            
             // Engineer's Workbench
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block engineersWorkbenchBlock = (Block)blockObject[0]; int engineersWorkbenchMeta = (Integer)blockObject[1];
             trymodblock = Block.getBlockFromName(ModObjects.woodenDevice_IE); // Meta 5 for Engineer's Workbench
@@ -5827,7 +5827,7 @@ public class ImmersiveEngineering {
             		NBTTagCompound.setInteger(Reference.KEY_dummyOffset, dummyOffset);
             		
             		NBTTagCompound.setInteger(Reference.KEY_facing, facing);
-            		NBTTagCompound.setString(Reference.KEY_id, Reference.KEY_ImmersiveEngineering_ModWorkbench);
+            		NBTTagCompound.setString(Reference.KEY_id, ModObjects.modWorkbench_TileEntity_IE);
             		NBTTagCompound.setInteger(Reference.KEY_x, posX);
             		NBTTagCompound.setInteger(Reference.KEY_y, posY);
             		NBTTagCompound.setInteger(Reference.KEY_z, posZ);

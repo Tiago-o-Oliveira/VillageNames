@@ -236,8 +236,6 @@ public class Reference
 	KEY_id = "id",
 	KEY_inventory = "inventory",
 	KEY_isColony = "isColony",
-	KEY_ImmersiveEngineering_Lantern = "ImmersiveEngineering:Lantern",
-	KEY_ImmersiveEngineering_ModWorkbench = "ImmersiveEngineering:ModWorkbench",
 	KEY_IsStanding = "IsStanding",
 	KEY_KoentusVillage = "KoentusVillage",
 	KEY_KoentusVillages = "KoentusVillages",

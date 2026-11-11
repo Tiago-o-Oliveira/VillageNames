@@ -15705,8 +15705,8 @@ public class Witchery {
     		
     		// == Brick stuff that gets turned into stone brick otherwise == //
     		
-    		Block biomeBrickBlock = Blocks.brick_block; int biomeBrickMeta = 0;
-    		Block biomeBrickWallBlock = Blocks.cobblestone_wall; int biomeBrickWallMeta = 0;
+    		Block biomeBrickBlockBlock = Blocks.brick_block; int biomeBrickBlockMeta = 0;
+    		Block biomeBrickWallBlock = Blocks.cobblestone_wall; int brickWallMeta = 0;
     		boolean useBrick = false;
     		boolean useStoneBrick = false;
     		
@@ -15722,38 +15722,38 @@ public class Witchery {
         		if (blockObject==null)
             	{
         			// Cobblestone
-            		biomeBrickBlock = Blocks.cobblestone; biomeBrickMeta = 0;
+            		biomeBrickBlockBlock = Blocks.cobblestone; biomeBrickBlockMeta = 0;
             	}
             	else
             	{
             		// Stone brick
             		useStoneBrick = true;
-            		biomeBrickBlock = Blocks.stonebrick; biomeBrickMeta = 0;
+            		biomeBrickBlockBlock = Blocks.stonebrick; biomeBrickBlockMeta = 0;
             	}
         	}
         	else
         	{
         		// Adobe brick
         		useBrick = true;
-        		biomeBrickWallBlock = (Block) blockObject[0]; biomeBrickWallMeta = (Integer) blockObject[1];
+        		biomeBrickWallBlock = (Block) blockObject[0]; brickWallMeta = (Integer) blockObject[1];
         	}
         	
         	// Finally, convert the blocks by biome and place them
         	
     		// Brick Blocks
-    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(biomeBrickBlock, biomeBrickMeta, this.materialType, this.biome, this.disallowModSubs); biomeBrickBlock = (Block)blockObject[0]; biomeBrickMeta = (Integer)blockObject[1];
+    		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(biomeBrickBlockBlock, biomeBrickBlockMeta, this.materialType, this.biome, this.disallowModSubs); biomeBrickBlockBlock = (Block)blockObject[0]; biomeBrickBlockMeta = (Integer)blockObject[1];
         	for(int[] uvwuvw : new int[][]{
         		{2,6,4, 2,6,4}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickBlock, biomeBrickMeta, biomeBrickBlock, biomeBrickMeta, false);
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickBlockBlock, biomeBrickBlockMeta, biomeBrickBlockBlock, biomeBrickBlockMeta, false);
     			if (useStoneBrick)
     			{
-        			this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeBrickBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
+        			this.coordsStoneBrick = FunctionsVN.addRangeOfCoordinates(biomeBrickBlockBlock, Blocks.stonebrick, null, this.coordsStoneBrick, uvwuvw);
     			}
     			else if (!useBrick)
     			{
-    				this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeBrickBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);	
+    				this.coordsCobblestone = FunctionsVN.addRangeOfCoordinates(biomeBrickBlockBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, uvwuvw);	
     			}
     		}
     		
@@ -15763,7 +15763,7 @@ public class Witchery {
     			{2,2,4, 2,5,4}, 
     			})
     		{
-    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickWallBlock, biomeBrickWallMeta, biomeBrickWallBlock, biomeBrickWallMeta, false);
+    			this.fillWithMetadataBlocks(world, structureBB, uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5], biomeBrickWallBlock, brickWallMeta, biomeBrickWallBlock, brickWallMeta, false);
     			if (useStoneBrick)
     			{
         			this.coordsStoneBrickWall = FunctionsVN.addRangeOfCoordinates(biomeBrickWallBlock, (Block)ModObjects.chooseModStoneBrickWallBlock()[0], null, this.coordsStoneBrickWall, uvwuvw);

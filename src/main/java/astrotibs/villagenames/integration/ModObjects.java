@@ -1317,14 +1317,13 @@ public class ModObjects {
 	// 8+ = Outside normal gameplay range
 	ropeBlock_Grc = (new StringBuilder()).append(DOM_GROWTHCRAFT).append(":grc.ropeBlock").toString(),
 	
-	
     // Harvestcraft
     riceCake_HC = (new StringBuilder()).append(DOM_HARVESTCRAFT).append(":ricecakeItem").toString(),
-    
     
 	// Immersive Engineering
 	metalDecoration_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":metalDecoration").toString(),
 	// 2 = Lantern
+	lantern_TileEntity_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":Lantern").toString(),
 	treatedWood_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":treatedWood").toString(),
 	// 0 = Treated Wood Planks (Horizontal Planks)
 	// 1 = Treated Wood Planks (Vertical Planks)
@@ -1342,6 +1341,7 @@ public class ModObjects {
 	woodenDevice_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenDevice").toString(),
 	// 4 = Wooden Storage Crate
 	// 5 = Engineer's Workbench
+	modWorkbench_TileEntity_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":ModWorkbench").toString(),
 	woodenStairs_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenStairs").toString(), // Horizontal Planks
 //	woodenStairs1_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenStairs1").toString(), // Vertical Planks
 //	woodenStairs2_IE = (new StringBuilder()).append(DOM_IMMERSIVEENGINEERING).append(":woodenStairs2").toString(), // Packaged Planks
