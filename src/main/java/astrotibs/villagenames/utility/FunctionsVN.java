@@ -2627,13 +2627,14 @@ public class FunctionsVN
     /**
      * Helper function to modify modded tile entities, since vanilla strictly rejects non-standard key values
      */
-    public static void modifyTileEntityTag(World world, int x, int y, int z, String key, Object value)
+    public static TileEntity modifyTileEntityTag(
+            World world, int x, int y, int z, 
+            @Nullable TileEntity tileEntityIn, @Nullable String tileEntityID, 
+            String key, Object value, 
+            boolean setInWorld
+            )
     {
-        modifyTileEntityTag(world, x, y, z, null, key, value);
-    }
-    public static void modifyTileEntityTag(World world, int x, int y, int z, String tileEntityID, String key, Object value)
-    {
-        TileEntity te = world.getTileEntity(x, y, z);
+        TileEntity te = tileEntityIn==null ? world.getTileEntity(x, y, z) : tileEntityIn;
         if (te==null) {throw new NoSuchElementException("No TileEntity at " + x + " " + y + " " + z);}
         
         NBTTagCompound nbttc = new NBTTagCompound();
@@ -2642,7 +2643,7 @@ public class FunctionsVN
         if (tileEntityID!=null && !nbttc.getString(Reference.KEY_id).equals(tileEntityID))
         {
             throw new IllegalArgumentException(
-                    "TileEntity at " + x + " " + y + " " + z + " is " + nbttc.getString(Reference.KEY_id) + ", which does not match " + tileEntityID);
+                "TileEntity at " + x + " " + y + " " + z + " is " + nbttc.getString(Reference.KEY_id) + ", which does not match " + tileEntityID);
         }
         
         if (value instanceof NBTBase) {nbttc.setTag(key, (NBTBase) value);} // Mostly used to store tag lists
@@ -2664,6 +2665,8 @@ public class FunctionsVN
         // Set the tile entity here
         te.readFromNBT(nbttc);
         te.markDirty();
-        world.setTileEntity(x, y, z, te);
+        if (setInWorld) {world.setTileEntity(x, y, z, te);}
+        
+        return te;
     }
 }

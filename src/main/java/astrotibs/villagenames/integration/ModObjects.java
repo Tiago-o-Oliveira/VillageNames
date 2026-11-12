@@ -7,6 +7,7 @@ import astrotibs.villagenames.block.ModBlocksVN;
 import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.utility.FunctionsVN;
+import astrotibs.villagenames.utility.FunctionsVN.BlockMetaPair;
 import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.StructureVillageVN;
@@ -2947,39 +2948,36 @@ public class ModObjects {
 	
 	
 	// Candle
-	public static Block substituteTorchWithHarvestcraftCandle(Block block, int colorMeta)
+	public static BlockMetaPair getModCandleorTorchToSitAtopFence(int colorMeta)
 	{
-		if (block == Blocks.torch)
-		{
-			Block testBlock = null;
-			
-			switch (colorMeta)
-			{
-			case 0: testBlock = Block.getBlockFromName(ModObjects.candle_white_HC); break;
-			case 1: testBlock = Block.getBlockFromName(ModObjects.candle_orange_HC); break;
-			case 2: testBlock = Block.getBlockFromName(ModObjects.candle_magenta_HC); break;
-			case 3: testBlock = Block.getBlockFromName(ModObjects.candle_light_blue_HC); break;
-			case 4: testBlock = Block.getBlockFromName(ModObjects.candle_yellow_HC); break;
-			case 5: testBlock = Block.getBlockFromName(ModObjects.candle_lime_HC); break;
-			case 6: testBlock = Block.getBlockFromName(ModObjects.candle_pink_HC); break;
-			case 7: testBlock = Block.getBlockFromName(ModObjects.candle_dark_gray_HC); break;
-			case 8: testBlock = Block.getBlockFromName(ModObjects.candle_light_gray_HC); break;
-			case 9: testBlock = Block.getBlockFromName(ModObjects.candle_cyan_HC); break;
-			case 10: testBlock = Block.getBlockFromName(ModObjects.candle_purple_HC); break;
-			case 11: testBlock = Block.getBlockFromName(ModObjects.candle_blue_HC); break;
-			case 12: testBlock = Block.getBlockFromName(ModObjects.candle_brown_HC); break;
-			case 13: testBlock = Block.getBlockFromName(ModObjects.candle_green_HC); break;
-			case 14: testBlock = Block.getBlockFromName(ModObjects.candle_red_HC); break;
-			case 15: testBlock = Block.getBlockFromName(ModObjects.candle_black_HC); break;
-			}
-			if (testBlock != null) {return testBlock;}
-		}
+	    Block testBlock = null;
+        
+        switch (colorMeta)
+        {
+        case 0: testBlock = Block.getBlockFromName(ModObjects.candle_white_HC); break;
+        case 1: testBlock = Block.getBlockFromName(ModObjects.candle_orange_HC); break;
+        case 2: testBlock = Block.getBlockFromName(ModObjects.candle_magenta_HC); break;
+        case 3: testBlock = Block.getBlockFromName(ModObjects.candle_light_blue_HC); break;
+        case 4: testBlock = Block.getBlockFromName(ModObjects.candle_yellow_HC); break;
+        case 5: testBlock = Block.getBlockFromName(ModObjects.candle_lime_HC); break;
+        case 6: testBlock = Block.getBlockFromName(ModObjects.candle_pink_HC); break;
+        case 7: testBlock = Block.getBlockFromName(ModObjects.candle_dark_gray_HC); break;
+        case 8: testBlock = Block.getBlockFromName(ModObjects.candle_light_gray_HC); break;
+        case 9: testBlock = Block.getBlockFromName(ModObjects.candle_cyan_HC); break;
+        case 10: testBlock = Block.getBlockFromName(ModObjects.candle_purple_HC); break;
+        case 11: testBlock = Block.getBlockFromName(ModObjects.candle_blue_HC); break;
+        case 12: testBlock = Block.getBlockFromName(ModObjects.candle_brown_HC); break;
+        case 13: testBlock = Block.getBlockFromName(ModObjects.candle_green_HC); break;
+        case 14: testBlock = Block.getBlockFromName(ModObjects.candle_red_HC); break;
+        case 15: testBlock = Block.getBlockFromName(ModObjects.candle_black_HC); break;
+        }
+        if (testBlock != null) {return new BlockMetaPair(testBlock, 0);}
+	    
+	    // Unfortunately, Et Futurum fences can't support Thaumcraft candles at this time
 		
-		return block;
+		return new BlockMetaPair(Blocks.torch, 0);
 	}
 	
-	
-	// Candle
 	public static Block getThaumcraftTallowCandle()
 	{
 		Block testBlock = null;

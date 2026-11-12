@@ -539,7 +539,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = color1WhiteMeta; // White
+        	int tallowCandleColor = color1WhiteMeta;
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -692,7 +692,6 @@ public class Thaumcraft {
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block arcaneWorktableBlock = (Block)blockObject[0]; int arcaneWorktableMeta = (Integer)blockObject[1];
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
-    		
     		for (int[] uvw : new int[][]{
         		{5,1,8}, 
            		})
@@ -1693,7 +1692,6 @@ public class Thaumcraft {
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block arcaneWorktableBlock = (Block)blockObject[0]; int arcaneWorktableMeta = (Integer)blockObject[1];
     		Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
-    		
     		for (int[] uvw : new int[][]{
         		{1,1,7}, 
            		})
@@ -2516,7 +2514,8 @@ public class Thaumcraft {
     		// In the event that this village construction is resuming after being unloaded
     		// you may need to reestablish the village name/color/type info
         	this.populateVillageFields(world);
-
+            int color4WhiteMeta = GeneralConfig.useVillageColors ? this.townColor4 : 0;
+            
     		Object[] blockObject;
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
@@ -3056,18 +3055,17 @@ public class Thaumcraft {
             }
         	
         	
-        	// Harvestcraft candles which become sitting lanterns if HC is not available, or upright torches if neither are available
-        	Block candleOrLanternOrTorchBlock = ModObjects.substituteTorchWithHarvestcraftCandle(Blocks.torch, 0);
-        	int candleOrLanternOrTorchMeta = StructureVillageVN.getTorchRotationMeta(-1, this.coordBaseMode);
-        	if (candleOrLanternOrTorchBlock==Blocks.torch)
+        	// Candles which become sitting lanterns if not available, or upright torches if neither are available
+        	BlockMetaPair candleOrLanternOrTorchBMP = ModObjects.getModCandleorTorchToSitAtopFence(color4WhiteMeta);
+        	if (candleOrLanternOrTorchBMP.getBlock()==Blocks.torch)
         	{
-        		blockObject = ModObjects.chooseModLanternBlock(false); candleOrLanternOrTorchBlock = (Block)blockObject[0]; candleOrLanternOrTorchMeta = (Integer)blockObject[1];
+        		blockObject = ModObjects.chooseModLanternBlock(false); candleOrLanternOrTorchBMP = new BlockMetaPair((Block)blockObject[0], (Integer)blockObject[1]);
         	}
         	for (int[] uvw : new int[][]{
         		{5,22,5}, {7,22,5}, 
         		{5,22,3}, {7,22,3}, 
             	}) {
-            	this.placeBlockAtCurrentPosition(world, candleOrLanternOrTorchBlock, candleOrLanternOrTorchMeta, uvw[0], uvw[1], uvw[2], structureBB);
+            	this.placeBlockAtCurrentPosition(world, candleOrLanternOrTorchBMP.getBlock(), candleOrLanternOrTorchBMP.getMeta(), uvw[0], uvw[1], uvw[2], structureBB);
             }
         	
             
@@ -4182,7 +4180,6 @@ public class Thaumcraft {
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block arcaneWorktableBlock = (Block)blockObject[0]; int arcaneWorktableMeta = (Integer)blockObject[1];
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
-    		
     		for (int[] uvw : new int[][]{
         		{3,7,5}, 
            		})
@@ -5045,7 +5042,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = color2WhiteMeta; // White
+        	int tallowCandleColor = color2WhiteMeta;
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -5316,7 +5313,6 @@ public class Thaumcraft {
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block arcaneWorktableBlock = (Block)blockObject[0]; int arcaneWorktableMeta = (Integer)blockObject[1];
             trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
-    		
     		for (int[] uvw : new int[][]{
         		{6,5,3}, 
            		})
@@ -6494,7 +6490,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = color1WhiteMeta; // White
+        	int tallowCandleColor = color1WhiteMeta;
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -6735,7 +6731,6 @@ public class Thaumcraft {
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block arcaneWorktableBlock = (Block)blockObject[0]; int arcaneWorktableMeta = (Integer)blockObject[1];
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
-    		
     		for (int[] uvw : new int[][]{
         		{6,5,4}, 
            		})
@@ -8174,7 +8169,6 @@ public class Thaumcraft {
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block arcaneWorktableBlock = (Block)blockObject[0]; int arcaneWorktableMeta = (Integer)blockObject[1];
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
-    		
     		for (int[] uvw : new int[][]{
         		{8,7,5}, 
            		})
@@ -8269,7 +8263,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = color1PurpleMeta; // Purple
+        	int tallowCandleColor = color1PurpleMeta;
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -9621,7 +9615,7 @@ public class Thaumcraft {
         	
         	
         	// Tallow candles which become sitting lanterns if Thc is not available, or upright torches if neither are available
-        	int tallowCandleColor = color3PinkMeta; // Pink
+        	int tallowCandleColor = color3PinkMeta;
             blockObject = ModObjects.chooseModLanternBlock(false); Block tallowCandleOrSittingLanternBlock = (Block)blockObject[0]; int tallowCandleOrSittingLanternMeta = (Integer)blockObject[1];
         	Block testBlock = ModObjects.getThaumcraftTallowCandle();
         	if (testBlock!=null)
@@ -9825,7 +9819,6 @@ public class Thaumcraft {
     		blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.crafting_table, 0, this.materialType, this.biome, this.disallowModSubs); Block arcaneWorktableBlock = (Block)blockObject[0]; int arcaneWorktableMeta = (Integer)blockObject[1];
             Block trymodblock = Block.getBlockFromName(ModObjects.blockTable_Thc); // Meta 15 for Arcane Worktable
 			if (trymodblock != null) {arcaneWorktableBlock = trymodblock; arcaneWorktableMeta = 15;}
-    		
     		for (int[] uvw : new int[][]{
         		{5,1,8}, 
            		})
