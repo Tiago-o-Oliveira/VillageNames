@@ -3339,8 +3339,6 @@ public class DragonQuestRespectMod {
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.grass, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeGrassBlock = (Block)blockObject[0]; int biomeGrassMeta = (Integer)blockObject[1];
         	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.sandstone, 2, this.materialType, this.biome, this.disallowModSubs); Block biomeCutSandstoneBlock = (Block)blockObject[0]; int biomeCutSandstoneMeta = (Integer)blockObject[1];
-        	// Sandstone wall that defaults to cobblestone wall
-        	Object[] tryObject = ModObjects.chooseModSandstoneWall(this.materialType==MaterialType.MESA);
         	// Establish top and filler blocks, substituting Grass and Dirt if they're null
         	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
         	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
@@ -3532,7 +3530,7 @@ public class DragonQuestRespectMod {
         	// Cut Sandstone Slab (lower)
             Block biomeCutSandstoneSlabLowerBlock = Blocks.stone_slab;
             int biomeCutSandstoneSlabLowerMeta = 1;
-            tryObject = ModObjects.chooseModCutSandstoneSlab(false, this.materialType==MaterialType.MESA);
+            Object[] tryObject = ModObjects.chooseModCutSandstoneSlab(false, this.materialType==MaterialType.MESA);
             if (tryObject != null)
             {
             	biomeCutSandstoneSlabLowerBlock = (Block)tryObject[0];

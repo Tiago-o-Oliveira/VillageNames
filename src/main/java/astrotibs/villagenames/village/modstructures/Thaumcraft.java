@@ -7161,12 +7161,12 @@ public class Thaumcraft {
     		}
             
             
-            // Smooth Stone Slab (Bottom)
+            // Polished Diorite Slab (Bottom)
         	blockObject = ModObjects.chooseModPolishedDioriteSlabBlock(false);
         	Block biomePolishedDioriteSlabLowerBlock = Blocks.stone_slab; int biomePolishedDioriteSlabLowerMeta = 0;
         	if (blockObject!=null) {biomePolishedDioriteSlabLowerBlock = (Block)blockObject[0]; biomePolishedDioriteSlabLowerMeta = (Integer)blockObject[1];}
             for(int[] uvw : new int[][]{
-            	// Roof trim
+            	// Atop the clock
             	{5,9,3}, 
             	})
             {
@@ -7552,10 +7552,10 @@ public class Thaumcraft {
     		
             
             // Leaves
-        	int chosenLeafIndex1 = random.nextInt(6);
-        	int chosenLeafIndex2 = random.nextInt(6);
-        	Block chosenLeafBlock1 = chosenLeafIndex1 <= 3 ? Blocks.leaves : Blocks.leaves2; int chosenLeafMeta1 = chosenLeafIndex1%4 + 4; // +4 for sheared
-        	Block chosenLeafBlock2 = chosenLeafIndex2 <= 3 ? Blocks.leaves : Blocks.leaves2; int chosenLeafMeta2 = chosenLeafIndex2%4 + 4; // +4 for sheared
+        	int chosenLeafIndex = random.nextInt(6);
+        	Block chosenLeafBlock1 = chosenLeafIndex <= 3 ? Blocks.leaves : Blocks.leaves2; int chosenLeafMeta1 = chosenLeafIndex%4 + 4; // +4 for sheared
+        	chosenLeafIndex = random.nextInt(6);
+        	Block chosenLeafBlock2 = chosenLeafIndex <= 3 ? Blocks.leaves : Blocks.leaves2; int chosenLeafMeta2 = chosenLeafIndex%4 + 4; // +4 for sheared
         	for (int[] uvwuvw : new int[][]{
         		// Outside
         		{2,3,1, 2,4,1}, {8,3,1, 8,4,1}, 

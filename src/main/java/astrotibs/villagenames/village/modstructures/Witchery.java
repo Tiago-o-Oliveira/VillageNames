@@ -11493,9 +11493,7 @@ public class Witchery {
             
             
         	// Stripped Log (Along), part 2
-        	blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, this.materialType, 1+(this.coordBaseMode%2==0? 1:0), false);
-        	biomeStrippedLogHorizAlongBlock = blockMetaPair.getBlock(); biomeStrippedLogHorizAlongMeta = blockMetaPair.getMeta();
-            for(int[] uvwuvw : new int[][]{
+        	for(int[] uvwuvw : new int[][]{
             	// Back-left tower
             	{2,8,16, 2,8,17}, {4,8,16, 4,8,17}, 
             	{2,4,16, 2,4,17}, {4,4,16, 4,4,17}, 
@@ -14432,9 +14430,10 @@ public class Witchery {
         	
         	
         	// Diorite slabs lower
-        	blockObject = ModObjects.chooseModDioriteSlabBlock(false);
-        	if (ModObjects.chooseModDioriteSlabBlock(false)==null) {blockObject = new Object[]{Blocks.stone_slab, 4};} // Set to cobblestone slab
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeDioriteSlabLowerBlock = (Block)blockObject[0]; int biomeDioriteSlabLowerMeta = (Integer)blockObject[1];
+        	Object[] tryModDioriteSlabObject = ModObjects.chooseModDioriteSlabBlock(false);
+        	boolean dioriteSlabExists = tryModDioriteSlabObject!=null; 
+        	if (!dioriteSlabExists) {tryModDioriteSlabObject = new Object[]{Blocks.stone_slab, 4};} // Set to cobblestone slab
+        	tryModDioriteSlabObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryModDioriteSlabObject[0], (Integer)tryModDioriteSlabObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomeDioriteSlabLowerBlock = (Block)tryModDioriteSlabObject[0]; int biomeDioriteSlabLowerMeta = (Integer)tryModDioriteSlabObject[1];
         	for (int[] uvw : new int[][]{
         		{8,1,18}, 
         		{7,1,1}, {9,1,1}, {10,1,1}, 
@@ -14446,13 +14445,13 @@ public class Witchery {
         	
         	
         	// Polished diorite slabs lower
-        	blockObject = ModObjects.chooseModPolishedDioriteSlabBlock(false);
-        	if (blockObject==null) // Set to regular diorite slab
+        	Object[] tryModPolishedDioriteSlabLower = ModObjects.chooseModPolishedDioriteSlabBlock(false);
+        	if (tryModPolishedDioriteSlabLower==null) // Set to regular diorite slab
         	{
-        		blockObject = ModObjects.chooseModDioriteSlabBlock(false);
-            	if (ModObjects.chooseModDioriteSlabBlock(false)==null) {blockObject = new Object[]{Blocks.stone_slab, 1};} // Set to polished stone slab
+        	    tryModPolishedDioriteSlabLower = tryModDioriteSlabObject;
+            	if (!dioriteSlabExists) {tryModPolishedDioriteSlabLower = new Object[]{Blocks.stone_slab, 1};} // Set to polished stone slab
         	}
-        	blockObject = StructureVillageVN.getBiomeSpecificBlockObject((Block)blockObject[0], (Integer)blockObject[1], this.materialType, this.biome, this.disallowModSubs); Block biomePolishedDioriteSlabLowerBlock = (Block)blockObject[0]; int biomePolishedDioriteSlabLowerMeta = (Integer)blockObject[1];
+        	tryModPolishedDioriteSlabLower = StructureVillageVN.getBiomeSpecificBlockObject((Block)tryModPolishedDioriteSlabLower[0], (Integer)tryModPolishedDioriteSlabLower[1], this.materialType, this.biome, this.disallowModSubs); Block biomePolishedDioriteSlabLowerBlock = (Block)tryModPolishedDioriteSlabLower[0]; int biomePolishedDioriteSlabLowerMeta = (Integer)tryModPolishedDioriteSlabLower[1];
         	for (int[] uvw : new int[][]{
             	{9,1,18}, {10,1,18}, 
             	{8,1,1}, {11,1,1}, 
@@ -14894,8 +14893,8 @@ public class Witchery {
             
             // Smithing table
         	blockObject = ModObjects.chooseModSmithingTable(this.materialType.woodMeta); Block smithingTableBlock = (Block) blockObject[0]; int smithingTableMeta = (Integer) blockObject[1];
-        	for (int[] uvw : new int[][]{
-        		{15,2,10}, 
+        	for (int[] uvw : new int[][]{ // 0=fore-facing (away from you); 1=right-facing; 2=back-facing (toward you); 3=left-facing
+                {15,2,10, 3}, 
         		})
             {
         		this.placeBlockAtCurrentPosition(world, smithingTableBlock, smithingTableMeta, uvw[0], uvw[1], uvw[2], structureBB);

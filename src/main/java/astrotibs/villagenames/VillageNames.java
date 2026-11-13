@@ -678,7 +678,7 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(Rats.SwampPlagueDoctorHouse.class, "RatSwPDH", new StructureCreationHandlers.RatsSwampPlagueDoctorHouse_Handler());
 	        	registerVillageComponentBuilding(Rats.GrovePlagueDoctorHouse.class, "RatGrPDH", new StructureCreationHandlers.RatsGrovePlagueDoctorHouse_Handler());
 	        }
-	        
+	        int fart = 67;
 	        
 	        // SignPosts
 	        
