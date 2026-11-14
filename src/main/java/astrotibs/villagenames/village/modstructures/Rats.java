@@ -3234,8 +3234,13 @@ public class Rats {
     		// Cobblestone
     		for(int[] uvwuvw : new int[][]{
     			// Foundation
+    		    // Under back wall
+    		    {3,0,7, 5,0,7}, 
+    		    // Under left and right walls
     			{2,0,3, 2,0,6}, {6,0,3, 6,0,6}, 
-    			{3,0,2, 3,0,2}, {5,0,2, 5,0,2}, 
+    			// Under front wall
+    			{3,0,2, 3,0,2}, {5,0,2, 5,0,2},
+    			// Front steps
     			{4,0,1, 4,0,1}, 
     			})
     		{

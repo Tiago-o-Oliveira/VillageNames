@@ -528,19 +528,19 @@ public class Growthcraft {
 	{
 		// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
 		private static final String[] foundationPattern = new String[]{
-    			"           ",
-    			" FFFFFF    ",
-    			" FFFFFF    ",
-    			" FFFFFF    ",
-    			" FFFFFF    ",
-    			" FFFFFF    ",
-    			" FFFFFFFFF ",
-    			" FFFFFFFFF ",
-    			" FFFFFFFFF ",
-    			" FFFFFFFFF ",
-    			" FFFFFFFFF ",
-    			" FFFFFFFFF ",
-    			"     FFF   ",
+                "           ",
+                " FFFFFFF   ",
+                " FFFFFFF   ",
+                " FFFFFFF   ",
+                " FFFFFFF   ",
+                " FFFFFFF   ",
+                " FFFFFFFFF ",
+                " FFFFFFFFF ",
+                " FFFFFFFFF ",
+                " FFFFFFFFF ",
+                " FFFFFFFFF ",
+                " FFFFFFFFF ",
+                "     FFF   ",
         };
     	// Here are values to assign to the bounding box
     	public static final int STRUCTURE_WIDTH = foundationPattern[0].length();
