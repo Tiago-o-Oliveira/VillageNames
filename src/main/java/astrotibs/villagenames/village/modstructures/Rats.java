@@ -394,11 +394,11 @@ public class Rats {
             	try {plagueDoctor = (EntityLiving)EntityList.createEntityByName(ModObjects.plagueDoctor_Rats, world);}
     			catch (Exception e) {}
     			
-            	// Failing that, generate a random villager profession
+            	// Failing that, make a cleric
             	if (plagueDoctor == null && VillageGeneratorConfigHandler.spawnVillagersInResidences)
     			{
             		plagueDoctor = new EntityVillager(world);
-            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, 0);
+            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, 2, 0, 0);
             		plagueDoctor.setLocationAndAngles(
         					(double)this.getXWithOffset(u, w) + 0.5D, 
         					(double)this.getYWithOffset(v) + 1.0D, 
@@ -851,11 +851,11 @@ public class Rats {
             	try {plagueDoctor = (EntityLiving)EntityList.createEntityByName(ModObjects.plagueDoctor_Rats, world);}
     			catch (Exception e) {}
     			
-            	// Failing that, generate a random villager profession
+            	// Failing that, make a cleric
             	if (plagueDoctor == null && VillageGeneratorConfigHandler.spawnVillagersInResidences)
     			{
             		plagueDoctor = new EntityVillager(world);
-            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, 0);
+            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, 2, 0, 0);
             		plagueDoctor.setLocationAndAngles(
         					(double)this.getXWithOffset(u, w) + 0.5D, 
         					(double)this.getYWithOffset(v) + 1.0D, 
@@ -1342,11 +1342,11 @@ public class Rats {
             	try {plagueDoctor = (EntityLiving)EntityList.createEntityByName(ModObjects.plagueDoctor_Rats, world);}
     			catch (Exception e) {}
     			
-            	// Failing that, generate a random villager profession
+            	// Failing that, make a cleric
             	if (plagueDoctor == null && VillageGeneratorConfigHandler.spawnVillagersInResidences)
     			{
             		plagueDoctor = new EntityVillager(world);
-            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, 0);
+            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, 2, 0, 0);
             		plagueDoctor.setLocationAndAngles(
         					(double)this.getXWithOffset(u, w) + 0.5D, 
         					(double)this.getYWithOffset(v) + 1.0D, 
@@ -1825,11 +1825,11 @@ public class Rats {
             	try {plagueDoctor = (EntityLiving)EntityList.createEntityByName(ModObjects.plagueDoctor_Rats, world);}
     			catch (Exception e) {}
     			
-            	// Failing that, generate a random villager profession
+            	// Failing that, make a cleric
             	if (plagueDoctor == null && VillageGeneratorConfigHandler.spawnVillagersInResidences)
     			{
             		plagueDoctor = new EntityVillager(world);
-            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, 0);
+            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, 2, 0, 0);
             		plagueDoctor.setLocationAndAngles(
         					(double)this.getXWithOffset(u, w) + 0.5D, 
         					(double)this.getYWithOffset(v) + 1.0D, 
@@ -2237,11 +2237,11 @@ public class Rats {
             	try {plagueDoctor = (EntityLiving)EntityList.createEntityByName(ModObjects.plagueDoctor_Rats, world);}
     			catch (Exception e) {}
     			
-            	// Failing that, generate a random villager profession
+            	// Failing that, make a cleric
             	if (plagueDoctor == null && VillageGeneratorConfigHandler.spawnVillagersInResidences)
     			{
             		plagueDoctor = new EntityVillager(world);
-            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, 0);
+            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, 2, 0, 0);
             		plagueDoctor.setLocationAndAngles(
         					(double)this.getXWithOffset(u, w) + 0.5D, 
         					(double)this.getYWithOffset(v) + 1.0D, 
@@ -2612,11 +2612,11 @@ public class Rats {
             	try {plagueDoctor = (EntityLiving)EntityList.createEntityByName(ModObjects.plagueDoctor_Rats, world);}
     			catch (Exception e) {}
     			
-            	// Failing that, generate a random villager profession
+            	// Failing that, make a cleric
             	if (plagueDoctor == null && VillageGeneratorConfigHandler.spawnVillagersInResidences)
     			{
             		plagueDoctor = new EntityVillager(world);
-            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, 0);
+            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, 2, 0, 0);
             		plagueDoctor.setLocationAndAngles(
         					(double)this.getXWithOffset(u, w) + 0.5D, 
         					(double)this.getYWithOffset(v) + 1.0D, 
@@ -3088,11 +3088,11 @@ public class Rats {
             	try {plagueDoctor = (EntityLiving)EntityList.createEntityByName(ModObjects.plagueDoctor_Rats, world);}
     			catch (Exception e) {}
     			
-            	// Failing that, generate a random villager profession
+            	// Failing that, make a cleric
             	if (plagueDoctor == null && VillageGeneratorConfigHandler.spawnVillagersInResidences)
     			{
             		plagueDoctor = new EntityVillager(world);
-            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, 0);
+            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, 2, 0, 0);
             		plagueDoctor.setLocationAndAngles(
         					(double)this.getXWithOffset(u, w) + 0.5D, 
         					(double)this.getYWithOffset(v) + 1.0D, 
@@ -3568,11 +3568,11 @@ public class Rats {
             	try {plagueDoctor = (EntityLiving)EntityList.createEntityByName(ModObjects.plagueDoctor_Rats, world);}
     			catch (Exception e) {}
     			
-            	// Failing that, generate a random villager profession
+            	// Failing that, make a cleric
             	if (plagueDoctor == null && VillageGeneratorConfigHandler.spawnVillagersInResidences)
     			{
             		plagueDoctor = new EntityVillager(world);
-            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, -1, 0, 0);
+            		plagueDoctor = StructureVillageVN.makeVillagerWithProfession(world, random, 2, 0, 0);
             		plagueDoctor.setLocationAndAngles(
         					(double)this.getXWithOffset(u, w) + 0.5D, 
         					(double)this.getYWithOffset(v) + 1.0D, 

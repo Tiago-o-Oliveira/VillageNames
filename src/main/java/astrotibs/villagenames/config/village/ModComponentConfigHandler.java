@@ -265,6 +265,7 @@ public class ModComponentConfigHandler
 
 		
 		// === DragonQuest Respect Mod === //
+		
 		componentName = "Mini Medal Well";
 		dragonQuestRespectModMiniMedalWellChanceAsTownCenter = config.getFloat((new StringBuilder()).append(componentName).append(": chance to be town center").toString(),
 				Reference.CATEGORY_MOD_DRAGONQUESTRESPECTMOD, 0.25F, 0, 1,
@@ -1152,7 +1153,7 @@ public class ModComponentConfigHandler
 		thaumcraftGroveBankStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(thaumcraftGroveBankStats_string, modifiedDefaults);
 		
 		
-		// === Thaumcraft === //
+		// === Witchery === //
 		
 		componentName = "Witch Hut";
 		generalClassStub = "WitchHut";

@@ -2853,14 +2853,10 @@ public class VillageGeneratorConfigHandler
 						// Mod buildings
 						"astrotibs.villagenames.integration.antiqueatlas.signposts.SignPost|all",
 						
-						"forestry.apiculture.worldgen.ComponentVillageBeeHouse|plains taiga savanna jungle swamp",
+						"forestry.apiculture.worldgen.ComponentVillageBeeHouse|plains taiga savanna jungle swamp grove",
 						
-						"growthcraft.apples.common.village.ComponentVillageAppleFarm|plains taiga snowy jungle swamp",
-						"growthcraft.bamboo.common.village.ComponentVillageBambooYard|plains taiga savanna snowy jungle swamp",
-						"growthcraft.bees.common.village.ComponentVillageApiarist|plains taiga savanna jungle swamp",
-						"growthcraft.grapes.common.village.ComponentVillageGrapeVineyard|plains taiga snowy swamp",
-						"growthcraft.hops.common.village.ComponentVillageHopVineyard|plains taiga snowy swamp",
-						"growthcraft.rice.common.village.ComponentVillageRiceField|plains taiga savanna snowy jungle swamp",
+						"growthcraft.apples.common.village.ComponentVillageAppleFarm|plains taiga snowy jungle swamp grove",
+						"growthcraft.bamboo.common.village.ComponentVillageBambooYard|plains taiga savanna snowy jungle swamp grove",
 						},
 				"List of village components that only appear in certain village types. Format is: classPaths|villageTypes\n"
 				+ "classPaths: The class address to the specific structure component. If debugMessages is true, every time a village generates, a list of village components not yet specified on this list will be printed to the console.\n"
