@@ -39,12 +39,12 @@ public class Rats {
 		// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
 		private static final String[] foundationPattern = new String[]{
     			"       ",
-    			"       ",
-    			"       ",
-    			"       ",
-    			"       ",
-    			"       ",
-    			"       ",
+    			" FFFFF ",
+    			" FFFFF ",
+    			" FFFFF ",
+    			" FFFFF ",
+    			" FFFFF ",
+    			" FFFFF ",
     			"  FFF  ",
     			"  FFF  ",
         };

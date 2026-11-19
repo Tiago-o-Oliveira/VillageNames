@@ -14,7 +14,6 @@ import astrotibs.villagenames.handler.WriteBookHandler;
 import astrotibs.villagenames.name.NameGenerator;
 import astrotibs.villagenames.nbt.VNWorldDataStructure;
 import astrotibs.villagenames.utility.FunctionsVN;
-import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.relauncher.Side;

@@ -2,14 +2,9 @@ package astrotibs.villagenames.name;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Random;
 
-import org.apache.commons.lang3.ArrayUtils;
-
-import astrotibs.villagenames.config.ConfigurationVN;
 import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.config.pieces.AlienConfigHandler;
 import astrotibs.villagenames.config.pieces.AlienVillageConfigHandler;

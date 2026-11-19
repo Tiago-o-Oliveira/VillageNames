@@ -3,7 +3,6 @@ package astrotibs.villagenames.integration;
 import java.io.File;
 
 import astrotibs.villagenames.VillageNames;
-import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 import cpw.mods.fml.client.event.ConfigChangedEvent;
 import cpw.mods.fml.common.Loader;

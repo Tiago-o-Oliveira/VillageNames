@@ -6,7 +6,6 @@ import java.util.List;
 import astrotibs.villagenames.banner.BannerGenerator;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.utility.FunctionsVN;
-import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;

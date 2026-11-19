@@ -14,7 +14,6 @@ import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
-import astrotibs.villagenames.village.StructureVillageVN.StartVN;
 import astrotibs.villagenames.village.biomestructures.DesertStructures;
 import astrotibs.villagenames.village.biomestructures.GroveStructures;
 import astrotibs.villagenames.village.biomestructures.JungleStructures;
@@ -41,7 +40,6 @@ import net.minecraft.world.gen.structure.StructureVillagePieces.Road;
 import net.minecraftforge.common.BiomeManager;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
 import net.minecraftforge.event.terraingen.InitMapGenEvent.EventType;
-import scala.actors.threadpool.Arrays;
 
 public class MapGenVillageVN extends MapGenVillage
 {

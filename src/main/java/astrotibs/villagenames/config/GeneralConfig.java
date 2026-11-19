@@ -31,7 +31,7 @@ public class GeneralConfig {
 	public static boolean villageBanners;
 	public static int signYaw;
 	
-	public static boolean addLunarinBlocks;
+//	public static boolean addLunarinBlocks;
 	public static boolean addConcrete;
 	public static boolean concreteWell;
 	public static boolean addPrismarine;
@@ -358,7 +358,7 @@ public class GeneralConfig {
 	    allowInGameConfig = config.getBoolean("Allow in-game config access", Reference.CATEGORY_MISCELLANEOUS, true, "Set this to false to deacactivate the in-game config GUI, in case it conflicts with other mods.");
 	    debugMessages = config.getBoolean("Debug messages", Reference.CATEGORY_MISCELLANEOUS, false, "Print debug messages to the console, print the class paths of entities and blocks you right-click.");
 	    pyramidTerracotta = config.getBoolean("Pyramid Terracotta", Reference.CATEGORY_MISCELLANEOUS, true, "Replace the wool blocks in desert pyramids with terracotta as in 1.8+");
-	    addLunarinBlocks = config.getBoolean("Add Lunarin Blocks", Reference.CATEGORY_MISCELLANEOUS, true, "Adds an original brick-style block for iron and gold");
+//	    addLunarinBlocks = config.getBoolean("Add Lunarin Blocks", Reference.CATEGORY_MISCELLANEOUS, true, "Adds an original brick-style block for iron and gold");
 	    addPrismarine = config.getBoolean("Add Prismarine", Reference.CATEGORY_MISCELLANEOUS, true, "Adds Prismarine blocks and items. Very difficult to acquire if \"Add Monuments\" is false.");
 	    addSponges = config.getBoolean("Add Sponges", Reference.CATEGORY_MISCELLANEOUS, true, "Adds absorbent Sponges");
 	    addOceanMonuments = config.getBoolean("Add Monuments", Reference.CATEGORY_MISCELLANEOUS, true, "Generate Ocean Monuments and Guardians. Pairs well with \"Add Prismarine\" if you're not using another mod to backport prismarine.");

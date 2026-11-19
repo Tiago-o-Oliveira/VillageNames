@@ -35,5 +35,5 @@
  */
 dependencies {
     implementation files("libs/antiqueatlas-4.4.5-legacy-dev.jar")
-    implementation files("libs/signposts-1.3.3-dev.jar")
+    implementation files("libs/signposts-1.3.4-dev.jar")
 }

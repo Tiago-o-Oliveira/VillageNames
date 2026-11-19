@@ -1,12 +1,7 @@
 package astrotibs.villagenames.utility;
 
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.HashMap;
-import java.util.Set;
 
-import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumChatFormatting;
 
 public class Reference

@@ -1,8 +1,6 @@
 package astrotibs.villagenames.nbt;
 
-import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Map;
 import java.util.Set;
 
 import astrotibs.villagenames.config.GeneralConfig;

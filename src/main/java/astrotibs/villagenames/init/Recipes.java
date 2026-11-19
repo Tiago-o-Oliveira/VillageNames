@@ -5,7 +5,6 @@ import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.item.ModItems;
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.init.Blocks;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
@@ -36,20 +35,20 @@ public class Recipes
 	{
 		// This is just a method inside this class that will register all the recipes.
 		
-		if (GeneralConfig.addLunarinBlocks)
-		{
-			// Shapeless oreDict recipe
-			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(ModBlocksVN.lunarinGoldBlock),
-					"ingotGold", "ingotGold", "ingotGold", "ingotGold",	"ingotGold", "ingotGold" )); // Much better
-			// Turn Lunarin block back to ingots
-			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(Items.gold_ingot, 6), new ItemStack(ModBlocksVN.lunarinGoldBlock)));
-			
-			// Shapeless oreDict recipe
-			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(ModBlocksVN.lunarinIronBlock),
-					"ingotIron", "ingotIron", "ingotIron", "ingotIron",	"ingotIron", "ingotIron" )); // Much better
-			// Turn Lunarin block back to ingots
-			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(Items.iron_ingot, 6), new ItemStack(ModBlocksVN.lunarinIronBlock)));
-		}
+//		if (GeneralConfig.addLunarinBlocks)
+//		{
+//			// Shapeless oreDict recipe
+//			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(ModBlocksVN.lunarinGoldBlock),
+//					"ingotGold", "ingotGold", "ingotGold", "ingotGold",	"ingotGold", "ingotGold" )); // Much better
+//			// Turn Lunarin block back to ingots
+//			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(Items.gold_ingot, 6), new ItemStack(ModBlocksVN.lunarinGoldBlock)));
+//			
+//			// Shapeless oreDict recipe
+//			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(ModBlocksVN.lunarinIronBlock),
+//					"ingotIron", "ingotIron", "ingotIron", "ingotIron",	"ingotIron", "ingotIron" )); // Much better
+//			// Turn Lunarin block back to ingots
+//			GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(Items.iron_ingot, 6), new ItemStack(ModBlocksVN.lunarinIronBlock)));
+//		}
 		
 		if (GeneralConfig.addConcrete)
 		{

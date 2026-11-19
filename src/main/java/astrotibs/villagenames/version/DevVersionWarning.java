@@ -23,10 +23,10 @@ public class DevVersionWarning
             				+ EnumChatFormatting.RED + "development version" + EnumChatFormatting.RESET + " of " + Reference.MOD_NAME + "."
             		 ));
     	
-//    		event.player.addChatComponentMessage(
-//            		new ChatComponentText(
-//            				EnumChatFormatting.RED + "This version is not meant for public use."
-//            		 ));
+    		event.player.addChatComponentMessage(
+            		new ChatComponentText(
+            				EnumChatFormatting.RED + "This version is not meant for public use."
+            		 ));
     		
     		FMLCommonHandler.instance().bus().unregister(instance);
     	}

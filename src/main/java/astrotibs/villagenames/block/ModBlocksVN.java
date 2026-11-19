@@ -45,11 +45,11 @@ public class ModBlocksVN
 	
 	public static void init()
 	{
-		if (GeneralConfig.addLunarinBlocks)
-		{
-			GameRegistry.registerBlock(lunarinGoldBlock, "lunarinGoldBlock");
-			GameRegistry.registerBlock(lunarinIronBlock, "lunarinIronBlock");
-		}
+//		if (GeneralConfig.addLunarinBlocks)
+//		{
+//			GameRegistry.registerBlock(lunarinGoldBlock, "lunarinGoldBlock");
+//			GameRegistry.registerBlock(lunarinIronBlock, "lunarinIronBlock");
+//		}
 		
 		if (GeneralConfig.addPrismarine)
 		{
