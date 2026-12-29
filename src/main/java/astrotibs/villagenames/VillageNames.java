@@ -257,7 +257,7 @@ public final class VillageNames
 	        MapGenStructureIO.func_143031_a(SwampStructures.SwampMonolith.class, "VNSwMon"); // Swamp Monolith
 	        MapGenStructureIO.func_143031_a(GroveStructures.GroveTree.class, "VNGrTre"); // Grove Tree
 	        MapGenStructureIO.func_143031_a(GroveStructures.GroveStatue.class, "VNGrSta"); // Grove Statue
-	        MapGenStructureIO.func_143031_a(GroveStructures.GroveFountain.class, "VNGrSta"); // Grove Fountain
+	        MapGenStructureIO.func_143031_a(GroveStructures.GroveFountain.class, "VNGrFou"); // Grove Fountain
 	        
 	        // Village Structures
 	        registerVillageComponentBuilding(PlainsStructures.PlainsAccessory1.class, "VNPlAcc1", new StructureCreationHandlers.PlainsAccessory1_Handler());
@@ -488,9 +488,9 @@ public final class VillageNames
 	        registerVillageComponentBuilding(SwampStructures.SwampLibrary.class, "VNSwLibr", new StructureCreationHandlers.SwampLibrary_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampMansion.class, "VNSwMans", new StructureCreationHandlers.SwampMansion_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampMasonHouse.class, "VNSwMaHo", new StructureCreationHandlers.SwampMasonHouse_Handler());
-	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse1.class, "VNSwSmH1", new StructureCreationHandlers.SwampMediumHouse1_Handler());
-	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse1.class, "VNSwSmH1", new StructureCreationHandlers.SwampMediumHouse1_Handler());
-	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse2.class, "VNSwSmH2", new StructureCreationHandlers.SwampMediumHouse2_Handler());
+	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse1.class, "VNSwMeH1", new StructureCreationHandlers.SwampMediumHouse1_Handler());
+	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse1.class, "VNSwMeH1", new StructureCreationHandlers.SwampMediumHouse1_Handler());
+	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse2.class, "VNSwMeH2", new StructureCreationHandlers.SwampMediumHouse2_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampShepherdHouse1.class, "VNSwShH1", new StructureCreationHandlers.SwampShepherdHouse1_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampShepherdHouse2.class, "VNSwShH2", new StructureCreationHandlers.SwampShepherdHouse2_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampSmallHouse1.class, "VNSwSmH1", new StructureCreationHandlers.SwampSmallHouse1_Handler());
@@ -535,7 +535,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(GroveStructures.GroveTemple2.class, "VNGrTem4", new StructureCreationHandlers.GroveTemple2_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveToolSmith1.class, "VNGrTSm1", new StructureCreationHandlers.GroveToolSmith1_Handler());
 	        registerVillageComponentBuilding(GroveStructures.GroveWeaponsmith1.class, "VNGrWSm1", new StructureCreationHandlers.GroveWeaponsmith1_Handler());
-            registerVillageComponentBuilding(GroveStructures.GroveStreetDecor1.class, "VNPlStD1", new StructureCreationHandlers.GroveStreetDecor1_Handler());
+            registerVillageComponentBuilding(GroveStructures.GroveStreetDecor1.class, "VNGrStD1", new StructureCreationHandlers.GroveStreetDecor1_Handler());
 	        
 	        // === Mod components === //
 	        
@@ -681,7 +681,7 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(Rats.TaigaPlagueDoctorHouse.class, "RatTaPDH", new StructureCreationHandlers.RatsTaigaPlagueDoctorHouse_Handler());
 	        	registerVillageComponentBuilding(Rats.SavannaPlagueDoctorHouse.class, "RatSaPDH", new StructureCreationHandlers.RatsSavannaPlagueDoctorHouse_Handler());
 	        	registerVillageComponentBuilding(Rats.SnowyPlagueDoctorHouse.class, "RatSnPDH", new StructureCreationHandlers.RatsSnowyPlagueDoctorHouse_Handler());
-	        	registerVillageComponentBuilding(Rats.JunglePlagueDoctorHouse.class, "RatSnPDH", new StructureCreationHandlers.RatsJunglePlagueDoctorHouse_Handler());
+	        	registerVillageComponentBuilding(Rats.JunglePlagueDoctorHouse.class, "RatJuPDH", new StructureCreationHandlers.RatsJunglePlagueDoctorHouse_Handler());
 	        	registerVillageComponentBuilding(Rats.SwampPlagueDoctorHouse.class, "RatSwPDH", new StructureCreationHandlers.RatsSwampPlagueDoctorHouse_Handler());
 	        	registerVillageComponentBuilding(Rats.GrovePlagueDoctorHouse.class, "RatGrPDH", new StructureCreationHandlers.RatsGrovePlagueDoctorHouse_Handler());
 	        }
@@ -770,7 +770,7 @@ public final class VillageNames
 	        	registerVillageComponentBuilding(Witchery.PlainsKeep.class, "WyPlKeep", new StructureCreationHandlers.witcheryPlainsKeep_Handler());
 	        	registerVillageComponentBuilding(Witchery.DesertKeep.class, "WyDeKeep", new StructureCreationHandlers.witcheryDesertKeep_Handler());
 	        	registerVillageComponentBuilding(Witchery.TaigaKeep.class, "WyTaKeep", new StructureCreationHandlers.witcheryTaigaKeep_Handler());
-	        	registerVillageComponentBuilding(Witchery.SavannaKeep.class, "WyTaKeep", new StructureCreationHandlers.witcherySavannaKeep_Handler());
+	        	registerVillageComponentBuilding(Witchery.SavannaKeep.class, "WySaKeep", new StructureCreationHandlers.witcherySavannaKeep_Handler());
 	        	registerVillageComponentBuilding(Witchery.SnowyKeep.class, "WySnKeep", new StructureCreationHandlers.witcherySnowyKeep_Handler());
 	        	registerVillageComponentBuilding(Witchery.JungleKeep.class, "WyJuKeep", new StructureCreationHandlers.witcheryJungleKeep_Handler());
                 registerVillageComponentBuilding(Witchery.SwampKeep.class, "WySwKeep", new StructureCreationHandlers.witcherySwampKeep_Handler());

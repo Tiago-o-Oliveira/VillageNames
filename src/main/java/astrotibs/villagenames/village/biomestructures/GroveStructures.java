@@ -12839,7 +12839,7 @@ public class GroveStructures
     			{4,2,4}, 
     			})
     		{
-    			this.placeBlockAtCurrentPosition(world, ModObjects.chooseModBrewingStandBlock(), 0, uvw[0], uvw[1], uvw[2], structureBB);
+    			if (VillageGeneratorConfigHandler.allowVillageBrewingStands) this.placeBlockAtCurrentPosition(world, ModObjects.chooseModBrewingStandBlock(), 0, uvw[0], uvw[1], uvw[2], structureBB);
     		}
     		
         	
@@ -13349,7 +13349,7 @@ public class GroveStructures
     			{4,4,12}, 
     			})
     		{
-    			this.placeBlockAtCurrentPosition(world, ModObjects.chooseModBrewingStandBlock(), 0, uvw[0], uvw[1], uvw[2], structureBB);
+    			if (VillageGeneratorConfigHandler.allowVillageBrewingStands) this.placeBlockAtCurrentPosition(world, ModObjects.chooseModBrewingStandBlock(), 0, uvw[0], uvw[1], uvw[2], structureBB);
     		}
         	
             

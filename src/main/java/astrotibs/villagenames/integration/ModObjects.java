@@ -2467,6 +2467,9 @@ public class ModObjects {
 	// Bed
 	public static void setModBedBlock(World world, int x, int y, int z, int orientationMeta, int colorMeta)
 	{
+		// Covers every village building, including ones without their own check
+		if (!VillageGeneratorConfigHandler.allowVillageBeds) {return;}
+		
 		Block modblock=null;
 		
 		String[] modprioritylist = GeneralConfig.modBed;
