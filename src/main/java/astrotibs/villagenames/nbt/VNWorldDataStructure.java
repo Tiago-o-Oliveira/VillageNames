@@ -1,5 +1,6 @@
 package astrotibs.villagenames.nbt;
 
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
@@ -9,8 +10,8 @@ public class VNWorldDataStructure extends WorldSavedData implements VNWorldData 
     
 	private NBTTagCompound data = new NBTTagCompound();
     
-    //final static String key = "villagenames"; // .dat file being saved to
-    public static String toptag = ""; // top-level tag, under "data"
+    //final static String key = Reference.KEY_villagenames; // .dat file being saved to
+    public static String toptag = Reference.EMPTYSTRING; // top-level tag, under "data"
     
     // I tried generalizing this so that I could throw out redundant NBT classes.
     // Here is the list of previously-used values so that I can reference them from older versions:

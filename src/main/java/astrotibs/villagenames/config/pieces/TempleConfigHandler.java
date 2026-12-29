@@ -1,26 +1,27 @@
 package astrotibs.villagenames.config.pieces;
 
 import java.io.File;
+import java.util.LinkedHashMap;
 
 import astrotibs.villagenames.config.ConfigurationVN;
 import astrotibs.villagenames.name.NamePieces;
+import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.Reference;
+import net.minecraft.util.MathHelper;
 
 public class TempleConfigHandler
 {
 	public static ConfigurationVN config;
 	
+	public static LinkedHashMap<String, Double> prefix_weight_map = new LinkedHashMap<String, Double>();
+	public static LinkedHashMap<String, Double> root_initial_weight_map = new LinkedHashMap<String, Double>();
+	public static LinkedHashMap<String, double[]> root_middle_weight_map = new LinkedHashMap<String, double[]>();
+	public static LinkedHashMap<String, double[]> root_terminal_weight_map = new LinkedHashMap<String, double[]>();
+	public static LinkedHashMap<String, Double> suffix_weight_map = new LinkedHashMap<String, Double>();
 	
-	public static String[] temple_prefix;
-	public static String[] temple_root_initial;
-	public static String[] temple_root_syllables;
-	public static String[] temple_root_terminal;
-	public static String[] temple_suffix;
-
 	public static float prefix_chance;
 	public static float suffix_chance;
-	public static int[] syllable_count_weighting;
-	public static int[] terminal_blank_counts;
+	public static double[] syllable_count_weighting;
 	
 	
 	public static void init(File configFile)
@@ -34,40 +35,47 @@ public class TempleConfigHandler
 	
 	public static void loadConfiguration()
 	{
-		temple_prefix = config.getStringWithoutDefaultsInComment(Reference.NAME_PREFIXES, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_PREFIX_DEFAULT,
-				Reference.DESCRIPTION_PREFIXES).trim().split("\\s*,\\s*");
+		prefix_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_PREFIXES, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_PREFIX_DEFAULT, Reference.DESCRIPTION_PREFIXES)
+				);
 		
-		temple_root_initial = config.getStringWithoutDefaultsInComment(Reference.NAME_ROOT_INITIAL, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_ROOT_INITIAL_DEFAULT,
-				Reference.DESCRIPTION_ROOT_INITIAL).trim().split("\\s*,\\s*");
+		root_initial_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_INITIAL_PIECES, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_ROOT_INITIAL_DEFAULT, Reference.DESCRIPTION_ROOT_INITIAL)
+				);
 		
-		temple_root_syllables = config.getStringWithoutDefaultsInComment(Reference.NAME_ROOT_SYLLABLES, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_ROOT_SYL_BEGIN_DEFAULT,
-				Reference.DESCRIPTION_ROOT_SYLLABLES).trim().split("\\s*,\\s*");
+		root_middle_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoListMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_MIDDLE_PIECES, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_ROOT_SYLLABLES_DEFAULT, Reference.DESCRIPTION_ROOT_SYLLABLES), 6
+				);
 		
-		temple_root_terminal = config.getStringWithoutDefaultsInComment(Reference.NAME_ROOT_TERMINAL, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_ROOT_TERMINAL_DEFAULT,
-				Reference.DESCRIPTION_ROOT_TERMINAL).trim().split("\\s*,\\s*");
+		root_terminal_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoListMap(
+				config.getStringListWithoutDefaultsInComment(Reference.NAME_ROOT_TERMINAL_PIECES, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_ROOT_TERMINAL_DEFAULT, Reference.DESCRIPTION_ROOT_TERMINAL), 7
+				);
 		
-		temple_suffix = config.getStringWithoutDefaultsInComment("Suffixes", Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_SUFFIX_DEFAULT,
-				Reference.DESCRIPTION_SUFFIXES).trim().split("\\s*,\\s*");
-
+		suffix_weight_map = FunctionsVN.parseStringListWithBarWeightsIntoMap(
+				config.getStringListWithoutDefaultsInComment("Suffixes", Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_SUFFIX_DEFAULT, Reference.DESCRIPTION_SUFFIXES)
+				);
 		
+		String [] syllable_count_weighting_unparsed = config.getStringListWithoutDefaultsInComment(Reference.NAME_SYLLABLE_NUMBER_WEIGHTING, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, NamePieces.TEMPLE_SYLLABLE_COUNT_WEIGHTS, Reference.DESCRIPTION_SYLLABLE_COUNT_WEIGHTING);
+		syllable_count_weighting = new double[syllable_count_weighting_unparsed.length];
+		for (int i=0; i<syllable_count_weighting_unparsed.length; i++) {syllable_count_weighting[i] = Math.max(0, Float.parseFloat(syllable_count_weighting_unparsed[i].trim()));}
 		
-		syllable_count_weighting = config.get(Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, Reference.NAME_SYLLABLE_COUNT_WEIGHTING, NamePieces.TEMPLE_SYLLABLE_COUNT_WEIGHTS,
-				Reference.DESCRIPTION_SYLLABLE_COUNT_WEIGHTING).getIntList();
-
-		terminal_blank_counts = config.get(Reference.CATEGORY_TEMPLE_SYLLABLE_POOL, Reference.NAME_TERMINAL_BLANK_COUNTS, NamePieces.TEMPLE_BLANK_TERMINAL_COUNTS,
-				Reference.DESCRIPTION_TERMINAL_BLANK_COUNTS).getIntList();
+		double root_initial_weights_total = 0;
+		for (double weight : root_initial_weight_map.values()) {root_initial_weights_total += weight;}
+		
+		double prefix_weights_total = 0; 
+		for (double weight : prefix_weight_map.values()) {prefix_weights_total += weight;}
 		
 		prefix_chance = config.getFloat(Reference.NAME_PREFIX_CHANCE, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL,
-				(temple_root_initial.length-1) <= 0 ? 0 : ((float)temple_prefix.length-1)/(temple_root_initial.length-1), 0.0F, 1.0F,
+				MathHelper.clamp_float((float) (root_initial_weights_total <= 0 ? 0 : (float) prefix_weights_total / root_initial_weights_total), 0F, 1F), 0.0F, 1.0F,
 				Reference.DESCRIPTION_PREFIX_CHANCE);
 		
+		double suffix_weights_total = 0; 
+		for (double weight : suffix_weight_map.values()) {suffix_weights_total += weight;}
+		
 		suffix_chance = config.getFloat(Reference.NAME_SUFFIX_CHANCE, Reference.CATEGORY_TEMPLE_SYLLABLE_POOL,
-				(temple_root_initial.length-1) <= 0 ? 0 : ((float)temple_suffix.length-1)/(temple_root_initial.length-1), 0.0F, 1.0F,
+				MathHelper.clamp_float((float) (root_initial_weights_total <= 0 ? 0 : (float) suffix_weights_total / root_initial_weights_total), 0F, 1F), 0.0F, 1.0F,
 				Reference.DESCRIPTION_SUFFIX_CHANCE);
-		
-		
 		
 		if (config.hasChanged()) config.save();
 	}
-	
 }

@@ -18,6 +18,7 @@ import astrotibs.villagenames.config.pieces.StrongholdConfigHandler;
 import astrotibs.villagenames.config.pieces.TempleConfigHandler;
 import astrotibs.villagenames.config.pieces.VillageConfigHandler;
 import astrotibs.villagenames.config.pieces.VillagerConfigHandler;
+import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.utility.Reference;
 import cpw.mods.fml.client.event.ConfigChangedEvent;
@@ -62,6 +63,6 @@ public class ConfigReloader {
 		CustomConfigHandler.loadConfiguration();
 		
 		VillageGeneratorConfigHandler.loadConfiguration();
+		ModComponentConfigHandler.loadConfiguration();
 	}
-	
 }

@@ -1,13 +1,17 @@
 package astrotibs.villagenames.integration.antiqueatlas.signposts;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
 import astrotibs.villagenames.config.GeneralConfig;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.integration.ModObjects;
+import astrotibs.villagenames.utility.FunctionsVN;
+import astrotibs.villagenames.utility.FunctionsVN.BlockMetaPair;
 import astrotibs.villagenames.utility.FunctionsVN.VillageType;
 import astrotibs.villagenames.utility.LogHelper;
+import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.StructureVillageVN;
 import astrotibs.villagenames.village.StructureVillageVN.StartVN;
 import net.minecraft.block.Block;
@@ -26,7 +30,7 @@ public class SignPost extends StructureVillageVN.VNComponent
 {
 	public static final String SIGNPOST_MARKER = "signPost";
 	
-	// Make foundation with blanks as empty air and F as foundation spaces
+	// Make foundation with blanks as empty air, F as foundation spaces, and P as path spaces
     private static String[] foundationPattern = new String[]{
         	"FFFFF",
         	"FFFFF",
@@ -56,7 +60,7 @@ public class SignPost extends StructureVillageVN.VNComponent
         this.ascertainVillageStatsFromStartPiece(start);
     }
 
-    public static SignPost buildComponent(StartVN villagePiece, List pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
+    public static SignPost buildComponent(StartVN villagePiece, List<?> pieces, Random random, int x, int y, int z, int coordBaseMode, int componentType)
     {
         StructureBoundingBox structureboundingbox = StructureBoundingBox.getComponentToAddBoundingBox(x, y, z, 0, 0, 0, STRUCTURE_WIDTH, STRUCTURE_HEIGHT, STRUCTURE_DEPTH, coordBaseMode);
         
@@ -94,8 +98,8 @@ public class SignPost extends StructureVillageVN.VNComponent
     	// Dirt
     	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.dirt, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeDirtBlock = (Block)blockObject[0]; int biomeDirtMeta = (Integer)blockObject[1];
     	// Establish top and filler blocks, substituting Grass and Dirt if they're null
-    	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=0;}
-    	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=0;}
+    	Block biomeTopBlock=biomeGrassBlock; int biomeTopMeta=biomeGrassMeta; if (this.biome!=null && this.biome.topBlock!=null) {biomeTopBlock=this.biome.topBlock; biomeTopMeta=this.biome.field_150604_aj;}
+    	Block biomeFillerBlock=biomeDirtBlock; int biomeFillerMeta=biomeDirtMeta; if (this.biome!=null && this.biome.fillerBlock!=null) {biomeFillerBlock=this.biome.fillerBlock; biomeFillerMeta=this.biome.field_76754_C!=5169201?this.biome.field_76754_C:0;}
     	
     	// Cobblestone
     	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.cobblestone, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeCobblestoneBlock = (Block)blockObject[0]; int biomeCobblestoneMeta = (Integer)blockObject[1];
@@ -104,12 +108,14 @@ public class SignPost extends StructureVillageVN.VNComponent
     	// Vertical log
     	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.log, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeLogVertBlock = (Block)blockObject[0]; int biomeLogVertMeta = (Integer)blockObject[1];
     	// Vertical stripped log
-    	blockObject = ModObjects.chooseModStrippedLog(biomeLogVertMeta, 0); Block biomeStrippedLogVerticBlock = (Block)blockObject[0]; int biomeStrippedLogVerticMeta = (Integer)blockObject[1];
+    	BlockMetaPair blockMetaPair = ModObjects.selectStrippedBlockWithOrientation(biomeLogVertBlock, biomeLogVertMeta, this.materialType, 0, false);
+    	Block biomeStrippedLogVerticBlock = blockMetaPair.getBlock(); int biomeStrippedLogVerticMeta = blockMetaPair.getMeta();
+    	
     	// Fence
     	blockObject = StructureVillageVN.getBiomeSpecificBlockObject(Blocks.fence, 0, this.materialType, this.biome, this.disallowModSubs); Block biomeFenceBlock = (Block)blockObject[0]; int biomeFenceMeta = (Integer)blockObject[1];
     	
     	// Clear space above
-    	this.clearSpaceAbove(world, structureBB, this.STRUCTURE_WIDTH, this.STRUCTURE_DEPTH, this.GROUND_LEVEL);
+    	this.clearSpaceAbove(world, structureBB, SignPost.STRUCTURE_WIDTH, SignPost.STRUCTURE_HEIGHT, SignPost.STRUCTURE_DEPTH, SignPost.GROUND_LEVEL);
         
         // Determine the position of the sign post
     	int signPostXBB = 2;
@@ -124,11 +130,6 @@ public class SignPost extends StructureVillageVN.VNComponent
     	switch (this.villageType)
     	{
     	default:
-    	case PLAINS:
-		case TAIGA:
-		case SAVANNA:
-		case SNOWY:
-		case JUNGLE:
 			if (random.nextBoolean()) {
 				foundationPattern = new String[]{
 			        	"FFFFF",
@@ -158,7 +159,7 @@ public class SignPost extends StructureVillageVN.VNComponent
 		
 		
     	// Follow the blueprint to set up the starting foundation
-    	this.establishFoundation(world, structureBB, this.foundationPattern, this.GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome, biomeTopBlock, biomeTopMeta, biomeFillerBlock, biomeFillerMeta, false);
+    	this.establishFoundation(world, structureBB, SignPost.foundationPattern, SignPost.GROUND_LEVEL, this.materialType, this.disallowModSubs, this.biome, biomeTopBlock, biomeTopMeta, biomeFillerBlock, biomeFillerMeta, false);
     	
 		int signPostX = this.getXWithOffset(signPostXBB, signPostZBB);
         int signPostY = this.getYWithOffset(signPostYBB);
@@ -170,16 +171,16 @@ public class SignPost extends StructureVillageVN.VNComponent
     			this.getZWithOffset(4, 4));
 
     	// Load the values of interest into memory
-    	if (this.townColor==-1) {this.townColor = villageNBTtag.getInteger("townColor");}
-    	if (this.townColor2==-1) {this.townColor2 = villageNBTtag.getInteger("townColor2");}
-    	if (this.townColor3==-1) {this.townColor3 = villageNBTtag.getInteger("townColor3");}
-    	if (this.townColor4==-1) {this.townColor4 = villageNBTtag.getInteger("townColor4");}
-    	if (this.townColor5==-1) {this.townColor5 = villageNBTtag.getInteger("townColor5");}
-    	if (this.townColor6==-1) {this.townColor6 = villageNBTtag.getInteger("townColor6");}
-    	if (this.townColor7==-1) {this.townColor7 = villageNBTtag.getInteger("townColor7");}
-    	if (this.namePrefix.equals("")) {this.namePrefix = villageNBTtag.getString("namePrefix");}
-    	if (this.nameRoot.equals("")) {this.nameRoot = villageNBTtag.getString("nameRoot");}
-    	if (this.nameSuffix.equals("")) {this.nameSuffix = villageNBTtag.getString("nameSuffix");}
+    	if (this.townColor==-1) {this.townColor = villageNBTtag.getInteger(Reference.KEY_townColor);}
+    	if (this.townColor2==-1) {this.townColor2 = villageNBTtag.getInteger(Reference.KEY_townColor2);}
+    	if (this.townColor3==-1) {this.townColor3 = villageNBTtag.getInteger(Reference.KEY_townColor3);}
+    	if (this.townColor4==-1) {this.townColor4 = villageNBTtag.getInteger(Reference.KEY_townColor4);}
+    	if (this.townColor5==-1) {this.townColor5 = villageNBTtag.getInteger(Reference.KEY_townColor5);}
+    	if (this.townColor6==-1) {this.townColor6 = villageNBTtag.getInteger(Reference.KEY_townColor6);}
+    	if (this.townColor7==-1) {this.townColor7 = villageNBTtag.getInteger(Reference.KEY_townColor7);}
+    	if (this.namePrefix.equals(Reference.EMPTYSTRING)) {this.namePrefix = villageNBTtag.getString(Reference.KEY_namePrefix);}
+    	if (this.nameRoot.equals(Reference.EMPTYSTRING)) {this.nameRoot = villageNBTtag.getString(Reference.KEY_nameRoot);}
+    	if (this.nameSuffix.equals(Reference.EMPTYSTRING)) {this.nameSuffix = villageNBTtag.getString(Reference.KEY_nameSuffix);}
     	
     	
     	// Do biome-based randomization
@@ -195,10 +196,8 @@ public class SignPost extends StructureVillageVN.VNComponent
     	int random_pick = random.nextInt(10);
     	switch (this.villageType)
     	{
-    	default: // NOTHING, COBBLESTONE, C. WALL, STRIPPED LOG
-    	case PLAINS: // 6 2 1 1
-		case SNOWY: // 6 2 1 1
-		case JUNGLE: // 6 2 1 1
+    	// NOTHING, COBBLESTONE, C. WALL, STRIPPED LOG
+    	default: // 6 2 1 1 
     		signIsOn = 
 			random_pick < 6 ? NOTHING :
 			random_pick < 6+2 ? COBBLESTONE_BLOCK :
@@ -236,6 +235,13 @@ public class SignPost extends StructureVillageVN.VNComponent
     				signIsOn.equals(COBBLESTONE_BLOCK) ? biomeCobblestoneBlock : signIsOn.equals(COBBLESTONE_WALL) ? biomeCobblestoneWallBlock : biomeStrippedLogVerticBlock,
 					signIsOn.equals(COBBLESTONE_BLOCK) ? biomeCobblestoneMeta : signIsOn.equals(COBBLESTONE_WALL) ? biomeCobblestoneWallMeta : biomeStrippedLogVerticMeta,
     				2, GROUND_LEVEL, signPostZBB, structureBB);
+    		// Add to mossification queue
+    		if (signIsOn.equals(COBBLESTONE_BLOCK)) {
+    			this.coordsCobblestone = FunctionsVN.addSingleCoordinate(biomeCobblestoneBlock, Blocks.cobblestone, Blocks.mossy_cobblestone, this.coordsCobblestone, new int[] {2, GROUND_LEVEL, signPostZBB});
+    		}
+    		else if (signIsOn.equals(COBBLESTONE_WALL)) {
+    			this.coordsCobblestoneWall = FunctionsVN.addSingleCoordinate(biomeCobblestoneWallBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, new int[] {2, GROUND_LEVEL, signPostZBB});
+    		}
     	}
     	    	    	
     	// Put foundation underneath the ground
@@ -350,7 +356,7 @@ public class SignPost extends StructureVillageVN.VNComponent
     	
     	// Build fences
     	if (!enclosingMaterial.equals(NOTHING)) {
-            for(int[] uuvvww : new int[][]{
+            for(int[] uvwuvw : new int[][]{
             	{0,GROUND_LEVEL,3, 4,GROUND_LEVEL,3}, 
             	{0,GROUND_LEVEL,0, 0,GROUND_LEVEL,3}, 
             	{4,GROUND_LEVEL,0, 4,GROUND_LEVEL,3}, 
@@ -361,34 +367,39 @@ public class SignPost extends StructureVillageVN.VNComponent
             	
             	if (connectedWalls) {
             		this.fillWithMetadataBlocks(world, structureBB,
-                			uuvvww[0], uuvvww[1], uuvvww[2], uuvvww[3], uuvvww[4], uuvvww[5],
+                			uvwuvw[0], uvwuvw[1], uvwuvw[2], uvwuvw[3], uvwuvw[4], uvwuvw[5],
                 			fenceMaterialBlock, fenceMaterialMeta,
 							fenceMaterialBlock, fenceMaterialMeta,
                 			false);	
+            		// Add to mossification queue
+            		this.coordsCobblestoneWall = FunctionsVN.addRangeOfCoordinates(fenceMaterialBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, uvwuvw);
             	}
             	else
             	{
             		this.placeBlockAtCurrentPosition(world,
             				fenceMaterialBlock, fenceMaterialMeta,
-            				uuvvww[0], uuvvww[1], uuvvww[2],
+            				uvwuvw[0], uvwuvw[1], uvwuvw[2],
             				structureBB);
             		this.placeBlockAtCurrentPosition(world,
             				fenceMaterialBlock, fenceMaterialMeta,
-            				uuvvww[3], uuvvww[4], uuvvww[5],
+            				uvwuvw[3], uvwuvw[4], uvwuvw[5],
             				structureBB);
+            		// Add to mossification queue
+            		this.coordsCobblestoneWall = FunctionsVN.addSingleCoordinate(fenceMaterialBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, Arrays.copyOfRange(uvwuvw, 0, 3));
+            		this.coordsCobblestoneWall = FunctionsVN.addSingleCoordinate(fenceMaterialBlock, Blocks.cobblestone_wall, null, this.coordsCobblestoneWall, Arrays.copyOfRange(uvwuvw, 3, 6));
             	}
             	
             	if (this.villageType==VillageType.SWAMP)
             	{
-        			this.func_151554_b(world, biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, uuvvww[0], uuvvww[1]-1, uuvvww[2], structureBB);
-        			this.func_151554_b(world, biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, uuvvww[3], uuvvww[4]-1, uuvvww[5], structureBB);
+        			this.func_151554_b(world, biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, uvwuvw[0], uvwuvw[1]-1, uvwuvw[2], structureBB);
+        			this.func_151554_b(world, biomeStrippedLogVerticBlock, biomeStrippedLogVerticMeta, uvwuvw[3], uvwuvw[4]-1, uvwuvw[5], structureBB);
             	}
             }
     	}
     	
     	// Add corner torches sometimes
     	boolean includeFrontCornerTorches;
-    	boolean includeBackCornerTorches;;
+    	boolean includeBackCornerTorches;
     	random_pick = random.nextInt(10);
     	switch (this.villageType)
     	{
@@ -477,7 +488,7 @@ public class SignPost extends StructureVillageVN.VNComponent
 		{
 			// === Generate AA marker === //
 			String markerName = this.nameRoot.trim();
-			if (GeneralConfig.antiqueAtlasSignPostLabel.trim().equals("")) {
+			if (GeneralConfig.antiqueAtlasSignPostLabel.trim().equals(Reference.EMPTYSTRING)) {
 				if ((this.namePrefix.length() + 1 + this.nameRoot.length()) > 15)
 				{
 					// Prefix+Root is too long
@@ -488,18 +499,18 @@ public class SignPost extends StructureVillageVN.VNComponent
 					else
 					{
 						// Fit Root+Suffix together
-						markerName = (this.nameRoot+" "+this.nameSuffix).trim();
+						markerName = (this.nameRoot+Reference.SPACE_1+this.nameSuffix).trim();
 					}
 				}
 				else if ((this.namePrefix.length() + 1 + this.nameRoot.length() + 1 + this.nameSuffix.length()) <= 15)
 				{
 					// Whole name fits on one line!
-					markerName = (this.namePrefix+" "+this.nameRoot+" "+this.nameSuffix).trim();
+					markerName = (this.namePrefix+Reference.SPACE_1+this.nameRoot+Reference.SPACE_1+this.nameSuffix).trim();
 				}
 				else
 				{
 					// Only Prefix and Root can fit together
-					markerName = (this.namePrefix+" "+this.nameRoot).trim();
+					markerName = (this.namePrefix+Reference.SPACE_1+this.nameRoot).trim();
 				}
 			}
 			else {
@@ -508,8 +519,8 @@ public class SignPost extends StructureVillageVN.VNComponent
 			
 			
 			// Put the sign post into the world
-			boolean signPostSuccessfullyMade = true;
-        	for (int i=0; i<2; i++) {
+        	for (int i=0; i<2; i++)
+        	{
         		int signPostMeta = new int[]{StructureVillageVN.getSignRotationMeta(8, this.coordBaseMode, false)/4, 4}[i];
         		boolean isBottom = signPostMeta!=4;
         		int signPostYMod = new int[]{0, 1}[i];
@@ -522,8 +533,8 @@ public class SignPost extends StructureVillageVN.VNComponent
             	try {
             		TileEntity tileEntity = world.getTileEntity(signPostX, signPostY, signPostZ);
             		
-            		if (tileEntity instanceof harceroi.mc.signposts.block.SignPostTileEntity) {
-            		
+            		if (tileEntity instanceof harceroi.mc.signposts.block.SignPostTileEntity)
+            		{
             			NBTTagCompound signPostTagCompound = new NBTTagCompound();
                     	tileEntity.writeToNBT(signPostTagCompound);
                     	if (isBottom) {
@@ -547,18 +558,18 @@ public class SignPost extends StructureVillageVN.VNComponent
             				tileEntity.readFromNBT(signPostTagCompound);
                         	tileEntity.markDirty();
                     	}
-                    	
-            			
             		}
             	}
             	catch (Exception e) {
-            		signPostSuccessfullyMade = false;
-            		LogHelper.info("Error while assigning TileEntity to SignPost at "+signPostX+" "+(signPostY+signPostYMod)+" "+signPostZ+":");
+            		LogHelper.info("Error while assigning TileEntity to SignPost at "+signPostX+Reference.SPACE_1+(signPostY+signPostYMod)+Reference.SPACE_1+signPostZ+Reference.COLON);
             		LogHelper.info(e);
             	}
 			}
 		}
-		        
+        
+        // Mossify
+		this.mossify_low(world);
+		
         // Clean items
         if (VillageGeneratorConfigHandler.cleanDroppedItems) {StructureVillageVN.cleanEntityItems(world, this.boundingBox);}
 		

@@ -7,18 +7,22 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Random;
 
+import astrotibs.villagenames.VillageNames;
 import astrotibs.villagenames.config.GeneralConfig;
+import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.biomestructures.DesertStructures;
+import astrotibs.villagenames.village.biomestructures.GroveStructures;
 import astrotibs.villagenames.village.biomestructures.JungleStructures;
 import astrotibs.villagenames.village.biomestructures.PlainsStructures;
 import astrotibs.villagenames.village.biomestructures.SavannaStructures;
 import astrotibs.villagenames.village.biomestructures.SnowyStructures;
 import astrotibs.villagenames.village.biomestructures.SwampStructures;
 import astrotibs.villagenames.village.biomestructures.TaigaStructures;
+import astrotibs.villagenames.village.modstructures.DragonQuestRespectMod;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.minecraft.nbt.NBTTagCompound;
@@ -46,6 +50,7 @@ public class MapGenVillageVN extends MapGenVillage
 	@SubscribeEvent(priority = EventPriority.LOW)
     public void onInitMapGen(InitMapGenEvent event)
 	{
+//		LogHelper.info("event.type: " + event.type + "; " + "event.originalGen: " + event.originalGen + "; " + "event.newGen: " + event.newGen);
 		if (event.type == EventType.VILLAGE && VillageGeneratorConfigHandler.newVillageGenerator)
         {
 			// Do a try/catch because in case the Overworld has not yet loaded
@@ -53,9 +58,12 @@ public class MapGenVillageVN extends MapGenVillage
 	        {
 	            if (MinecraftServer.getServer().worldServerForDimension(0).getWorldInfo().getTerrainType()==null) {return;}
 	        }
-	        catch (Exception e) {}
+	        catch (Exception e) {}//{LogHelper.info("MapGenVillageVN.onInitMapGen() exception caught");}
 	        
         	event.newGen = new MapGenVillageVN();
+//        	LogHelper.info("event.type: " + event.type);
+//        	LogHelper.info("event.originalGen: " + event.originalGen);
+//        	LogHelper.info("event.newGen: " + event.newGen);
         }
 	}
 	
@@ -99,7 +107,7 @@ public class MapGenVillageVN extends MapGenVillage
     @Override
     public String func_143025_a()
     {
-        return "Village";
+        return Reference.KEY_Village;
     }
     
     @Override
@@ -121,7 +129,7 @@ public class MapGenVillageVN extends MapGenVillage
         int chunkZModulated = chunkZin / this.field_82665_g;
         
         // Set the random seed based on number of X, Z spacings
-        Random random = this.worldObj.setRandomSeed(chunkXModulated, chunkZModulated, 10387312); // Idk the significance of this number. May be unique to "Village" structures?
+        Random random = this.worldObj.setRandomSeed(chunkXModulated, chunkZModulated, 10387312); // Idk the significance of this number. May be unique to Reference.KEY_Village structures?
         
         // Get the chunk X and Z, floored by the number of max village spacings
         chunkXModulated *= this.field_82665_g;
@@ -140,9 +148,9 @@ public class MapGenVillageVN extends MapGenVillage
     		{
         		Map<String, ArrayList<String>> mappedBiomes = VillageGeneratorConfigHandler.unpackBiomes(VillageGeneratorConfigHandler.spawnBiomesNames);
         		
-    			for (int i = 0; i < mappedBiomes.get("BiomeNames").size(); i++)
+    			for (int i = 0; i < mappedBiomes.get(Reference.KEY_BiomeNames).size(); i++)
     			{
-    				if (mappedBiomes.get("BiomeNames").get(i).equals(biome.biomeName))
+    				if (mappedBiomes.get(Reference.KEY_BiomeNames).get(i).equals(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)))
     				{
     					BiomeManager.addVillageBiome(biome, true); // Set biome to be able to spawn villages
     					
@@ -164,14 +172,25 @@ public class MapGenVillageVN extends MapGenVillage
     	do
     	{
     		// Obtain a random variate between 0 and 1, with a distribution based on the normal order value specified
-    		randomizedVillageSize=0; for (int n=0; n<VillageGeneratorConfigHandler.newVillageSizeNormalOrder; n++) {randomizedVillageSize+=this.rand.nextFloat();} randomizedVillageSize/=VillageGeneratorConfigHandler.newVillageSizeNormalOrder;
+    		randomizedVillageSize=0; for (int n=0; n<order; n++)
+    		{
+    			randomizedVillageSize+=this.rand.nextFloat();
+    		}
+    		randomizedVillageSize /= order;
+    		
         	// Scale and offset the variate based on the maximum, minimum, and mode values wanted
-    		double halfrange = MathHelper.abs_max(VillageGeneratorConfigHandler.newVillageSizeMaximum-VillageGeneratorConfigHandler.newVillageSizeMode, VillageGeneratorConfigHandler.newVillageSizeMode-VillageGeneratorConfigHandler.newVillageSizeMinimum);
+    		double halfrange = MathHelper.abs_max(
+    				VillageGeneratorConfigHandler.newVillageSizeMaximum - VillageGeneratorConfigHandler.newVillageSizeMode, 
+    				VillageGeneratorConfigHandler.newVillageSizeMode - VillageGeneratorConfigHandler.newVillageSizeMinimum
+    				);
     		randomizedVillageSize *= (2*halfrange);
         	randomizedVillageSize += (VillageGeneratorConfigHandler.newVillageSizeMode - halfrange);
     	}
     	// Keep drawing until the value is within the range specified
-    	while (randomizedVillageSize>VillageGeneratorConfigHandler.newVillageSizeMaximum || randomizedVillageSize<VillageGeneratorConfigHandler.newVillageSizeMinimum);
+    	while (
+    			randomizedVillageSize>VillageGeneratorConfigHandler.newVillageSizeMaximum 
+    			|| randomizedVillageSize<VillageGeneratorConfigHandler.newVillageSizeMinimum
+    			);
     	
     	this.villageSize = randomizedVillageSize-1F;
     	
@@ -201,22 +220,32 @@ public class MapGenVillageVN extends MapGenVillage
 			
 			// Attempt to swap it with the config value
 			try {
-            	String mappedVillageType = (String) (mappedBiomes.get("VillageTypes")).get(mappedBiomes.get("BiomeNames").indexOf(biome.biomeName));
-            	if (mappedVillageType.equals("")) {startVillageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
+            	String mappedVillageType = (String) (mappedBiomes.get(Reference.KEY_VillageTypes)).get(mappedBiomes.get(Reference.KEY_BiomeNames).indexOf(FunctionsVN.lowercaseAlphanumericString(biome.biomeName)));
+            	if (mappedVillageType.equals(Reference.EMPTYSTRING)) {startVillageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
             	else {startVillageType = FunctionsVN.VillageType.getVillageTypeFromName(mappedVillageType, FunctionsVN.VillageType.PLAINS);}
             	}
 			catch (Exception e) {startVillageType = FunctionsVN.VillageType.getVillageTypeFromBiome(chunkManager, posX, posZ);}
-			
             
 			
             // My modified version, which allows the user to disable each building
             List list = StructureVillageVN.getStructureVillageWeightedPieceList(random, villageSize, startVillageType);
             
+//            if (GeneralConfig.debugMessages) {
+//            	LogHelper.info("village located at " + (chunkX<<4) + ", " + (chunkZ<<4) + ", element size " + list.size());
+//                for (int i=0; i<list.size(); i++)
+//                {
+//                	StructureVillagePieces.PieceWeight piece = (StructureVillagePieces.PieceWeight)(list.get(i));
+//                	
+//                	LogHelper.info(piece.villagePieceClass + " has limit " + piece.villagePiecesLimit + " and weight " + piece.villagePieceWeight);
+//                }
+//            }
+            
+            
             // Print out the list of components for player use
             if (GeneralConfig.debugMessages)
             {
             	Map<String, ArrayList> mappedComponentVillageTypes = VillageGeneratorConfigHandler.unpackComponentVillageTypes(VillageGeneratorConfigHandler.componentVillageTypes);
-        		Map<String, ArrayList> mappedComponentVillageTypesNonModDefaults = VillageGeneratorConfigHandler.unpackComponentVillageTypes(VillageGeneratorConfigHandler.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS);
+        		Map<String, ArrayList> mappedComponentVillageTypesNonModDefaults = VillageGeneratorConfigHandler.unpackComponentVillageTypes(StructureVillageVN.MODERN_VANILLA_COMPONENT_VILLAGE_TYPE_DEFAULTS.toArray(new String[0]));
         		
             	Iterator iterator = list.iterator();
             	
@@ -229,22 +258,24 @@ public class MapGenVillageVN extends MapGenVillage
                 	PieceWeight pw = (StructureVillagePieces.PieceWeight)iterator.next();
                 	
                 	// This component does not appear in the "Component Village Types" config entry
-                	if (!mappedComponentVillageTypes.get("ClassPaths").contains(pw.villagePieceClass.toString().substring(6)))
+                	if (!mappedComponentVillageTypes.get(Reference.KEY_ClassPaths).contains(pw.villagePieceClass.toString().substring(6)))
                 	{
-                		if (mappedComponentVillageTypesNonModDefaults.get("ClassPaths").contains(pw.villagePieceClass.toString().substring(6)))
-                    	{
-                			int classPathListIndexNonModDefaults = mappedComponentVillageTypesNonModDefaults.get("ClassPaths").indexOf(pw.villagePieceClass.toString().substring(6));
-            				
-            				if (classPathListIndexNonModDefaults!=-1) // It is in the "Component Village Types" default values
-            				{
-            					// This component is a default type
-                    			LogHelper.warn("A village queued "+Reference.MOD_NAME+" building component " + pw.villagePieceClass.toString().substring(6) + " which does not appear in your \"Component Village Types\" config entry. Its default biome type of " + ((String) ((mappedComponentVillageTypesNonModDefaults.get("VillageTypes")).get(classPathListIndexNonModDefaults))).trim().toLowerCase() + " will be used.");
-            				}
+                		if (!mappedComponentVillageTypesNonModDefaults.get(Reference.KEY_ClassPaths).contains(pw.villagePieceClass.toString().substring(6)))
+                		{
+                    		// This component is not a default type
+                    		unmapped_mod_components.add(pw);
                     	}
                     	else
                     	{
-                    		// This component is not a default type
-                    		unmapped_mod_components.add(pw);
+                			// This section used to explicitly print out when a non-"vanilla" structure was not on the "Component Village Types" list.
+                			
+//                			int classPathListIndexNonModDefaults = mappedComponentVillageTypesNonModDefaults.get(Reference.KEY_ClassPaths).indexOf(pw.villagePieceClass.toString().substring(6));
+//            				
+//            				if (classPathListIndexNonModDefaults!=-1) // It is in the "Component Village Types" default values
+//            				{
+//            					// This component is a default type
+//                    			LogHelper.warn("A village queued "+Reference.MOD_NAME+" building component " + pw.villagePieceClass.toString().substring(6) + " which does not appear in your \"Component Village Types\" config entry. Its default biome type of " + ((String) ((mappedComponentVillageTypesNonModDefaults.get(Reference.KEY_VillageTypes)).get(classPathListIndexNonModDefaults))).trim().toLowerCase() + " will be used.");
+//            				}
                     	}
                 	}
                 }
@@ -319,28 +350,40 @@ public class MapGenVillageVN extends MapGenVillage
                 	new SwampStructures.SwampMonolith(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize), // Swamp Monolith
             };
             
-            double[] townCenterWeightArray;
-            StructureVillageVN.StartVN[] townCenterElementArray;
-            
-            if (startVillageType==FunctionsVN.VillageType.DESERT)
+            StructureVillageVN.StartVN[] groveStarters = new StructureVillageVN.StartVN[]
             {
+                	new GroveStructures.GroveTree(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize), // Grove Tree
+                	new GroveStructures.GroveStatue(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize), // Grove Statue
+                    new GroveStructures.GroveFountain(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize), // Grove Fountain
+            };
+            
+            // Use Plains as default
+            StructureVillageVN.StartVN[] townCenterElementArray = plainsStarters;
+            double[] townCenterWeightArray = new double[]{
+        			VillageGeneratorConfigHandler.componentModernPlainsFountain,
+        			VillageGeneratorConfigHandler.componentModernPlainsWell,
+        			VillageGeneratorConfigHandler.componentModernPlainsMarket,
+        			VillageGeneratorConfigHandler.componentModernPlainsOakTree
+        			};
+            
+            switch (startVillageType)
+            {
+            case DESERT:
             	townCenterElementArray = desertStarters;
             	townCenterWeightArray = new double[]{
             			VillageGeneratorConfigHandler.componentModernDesertFountain,
             			VillageGeneratorConfigHandler.componentModernDesertWell,
             			VillageGeneratorConfigHandler.componentModernDesertMarket
             			};
-            }
-            else if (startVillageType==FunctionsVN.VillageType.TAIGA)
-            {
+            	break;
+            case TAIGA:
             	townCenterElementArray = taigaStarters;
             	townCenterWeightArray = new double[]{
             			VillageGeneratorConfigHandler.componentModernTaigaSquare,
             			VillageGeneratorConfigHandler.componentModernTaigaWell
             			};
-            }
-            else if (startVillageType==FunctionsVN.VillageType.SAVANNA)
-            {
+            	break;
+            case SAVANNA:
             	townCenterElementArray = savannaStarters;
             	townCenterWeightArray = new double[]{
             			VillageGeneratorConfigHandler.componentModernSavannaMarket,
@@ -348,18 +391,16 @@ public class MapGenVillageVN extends MapGenVillage
             			VillageGeneratorConfigHandler.componentModernSavannaDoubleWell,
             			VillageGeneratorConfigHandler.componentModernSavannaWell
             			};
-            }
-            else if (startVillageType==FunctionsVN.VillageType.SNOWY)
-            {
+            	break;
+            case SNOWY:
             	townCenterElementArray = snowyStarters;
             	townCenterWeightArray = new double[]{
             			VillageGeneratorConfigHandler.componentModernSnowyIceSpire,
             			VillageGeneratorConfigHandler.componentModernSnowyFountain,
             			VillageGeneratorConfigHandler.componentModernSnowyPavilion
             			};
-            }
-            else if (startVillageType==FunctionsVN.VillageType.JUNGLE)
-            {
+            	break;
+            case JUNGLE:
             	townCenterElementArray = jungleStarters;
             	townCenterWeightArray = new double[]{
             			VillageGeneratorConfigHandler.componentModernJungleStatue,
@@ -367,9 +408,8 @@ public class MapGenVillageVN extends MapGenVillage
             			VillageGeneratorConfigHandler.componentModernJungleGarden,
             			VillageGeneratorConfigHandler.componentModernJungleVilla
             			};
-            }
-            else if (startVillageType==FunctionsVN.VillageType.SWAMP)
-            {
+            	break;
+            case SWAMP:
             	townCenterElementArray = swampStarters;
             	townCenterWeightArray = new double[]{
             			VillageGeneratorConfigHandler.componentModernSwampWillow,
@@ -377,32 +417,41 @@ public class MapGenVillageVN extends MapGenVillage
             			VillageGeneratorConfigHandler.componentModernSwampPavilion,
             			VillageGeneratorConfigHandler.componentModernSwampMonolith
             			};
-            }
-            else // Plains if nothing else matches
-            {
-            	townCenterElementArray = plainsStarters;
+            	break;
+            case GROVE:
+            	townCenterElementArray = groveStarters;
             	townCenterWeightArray = new double[]{
-            			VillageGeneratorConfigHandler.componentModernPlainsFountain,
-            			VillageGeneratorConfigHandler.componentModernPlainsWell,
-            			VillageGeneratorConfigHandler.componentModernPlainsMarket,
-            			VillageGeneratorConfigHandler.componentModernPlainsOakTree
+            			VillageGeneratorConfigHandler.componentModernGroveTree,
+            			VillageGeneratorConfigHandler.componentModernGroveStatue,
+                        VillageGeneratorConfigHandler.componentModernGroveFountain,
             			};
+            	break;
+        	default:
             }
             
         	double totalWeight = 0D; for (int i=0; i<townCenterWeightArray.length; i++) {totalWeight += townCenterWeightArray[i];}
-        	if (totalWeight<=0D) {start = plainsStarters[1];} // If total weight is 0, default to Plains well
-        	else // Select the starter based off of weighting specified in configs
+        	
+        	if ((VillageNames.dragonQuestRespectModLoaded || ModComponentConfigHandler.dragonQuestRespectModAlwaysAllowMiniMedalWell) && random.nextFloat() < ModComponentConfigHandler.dragonQuestRespectModMiniMedalWellChanceAsTownCenter)
         	{
-        		start = (StructureVillageVN.StartVN) FunctionsVN.weightedRandom(townCenterElementArray, townCenterWeightArray, random);
+        		// Use Dragon Quest well
+        		start = new DragonQuestRespectMod.MiniMedalWell(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize);
+        	}
+        	else
+        	{
+        		// Choose vanilla town center
+        		if (totalWeight<=0D) {start = plainsStarters[1];} // If total weight is 0, default to Plains well
+	        	else // Select the starter based off of weighting specified in configs
+	        	{
+	        		start = (StructureVillageVN.StartVN) FunctionsVN.weightedRandom(townCenterElementArray, townCenterWeightArray, random);
+	        	}
         	}
         	
         	
             // === FORCE A SPECIFIC STARTER FOR TESTING PURPOSES === //
-//        	start = new PlainsStructures.PlainsMeetingPoint1(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize);
+//        	start = new GroveStructures.GroveFountain(world.getWorldChunkManager(), 0, random, (chunkX << 4) + 2, (chunkZ << 4) + 2, list, villageSize);
             
         	
-        	
-            // Add well to the component list
+            // Add chosen center to the component list
             this.components.add(start);
             
             // Build the town center and get that ball rollin homie
@@ -429,7 +478,7 @@ public class MapGenVillageVN extends MapGenVillage
                     structurecomponent.buildComponent(start, this.components, random);
                 }
             }
-
+            
             this.updateBoundingBox();
             counter = 0;
             Iterator iterator = this.components.iterator();

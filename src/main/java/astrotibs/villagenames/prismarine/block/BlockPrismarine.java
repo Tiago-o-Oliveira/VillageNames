@@ -1,6 +1,7 @@
 package astrotibs.villagenames.prismarine.block;
 
 import astrotibs.villagenames.config.GeneralConfig;
+import astrotibs.villagenames.utility.Reference;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.material.MapColor;
@@ -35,18 +36,18 @@ public class BlockPrismarine extends BlockGeneric implements IConfigurable {
 			icons = new IIcon[types.length];
 
 		for (int i = 1; i < types.length; i++)
-			if ("".equals(types[i])) {
-				icons[i] = reg.registerIcon("minecraft" + ":" + getTextureName() );
+			if (Reference.EMPTYSTRING.equals(types[i])) {
+				icons[i] = reg.registerIcon("minecraft" + Reference.COLON + getTextureName() );
 			}
 				
 			else {
-				icons[i] = reg.registerIcon("minecraft" + ":" + getTextureName() + "_" + types[i] ); // The underscore only applies to textures, not to name
+				icons[i] = reg.registerIcon("minecraft" + Reference.COLON + getTextureName() + Reference.UNDERSCORE + types[i] ); // The underscore only applies to textures, not to name
 			}
 	}
 	
 	@Override
 	public String getUnlocalizedName() {
-		//return String.format("tile.%s%s", Reference.MOD_ID.toLowerCase() + ":", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
+		//return String.format("tile.%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
 		return String.format("tile.%s", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
 	}
 	// Block name?

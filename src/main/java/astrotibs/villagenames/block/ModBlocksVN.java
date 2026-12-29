@@ -46,11 +46,11 @@ public class ModBlocksVN
 	
 	public static void init()
 	{
-		if (GeneralConfig.addLunarinBlocks)
-		{
-			GameRegistry.registerBlock(lunarinGoldBlock, "lunarinGoldBlock");
-			GameRegistry.registerBlock(lunarinIronBlock, "lunarinIronBlock");
-		}
+//		if (GeneralConfig.addLunarinBlocks)
+//		{
+//			GameRegistry.registerBlock(lunarinGoldBlock, "lunarinGoldBlock");
+//			GameRegistry.registerBlock(lunarinIronBlock, "lunarinIronBlock");
+//		}
 		
 		// Botania already provides prismarine blocks
 		if (GeneralConfig.addPrismarine && !VillageNames.isBotaniaLoaded)

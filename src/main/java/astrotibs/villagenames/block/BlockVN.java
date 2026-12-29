@@ -15,7 +15,7 @@ public class BlockVN extends Block {
 	}
 	@Override
 	public String getUnlocalizedName() {
-		return String.format("tile.%s%s", Reference.MOD_ID.toLowerCase() + ":", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
+		return String.format("tile.%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
 	}
 	
 	// Texture

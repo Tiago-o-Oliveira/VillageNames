@@ -36,7 +36,7 @@ public class ItemBlockConcrete extends ItemBlock
     {
         int metadata = stack.getItemDamage() % (BlockConcrete.subBlock.length);
         String itemName = super.getUnlocalizedName().substring(super.getUnlocalizedName().lastIndexOf(".") + 1);
-        //return String.format("%s%s", "tile."+ Reference.MOD_ID.toLowerCase() + ":", "concrete" + "." + BlockConcrete.subBlock[metadata]);
+        //return String.format("%s%s", "tile."+ Reference.MOD_ID.toLowerCase() + Reference.COLON, "concrete" + "." + BlockConcrete.subBlock[metadata]);
         return String.format("%s%s", "tile.", "concrete" + "." + BlockConcrete.subBlock[metadata]);
     }
     

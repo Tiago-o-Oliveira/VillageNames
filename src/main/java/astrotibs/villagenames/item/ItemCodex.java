@@ -42,19 +42,19 @@ public class ItemCodex extends Item {
 		super();
 		this.setCreativeTab(CreativeTabs.tabMisc);
 		setUnlocalizedName("codex");
-		setTextureName(Reference.MOD_ID.toLowerCase() + ":" + "codex");
+		setTextureName(Reference.MOD_ID.toLowerCase() + Reference.COLON + "codex");
 	}
 	
     @Override
     public String getUnlocalizedName()
     {
-        return String.format("item.%s%s", Reference.MOD_ID.toLowerCase() + ":", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
+        return String.format("item.%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
     }
 	
     @Override
     public String getUnlocalizedName(ItemStack itemStack)
     {
-        return String.format("item.%s%s", Reference.MOD_ID.toLowerCase() + ":", getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
+        return String.format("item.%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, getUnwrappedUnlocalizedName(super.getUnlocalizedName()));
     }
     
     @SideOnly(Side.CLIENT)
@@ -105,60 +105,60 @@ public class ItemCodex extends Item {
     			
     			if (player.dimension==0) { // Player is in Overworld
     				
-    				nameTypes.add("mansion");
-    				structureTypes.add("Mansion");
-    				structureTitles.add("Mansion");
-    				dimensionNames.add("");
-    				bookTypes.add("mansion");
+    				nameTypes.add(Reference.KEY_mansion);
+    				structureTypes.add(Reference.KEY_Mansion);
+    				structureTitles.add(Reference.KEY_Mansion);
+    				dimensionNames.add(Reference.EMPTYSTRING);
+    				bookTypes.add(Reference.KEY_mansion);
     				
-    				nameTypes.add("monument");
-    				structureTypes.add("Monument");
-    				structureTitles.add("Monument");
-    				dimensionNames.add("");
-    				bookTypes.add("monument");
+    				nameTypes.add(Reference.KEY_monument);
+    				structureTypes.add(Reference.KEY_Monument);
+    				structureTitles.add(Reference.KEY_Monument);
+    				dimensionNames.add(Reference.EMPTYSTRING);
+    				bookTypes.add(Reference.KEY_monument);
     				
-    				nameTypes.add("stronghold");
-    				structureTypes.add("Stronghold");
-    				structureTitles.add("Stronghold");
-    				dimensionNames.add("");
-    				bookTypes.add("stronghold");
+    				nameTypes.add(Reference.KEY_stronghold);
+    				structureTypes.add(Reference.KEY_Stronghold);
+    				structureTitles.add(Reference.KEY_Stronghold);
+    				dimensionNames.add(Reference.EMPTYSTRING);
+    				bookTypes.add(Reference.KEY_stronghold);
 
-    				nameTypes.add("temple");
-    				structureTypes.add("Temple");
-    				structureTitles.add("Temple");
-    				dimensionNames.add("");
-    				bookTypes.add("temple");
+    				nameTypes.add(Reference.KEY_temple);
+    				structureTypes.add(Reference.KEY_Temple);
+    				structureTitles.add(Reference.KEY_Temple);
+    				dimensionNames.add(Reference.EMPTYSTRING);
+    				bookTypes.add(Reference.KEY_temple);
     				
-    				nameTypes.add("village");
-    				structureTypes.add("Village");
-    				structureTitles.add("Village");
-    				dimensionNames.add("");
-    				bookTypes.add("village");
+    				nameTypes.add(Reference.KEY_village);
+    				structureTypes.add(Reference.KEY_Village);
+    				structureTitles.add(Reference.KEY_Village);
+    				dimensionNames.add(Reference.EMPTYSTRING);
+    				bookTypes.add(Reference.KEY_village);
     				
     				// Mineshaft is last priority because there's so damn many of them.
     				// I once had one overlap with a Stronghold, and the Codex only identified the Mineshaft.
-    				nameTypes.add("mineshaft");
-    				structureTypes.add("Mineshaft");
-    				structureTitles.add("Mineshaft");
-    				dimensionNames.add("");
-    				bookTypes.add("mineshaft");
+    				nameTypes.add(Reference.KEY_mineshaft);
+    				structureTypes.add(Reference.KEY_Mineshaft);
+    				structureTitles.add(Reference.KEY_Mineshaft);
+    				dimensionNames.add(Reference.EMPTYSTRING);
+    				bookTypes.add(Reference.KEY_mineshaft);
     				
     			}
     			else if (player.dimension==-1) { // Player is in Nether
     				
-    				nameTypes.add("fortress");
-    				structureTypes.add("Fortress");
-    				structureTitles.add("Fortress");
+    				nameTypes.add(Reference.KEY_fortress);
+    				structureTypes.add(Reference.KEY_Fortress);
+    				structureTitles.add(Reference.KEY_Fortress);
     				dimensionNames.add("The Nether");
-    				bookTypes.add("fortress");
+    				bookTypes.add(Reference.KEY_fortress);
     			}
     			else if (player.dimension==1) { // Player is in End
     				
-    				nameTypes.add("endcity");
-    				structureTypes.add("EndCity");
+    				nameTypes.add(Reference.KEY_endcity);
+    				structureTypes.add(Reference.KEY_EndCity);
     				structureTitles.add("End City");
     				dimensionNames.add("The End");
-    				bookTypes.add("endcity");
+    				bookTypes.add(Reference.KEY_endcity);
     			}
     			
     			// Add in custom structure types from the config
@@ -173,9 +173,9 @@ public class ItemCodex extends Item {
 				String namePrefix = new String();
 				String nameRoot = new String();
 				String nameSuffix = new String();
-    			String structureTitle = "";
-				String dimensionName = "";
-    			String bookType = "";
+    			String structureTitle = Reference.EMPTYSTRING;
+				String dimensionName = Reference.EMPTYSTRING;
+    			String bookType = Reference.EMPTYSTRING;
     			
     			int signX = -1;
     			int signY = -1;
@@ -188,7 +188,7 @@ public class ItemCodex extends Item {
     				
     				try {
     					
-    					for (String s : usingOTG ? new String[]{"OTG",""} : new String[]{""} )
+    					for (String s : usingOTG ? new String[]{"OTG",Reference.EMPTYSTRING} : new String[]{Reference.EMPTYSTRING} )
     					{
     						structureData = (MapGenStructureData)worldIn.perWorldStorage.loadData(MapGenStructureData.class, s+structureTypes.get(i));
     						if (!(structureData==null)) {break;}
@@ -208,7 +208,7 @@ public class ItemCodex extends Item {
         						
         						try {
 
-        							int[] boundingBox = nbttagcompound2.getIntArray("BB");
+        							int[] boundingBox = nbttagcompound2.getIntArray(Reference.KEY_BB);
         							// Now check to see if the player is inside the feature
         							if (
     									   player.posX >= boundingBox[0]
@@ -221,7 +221,7 @@ public class ItemCodex extends Item {
         								
         								// Specifically check if this is a Village.
         								// If so, you can pass this for checking the Ghost Town achievement.
-        								if (structureTypes.get(i).equals("Village") || structureTypes.get(i).equals("OTGVillage"))
+        								if (structureTypes.get(i).equals(Reference.KEY_Village) || structureTypes.get(i).equals(Reference.KEY_OTGVillage))
         								{
         									playerIsInVillage = true;
         								}
@@ -233,7 +233,7 @@ public class ItemCodex extends Item {
         								nameRoot = structureInfoArray[1];
         								nameSuffix = structureInfoArray[2];
         								
-        								// If none is found, these strings are "null" which parseInt does not like very much
+        								// If none is found, these strings are Reference.KEY_null which parseInt does not like very much
         								try {signX = Integer.parseInt(structureInfoArray[3]);} catch (Exception e) {}
         								try {signY = Integer.parseInt(structureInfoArray[4]);} catch (Exception e) {}
         								try {signZ = Integer.parseInt(structureInfoArray[5]);} catch (Exception e) {}
@@ -256,10 +256,10 @@ public class ItemCodex extends Item {
         								// If you're in a Temple, figure out which kind specifically
         								
         								try {
-            					            if (structureType.equals("Temple")) {
+            					            if (structureType.equals(Reference.KEY_Temple)) {
             					            	
             					            	BiomeGenBase biomeYoureIn = world.getBiomeGenForCoords(MathHelper.floor_double(player.posX), MathHelper.floor_double(player.posZ));
-            					            	String structure_id = nbttagcompound2.getString("id");
+            					            	String structure_id = nbttagcompound2.getString(Reference.KEY_id);
                     							
             					            	if (
             					            			structure_id.equals("TeJP") ||
@@ -272,7 +272,7 @@ public class ItemCodex extends Item {
             					            		bookType = "jungletemple";
             					            	}
             					            	else if (
-            					            			structure_id.equals("TeDP") ||
+            					            			structure_id.equals(Reference.KEY_TeDP) ||
             					            			biomeYoureIn == BiomeGenBase.desert ||
             					            			biomeYoureIn == BiomeGenBase.desertHills
             					            			) {
@@ -302,14 +302,14 @@ public class ItemCodex extends Item {
             					            	}
             					            }
         								}
-        								catch (Exception e) {} // Something went wrong, so it'll just use the default "temple" stuff.
+        								catch (Exception e) {} // Something went wrong, so it'll just use the default Reference.KEY_temple stuff.
         								
         								
         								if (structureInfoArray[0]==null && structureInfoArray[1]==null && structureInfoArray[2]==null) {
         									//Structure has no name. Generate it here.
         									
         									//forWorld(World world, String key, String toptagIn)
-        									VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, "villagenames3_" + structureTypes.get(i), "NamedStructures");
+        									VNWorldDataStructure data = VNWorldDataStructure.forWorld(world, Reference.KEY_villagenames_ + structureTypes.get(i), Reference.KEY_NamedStructures);
         									
     										signX = structureCoords[0];
     										signY = structureCoords[1];
@@ -320,7 +320,9 @@ public class ItemCodex extends Item {
 
     										
     	                        			// Generate banner info, regardless of if we make a banner.
-    	                            		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(deterministic, -1, -1);
+    										FunctionsVN.VillageType villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(world, signX, signZ);
+    	    								villageType = FunctionsVN.VillageType.changeVillageTypeToNullIfDefaultedPlains(villageType, world, signX, signZ); // Resets to default color pool if this is a "default" Plains type
+    	                            		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(deterministic, villageType, -1, -1);
     	                    				ArrayList<String> patternArray = (ArrayList<String>) newRandomBanner[0];
     	                    				ArrayList<Integer> colorArray = (ArrayList<Integer>) newRandomBanner[1];
     	                    				ItemStack villageBanner = BannerGenerator.makeBanner(patternArray, colorArray);
@@ -336,35 +338,35 @@ public class ItemCodex extends Item {
     										NBTTagList nbttaglist = new NBTTagList();
     										
     										NBTTagCompound nbttagcompound1 = new NBTTagCompound();
-    										nbttagcompound1.setInteger("signX", signX);
-    										nbttagcompound1.setInteger("signY", signY);
-    										nbttagcompound1.setInteger("signZ", signZ);
-    										nbttagcompound1.setInteger("townColor", townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
-    										nbttagcompound1.setInteger("townColor2", townColorMeta2);
-    										nbttagcompound1.setString("namePrefix", namePrefix);
-    										nbttagcompound1.setString("nameRoot", nameRoot);
-    										nbttagcompound1.setString("nameSuffix", nameSuffix);
-    										nbttagcompound1.setBoolean("fromCodex", true);
+    										nbttagcompound1.setInteger(Reference.KEY_signX, signX);
+    										nbttagcompound1.setInteger(Reference.KEY_signY, signY);
+    										nbttagcompound1.setInteger(Reference.KEY_signZ, signZ);
+    										nbttagcompound1.setInteger(Reference.KEY_townColor, townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
+    										nbttagcompound1.setInteger(Reference.KEY_townColor2, townColorMeta2);
+    										nbttagcompound1.setString(Reference.KEY_namePrefix, namePrefix);
+    										nbttagcompound1.setString(Reference.KEY_nameRoot, nameRoot);
+    										nbttagcompound1.setString(Reference.KEY_nameSuffix, nameSuffix);
+    										nbttagcompound1.setBoolean(Reference.KEY_fromCodex, true);
     										if (!structureType.equals(structureTypes.get(i)) ) nbttagcompound1.setString("templeType", bookType);
     										
                                             // Form and append banner info
     										// If you don't have a mod banner, this will not be added. It will be generated once you do.
-    	                                    if (villageBanner!=null) {nbttagcompound1.setTag("BlockEntityTag", BannerGenerator.getNBTFromBanner(villageBanner));}
+    	                                    if (villageBanner!=null) {nbttagcompound1.setTag(Reference.KEY_BlockEntityTag, BannerGenerator.getNBTFromBanner(villageBanner));}
     										
     										nbttaglist.appendTag(nbttagcompound1);
     										
     										// .getTagList() will return all the entries under the specific village name.
     										//NBTTagCompound tagCompound = data.getData();
     										
-    										data.getData().setTag((namePrefix + " " + nameRoot + " " + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist);
+    										data.getData().setTag((namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist);
     										data.markDirty();
         									
-        									structureName = structureInfoArray[1]+" "+structureInfoArray[2]+" "+structureInfoArray[3];
+        									structureName = structureInfoArray[1]+Reference.SPACE_1+structureInfoArray[2]+Reference.SPACE_1+structureInfoArray[3];
         									structureName = structureName.trim();
         								}
         								else {
         									//Structure has a name. Unpack it here.
-        									structureName = structureInfoArray[0]+" "+structureInfoArray[1]+" "+structureInfoArray[2];
+        									structureName = structureInfoArray[0]+Reference.SPACE_1+structureInfoArray[1]+Reference.SPACE_1+structureInfoArray[2];
         									structureName = structureName.trim();
         								}
         								
