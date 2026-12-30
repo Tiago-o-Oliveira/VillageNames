@@ -1,0 +1,152 @@
+# Railcraft train workshop, desert village: an open-air platform under awnings in front of a flat-roofed station
+ground 1
+
+key p path
+key B stonebrick
+key C cobble
+key A gravel
+key P planks
+key D hay
+key f fence
+key E special:buffer:left
+key F rail:u
+key H special:buffer:right
+key v villager
+key L log
+key I cauldron:3
+key J bookshelf
+key K door:front
+key M special:rollingmachine
+key N special:engine:left
+key O table
+key Q anvil:front
+key R chest:left:railcraft:workshop
+key S ladder:front
+key G pane
+key T pot:cactus
+key U torch:front
+key V stairs:sandstone:left:top
+key W slab:sandstone:top
+key X stairs:sandstone:right:top
+key Y wool:town1:14
+key Z wool:0
+key a clay:town1:14
+key b slab:cobble
+key c torch:back
+
+layer
+_CCCCCCCCCCCC_
+_CPPPPPPPCCCC_
+_CPPPPPPPCCCC_
+_CPPPPPPPCCCC_
+_CPPPPPPPCCCC_
+_CCCCCCCCCCCC_
+_CCCCCCCCCCCC_
+AAAAAAAAAAAAAA
+_CCCCCCCCCCCC_
+_BBBBBBBBBBBB_
+_____p________
+
+layer
+_LCCCCCCCLLCL_
+_CMN.OQ.RCCSC_
+_C.vvvvv.CC.C_
+_C.vvvvv.CLKL_
+_CI.....JC____
+_LCC...CCL____
+__vvvvvvv_____
+_EFFFFFFFFFFH_
+_f_______f____
+___________DD_
+______________
+
+layer
+_LCGCGCGCLLCL_
+_C.......CCSC_
+_G.......CC.G_
+_G.......CL.L_
+_C......TC____
+_LGC...CGL____
+______________
+______________
+_f_______f____
+____________D_
+______________
+
+layer
+_LCCCCCCCLLCL_
+_C..U..U.CCSC_
+_C.......CC.C_
+_C.......CLCL_
+_C.......CU_U_
+_LCCVWXCCL____
+___U___U______
+______________
+_f_______f____
+______________
+______________
+
+layer
+_LBBBBBBBLLCL_
+_BPPPPPPPBCSC_
+_BPPPPPPPBCPC_
+_BPPPPPPPBLCL_
+_BPPPPPPPB____
+_LBaBaBaBL____
+_YZYZYZYZY____
+_YZYZYZYZY____
+_YZYZYZYZY____
+______________
+______________
+
+layer
+_CbCbCbCbCLCL_
+_C_______CC.C_
+_b_______bCcC_
+_C_______CLaL_
+_b_______b____
+_CbCbCbCbC____
+______________
+______________
+______________
+______________
+______________
+
+layer
+__________LCL_
+__________G.G_
+__________G.G_
+__________LGL_
+______________
+______________
+______________
+______________
+______________
+______________
+______________
+
+layer
+__________BBB_
+__________BBB_
+__________BBB_
+__________BBB_
+______________
+______________
+______________
+______________
+______________
+______________
+______________
+
+layer
+__________b_b_
+______________
+______________
+__________b_b_
+______________
+______________
+______________
+______________
+______________
+______________
+______________

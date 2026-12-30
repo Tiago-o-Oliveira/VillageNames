@@ -13,6 +13,8 @@ import astrotibs.villagenames.utility.LogHelper;
 import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.StructureVillageVN;
 import astrotibs.villagenames.village.StructureVillageVN.StartVN;
+import astrotibs.villagenames.village.modstructures.Forestry;
+import astrotibs.villagenames.village.modstructures.Railcraft;
 import astrotibs.villagenames.village.modstructures.TinkersConstruct;
 import astrotibs.villagenames.village.modstructures.WitchingGadgets;
 import cpw.mods.fml.common.Loader;
@@ -139,12 +141,15 @@ public class BlueprintBuildings
 	{
 		ALL.addAll(TinkersConstruct.BUILDINGS);
 		ALL.addAll(WitchingGadgets.BUILDINGS);
+		ALL.addAll(Railcraft.BUILDINGS);
+		ALL.addAll(Forestry.BUILDINGS);
 	}
 	
 	public static void loadConfig(Configuration config)
 	{
 		for (Building building : ALL) {building.loadConfig(config);}
 		TinkersConstruct.loadConfig(config);
+		Forestry.loadConfig(config);
 	}
 	
 	/** The config category and the display name of each mod, for the config screen */
@@ -153,6 +158,8 @@ public class BlueprintBuildings
 		List<String[]> categories = new ArrayList<String[]>();
 		categories.add(new String[]{TinkersConstruct.CATEGORY, "Tinkers' Construct"});
 		categories.add(new String[]{WitchingGadgets.CATEGORY, "Witching Gadgets"});
+		categories.add(new String[]{Railcraft.CATEGORY, "Railcraft"});
+		categories.add(new String[]{Forestry.CATEGORY, "Forestry"});
 		return categories;
 	}
 	

@@ -1,0 +1,177 @@
+# Railcraft train workshop, jungle village: a wooden trestle with the track on top and the workshop between its legs
+ground 1
+
+key p path
+key C cobble
+key L log
+key A cauldron:3
+key P planks
+key B bookshelf
+key v villager
+key D door:left
+key E vine:left
+key F special:engine:back
+key H ladder:front
+key I anvil:front
+key J table
+key U log:u
+key K chest:front:railcraft:workshop
+key M special:rollingmachine
+key N vine:right
+key G pane
+key O pot:fern
+key Q torch:back
+key R torch:front
+key W log:w
+key f fence
+key S hay
+key T special:buffer:left
+key V rail:u
+key X special:buffer:right
+key Y torch:right
+key Z torch:left
+key a stairs:wood:back
+key b stairs:wood:front
+
+layer
+______________
+_CCCCCCCCCCCC_
+_CCCCCCCCCCCC_
+_CCCCCCCCCCCC_
+_CCCCCCCCCCCC_
+_CCCCCCCCCCCC_
+_CCCCCCCCCCCC_
+_CCCCCCCCCCCC_
+____pp________
+
+layer
+______________
+_LPPPLPPLPPPL_
+__H_I_JUPK.MP_
+________P..FP_
+____vvvvD...PE
+____vvvvP...P_
+__A_____PB.BP_
+_L___L__LCCCL_
+______________
+
+layer
+______________
+_LPPPLPPLPGPLE
+__H____UP...P_
+________P...G_
+________....PE
+________P...G_
+________PO..P_
+NL___L__LGPGL_
+______________
+
+layer
+______________
+_LPPPLPPLPPPLE
+__H__R__P.R.P_
+________P...P_
+________P...PE
+________P...P_
+_____Q__P.Q.P_
+NL___L__LPPPL_
+______________
+
+layer
+______________
+_UUUUUUUUUUUUE
+_WH______PPPW_
+_W_______PPPW_
+_W_______PPPW_
+_W_______PPPW_
+_W_______PPPW_
+NUUUUUUUUUUUU_
+______________
+
+layer
+_PPPPPPPPPPPP_
+_PPPPPPPPPPPP_
+_PHPPPPPPPPPP_
+_PPPPPPPPPPPP_
+_PPPPPPPPPPPP_
+_PPPPPPPPPPPP_
+_PPPPPPPPPPPP_
+_PPPPPPPPPPPP_
+_PPPPPPPPPPPP_
+
+layer
+_ffffffffffff_
+_f_L______L_f_
+_f._________f_
+_fTVVVVVVVVXf_
+_f__vvvvv___f_
+_f__vvvvvS__f_
+_f_L_____SL_f_
+_f__________f_
+_ffffffffffff_
+
+layer
+______________
+___L_____ZL___
+______________
+______________
+______________
+______________
+___LY____SL___
+___R______R___
+______________
+
+layer
+______________
+___LUUUUUUL___
+___W______W___
+___W______W___
+___W______W___
+___W______W___
+___LUUUUUUL___
+______________
+______________
+
+layer
+_bbbbbbbbbbbb_
+______________
+______________
+______________
+______________
+______________
+______________
+_aaaaaaaaaaaa_
+______________
+
+layer
+______________
+_bbbbbbbbbbbb_
+______________
+______________
+______________
+______________
+_aaaaaaaaaaaa_
+______________
+______________
+
+layer
+______________
+______________
+_bbbbbbbbbbbb_
+______________
+______________
+_aaaaaaaaaaaa_
+______________
+______________
+______________
+
+layer
+______________
+______________
+______________
+_bbbbbbbbbbbb_
+_aaaaaaaaaaaa_
+______________
+______________
+______________
+______________

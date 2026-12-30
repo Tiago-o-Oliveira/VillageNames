@@ -1,0 +1,158 @@
+# Forestry bee house, swamp village: a house on posts, and a floating garden along the boardwalk
+ground 1
+
+key p path
+key C cobble
+key L log
+key A stairs:cobble:back
+key P planks
+key B grass
+key f fence
+key R brick
+key D door:front
+key E table
+key F cauldron:3
+key H flower
+key I special:apiary
+key v villager
+key J special:escritoire:right
+key K door:right
+key M bookshelf
+key N chest:left:naturalistChest
+key t torch
+key G pane
+key O vine:right
+key Q pot:mushroom
+key S torch:front
+key T torch:right
+key V torch:left
+key X stairs:wood:right
+key Y stairs:wood:left
+key U log:u
+key W log:w
+
+layer
+______________
+_L____LL____L_
+______________
+______________
+______________
+______________
+______________
+______________
+_L____LL____L_
+____C_________
+____p_________
+____p_________
+
+layer
+______________
+_LPPPPLPPPPPL_
+_PPPPPPPBBBBP_
+_PPPPPPPBBBBP_
+_PPPPPPPPPPBP_
+_PPPPPPPBBBBP_
+_PPPPPPPBBBBP_
+_LPPPPLPPPPPP_
+_LPPPPLLPPPPL_
+____A_________
+______________
+______________
+
+layer
+______________
+_LRRRRLfffffL_
+_RM..NR_HIHHf_
+_R.vv.R_H__Hf_
+_RJvv.K__v_Hf_
+_R.vv.R_H__Hf_
+_RE..FR_HIHHf_
+_LRRDRL_____f_
+_f____ffffffL_
+______________
+______________
+______________
+
+layer
+______________
+_LPGGPL_____t_
+OPQ...G_______
+_G....P_______
+_P....._______
+_G....P_______
+_P....P_______
+_LGP.PL_______
+_f____f_____t_
+______________
+______________
+______________
+
+layer
+______________
+_LPPPPL_______
+OP....P_______
+_P...VP_______
+_P....P_______
+_PT...PT______
+_P....P_______
+_LPPPPL_______
+_f_S_Sf_______
+______________
+______________
+______________
+
+layer
+X______Y______
+XUUUUUUY______
+XW____WY______
+XW____WY______
+XW____WY______
+XW____WY______
+XW____WY______
+XUUUUUUY______
+X______Y______
+X______Y______
+______________
+______________
+
+layer
+_X____Y_______
+_XPGGPY_______
+_X____Y_______
+_X____Y_______
+_X____Y_______
+_X____Y_______
+_X____Y_______
+_XPGGPY_______
+_X____Y_______
+_X____Y_______
+______________
+______________
+
+layer
+__X__Y________
+__XPPY________
+__X__Y________
+__X__Y________
+__X__Y________
+__X__Y________
+__X__Y________
+__XPPY________
+__X__Y________
+__X__Y________
+______________
+______________
+
+layer
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+______________
+______________

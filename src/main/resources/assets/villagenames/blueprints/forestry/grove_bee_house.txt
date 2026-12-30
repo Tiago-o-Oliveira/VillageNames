@@ -1,0 +1,132 @@
+# Forestry bee house, grove village: a leaf-roofed house between two round flower beds with an apiary in each
+ground 1
+
+key p path
+key C cobble
+key P planks
+key A grass
+key L log
+key B stonebrick
+key D door:front
+key E bookshelf
+key F table
+key H flower
+key I leaves
+key v villager
+key J special:apiary
+key K door:left
+key M door:right
+key N chest:right:naturalistChest
+key O special:escritoire:front
+key G pane
+key Q pot:sapling
+key R pot:poppy
+key S torch:front
+key T torch:back
+key U torch:left
+key V torch:right
+key W lantern:hang
+
+layer
+_______________
+_____CCCCC_____
+____CPPPPPC____
+AA__CPPPPPC__AA
+AAA_CPPPPPC_AAA
+AAppCPPPPPCppAA
+AAA_CPPPPPC_AAA
+AA__CPPPPPC__AA
+____CPPPPPC____
+_____CCCCC_____
+_______p_______
+
+layer
+_______________
+_____LBBBL_____
+____LN.O.EL____
+HH__B.....B__HH
+HHI_B.vvv.B_IHH
+HJ__K.vvv.M__JH
+HHI_B.vvv.B_IHH
+HH__B.....B__HH
+____LE...FL____
+_____LBDBL_____
+_______________
+
+layer
+_______________
+_____LGGGL_____
+____L....RL____
+____P.....P____
+____P.....P____
+____.......____
+____P.....P____
+____G.....G____
+____LQ....L____
+_____LG.GL_____
+_______________
+
+layer
+_______________
+_____LPPPL_____
+____LS...SL____
+____P.....P____
+____P.....P____
+____P.....P____
+___UP.....PV___
+____P.....P____
+____LT...TL____
+_____LPPPL_____
+______S_S______
+
+layer
+______III______
+_____IIIII_____
+____I.....I____
+___II.....II___
+___II.....II___
+___II.....II___
+___II.....II___
+___II.....II___
+____I.....I____
+_____IIIII_____
+______III______
+
+layer
+_______________
+______III______
+_____IIIII_____
+____II...II____
+____II...II____
+____II.W.II____
+____II...II____
+____II...II____
+_____IIIII_____
+______III______
+_______________
+
+layer
+_______________
+_______________
+______III______
+_____IIIII_____
+_____IIIII_____
+_____IIIII_____
+_____IIIII_____
+_____IIIII_____
+______III______
+_______________
+_______________
+
+layer
+_______________
+_______________
+_______________
+_______I_______
+______III______
+______III______
+______III______
+_______I_______
+_______________
+_______________
+_______________

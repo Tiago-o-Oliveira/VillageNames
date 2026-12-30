@@ -1,0 +1,173 @@
+# Forestry bee house, taiga village: a steep A-frame with a fenced clearing behind it
+ground 1
+
+key p path
+key C cobble
+key P planks
+key A grass
+key L log
+key B door:front
+key D bookshelf
+key E table
+key v villager
+key F furnace:left
+key W log:w
+key H chest:right:naturalistChest
+key I special:escritoire:left
+key J door:back
+key f fence
+key K flower
+key M special:apiary
+key G pane
+key N pot:sapling
+key t torch
+key O stairs:cobble:right
+key Q torch:front
+key R stairs:cobble:left
+key U log:u
+key S torch:back
+key T slab:cobble
+
+layer
+___________
+_AAAAAAAAA_
+_AAAAAAAAA_
+_AAAApAAAA_
+_AAAApAAAA_
+_AAAApAAAA_
+_CCCCCCCCC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CCCCCCCCC_
+_____p_____
+
+layer
+___________
+_LfffffffL_
+_fKKKKKKKf_
+_fKM___MKf_
+_fK__v__Kf_
+_L_______L_
+_LPPPJPPPL_
+_CH.....IC_
+_C..vvv..C_
+_C..vvv.WC_
+_CD.vvv.FC_
+_CD.....EC_
+_LPPPBPPPL_
+___________
+
+layer
+___________
+_t_______t_
+___________
+___________
+___________
+_t_______t_
+_LPGP.PGPL_
+_C.......C_
+_C.......C_
+_C.......C_
+_C.......C_
+_CN......C_
+_LPGP.PGPL_
+___________
+
+layer
+___________
+___________
+___________
+___________
+___________
+O_________R
+OPUUUUUUUPR
+OPP.Q.Q.PPR
+OPP.....PPR
+OPP.....PPR
+OPP.....PPR
+OPP.S.S.PPR
+OPUUUUUUUPR
+O___Q_Q___R
+
+layer
+___________
+___________
+___________
+___________
+___________
+_O_______R_
+_OPPPPPPPR_
+_O_______R_
+_O_______R_
+_O_______R_
+_O_______R_
+_O_______R_
+_OPPPPPPPR_
+_O_______R_
+
+layer
+___________
+___________
+___________
+___________
+___________
+__O_____R__
+__OPGGGPR__
+__O_____R__
+__O_____R__
+__O_____R__
+__O_____R__
+__O_____R__
+__OPGGGPR__
+__O_____R__
+
+layer
+___________
+___________
+___________
+___________
+___________
+___O___R___
+___OPGPR___
+___O___R___
+___O___R___
+___O_._R___
+___O___R___
+___O___R___
+___OPGPR___
+___O___R___
+
+layer
+___________
+___________
+___________
+___________
+___________
+____O_R____
+____OLR____
+____O_R____
+____O_R____
+____O_R____
+____O_R____
+____O_R____
+____OLR____
+____O_R____
+
+layer
+___________
+___________
+___________
+___________
+___________
+_____T_____
+_____T_____
+_____T_____
+_____T_____
+_____T_____
+_____T_____
+_____T_____
+_____T_____
+_____T_____

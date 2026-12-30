@@ -1,0 +1,113 @@
+# Forestry bee house, desert village: a walled courtyard with a cactus garden, shaded rooms along the back
+ground 1
+
+key p path
+key C cobble
+key B stonebrick
+key A sand
+key P planks
+key L log
+key D slab:sandstone:top
+key E cactus
+key v villager
+key F special:apiary
+key H door:front
+key I door:front:right
+key J bookshelf
+key K table
+key M special:escritoire:right
+key N cauldron:3
+key O chest:left:naturalistChest
+key Q pot:dandelion
+key R pot:poppy
+key S pot:cactus
+key G pane
+key T torch:front
+key U slab:cobble
+key V stairs:sandstone:left:top
+key W stairs:sandstone:right:top
+key X clay:town1:4
+
+layer
+____________
+_CCCCCCCCCC_
+_CPPPPPPPPC_
+_CPPPPPPPPC_
+_CPPPPPPPPC_
+_CCCCBBCCCC_
+_CABABBABAC_
+_CAAABBAAAC_
+_CAAABBAAAC_
+_CAAABBAAAC_
+_CCCCBBCCCC_
+_____pp_____
+
+layer
+____________
+_LCCCCCCCCL_
+_CM.N..J.OC_
+_C..vvvv..C_
+_CJ......KC_
+_LCCCHICCCL_
+_CDF....FDC_
+_C...vv...C_
+_C.E.vv.E.C_
+_CD......DC_
+_LCCC..CCCL_
+____________
+
+layer
+____________
+_LCCGCCGCCL_
+_C.....S..C_
+_G........G_
+_C........C_
+_LCGC..CGCL_
+_CS......SC_
+_C........C_
+_C.E......C_
+_CQ......RC_
+_LCCC..CCCL_
+____________
+
+layer
+____________
+_LCCCCCCCCL_
+_C..T..T..C_
+_C........C_
+_C........C_
+_LCCCCCCCCL_
+_U__T__T__U_
+_U________U_
+_U________U_
+_U________U_
+__UUCVWCUU__
+____T__T____
+
+layer
+____________
+_LBBBBBBBBL_
+_BPPPPPPPPB_
+_BPPPPPPPPB_
+_BPPPPPPPPB_
+_LBXBBBBXBL_
+____________
+____________
+____________
+____________
+____CXXC____
+____________
+
+layer
+____________
+_CUCUCUCUCU_
+_U________U_
+_C________C_
+_U________U_
+_CUCUCUCUCU_
+____________
+____________
+____________
+____________
+____U__U____
+____________
