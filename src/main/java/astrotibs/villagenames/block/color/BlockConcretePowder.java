@@ -46,7 +46,7 @@ public class BlockConcretePowder extends BlockFalling
     {
         super(Material.sand);
         this.setBlockName(
-        		String.format("%s%s", Reference.MOD_ID.toLowerCase() + ":", unlocalizedName.substring(unlocalizedName.lastIndexOf(".") + 1)
+        		String.format("%s%s", Reference.MOD_ID.toLowerCase() + Reference.COLON, unlocalizedName.substring(unlocalizedName.lastIndexOf(".") + 1)
         				));
         this.setCreativeTab(CreativeTabs.tabBlock);
         this.setHardness(0.5F);

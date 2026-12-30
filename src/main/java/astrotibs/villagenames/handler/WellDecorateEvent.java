@@ -15,6 +15,7 @@ import astrotibs.villagenames.name.NameGenerator;
 import astrotibs.villagenames.nbt.VNWorldDataStructure;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.LogHelper;
+import astrotibs.villagenames.utility.Reference;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -221,7 +222,7 @@ public class WellDecorateEvent {
                                 		
                                 		// Call the name generator here
                                 		Random deterministic = new Random(); deterministic.setSeed(event.world.getSeed() + FunctionsVN.getUniqueLongForXYZ(signX, signY, signZ));
-                                		String[] newVillageName = NameGenerator.newRandomName("Village", deterministic);
+                                		String[] newVillageName = NameGenerator.newRandomName(Reference.KEY_Village, deterministic);
                                 		String headerTags = newVillageName[0];
                                 		String namePrefix = newVillageName[1];
                                 		String nameRoot = newVillageName[2];
@@ -232,7 +233,9 @@ public class WellDecorateEvent {
                                 			// Set the sign now!
                                 			
                                 			// Generate banner info, regardless of if we make a banner.
-                                    		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(deterministic, -1, -1);
+                                			FunctionsVN.VillageType villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(event.world, signX, signZ);
+    	    								villageType = FunctionsVN.VillageType.changeVillageTypeToNullIfDefaultedPlains(villageType, event.world, signX, signZ); // Resets to default color pool if this is a "default" Plains type
+                                			Object[] newRandomBanner = BannerGenerator.randomBannerArrays(deterministic, villageType, -1, -1);
                             				ArrayList<String> patternArray = (ArrayList<String>) newRandomBanner[0];
                             				ArrayList<Integer> colorArray = (ArrayList<Integer>) newRandomBanner[1];
                             				
@@ -256,14 +259,14 @@ public class WellDecorateEvent {
 
                                     		try
                                     		{
-                                    			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, "Village");
+                                    			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Village);
                                     			nbttagcompound = structureData.func_143041_a();
                                     		}
                                     		catch (Exception e) // Village.dat does not exist
                                     		{
                                     			try
                                         		{
-                                        			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, "OTGVillage");
+                                        			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_OTGVillage);
                                         			nbttagcompound = structureData.func_143041_a();
                                         		}
                                         		catch (Exception e1) {} // OTGVillage.dat does not exist
@@ -284,7 +287,7 @@ public class WellDecorateEvent {
                                 						try {
                                 							NBTTagCompound nbttagcompound2 = (NBTTagCompound)nbtbase;
                                     						
-                                							int[] boundingBox = nbttagcompound2.getIntArray("BB");
+                                							int[] boundingBox = nbttagcompound2.getIntArray(Reference.KEY_BB);
                                 							// Check to see if the well is inside the village
                                 							if (
                             									   signX >= boundingBox[0]
@@ -296,8 +299,8 @@ public class WellDecorateEvent {
                                 								) {
                                 								
                                 								// Player is inside bounding box.
-                                								int ChunkX = nbttagcompound2.getInteger("ChunkX");
-                                								int ChunkZ = nbttagcompound2.getInteger("ChunkZ");
+                                								int ChunkX = nbttagcompound2.getInteger(Reference.KEY_ChunkX);
+                                								int ChunkZ = nbttagcompound2.getInteger(Reference.KEY_ChunkZ);
                                 								villageArea = (boundingBox[3]-boundingBox[0])*(boundingBox[3]-boundingBox[0]);
                                 								
                                 								if (GeneralConfig.debugMessages) {
@@ -334,18 +337,18 @@ public class WellDecorateEvent {
                             					
                             					// Each step down in area is a factor of 2.4
                             					
-	                            					     if (villageArea > 12000) {topLine = "City" + ((topLineRand%2)==0 ? ":" : " of");}
-	                            					else if (villageArea > 5000) {topLine = "Town" + ((topLineRand%2)==0 ? ":" : " of");}
-	                            					else if (villageArea > 2083) {topLine = "Village" + ((topLineRand%2)==0 ? ":" : " of");}
-	                            					else if (villageArea > 868) {topLine = "Hamlet" + ((topLineRand%2)==0 ? ":" : " of");}
-	                            					else if (villageArea > 0) {topLine = "Outpost" + ((topLineRand%2)==0 ? ":" : " of");}
+	                            					     if (villageArea > 12000) {topLine = "City" + ((topLineRand%2)==0 ? Reference.COLON : " of");}
+	                            					else if (villageArea > 5000) {topLine = Reference.KEY_Town + ((topLineRand%2)==0 ? Reference.COLON : " of");}
+	                            					else if (villageArea > 2083) {topLine = Reference.KEY_Village + ((topLineRand%2)==0 ? Reference.COLON : " of");}
+	                            					else if (villageArea > 868) {topLine = "Hamlet" + ((topLineRand%2)==0 ? Reference.COLON : " of");}
+	                            					else if (villageArea > 0) {topLine = "Outpost" + ((topLineRand%2)==0 ? Reference.COLON : " of");}
 	                            					     // If none of the above are true, then the size could not be ascertained,
 	                            					     // so it defaults to either a blank first line or "Welcome to."
 	                            				}
                             				
-                                    		topLine = topLine.replaceAll("\\^", " ").trim();
+                                    		topLine = topLine.replaceAll(Reference.ESCAPED_CARET, Reference.SPACE_1).trim();
                                     		
-                                    		VNWorldDataStructure data = VNWorldDataStructure.forWorld(event.world, "villagenames3_Village", "NamedStructures");
+                                    		VNWorldDataStructure data = VNWorldDataStructure.forWorld(event.world, Reference.KEY_villagenames_Village, Reference.KEY_NamedStructures);
                                     		
                                     		// This checks to see if the village has already been named
             		    					
@@ -363,18 +366,18 @@ public class WellDecorateEvent {
             		    			            //The only index that has data is 0:
             		    			            NBTTagCompound tagList = tagCompound.getTagList(townSignEntry, tagCompound.getId()).getCompoundTagAt(0);
             		    			            
-            		    			            int townX = tagList.getInteger("signX");
-            		    			            int townY = tagList.getInteger("signY");
-            		    			            int townZ = tagList.getInteger("signZ");
+            		    			            int townX = tagList.getInteger(Reference.KEY_signX);
+            		    			            int townY = tagList.getInteger(Reference.KEY_signY);
+            		    			            int townZ = tagList.getInteger(Reference.KEY_signZ);
             		    			            
             		    			            int radiussearch = 32;
             		    			            if ( (signX-townX)*(signX-townX) + (signY-townY)*(signY-townY) + (signZ-townZ)*(signZ-townZ) <= radiussearch*radiussearch ) {
             		    			            	// This village already has a name.
-            		    			            	townColorMeta = tagList.getInteger("townColor");//Too annoying. Just generate a random one.
-                                            		townColorMeta2 = tagList.getInteger("townColor2");
-            		    			            	namePrefix = tagList.getString("namePrefix");
-                                            		nameRoot = tagList.getString("nameRoot");
-                                            		nameSuffix = tagList.getString("nameSuffix");
+            		    			            	townColorMeta = tagList.getInteger(Reference.KEY_townColor);//Too annoying. Just generate a random one.
+                                            		townColorMeta2 = tagList.getInteger(Reference.KEY_townColor2);
+            		    			            	namePrefix = tagList.getString(Reference.KEY_namePrefix);
+                                            		nameRoot = tagList.getString(Reference.KEY_nameRoot);
+                                            		nameSuffix = tagList.getString(Reference.KEY_nameSuffix);
             		    			            	break;
             		    			            }
             		    			            
@@ -407,9 +410,9 @@ public class WellDecorateEvent {
                                     				if (bannerTileEntity==null) {bannerTileEntity = new TileEntityBanner();}
                                     				NBTTagCompound bannerNBTTagCompound = new NBTTagCompound();
                                     				bannerTileEntity.writeToNBT(bannerNBTTagCompound);
-                                    				bannerNBTTagCompound.setBoolean("IsStanding", true);
+                                    				bannerNBTTagCompound.setBoolean(Reference.KEY_IsStanding, true);
                                     				
-                                    				bannerNBTTagCompound = FunctionsVN.setItemValues(villageBanner, bannerNBTTagCompound);
+                                    				bannerNBTTagCompound = FunctionsVN.setBannerItemValues(villageBanner, bannerNBTTagCompound);
                                     				bannerTileEntity.readFromNBT(bannerNBTTagCompound);
                                     				
                                     				event.world.setTileEntity(bannerX, bannerY, bannerZ, bannerTileEntity);
@@ -496,26 +499,26 @@ public class WellDecorateEvent {
                                     			}
                                     			else {
                                     				// Fit Root+Suffix onto line 2
-                                    				signContents.signText[2] = (nameRoot+" "+nameSuffix).trim();
+                                    				signContents.signText[2] = (nameRoot+Reference.SPACE_1+nameSuffix).trim();
                                     			}
                                     		}
                                     		else if ( (namePrefix.length() + 1 + nameRoot.length() + 1 + nameSuffix.length()) <= 15 ) {
                                     			// Whole name fits on one line! Put it all on line 2.
                                     			signContents.signText[1] = headerTags+ topLine;
-                                    			signContents.signText[2] = (namePrefix+" "+nameRoot+" "+nameSuffix).trim();
+                                    			signContents.signText[2] = (namePrefix+Reference.SPACE_1+nameRoot+Reference.SPACE_1+nameSuffix).trim();
                                     		}
                                     		else {
                                     			// Only Prefix and Root can fit together on line 2.
                                     			signContents.signText[1] = headerTags+ topLine.trim();
-                                    			signContents.signText[2] = (namePrefix+" "+nameRoot).trim();
+                                    			signContents.signText[2] = (namePrefix+Reference.SPACE_1+nameRoot).trim();
                                     			signContents.signText[3] = nameSuffix.trim();
                                     		}
                                     		// If top line is blank, roll everything up one line:
-                                    		if (topLine.equals("")) {
+                                    		if (topLine.equals(Reference.EMPTYSTRING)) {
                                     			for (int isign=0; isign <3; isign++) {
                                     				signContents.signText[isign] = signContents.signText[isign+1];	
                                     			}
-                                    			signContents.signText[3] = "";
+                                    			signContents.signText[3] = Reference.EMPTYSTRING;
                                     		}
                                     		
                                     		// Put the stuff on the sign.
@@ -525,26 +528,26 @@ public class WellDecorateEvent {
                                     		NBTTagList nbttaglist = new NBTTagList();
                                     		
                                     		NBTTagCompound nbttagcompound1 = new NBTTagCompound();
-                                            nbttagcompound1.setInteger("signX", signX);
-                                            nbttagcompound1.setInteger("signY", signY);
-                                            nbttagcompound1.setInteger("signZ", signZ);
-                                            nbttagcompound1.setInteger("townColor", townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
-                                            nbttagcompound1.setInteger("townColor2", townColorMeta2);
-                                            nbttagcompound1.setString("namePrefix", namePrefix);
-                                            nbttagcompound1.setString("nameRoot", nameRoot);
-                                            nbttagcompound1.setString("nameSuffix", nameSuffix);
-                                            nbttagcompound1.setString("sign0", signContents.signText[0]);
-                                            nbttagcompound1.setString("sign1", signContents.signText[1]);
-                                            nbttagcompound1.setString("sign2", signContents.signText[2]);
-                                            nbttagcompound1.setString("sign3", signContents.signText[3]);
+                                            nbttagcompound1.setInteger(Reference.KEY_signX, signX);
+                                            nbttagcompound1.setInteger(Reference.KEY_signY, signY);
+                                            nbttagcompound1.setInteger(Reference.KEY_signZ, signZ);
+                                            nbttagcompound1.setInteger(Reference.KEY_townColor, townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
+                                            nbttagcompound1.setInteger(Reference.KEY_townColor2, townColorMeta2);
+                                            nbttagcompound1.setString(Reference.KEY_namePrefix, namePrefix);
+                                            nbttagcompound1.setString(Reference.KEY_nameRoot, nameRoot);
+                                            nbttagcompound1.setString(Reference.KEY_nameSuffix, nameSuffix);
+                                            nbttagcompound1.setString(Reference.KEY_sign0, signContents.signText[0]);
+                                            nbttagcompound1.setString(Reference.KEY_sign1, signContents.signText[1]);
+                                            nbttagcompound1.setString(Reference.KEY_sign2, signContents.signText[2]);
+                                            nbttagcompound1.setString(Reference.KEY_sign3, signContents.signText[3]);
 
                                             // Form and append banner info
                                             // If you don't have a mod banner, this will not be added. It will be generated once you do.
-    	                                    if (villageBanner!=null) {nbttagcompound1.setTag("BlockEntityTag", BannerGenerator.getNBTFromBanner(villageBanner));}
+    	                                    if (villageBanner!=null) {nbttagcompound1.setTag(Reference.KEY_BlockEntityTag, BannerGenerator.getNBTFromBanner(villageBanner));}
                                             
                                             nbttaglist.appendTag(nbttagcompound1);
-                                            // Save the data under a "Villages" entry with unique name based on sign coords
-                                            data.getData().setTag((namePrefix + " " + nameRoot + " " + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist);
+                                            // Save the data under a Reference.KEY_Villages entry with unique name based on sign coords
+                                            data.getData().setTag((namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist);
                                     		data.markDirty();
                                 		}
                                 		else { //The stupid thing is generating a sign inside the well structure for some reason.
@@ -705,14 +708,14 @@ public class WellDecorateEvent {
 
         		try
         		{
-        			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, "Temple");
+        			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Temple);
         			nbttagcompound = structureData.func_143041_a();
         		}
         		catch (Exception e)
         		{
         			try
             		{
-            			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, "OTGTemple");
+            			structureData = (MapGenStructureData)event.world.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_OTGTemple);
             			nbttagcompound = structureData.func_143041_a();
             		}
             		catch (Exception e1) {}
@@ -725,7 +728,7 @@ public class WellDecorateEvent {
 					if (nbtbase.getId() == 10) {
 						NBTTagCompound nbttagcompound2 = (NBTTagCompound)nbtbase;
 						try {
-							int[] boundingBox = nbttagcompound2.getIntArray("BB");
+							int[] boundingBox = nbttagcompound2.getIntArray(Reference.KEY_BB);
 							
 							int xChunkCenter = (event.chunkX<<4);
 							int zChunkCenter = (event.chunkZ<<4);
@@ -760,14 +763,14 @@ public class WellDecorateEvent {
 													// Replace the wool block
 													event.world.setBlock((event.chunkX << 4)+i, k, (event.chunkZ << 4)+j, Blocks.stained_hardened_clay, woolmeta, 2);
 													
-													if (GeneralConfig.debugMessages) LogHelper.info("Replacing desert pyramid wool at " + ((event.chunkX << 4)+i) + " " + k + " " + ((event.chunkZ << 4)+j));
+													if (GeneralConfig.debugMessages) LogHelper.info("Replacing desert pyramid wool at " + ((event.chunkX << 4)+i) + Reference.SPACE_1 + k + Reference.SPACE_1 + ((event.chunkZ << 4)+j));
 												}
 											}
 										}
 									}
 								}
 								
-								nbttagcompound2.setBoolean("VNWoolReplaced", true);
+								nbttagcompound2.setBoolean(Reference.KEY_VNWoolReplaced, true);
 								structureData.setDirty(true);
 							}
 						}

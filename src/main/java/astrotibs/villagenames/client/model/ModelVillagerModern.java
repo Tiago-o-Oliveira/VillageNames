@@ -28,16 +28,22 @@ public class ModelVillagerModern extends ModelVillager
 		this(headScale, 0F, 64, 64); // Texture files are 64 by 64
 	}
 	
-	public ModelVillagerModern(float headScale, float noseY, int textureFileWidth, int textureFileHeight)
+	public ModelVillagerModern(float scale, float headPivotOffset, int textureFileWidth, int textureFileHeight)
 	{
-		super(headScale, noseY, textureFileWidth, textureFileHeight);
+		super(scale, headPivotOffset, textureFileWidth, textureFileHeight);
 		
 		float headscaleOffset = 0.5F; // How much the mantle layer gets "inflated"
 		
+        // Fix body render so that the overcoat section actually displays the bottom two pixels
+        this.villagerBody = (new ModelRenderer(this)).setTextureSize(textureFileWidth, textureFileHeight);
+        this.villagerBody.setRotationPoint(0.0F, 0.0F + headPivotOffset, 0.0F);
+        this.villagerBody.setTextureOffset(16, 20).addBox(-4.0F, 0.0F, -3.0F, 8, 12, 6, scale);
+        this.villagerBody.setTextureOffset(0, 38).addBox(-4.0F, 0.0F, -3.0F, 8, 20, 6, scale + headscaleOffset);
+		
 		// Main headwear portion
 		this.villagerHeadwear = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
-		this.villagerHeadwear.setTextureOffset(32, 0).addBox(-4.0F, -10.0F, -4.0F, 8, 10, 8, headScale + headscaleOffset);
-		this.villagerHeadwear.setRotationPoint(0.0F, 0.0F + noseY, 0.0F);
+		this.villagerHeadwear.setTextureOffset(32, 0).addBox(-4.0F, -10.0F, -4.0F, 8, 10, 8, scale + headscaleOffset);
+		this.villagerHeadwear.setRotationPoint(0.0F, 0.0F + headPivotOffset, 0.0F);
 		
 		// Higher Rim -- used for Farmer and Fisherman
 		this.villagerHatRimHigh = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
@@ -51,7 +57,7 @@ public class ModelVillagerModern extends ModelVillager
 		//this.villagerHatRimHigh.cubeList.add(new ModelBox2(this.villagerHatRimHigh, 15, 48, -8F, -6F, -8F, 16, 0, 16, 0.0F));
 		// My version, which implements a singly-textured plane:
 		this.villagerHatRimHigh.cubeList.add(new ModelPlane(this.villagerHatRimHigh, rimHighTextureOffsetX, rimHighTextureOffsetY, -8F, -6F, -8F, 16, 0, 16, 0.0F));
-		this.villagerHatRimHigh.setRotationPoint(0.0F, 0.0F + noseY, 0.0F);
+		this.villagerHatRimHigh.setRotationPoint(0.0F, 0.0F + headPivotOffset, 0.0F);
 		
 		// Lower Rim -- used for Shepherd
 		this.villagerHatRimLow = new ModelRenderer(this).setTextureSize(textureFileWidth, textureFileHeight);
@@ -59,7 +65,7 @@ public class ModelVillagerModern extends ModelVillager
 		int rimLowTextureOffsetY = 48;
 		this.villagerHatRimLow.setTextureOffset(rimLowTextureOffsetX, rimLowTextureOffsetY);
 		this.villagerHatRimLow.cubeList.add(new ModelPlane(this.villagerHatRimLow, rimLowTextureOffsetX, rimLowTextureOffsetY, -8F, -5F, -8F, 16, 0, 16, 0.0F));
-		this.villagerHatRimLow.setRotationPoint(0.0F, 0.0F + noseY, 0.0F);
+		this.villagerHatRimLow.setRotationPoint(0.0F, 0.0F + headPivotOffset, 0.0F);
 		
 	}
 

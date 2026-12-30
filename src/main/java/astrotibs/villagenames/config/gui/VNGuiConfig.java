@@ -24,7 +24,9 @@ import astrotibs.villagenames.config.pieces.StrongholdConfigHandler;
 import astrotibs.villagenames.config.pieces.TempleConfigHandler;
 import astrotibs.villagenames.config.pieces.VillageConfigHandler;
 import astrotibs.villagenames.config.pieces.VillagerConfigHandler;
+import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
+import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.utility.Reference;
 import cpw.mods.fml.client.config.DummyConfigElement.DummyCategoryElement;
 import cpw.mods.fml.client.config.GuiConfig;
@@ -43,6 +45,7 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.common.config.ConfigCategory;
 import net.minecraftforge.common.config.ConfigElement;
+import net.minecraftforge.common.config.Configuration;
 
 /**
  * @author AstroTibs
@@ -82,7 +85,7 @@ public class VNGuiConfig extends GuiConfig
 		// General config
 		subCats = new ArrayList<IConfigElement>();
 		
-		cc = GeneralConfig.config.getCategory(Reference.CATEGORY_GENERAL);
+		cc = GeneralConfig.config.getCategory(Configuration.CATEGORY_GENERAL);
 		cc.setComment("Change things like well decorations, name formats, and Codex/book settings");
 		subCats.add( new ConfigElement(cc) );
 		
@@ -129,8 +132,44 @@ public class VNGuiConfig extends GuiConfig
 		// Village generator
 		subCats = new ArrayList<IConfigElement>();
 		
-		cc = VillageGeneratorConfigHandler.config.getCategory(Reference.CATEGORY_VILLAGE_GENERATOR.toLowerCase());
+		cc = VillageGeneratorConfigHandler.config.getCategory(Configuration.CATEGORY_GENERAL.toLowerCase());
 		cc.setComment("Village buildings and generation system");
+		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
+		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
+		subCats.add( new ConfigElement(cc) );
+
+		cc = ModComponentConfigHandler.config.getCategory(Reference.CATEGORY_MOD_DRAGONQUESTRESPECTMOD);
+		cc.setComment("DragonQuest Respect Mod building control");
+		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
+		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
+		subCats.add( new ConfigElement(cc) );
+
+		cc = ModComponentConfigHandler.config.getCategory(Reference.CATEGORY_MOD_GROWTHCRAFT);
+		cc.setComment("Growthcraft building control");
+		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
+		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
+		subCats.add( new ConfigElement(cc) );
+
+		cc = ModComponentConfigHandler.config.getCategory(Reference.CATEGORY_MOD_IMMERSIVE_ENGINEERING);
+		cc.setComment("Immersive Engineering building control");
+		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
+		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
+		subCats.add( new ConfigElement(cc) );
+
+		cc = ModComponentConfigHandler.config.getCategory(ModObjects.DOM_RATS);
+		cc.setComment("Rats building control");
+		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
+		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
+		subCats.add( new ConfigElement(cc) );
+		
+		cc = ModComponentConfigHandler.config.getCategory(Reference.CATEGORY_MOD_THAUMCRAFT);
+		cc.setComment("Thaumcraft building control");
+		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
+		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
+		subCats.add( new ConfigElement(cc) );
+
+		cc = ModComponentConfigHandler.config.getCategory(ModObjects.DOM_WITCHERY);
+		cc.setComment("Witchery building control");
 		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
 		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
 		subCats.add( new ConfigElement(cc) );

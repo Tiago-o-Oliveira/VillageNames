@@ -1255,7 +1255,7 @@ public class VillagerTradeHandler implements IVillageTradeHandler {
 							}
 							
 							// Book contents
-							String bookContents = ""; // Start on line 2
+							String bookContents = Reference.EMPTYSTRING; // Start on line 2
 							switch (random.nextInt(8)) {
 							case 0:
 								bookContents = "If you've gone and built something grand, but don't know what name to give it--why not use this name:";
@@ -1287,7 +1287,7 @@ public class VillagerTradeHandler implements IVillageTradeHandler {
 							
 							// Generated name
 							String[] locationName = NameGenerator.newRandomName("village-mineshaft-stronghold-temple-fortress-monument-endcity-mansion-alienvillage", new Random());
-							bookContents += "\n\n" + (locationName[1]+" "+locationName[2]+" "+locationName[3]).trim();
+							bookContents += "\n\n" + (locationName[1]+Reference.SPACE_1+locationName[2]+Reference.SPACE_1+locationName[3]).trim();
 							
 							// Put it all together
 							ItemStack bookWithName = new ItemStack(Items.written_book);
@@ -1295,12 +1295,12 @@ public class VillagerTradeHandler implements IVillageTradeHandler {
 							
 							bookWithName.stackTagCompound.setString("title", bookTitle ); // Set the title
 							
-							if (bookAuthor!=null && !bookAuthor.equals("")) { // Set the author
+							if (bookAuthor!=null && !bookAuthor.equals(Reference.EMPTYSTRING)) { // Set the author
 								try { bookWithName.stackTagCompound.setString("author", bookAuthor.indexOf("(")!=-1 ? bookAuthor.substring(0, bookAuthor.indexOf("(")).trim() : bookAuthor ); }
 								// If the target's name starts with a parenthesis for some reason, this will crash with an index OOB exception. In that case, add no author name.
 								catch (Exception e) {}
 							}
-							else {bookWithName.getTagCompound().setString("author", "");}
+							else {bookWithName.getTagCompound().setString("author", Reference.EMPTYSTRING);}
 							
 							NBTTagList pagesTag = new NBTTagList();
 							pagesTag.appendTag(new NBTTagString(bookContents));
@@ -1408,12 +1408,12 @@ public class VillagerTradeHandler implements IVillageTradeHandler {
 								{
 									Object[] villageBannerData = BannerGenerator.getVillageBannerData(villager);
 		    						NBTTagCompound bannerNBT = new NBTTagCompound();
-		    						String villageNameForBanner = "";
+		    						String villageNameForBanner = Reference.EMPTYSTRING;
 		    						if (villageBannerData!=null) {
 		    							bannerNBT = (NBTTagCompound) villageBannerData[0];
 		    							villageNameForBanner = (String) villageBannerData[1];}
 		    						
-		    						if (!(villageNameForBanner.equals("")))
+		    						if (!(villageNameForBanner.equals(Reference.EMPTYSTRING)))
 		    						{
 		    							recipeList.add(new MerchantRecipe(
 		    									new ItemStack( Items.emerald, 2 ), (ItemStack)null, BannerGenerator.makeBanner(bannerNBT) ));
@@ -1424,7 +1424,9 @@ public class VillagerTradeHandler implements IVillageTradeHandler {
 		    							
 		    							if (trialbannerstack != null)
 		    							{
-		    								Object[] newRandomBanner = BannerGenerator.randomBannerArrays(villager.worldObj.rand, -1, -1);
+		    								FunctionsVN.VillageType villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(villager.worldObj, (int)villager.posX, (int)villager.posZ);
+		    								villageType = FunctionsVN.VillageType.changeVillageTypeToNullIfDefaultedPlains(villageType, villager.worldObj, (int)villager.posX, (int)villager.posZ); // Resets to default color pool if this is a "default" Plains type
+		    								Object[] newRandomBanner = BannerGenerator.randomBannerArrays(villager.worldObj.rand, villageType, -1, -1);
 			    							ArrayList<String> patternArray = (ArrayList<String>) newRandomBanner[0];
 			    							ArrayList<Integer> colorArray = (ArrayList<Integer>) newRandomBanner[1];
 			    							
@@ -1494,7 +1496,7 @@ public class VillagerTradeHandler implements IVillageTradeHandler {
 							
 							// --- VILLAGE -- //
 							String[] entityName = NameGenerator.newRandomName("villager-angel-demon-dragon-goblin-golem-pet", new Random());
-					        ItemStack tagWithName = new ItemStack(Items.name_tag, 1).setStackDisplayName( (entityName[1]+" "+entityName[2]+" "+entityName[3]).trim() );
+					        ItemStack tagWithName = new ItemStack(Items.name_tag, 1).setStackDisplayName( (entityName[1]+Reference.SPACE_1+entityName[2]+Reference.SPACE_1+entityName[3]).trim() );
 							tagWithName.setRepairCost(99);
 							recipeList.add( new MerchantRecipe(
 									new ItemStack(ModItems.villageBook, 1),

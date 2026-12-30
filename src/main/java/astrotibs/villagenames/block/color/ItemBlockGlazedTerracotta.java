@@ -38,7 +38,7 @@ public class ItemBlockGlazedTerracotta extends ItemBlock
         int batch = Integer.parseInt(super.getUnlocalizedName().substring(super.getUnlocalizedName().length()-1));
         String itemName = super.getUnlocalizedName().substring(super.getUnlocalizedName().lastIndexOf(".") + 1);
         //return String.format("%s%s", "tile."+
-        //		Reference.MOD_ID.toLowerCase() + ":",
+        //		Reference.MOD_ID.toLowerCase() + Reference.COLON,
         //		itemName.substring(0,itemName.length()-1) + "." + 
         //		BlockGlazedTerracotta.subBlock[((metadata%4)+(batch-1)*4)]);
         return String.format("%s", "tile."+

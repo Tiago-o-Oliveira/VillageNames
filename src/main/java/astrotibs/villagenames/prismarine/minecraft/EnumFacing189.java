@@ -8,6 +8,7 @@ import com.google.common.base.Predicate;
 import com.google.common.collect.Iterators;
 import com.google.common.collect.Maps;
 
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.util.MathHelper;
 
 public enum EnumFacing189 implements IStringSerializable
@@ -320,7 +321,7 @@ public enum EnumFacing189 implements IStringSerializable
             }
         }
 
-        throw new IllegalArgumentException("No such direction: " + p_181076_0_ + " " + p_181076_1_);
+        throw new IllegalArgumentException("No such direction: " + p_181076_0_ + Reference.SPACE_1 + p_181076_1_);
     }
 
     /**

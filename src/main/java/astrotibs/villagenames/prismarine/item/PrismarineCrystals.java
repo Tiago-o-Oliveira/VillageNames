@@ -11,7 +11,7 @@ public class PrismarineCrystals extends Item {
 	public PrismarineCrystals() {
 		super();
 		setTextureName("prismarine_crystals");
-		//setUnlocalizedName(Reference.MOD_ID.toLowerCase() + ":" + "prismarine_crystals");
+		//setUnlocalizedName(Reference.MOD_ID.toLowerCase() + Reference.COLON + "prismarine_crystals");
 		//setUnlocalizedName("minecraft:" + "prismarine_crystals");
 		setUnlocalizedName("prismarineCrystals");
 		setCreativeTab(CreativeTabs.tabMisc);

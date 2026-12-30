@@ -837,7 +837,7 @@ public class EntityGuardian extends EntityMob //implements IMob
             }
         }
         
-        if (this.wander != null) { // Added "null" check from 1.12
+        if (this.wander != null) { // Added Reference.KEY_null check from 1.12
         	this.wander.makeUpdate(); // This forces EntityAIWander.shouldExecute to bypass the RNG-based wander activation
         }
         

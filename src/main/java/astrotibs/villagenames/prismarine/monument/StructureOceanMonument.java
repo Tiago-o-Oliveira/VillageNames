@@ -12,6 +12,7 @@ import com.google.common.collect.Sets;
 
 import astrotibs.villagenames.prismarine.guardian.entity.monster.EntityGuardian;
 import astrotibs.villagenames.prismarine.minecraft.EnumFacing189;
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.crash.CrashReport;
 import net.minecraft.crash.CrashReportCategory;
 import net.minecraft.nbt.NBTTagCompound;
@@ -65,7 +66,7 @@ public class StructureOceanMonument extends MapGenStructure
     @Override
 	public String func_143025_a()
     {
-        return "Monument";
+        return Reference.KEY_Monument;
     }
     
     // I added static to allow this to be accessed, good god
@@ -151,7 +152,7 @@ public class StructureOceanMonument extends MapGenStructure
         int i2 = k1 - i1 + 1;
         int biomeInt;
         int strNumber = 0;
-        String biomeStr = "";
+        String biomeStr = Reference.EMPTYSTRING;
         int breakFlag=-1;
         int biomeSearchCompare;
     	

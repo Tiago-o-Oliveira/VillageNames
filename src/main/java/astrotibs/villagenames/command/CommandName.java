@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Random;
 
 import astrotibs.villagenames.name.NameGenerator;
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.util.ChatComponentText;
@@ -13,15 +14,15 @@ import net.minecraft.world.World;
 public class CommandName extends CommandBase {
 	
 	// Different specific structures
-	private static final String NAME_VILLAGE = "Village";
+	private static final String NAME_VILLAGE = Reference.KEY_Village;
 	private static final String NAME_VILLAGER = "Villager";
-	private static final String NAME_MINESHAFT = "Mineshaft";
-	private static final String NAME_STRONGHOLD = "Stronghold";
-	private static final String NAME_TEMPLE = "Temple";
-	private static final String NAME_FORTRESS = "Fortress";
-	private static final String NAME_MONUMENT = "Monument";
-	private static final String NAME_ENDCITY = "EndCity";
-	private static final String NAME_MANSION = "Mansion";
+	private static final String NAME_MINESHAFT = Reference.KEY_Mineshaft;
+	private static final String NAME_STRONGHOLD = Reference.KEY_Stronghold;
+	private static final String NAME_TEMPLE = Reference.KEY_Temple;
+	private static final String NAME_FORTRESS = Reference.KEY_Fortress;
+	private static final String NAME_MONUMENT = Reference.KEY_Monument;
+	private static final String NAME_ENDCITY = Reference.KEY_EndCity;
+	private static final String NAME_MANSION = Reference.KEY_Mansion;
 	private static final String NAME_DEMON = "Demon";
 	private static final String NAME_ANGEL = "Angel";
 	private static final String NAME_DRAGON = "Dragon";
@@ -83,7 +84,7 @@ public class CommandName extends CommandBase {
 		
 		String[] arrayName;
 		String stringName;
-		String outputString = ""; // This will be either one name, or many names
+		String outputString = Reference.EMPTYSTRING; // This will be either one name, or many names
 		
 		World world = sender.getEntityWorld();
 		
@@ -95,11 +96,11 @@ public class CommandName extends CommandBase {
 				if (i > 0) {outputString += ", ";}
 				
 				String[] sa = NameGenerator.newRandomName(nameType, new Random());
-				stringName = (sa[1] + " " + sa[2] + " " + sa[3]).trim();
+				stringName = (sa[1] + Reference.SPACE_1 + sa[2] + Reference.SPACE_1 + sa[3]).trim();
 				outputString += stringName;
 			}
-			sender.addChatMessage( new ChatComponentText("") );
-			sender.addChatMessage( new ChatComponentText(nameType+" name" + (numberToMake==1 ? "" : "s" ) + ":") );
+			sender.addChatMessage( new ChatComponentText(Reference.EMPTYSTRING) );
+			sender.addChatMessage( new ChatComponentText(nameType+" name" + (numberToMake==1 ? Reference.EMPTYSTRING : "s" ) + Reference.COLON) );
 			sender.addChatMessage( new ChatComponentText(outputString) );
         } 
 		

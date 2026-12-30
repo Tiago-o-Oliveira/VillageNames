@@ -18,6 +18,7 @@ import astrotibs.villagenames.nbt.VNWorldDataStructure;
 import astrotibs.villagenames.structure.StructureRegistry;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.LogHelper;
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.passive.EntityVillager;
@@ -43,7 +44,7 @@ public class WriteBookHandler {
 	/**
 	 * This method is fired when a player right clicks a regular book onto a Villager or modded village inhabitant.
 	 * It consumes the book and returns the new Village Book.
-	 * @param bookType - String referring to which type of book to drop. e.g. "village", "MoonVillage", etc
+	 * @param bookType - String referring to which type of book to drop. e.g. Reference.KEY_village, Reference.KEY_MoonVillage, etc
 	 * @param author - Either the name of the target that's writing the book, or your own name if using a Codex
 	 * @param locX, locY, locZ - The location of a village's sign, or otherwise the midpoint of the feature's bounding box 
 	 * @param structureName, dimensionName - The title of the structure and the dimension, to be recorded in the book
@@ -82,29 +83,29 @@ public class WriteBookHandler {
 			// Failed to evaluate village, or there is none.
 		}
 		
-		String targetClassPath = "";
+		String targetClassPath = Reference.EMPTYSTRING;
 		// It's possible to pass a null entity (when using a Codex)
 		if (target != null) { targetClassPath = target.getClass().toString().substring(6); }
 		
 		String bookContents = "\n"; // Start on line 2
 		
-		bookContents += (structureName.equals("")) ? "" : structureName+":\n"; // Add the name of the structure at the top
+		bookContents += (structureName.equals(Reference.EMPTYSTRING)) ? Reference.EMPTYSTRING : structureName+":\n"; // Add the name of the structure at the top
 		
 		bookContents += "\u00a7l"; // The name will be bolded
 		
 		// Add the next lines with the town's title
-		if ( (namePrefix + " " + nameRoot + " " + nameSuffix).trim().length() <=15 ) { // All three pieces fit on the 1st line
-			bookContents += (namePrefix + " " + nameRoot + " " + nameSuffix).trim();
+		if ( (namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim().length() <=15 ) { // All three pieces fit on the 1st line
+			bookContents += (namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim();
 		}
-		else if ( (namePrefix + " " + nameRoot).trim().length() <=15 ) { // Just the first two pieces fit on the 1st line
-			bookContents += (namePrefix + " " + nameRoot).trim();
+		else if ( (namePrefix + Reference.SPACE_1 + nameRoot).trim().length() <=15 ) { // Just the first two pieces fit on the 1st line
+			bookContents += (namePrefix + Reference.SPACE_1 + nameRoot).trim();
 			bookContents += "\n" + "\u00a7l" + nameSuffix;
 		}
 		else { // Only the prefix fits on the 1st line!
 			bookContents += (namePrefix).trim(); // Line 1
 			
-			if ( (nameRoot + " " + nameSuffix).trim().length() <=15 ) { // The name root and suffix fit on the 2nd line
-				bookContents += "\n" + "\u00a7l" + (nameRoot + " " + nameSuffix).trim(); // Line 2
+			if ( (nameRoot + Reference.SPACE_1 + nameSuffix).trim().length() <=15 ) { // The name root and suffix fit on the 2nd line
+				bookContents += "\n" + "\u00a7l" + (nameRoot + Reference.SPACE_1 + nameSuffix).trim(); // Line 2
 			}
 			else { // Just the root name fits on the second line!
 				bookContents += "\n" + "\u00a7l" + (nameRoot).trim(); // Line 2
@@ -120,7 +121,7 @@ public class WriteBookHandler {
 					"\u00a7rx = \u00a7l"+locX+"\u00a7r\ny = \u00a7l"+locY+"\u00a7r\nz = \u00a7l"+locZ + "\u00a7r";
 		}
 		
-		bookContents += (dimensionName.equals("")) ? "\u00a7r" : "\n\u00a7r(" + dimensionName + ")";
+		bookContents += (dimensionName.equals(Reference.EMPTYSTRING)) ? "\u00a7r" : "\n\u00a7r(" + dimensionName + ")";
 		
 		bookContents += "\n"; // New blank line
 		
@@ -135,13 +136,13 @@ public class WriteBookHandler {
 		// Select the book type to produce based on what string was entered
 		
 		// Vanilla structures
-		     if (bookType.toLowerCase().trim().equals("mineshaft")) {book = new ItemStack(ModItems.mineshaftBook);}
-		else if (bookType.toLowerCase().trim().equals("temple")) {book = new ItemStack(ModItems.templeBook);}
-		else if (bookType.toLowerCase().trim().equals("monument")) {book = new ItemStack(ModItems.monumentBook);}
-		else if (bookType.toLowerCase().trim().equals("fortress")) {book = new ItemStack(ModItems.fortressBook);}
-		else if (bookType.toLowerCase().trim().equals("stronghold")) {book = new ItemStack(ModItems.strongholdBook);}
-		else if (bookType.toLowerCase().trim().equals("endcity")) {book = new ItemStack(ModItems.endcityBook);}
-		else if (bookType.toLowerCase().trim().equals("mansion")) {book = new ItemStack(ModItems.mansionBook);}
+		     if (bookType.toLowerCase().trim().equals(Reference.KEY_mineshaft)) {book = new ItemStack(ModItems.mineshaftBook);}
+		else if (bookType.toLowerCase().trim().equals(Reference.KEY_temple)) {book = new ItemStack(ModItems.templeBook);}
+		else if (bookType.toLowerCase().trim().equals(Reference.KEY_monument)) {book = new ItemStack(ModItems.monumentBook);}
+		else if (bookType.toLowerCase().trim().equals(Reference.KEY_fortress)) {book = new ItemStack(ModItems.fortressBook);}
+		else if (bookType.toLowerCase().trim().equals(Reference.KEY_stronghold)) {book = new ItemStack(ModItems.strongholdBook);}
+		else if (bookType.toLowerCase().trim().equals(Reference.KEY_endcity)) {book = new ItemStack(ModItems.endcityBook);}
+		else if (bookType.toLowerCase().trim().equals(Reference.KEY_mansion)) {book = new ItemStack(ModItems.mansionBook);}
 		
 		// Mod structures     
 		else if (bookType.toLowerCase().trim().equals("moonvillage")) {book = new ItemStack(ModItems.moonvillageBook);}
@@ -161,9 +162,9 @@ public class WriteBookHandler {
 		List<String> pages = new ArrayList<String>();
 		
 		if (book.stackTagCompound == null) {book.setTagCompound(new NBTTagCompound());} // Priming the book to receive information
-		book.stackTagCompound.setString("title", (namePrefix + " " + nameRoot + " " + nameSuffix).trim() ); // Set the title
+		book.stackTagCompound.setString("title", (namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim() ); // Set the title
 		// Set the author
-		if (author!=null && !author.equals("")) {
+		if (author!=null && !author.equals(Reference.EMPTYSTRING)) {
 			try { book.stackTagCompound.setString("author", author.indexOf("(")!=-1 ? author.substring(0, author.indexOf("(")).trim() : author ); }
 			// If the target's name starts with a parenthesis for some reason, this will crash with an index OOB exception. In that case, add no author name.
         	catch (Exception e) {}
@@ -183,7 +184,7 @@ public class WriteBookHandler {
             				|| target.getClass().toString().substring(6).equals(ModObjects.PMLostMinerClass)
             				|| target.getClass().toString().substring(6).equals(ModObjects.PMTravelingMerchantClass)) 
             		&&
-            		((author != "" && author != null) || !GeneralConfig.nameEntities) ) {
+            		((author != Reference.EMPTYSTRING && author != null) || !GeneralConfig.nameEntities) ) {
             	
             	// All the machinery to make a second page should only work if the villager is named.
             	// Alternatively, do not require a name if you have the "Name Villagers" flag off.
@@ -194,7 +195,7 @@ public class WriteBookHandler {
                 			event, targetClassPath, villageYouAreIn,
                 			locX, locY, locZ,
                 			playerRep, targetProfession, targetCareer, targetTradeCount );
-        			if (!structureHintPageText.equals("")) { // Add a second page!
+        			if (!structureHintPageText.equals(Reference.EMPTYSTRING)) { // Add a second page!
                 		pagesTag.appendTag(new NBTTagString(structureHintPageText));
                 	}
         		}
@@ -279,7 +280,7 @@ public class WriteBookHandler {
     	
     	double nitwitRadius = playerRep * radiusCoef * nitwitCoef;
     	
-    	String structureFeature = "";
+    	String structureFeature = Reference.EMPTYSTRING;
         double maxStructureDistance = playerRep * Math.sqrt(villagerTradeCount+1) * radiusCoef; // Maximum radius villager is allowed to report a structure
         //maxStructureDistance = Double.MAX_VALUE; // Guarantees search result
         // Page 2 will be information about nearby features
@@ -329,14 +330,14 @@ public class WriteBookHandler {
 		
 		try
 		{
-			structureData = (MapGenStructureData)event.entityPlayer.worldObj.perWorldStorage.loadData(MapGenStructureData.class, "Village");
+			structureData = (MapGenStructureData)event.entityPlayer.worldObj.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_Village);
 			nbttagcompound = structureData.func_143041_a();
 		}
 		catch (Exception e) // Village.dat does not exist
 		{
 			try
     		{
-    			structureData = (MapGenStructureData)event.entityPlayer.worldObj.perWorldStorage.loadData(MapGenStructureData.class, "OTGVillage");
+    			structureData = (MapGenStructureData)event.entityPlayer.worldObj.perWorldStorage.loadData(MapGenStructureData.class, Reference.KEY_OTGVillage);
     			nbttagcompound = structureData.func_143041_a();
     		}
     		catch (Exception e1) {} // OTGVillage.dat does not exist
@@ -354,7 +355,7 @@ public class WriteBookHandler {
 			
 				try {
 					
-					int[] boundingBox = nbttagcompound2.getIntArray("BB");
+					int[] boundingBox = nbttagcompound2.getIntArray(Reference.KEY_BB);
 					
 					int vx = villageNearVillager.getCenter().posX;
 					int vy = villageNearVillager.getCenter().posY;
@@ -399,7 +400,7 @@ public class WriteBookHandler {
 		double[] villagerCoords = {event.target.posX, event.target.posY, event.target.posZ};
 		double[] villageCoords = {villageNearVillager.getCenter().posX, villageNearVillager.getCenter().posY, villageNearVillager.getCenter().posZ};
 		
-    	String closestStructure = "";
+    	String closestStructure = Reference.EMPTYSTRING;
     	int[] closestCoords = new int[3];
     	
     	// Convert a non-vanilla profession into a vanilla one for the purposes of generating a hint page
@@ -435,7 +436,7 @@ public class WriteBookHandler {
 	        case 0: // Villager is a Farmer
 	        	
 	        	// Calculate distances here
-	        	nearestMonumentXYZ = nearestStructureLoc("Monument", event);
+	        	nearestMonumentXYZ = nearestStructureLoc(Reference.KEY_Monument, event);
 	        	monumentDistSq =
 		    		(nearestMonumentXYZ[0]==0 && nearestMonumentXYZ[1]==0 && nearestMonumentXYZ[2]==0) ? Double.MAX_VALUE :
 		    		(nearestMonumentXYZ[0]-targetX)*(nearestMonumentXYZ[0]-targetX) + (nearestMonumentXYZ[1]-targetY)*(nearestMonumentXYZ[1]-targetY) + (nearestMonumentXYZ[2]-targetZ)*(nearestMonumentXYZ[2]-targetZ);
@@ -443,7 +444,7 @@ public class WriteBookHandler {
 	        	if (villagerCareer == 2
 	        		&& monumentDistSq <= maxStructureDistance*maxStructureDistance) {
 	        		// Villager is a fisherman. Find an ocean monument.
-        			closestStructure = "Monument";
+        			closestStructure = Reference.KEY_Monument;
         			closestCoords = nearestMonumentXYZ;
 	        	}
 	        	else {
@@ -455,7 +456,7 @@ public class WriteBookHandler {
 	        		// Villager is another kind of farmer, or a fisherman didn't report a Monument.
 	        		if (villageDistSq <= maxStructureDistance*maxStructureDistance) {
 	        			// Village found. Write a page about it.
-	        			closestStructure = "Village";
+	        			closestStructure = Reference.KEY_Village;
             			closestCoords = nearestVillageXYZ;
 	        		}
 	        	}
@@ -464,12 +465,12 @@ public class WriteBookHandler {
 	        	
 	        case 1: // Villager is a Librarian. Find a Stronghold or a Woodland Mansion.
 
-	        	nearestStrongholdXYZ = nearestStructureLoc("Stronghold", event);
+	        	nearestStrongholdXYZ = nearestStructureLoc(Reference.KEY_Stronghold, event);
 	        	strongholdDistSq =
 	        		(nearestStrongholdXYZ[0]==0 && nearestStrongholdXYZ[1]==0 && nearestStrongholdXYZ[2]==0) ? Double.MAX_VALUE :
 	        		(nearestStrongholdXYZ[0]-targetX)*(nearestStrongholdXYZ[0]-targetX) + (nearestStrongholdXYZ[1]-targetY)*(nearestStrongholdXYZ[1]-targetY) + (nearestStrongholdXYZ[2]-targetZ)*(nearestStrongholdXYZ[2]-targetZ);
 	        	
-	        	nearestMansionXYZ = nearestStructureLoc("Mansion", event);
+	        	nearestMansionXYZ = nearestStructureLoc(Reference.KEY_Mansion, event);
 	        	mansionDistSq =
 	        			(nearestMansionXYZ[0]==0 && nearestMansionXYZ[1]==0 && nearestMansionXYZ[2]==0) ? Double.MAX_VALUE :
 	            		(nearestMansionXYZ[0]-targetX)*(nearestMansionXYZ[0]-targetX) + (nearestMansionXYZ[1]-targetY)*(nearestMansionXYZ[1]-targetY) + (nearestMansionXYZ[2]-targetZ)*(nearestMansionXYZ[2]-targetZ);
@@ -477,25 +478,25 @@ public class WriteBookHandler {
 	        	if (strongholdDistSq <= maxStructureDistance*maxStructureDistance*strongholdCoefSquared
 	        		&& strongholdDistSq < mansionDistSq) {
 					// Only a Stronghold has been legally detected. Report that.
-					closestStructure = "Stronghold";
+					closestStructure = Reference.KEY_Stronghold;
 					closestCoords = nearestStrongholdXYZ;
 	        	}
 	        	else if (mansionDistSq <= maxStructureDistance*maxStructureDistance
         			&& mansionDistSq <= strongholdDistSq) {
         			// Only a Mansion has been legally detected. Report that.
-        			closestStructure = "Mansion";
+        			closestStructure = Reference.KEY_Mansion;
         			closestCoords = nearestMansionXYZ;
         		}
 	        	break;
 	        	
 	        case 2: // Villager is a Priest. Find a temple.
 
-	        	nearestTempleXYZ = nearestStructureLoc("Temple", event);
+	        	nearestTempleXYZ = nearestStructureLoc(Reference.KEY_Temple, event);
 	        	templeDistSq =
 	        		(nearestTempleXYZ[0]==0 && nearestTempleXYZ[1]==0 && nearestTempleXYZ[2]==0) ? Double.MAX_VALUE :
 	        		(nearestTempleXYZ[0]-targetX)*(nearestTempleXYZ[0]-targetX) + (nearestTempleXYZ[1]-targetY)*(nearestTempleXYZ[1]-targetY) + (nearestTempleXYZ[2]-targetZ)*(nearestTempleXYZ[2]-targetZ);
 
-	        	nearestMonumentXYZ = nearestStructureLoc("Monument", event);
+	        	nearestMonumentXYZ = nearestStructureLoc(Reference.KEY_Monument, event);
 	        	monumentDistSq =
 		    		(nearestMonumentXYZ[0]==0 && nearestMonumentXYZ[1]==0 && nearestMonumentXYZ[2]==0) ? Double.MAX_VALUE :
 		    		(nearestMonumentXYZ[0]-targetX)*(nearestMonumentXYZ[0]-targetX) + (nearestMonumentXYZ[1]-targetY)*(nearestMonumentXYZ[1]-targetY) + (nearestMonumentXYZ[2]-targetZ)*(nearestMonumentXYZ[2]-targetZ);
@@ -504,34 +505,34 @@ public class WriteBookHandler {
 	        		&& monumentDistSq <= maxStructureDistance*maxStructureDistance
     				&& monumentDistSq <= templeDistSq) {
         			// Only a Monument has been legally detected. Report that.
-        			closestStructure = "Monument";
+        			closestStructure = Reference.KEY_Monument;
         			closestCoords = nearestMonumentXYZ;
         		}
         		else if (templeDistSq <= maxStructureDistance*maxStructureDistance
             			&& templeDistSq < monumentDistSq) {
         			// Only a Temple has been legally detected. Report that.
-        			closestStructure = "Temple";
+        			closestStructure = Reference.KEY_Temple;
         			closestCoords = nearestTempleXYZ;
         		}
 	        	break;
 	        	
 	        case 3: // Villager is a Blacksmith. Find a mineshaft.
 
-	        	nearestMineshaftXYZ = nearestStructureLoc("Mineshaft", event);
+	        	nearestMineshaftXYZ = nearestStructureLoc(Reference.KEY_Mineshaft, event);
 	        	mineshaftDistSq = 
 	    			(nearestMineshaftXYZ[0]==0 && nearestMineshaftXYZ[1]==0 && nearestMineshaftXYZ[2]==0) ? Double.MAX_VALUE :
 	    			(nearestMineshaftXYZ[0]-targetX)*(nearestMineshaftXYZ[0]-targetX) + (nearestMineshaftXYZ[1]-targetY)*(nearestMineshaftXYZ[1]-targetY) + (nearestMineshaftXYZ[2]-targetZ)*(nearestMineshaftXYZ[2]-targetZ);
 	        	
 	        	if (mineshaftDistSq <= maxStructureDistance*maxStructureDistance) {
         			// Mineshaft found. Write a page about it.
-        			closestStructure = "Mineshaft";
+        			closestStructure = Reference.KEY_Mineshaft;
         			closestCoords = nearestMineshaftXYZ;
         		}
 	        	break;
 	        	
 	        case 4: // Villager is a Butcher. Find a temple or a village.
 
-	        	nearestTempleXYZ = nearestStructureLoc("Temple", event);
+	        	nearestTempleXYZ = nearestStructureLoc(Reference.KEY_Temple, event);
 	        	templeDistSq =
 	        		(nearestTempleXYZ[0]==0 && nearestTempleXYZ[1]==0 && nearestTempleXYZ[2]==0) ? Double.MAX_VALUE :
 	        		(nearestTempleXYZ[0]-targetX)*(nearestTempleXYZ[0]-targetX) + (nearestTempleXYZ[1]-targetY)*(nearestTempleXYZ[1]-targetY) + (nearestTempleXYZ[2]-targetZ)*(nearestTempleXYZ[2]-targetZ);
@@ -543,13 +544,13 @@ public class WriteBookHandler {
 	        	if (villageDistSq <= maxStructureDistance*maxStructureDistance
     			&& villageDistSq < templeDistSq) {
         			// Only a Village has been legally detected. Report that.
-        			closestStructure = "Village";
+        			closestStructure = Reference.KEY_Village;
         			closestCoords = nearestVillageXYZ;
         		}
         		else if (templeDistSq <= maxStructureDistance*maxStructureDistance
             			&& templeDistSq <= villageDistSq) {
         			// Only a Temple has been legally detected. Report that.
-        			closestStructure = "Temple";
+        			closestStructure = Reference.KEY_Temple;
         			closestCoords = nearestTempleXYZ;
         		}
 	        	break;
@@ -559,7 +560,7 @@ public class WriteBookHandler {
 	        	//nitwitRadius = Double.MAX_VALUE; // Guarantees search result
 	        	double nitwitMax = Double.MAX_VALUE;
 
-	        	nearestStrongholdXYZ = nearestStructureLoc("Stronghold", event);
+	        	nearestStrongholdXYZ = nearestStructureLoc(Reference.KEY_Stronghold, event);
 	        	strongholdDistSq =
 	        		(nearestStrongholdXYZ[0]==0 && nearestStrongholdXYZ[1]==0 && nearestStrongholdXYZ[2]==0) ? Double.MAX_VALUE :
 	        		(nearestStrongholdXYZ[0]-targetX)*(nearestStrongholdXYZ[0]-targetX) + (nearestStrongholdXYZ[1]-targetY)*(nearestStrongholdXYZ[1]-targetY) + (nearestStrongholdXYZ[2]-targetZ)*(nearestStrongholdXYZ[2]-targetZ);
@@ -568,7 +569,7 @@ public class WriteBookHandler {
         		if (strongholdDistSq <= nitwitRadius*nitwitRadius*strongholdCoefSquared) {
         			// Stronghold may be the closest structure.
         			nitwitMax = strongholdDistSq;
-        			closestStructure = "Stronghold";
+        			closestStructure = Reference.KEY_Stronghold;
         			closestCoords = nearestStrongholdXYZ;
         		}
         		
@@ -580,11 +581,11 @@ public class WriteBookHandler {
         				&& villageDistSq <= nitwitMax) {
         			// Village may be the closest structure.
         			nitwitMax = villageDistSq;
-        			closestStructure = "Village";
+        			closestStructure = Reference.KEY_Village;
         			closestCoords = nearestVillageXYZ;
         		}
 
-	    		nearestMineshaftXYZ = nearestStructureLoc("Mineshaft", event);
+	    		nearestMineshaftXYZ = nearestStructureLoc(Reference.KEY_Mineshaft, event);
 	        	mineshaftDistSq = 
 	    			(nearestMineshaftXYZ[0]==0 && nearestMineshaftXYZ[1]==0 && nearestMineshaftXYZ[2]==0) ? Double.MAX_VALUE :
 	    			(nearestMineshaftXYZ[0]-targetX)*(nearestMineshaftXYZ[0]-targetX) + (nearestMineshaftXYZ[1]-targetY)*(nearestMineshaftXYZ[1]-targetY) + (nearestMineshaftXYZ[2]-targetZ)*(nearestMineshaftXYZ[2]-targetZ);
@@ -593,11 +594,11 @@ public class WriteBookHandler {
         				&& mineshaftDistSq <= nitwitMax ) {
         			// Mineshaft may be the closest structure.
         			nitwitMax = mineshaftDistSq;
-        			closestStructure = "Mineshaft";
+        			closestStructure = Reference.KEY_Mineshaft;
         			closestCoords = nearestMineshaftXYZ;
         		}
 
-	    		nearestTempleXYZ = nearestStructureLoc("Temple", event);
+	    		nearestTempleXYZ = nearestStructureLoc(Reference.KEY_Temple, event);
 	        	templeDistSq =
 	        		(nearestTempleXYZ[0]==0 && nearestTempleXYZ[1]==0 && nearestTempleXYZ[2]==0) ? Double.MAX_VALUE :
 	        		(nearestTempleXYZ[0]-targetX)*(nearestTempleXYZ[0]-targetX) + (nearestTempleXYZ[1]-targetY)*(nearestTempleXYZ[1]-targetY) + (nearestTempleXYZ[2]-targetZ)*(nearestTempleXYZ[2]-targetZ);
@@ -606,11 +607,11 @@ public class WriteBookHandler {
         				&& templeDistSq <= nitwitMax ) {
         			// Temple may be the closest structure.
         			nitwitMax = templeDistSq;
-        			closestStructure = "Temple";
+        			closestStructure = Reference.KEY_Temple;
         			closestCoords = nearestTempleXYZ;
         		}
 
-	    		nearestMonumentXYZ = nearestStructureLoc("Monument", event);
+	    		nearestMonumentXYZ = nearestStructureLoc(Reference.KEY_Monument, event);
 	        	monumentDistSq =
 		    		(nearestMonumentXYZ[0]==0 && nearestMonumentXYZ[1]==0 && nearestMonumentXYZ[2]==0) ? Double.MAX_VALUE :
 		    		(nearestMonumentXYZ[0]-targetX)*(nearestMonumentXYZ[0]-targetX) + (nearestMonumentXYZ[1]-targetY)*(nearestMonumentXYZ[1]-targetY) + (nearestMonumentXYZ[2]-targetZ)*(nearestMonumentXYZ[2]-targetZ);
@@ -619,11 +620,11 @@ public class WriteBookHandler {
         				&& monumentDistSq <= nitwitMax ) {
         			// Monument may be the closest structure.
         			nitwitMax = monumentDistSq;
-        			closestStructure = "Monument";
+        			closestStructure = Reference.KEY_Monument;
         			closestCoords = nearestMonumentXYZ;
         		}
 
-	    		nearestMansionXYZ = nearestStructureLoc("Mansion", event);
+	    		nearestMansionXYZ = nearestStructureLoc(Reference.KEY_Mansion, event);
 	        	mansionDistSq =
 	        			(nearestMansionXYZ[0]==0 && nearestMansionXYZ[1]==0 && nearestMansionXYZ[2]==0) ? Double.MAX_VALUE :
 	            		(nearestMansionXYZ[0]-targetX)*(nearestMansionXYZ[0]-targetX) + (nearestMansionXYZ[1]-targetY)*(nearestMansionXYZ[1]-targetY) + (nearestMansionXYZ[2]-targetZ)*(nearestMansionXYZ[2]-targetZ);
@@ -632,20 +633,20 @@ public class WriteBookHandler {
         				&& mansionDistSq <= nitwitMax ) {
         			// Mansion may be the closest structure.
         			nitwitMax = mansionDistSq;
-        			closestStructure = "Mansion";
+        			closestStructure = Reference.KEY_Mansion;
         			closestCoords = nearestMansionXYZ;
         		}
 	        	break;
         }
                 
-        if (!closestStructure.equals("")) {
+        if (!closestStructure.equals(Reference.EMPTYSTRING)) {
         	String structureHintPageText = "\n\n" + writeStructureHintPage(closestStructure, closestCoords, villagerProfession, villageCoords, radius, event );
             
             //pagesTag.appendTag(new NBTTagString(structureHintPageText));
         	return structureHintPageText;
         }
         else {
-        	return "";
+        	return Reference.EMPTYSTRING;
         }
 	}
 	
@@ -704,7 +705,7 @@ public class WriteBookHandler {
 	 * This method generates the additional page about a nearby structure
 	 */
 	private static String writeStructureHintPage(String nearbyStructure, int[] structureCoords, int villagerProfession, double[] villageCoords, int villageRadius, EntityInteractEvent event ) {
-		String structureHintPage = "";
+		String structureHintPage = Reference.EMPTYSTRING;
 		Random random = event.entity.worldObj.rand;
 		
 		// Determine the cardinal direction from the coordinates
@@ -731,7 +732,7 @@ public class WriteBookHandler {
 		}
 		
 		boolean isBelowGround=false;
-		if (nearbyStructure.equals("Mineshaft") || nearbyStructure.equals("Stronghold")){
+		if (nearbyStructure.equals(Reference.KEY_Mineshaft) || nearbyStructure.equals(Reference.KEY_Stronghold)){
 			isBelowGround=true;
 		}
 		
@@ -797,7 +798,7 @@ public class WriteBookHandler {
 			//Structure has no name. Generate it here.
 			//VNWorldData data=null;
 			
-			VNWorldDataStructure data = VNWorldDataStructure.forWorld(event.entity.worldObj, "villagenames3_"+nearbyStructure, "NamedStructures");
+			VNWorldDataStructure data = VNWorldDataStructure.forWorld(event.entity.worldObj, Reference.KEY_villagenames_+nearbyStructure, Reference.KEY_NamedStructures);
 
     		int signX = structureCoords[0];
     		int signY = structureCoords[1];
@@ -813,7 +814,9 @@ public class WriteBookHandler {
     		String nameSuffix = structureNameArray[3];
 
     		// Generate banner info specifically to obtain a village color
-    		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(deterministic, -1, -1);
+    		FunctionsVN.VillageType villageType = FunctionsVN.VillageType.getVillageTypeFromBiome(event.entity.worldObj, signX, signZ);
+			villageType = FunctionsVN.VillageType.changeVillageTypeToNullIfDefaultedPlains(villageType, event.entity.worldObj, signX, signZ); // Resets to default color pool if this is a "default" Plains type
+    		Object[] newRandomBanner = BannerGenerator.randomBannerArrays(deterministic, villageType, -1, -1);
 			ArrayList<String> patternArray = (ArrayList<String>) newRandomBanner[0];
 			ArrayList<Integer> colorArray = (ArrayList<Integer>) newRandomBanner[1];
     		int townColorMeta = 15-colorArray.get(0);
@@ -823,31 +826,31 @@ public class WriteBookHandler {
     		NBTTagList nbttaglist = new NBTTagList();
     		
     		NBTTagCompound nbttagcompound1 = new NBTTagCompound();
-            nbttagcompound1.setInteger("signX", signX);
-            nbttagcompound1.setInteger("signY", signY);
-            nbttagcompound1.setInteger("signZ", signZ);
-            nbttagcompound1.setInteger("townColor", townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
-            nbttagcompound1.setInteger("townColor2", townColorMeta2);
-            nbttagcompound1.setString("namePrefix", namePrefix);
-            nbttagcompound1.setString("nameRoot", nameRoot);
-            nbttagcompound1.setString("nameSuffix", nameSuffix);
-            nbttagcompound1.setBoolean("fromEntity", true);
+            nbttagcompound1.setInteger(Reference.KEY_signX, signX);
+            nbttagcompound1.setInteger(Reference.KEY_signY, signY);
+            nbttagcompound1.setInteger(Reference.KEY_signZ, signZ);
+            nbttagcompound1.setInteger(Reference.KEY_townColor, townColorMeta); //In case we want to make clay, carpet, wool, glass, etc
+            nbttagcompound1.setInteger(Reference.KEY_townColor2, townColorMeta2);
+            nbttagcompound1.setString(Reference.KEY_namePrefix, namePrefix);
+            nbttagcompound1.setString(Reference.KEY_nameRoot, nameRoot);
+            nbttagcompound1.setString(Reference.KEY_nameSuffix, nameSuffix);
+            nbttagcompound1.setBoolean(Reference.KEY_fromEntity, true);
             
             nbttaglist.appendTag(nbttagcompound1);
     		
     		// .getTagList() will return all the entries under the specific village name.
     		NBTTagCompound tagCompound = data.getData();
     		
-            data.getData().setTag((namePrefix + " " + nameRoot + " " + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist);
+            data.getData().setTag((namePrefix + Reference.SPACE_1 + nameRoot + Reference.SPACE_1 + nameSuffix).trim() + ", x" + signX + " y" + signY + " z" + signZ, nbttaglist);
             data.markDirty();
 			
-			structureName = structureNameArray[1]+" "+structureNameArray[2]+" "+structureNameArray[3];
+			structureName = structureNameArray[1]+Reference.SPACE_1+structureNameArray[2]+Reference.SPACE_1+structureNameArray[3];
 			structureName = structureName.trim();
 			
 		}
 		else {
 			//Structure has a name. Unpack it here.
-			structureName = structureNameArray[0]+" "+structureNameArray[1]+" "+structureNameArray[2];
+			structureName = structureNameArray[0]+Reference.SPACE_1+structureNameArray[1]+Reference.SPACE_1+structureNameArray[2];
 			structureName = structureName.trim();
 		}
 		
@@ -855,9 +858,9 @@ public class WriteBookHandler {
 		
 		int approxDist2D = (int)Math.round(featureDistance2D/100)*100; //Approximates the distance to the structure
 		
-		String structureString="";
+		String structureString=Reference.EMPTYSTRING;
 		
-		if (nearbyStructure.equals("Village")) {
+		if (nearbyStructure.equals(Reference.KEY_Village)) {
 			String[] structureStringArray = new String[]{
 					"We trade with " + structureName + ", ",
 					"The villagers of this town trade with " + structureName + ", ",
@@ -869,7 +872,7 @@ public class WriteBookHandler {
 				};
 			structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 		}
-		else if (nearbyStructure.equals("Stronghold")) {
+		else if (nearbyStructure.equals(Reference.KEY_Stronghold)) {
 			String[] structureStringArray = new String[]{
 					"We have records of a stronghold, " + structureName + ", ",
 					"An underground fortress, " + structureName + ", is ",
@@ -878,7 +881,7 @@ public class WriteBookHandler {
 				};
 			structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 		}
-		else if (nearbyStructure.equals("Temple")) {
+		else if (nearbyStructure.equals(Reference.KEY_Temple)) {
 			String[] structureStringArray = new String[]{
 					"An abandoned temple called " + structureName + " is ",
 					"A former religious ritual site, " + structureName + ", is ",
@@ -887,7 +890,7 @@ public class WriteBookHandler {
 				};
 			structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 		}
-		else if (nearbyStructure.equals("Mineshaft")) {
+		else if (nearbyStructure.equals(Reference.KEY_Mineshaft)) {
 			String[] structureStringArray = new String[]{
 					"An underground mining site, " + structureName + ", is ",
 					"Previous settlers built an underground mining site, " + structureName + ", ",
@@ -897,7 +900,7 @@ public class WriteBookHandler {
 				};
 			structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 		}
-		else if (nearbyStructure.equals("Monument")) {
+		else if (nearbyStructure.equals(Reference.KEY_Monument)) {
 			String[] structureStringArray = new String[]{
 					"Rumors on the wind speak of a sunken temple, " + structureName + ", ",
 					"There are rumors of " + structureName + ", under the sea, ",
@@ -906,7 +909,7 @@ public class WriteBookHandler {
 				};
 			structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 		}
-		else if (nearbyStructure.equals("Mansion")) {
+		else if (nearbyStructure.equals(Reference.KEY_Mansion)) {
 			String[] structureStringArray = new String[]{
 					"We have records of a cult mansion, " + structureName + ", ",
 					"We have records of a cult operating at " + structureName + ", ",
@@ -922,7 +925,7 @@ public class WriteBookHandler {
 		if (villagerProfession==5) {
 			// Special text for nitwit
 			
-			if (nearbyStructure.equals("Mineshaft")) {
+			if (nearbyStructure.equals(Reference.KEY_Mineshaft)) {
 				String[] structureStringArray = new String[]{
 						"I hear there used to be a mine called " + structureName + ", ",
 						"There used to be a mine over at the old " + structureName + " site, ",
@@ -931,7 +934,7 @@ public class WriteBookHandler {
 					};
 				structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 			}
-			else if (nearbyStructure.equals("Stronghold")) {
+			else if (nearbyStructure.equals(Reference.KEY_Stronghold)) {
 				String[] structureStringArray = new String[]{
 						"I've heard rumors about " + structureName + ", an underground stronghold ",
 						"I get really weird supernatural sensations over at the old " + structureName + 
@@ -939,14 +942,14 @@ public class WriteBookHandler {
 					};
 				structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 			}
-			else if (nearbyStructure.equals("Temple")) {
+			else if (nearbyStructure.equals(Reference.KEY_Temple)) {
 				String[] structureStringArray = new String[]{
 						"In my wanderings I've stumbled upon an abandoned site called "	+ structureName + ", ",
 						"I hear there's a temple or something like that over at the "	+ structureName + " religious site, "
 					};
 				structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 			}
-			else if (nearbyStructure.equals("Village")) {
+			else if (nearbyStructure.equals(Reference.KEY_Village)) {
 				String[] structureStringArray = new String[]{
 						"There is another village named " + structureName + ", ",
 						"Everyone knows about the town of " + structureName + ", ",
@@ -954,7 +957,7 @@ public class WriteBookHandler {
 					};
 				structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 			}
-			else if (nearbyStructure.equals("Monument")) {
+			else if (nearbyStructure.equals(Reference.KEY_Monument)) {
 				String[] structureStringArray = new String[]{
 						"I've heard fishermen mention a sunken monument called " + structureName + ", ",
 						"The darkest sea tales, whispered in hushed tones, mention " + structureName + 
@@ -962,7 +965,7 @@ public class WriteBookHandler {
 					};
 				structureString = structureStringArray[random.nextInt(structureStringArray.length)];
 			}
-			else if (nearbyStructure.equals("Mansion")) {
+			else if (nearbyStructure.equals(Reference.KEY_Mansion)) {
 				String[] structureStringArray = new String[]{
 						"I've heard a lot of very bad things about the cult that practices in "	+ structureName + ", ",
 						"Others don't like to talk about it, but everyone here knows about the eerie cult that gathers at "
@@ -972,7 +975,7 @@ public class WriteBookHandler {
 			}
 		}
 		
-		structureHintPage += "" + structureString;
+		structureHintPage += Reference.EMPTYSTRING + structureString;
 		
 		
 		
@@ -1007,7 +1010,7 @@ public class WriteBookHandler {
 				String approxString = approxStringArray[random.nextInt(approxStringArray.length)];
 				
 				structureHintPage += "located "+approxString;
-				structureHintPage += " "+approxDist2D+" meters ";
+				structureHintPage += Reference.SPACE_1+approxDist2D+" meters ";
 			}
 			else {
 				String[] approxStringArray = new String[]{
@@ -1025,7 +1028,7 @@ public class WriteBookHandler {
 					"to the"
 				};
 			String randomWord = wordArray[random.nextInt(wordArray.length)];
-			structureHintPage += randomWord + " " + directionString + ". ";
+			structureHintPage += randomWord + Reference.SPACE_1 + directionString + ". ";
 			
 		}
 		return structureHintPage;
@@ -1038,7 +1041,7 @@ public class WriteBookHandler {
 	private static String[] tryGetStructureName(String nearbyStructure, int[] structureCoords, EntityInteractEvent event) {
 		
 		// Load in names data
-		VNWorldData data= VNWorldDataStructure.forWorld(event.entity.worldObj, "villagenames3_"+nearbyStructure, "NamedStructures" );
+		VNWorldData data= VNWorldDataStructure.forWorld(event.entity.worldObj, Reference.KEY_villagenames_+nearbyStructure, Reference.KEY_NamedStructures );
 		
 		// .getTagList() will return all the entries under the specific village name.
 		NBTTagCompound tagCompound = data.getData();
@@ -1059,9 +1062,9 @@ public class WriteBookHandler {
             NBTTagCompound tagList = tagCompound.getTagList(townSignEntry, tagCompound.getId()).getCompoundTagAt(0);
             
             // Town's location
-            int featureX = tagList.getInteger("signX");
-            int featureY = tagList.getInteger("signY");
-            int featureZ = tagList.getInteger("signZ");
+            int featureX = tagList.getInteger(Reference.KEY_signX);
+            int featureY = tagList.getInteger(Reference.KEY_signY);
+            int featureZ = tagList.getInteger(Reference.KEY_signZ);
             
             double sdx = featureX - structureCoords[0];
             double sdy = (featureY==64) ? 0.d : featureY - structureCoords[1]; // A signY of 64 likely means it was detected pre-generation.
@@ -1069,9 +1072,9 @@ public class WriteBookHandler {
             
             if ( (sdx*sdx)+(sdy*sdy)+(sdz*sdz) <= 100*100 ) {
             	//This entry has been correctly matched to the structure in question
-                namePrefix = tagList.getString("namePrefix"); 
-                nameRoot = tagList.getString("nameRoot"); 
-                nameSuffix = tagList.getString("nameSuffix"); 
+                namePrefix = tagList.getString(Reference.KEY_namePrefix); 
+                nameRoot = tagList.getString(Reference.KEY_nameRoot); 
+                nameSuffix = tagList.getString(Reference.KEY_nameSuffix); 
             }
             
         }
@@ -1088,7 +1091,7 @@ public class WriteBookHandler {
     	// Load in names data
     	VNWorldData data=null;
     	
-    	data = VNWorldDataStructure.forWorld(world, "villagenames3_"+structureType, "NamedStructures");
+    	data = VNWorldDataStructure.forWorld(world, Reference.KEY_villagenames_+structureType, Reference.KEY_NamedStructures);
     	
     	// .getTagList() will return all the entries under the specific village name.
     	NBTTagCompound tagCompound = data.getData();
@@ -1112,7 +1115,7 @@ public class WriteBookHandler {
     		//The only index that has data is 0:
     		NBTTagCompound tagList = tagCompound.getTagList(featureSignLoc, tagCompound.getId()).getCompoundTagAt(0);
     		
-    		int[] structureCoords = new int[] {tagList.getInteger("signX"), tagList.getInteger("signY"), tagList.getInteger("signZ")};
+    		int[] structureCoords = new int[] {tagList.getInteger(Reference.KEY_signX), tagList.getInteger(Reference.KEY_signY), tagList.getInteger(Reference.KEY_signZ)};
     		
     		// A signY of 64 likely means it was detected pre-generation.
     		// The below code detects if you're in the 3D bounding box if and only if signY is not 64.
@@ -1126,12 +1129,12 @@ public class WriteBookHandler {
     			 && ( structureCoords[1] == 64  ||  (structureCoords[1] >= structureBB[1] && structureCoords[1] <= structureBB[4] ) )
 				) {
     			//This entry has been correctly matched to the structure in question
-    			namePrefix = tagList.getString("namePrefix"); 
-    			nameRoot = tagList.getString("nameRoot"); 
-    			nameSuffix = tagList.getString("nameSuffix"); 
-    			signX = ""+structureCoords[0];
-    			signY = ""+structureCoords[1];
-    			signZ = ""+structureCoords[2];
+    			namePrefix = tagList.getString(Reference.KEY_namePrefix); 
+    			nameRoot = tagList.getString(Reference.KEY_nameRoot); 
+    			nameSuffix = tagList.getString(Reference.KEY_nameSuffix); 
+    			signX = Reference.EMPTYSTRING+structureCoords[0];
+    			signY = Reference.EMPTYSTRING+structureCoords[1];
+    			signZ = Reference.EMPTYSTRING+structureCoords[2];
     		}
     		
     	}

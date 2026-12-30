@@ -1,7 +1,11 @@
 package astrotibs.villagenames.handler;
 
+import java.util.ArrayList;
+
 import astrotibs.villagenames.config.GeneralConfig;
+import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
+import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.item.ModItems;
 import astrotibs.villagenames.utility.FunctionsVN;
@@ -21,7 +25,9 @@ public class ChestLootHandler {
 	private static final int
 	DEFAULT_LOOT_STACK_MINIMUM = 1,
 	DEFAULT_LOOT_STACK_MAXIMUM = 1,
-	DEFAULT_LOOT_STACK_WEIGHT = 1;
+	DEFAULT_LOOT_STACK_WEIGHT = 1,
+	DUMMY_STACK_SIZE = 1
+	;
 
 	private static final Object[][]
 	ARMORER_CHEST_LOOT_ARRAY = new Object[][]{
@@ -59,10 +65,13 @@ public class ChestLootHandler {
 //		{new ItemStack(Items.golden_horse_armor), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, DEFAULT_LOOT_STACK_WEIGHT},
 //		{new ItemStack(Items.diamond_horse_armor), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, DEFAULT_LOOT_STACK_WEIGHT},
 	};
+	
+	public static ArrayList<ItemStack> witcheryBookStoreItemFrameList = new ArrayList<ItemStack>();
+	
 	public static void init()
 	{
 		// Bonus chest
-		ChestGenHooks.addItem("bonusChest", new WeightedRandomChestContent(new ItemStack(ModItems.codex), 1, 1, 1));			
+		ChestGenHooks.addItem("bonusChest", new WeightedRandomChestContent(new ItemStack(ModItems.codex), 1, 1, 1));
 		
 		// Village blacksmiths
 		ChestGenHooks.addItem("villageBlacksmith", new WeightedRandomChestContent(new ItemStack(ModItems.codex), 1, 1, 3));
@@ -90,6 +99,7 @@ public class ChestLootHandler {
 			ChestGenHooks.addItem(Reference.VN_LIBRARY, new WeightedRandomChestContent(new ItemStack(ModItems.codex), 1, 2, 4));
 			ChestGenHooks.addItem(Reference.VN_MASON, new WeightedRandomChestContent(new ItemStack(ModItems.codex), 1, 1, 1));
 			ChestGenHooks.addItem(Reference.VN_TOOLSMITH, new WeightedRandomChestContent(new ItemStack(ModItems.codex), 1, 1, 3));
+			ChestGenHooks.addItem(Reference.THC_WIZARD_TOWER, new WeightedRandomChestContent(new ItemStack(ModItems.codex), 1, 2, 3));
 		}
 	}
 	
@@ -277,6 +287,41 @@ public class ChestLootHandler {
 		{
 			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
 		}
+                
+        
+        // --- Grove House --- //
+        
+        chestGenHooks = ChestGenHooks.getInfo(Reference.VN_GROVE_HOUSE);
+        
+        // Number of stacks in a chest
+        stacks_min=3;
+        stacks_max=8;
+        
+        chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+        
+        // Register chest entries: ItemStack, stackMin, stackMax, weight
+        
+        Block riceCake_HC = Block.getBlockFromName(ModObjects.riceCake_HC);
+        
+        for (Object[] chestItemObject : new Object[][]{
+            {new ItemStack(Items.gold_nugget), 1, 3, DEFAULT_LOOT_STACK_WEIGHT},
+            {new ItemStack(Blocks.yellow_flower), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, 2}, // Dandelion
+            {new ItemStack(Blocks.red_flower, 1, 8), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, DEFAULT_LOOT_STACK_WEIGHT}, // Oxeye Daisy
+            {riceCake_HC==null ? null : new ItemStack(riceCake_HC), 1, 4, 10}, // Harvestcraft rice
+            {new ItemStack(Items.carrot), 1, 3, 2},
+            {new ItemStack(Items.fish, 1, 1), DEFAULT_LOOT_STACK_MINIMUM, 3, 3}, // Raw Salmon
+            {new ItemStack(Items.apple), 1, 2, 2},
+            {new ItemStack(Items.paper), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, 3},
+            {new ItemStack(Items.feather), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, DEFAULT_LOOT_STACK_WEIGHT},
+            {new ItemStack(Items.emerald), 1, 4, 2},
+            {ModObjects.chooseModCherrySapling(), 1, 2, 5},
+            {new ItemStack(Items.fish, 1, 3), DEFAULT_LOOT_STACK_MINIMUM, 1, 1}, // Pufferfish
+            {new ItemStack(Items.dye, 1, 0), DEFAULT_LOOT_STACK_MINIMUM, 1, 2}, // Ink sac
+            {new ItemStack(Items.stick), 2, 2, 5},
+        })
+        {
+            if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+        }
 		
 		
 		// --- Jungle House --- //
@@ -652,6 +697,450 @@ public class ChestLootHandler {
 		stacks_max=8;
 		
 		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+		
+		
+		
+		// ------------------ //
+		// --- Mod chests --- //
+		// ------------------ //
+		
+		
+		// === Dragon Quest Respect Mod === //
+		
+		
+		// -- Pawn Shop -- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.DQRM_PAWN_SHOP);
+		
+		// Number of stacks in a chest
+		stacks_min=3;
+		stacks_max=8;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+				
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		String[] pawnShopItemNames = new String[]{
+			"ItemDounoturugi", // Copper Sword
+			"ItemHeisinoken", // Soldier's Sword
+			"ItemReipia", // Rapier
+			"ItemHaganenoturugi", // Steel Broadsword
+			"ItemMonosasizao", // Bamboo Pole
+			"ItemTakenoyari", // Bamboo Lance
+			"ItemTetunoyari", // Iron Lance
+			"ItemKirapiasu", // Falcon Knife Earring
+			"ItemKudamononaifu", // Paring Knife
+			"ItemSeinarunaifu", // Divine Dagger
+			"ItemTenbinbou", // Carrying Pole
+			"ItemHaganenokon", // Steel Bar
+			"ItemIsinotume", // Stone Claws
+			"ItemMajuunotume", // Beast Claws
+			"ItemTekkoukagi", // Razor Claws
+			"ItemKonbou", // Oaken Club
+			"ItemJaiantokurabu", // Ace of Clubs
+			"ItemHaganenoono", // Steel Axe
+			"ItemKinoono", // Gold Axe
+			"ItemKawanomuti", // Leather Whip
+			"ItemIbaranomuti", // Thorn Whip
+			"ItemSyotobou", // Short Bow
+			"ItemKaryuudonoyumi", // Potshot Bow
+			"ItemBumeran", // Boomerang
+			"ItemBattlefan", // War Fan
+			"ItemTetunoougi", // Iron Fan
+			"ItemHanenoougi", // Feather Fan
+			"ItemMera", // Frizz Wand
+			"ItemGira", // Sizz Wand
+			"ItemHyado", // Crack Wand
+			"ItemIo", // Bang Wand
+			"ItemBagi", // Woosh Wand
+			"ItemHoimi", // Heal Wand
+			"ItemKiari", // Squelch Wand
+
+			"ItemEmbCivilian", // Gadabout's Guide
+			"ItemEmbWarrior", // Warrior's Workbook
+			"ItemEmbFighter", // Martial Artist's Manual
+			"ItemEmbMagician", // Mage's Manual
+			"ItemEmbPriest", // Priest's Primer
+			"ItemEmbMerchant", // Merchant's Measure
+			"ItemEmbThief", // Thief's Theory
+			"ItemEmbFunanori", // Sailor's Scroll
+			"ItemEmbHituzikai", // Shepherd's Sheet
+
+			"ItemMigakizuna", // Glass Frit
+			"ItemTekkouseki", // Alloyed Iron
+			"ItemYougansekinokakera", // Lava Lump
+			"ItemAkaisango", // Crimson Coral
+			"ItemGamanoabura", // Toad Oil
+			"ItemHonehone", // Bone Chimer
+			"ItemKimeranotubasa", // Chimera Wing
+			"ItemKoumorinohane", // Wing of Bat
+			"ItemMajuunokawa", // Magic Beast Hide
+			"ItemMidorinokoke", // Emerald Moss
+			"ItemNebanebazeri", // Wobbly Jelly
+			"ItemNekozuna", // Kitty Litter
+			"ItemTiisaitamasii", // Little Soul
+			"ItemSiroikaigara", // Seashell
+			"ItemSuraimuosyarebana", // Stylish Slime Flower
+			"ItemSuraimuzeri", // Slimedrop
+			"ItemTukemonoisi", // Flintstone
+			"ItemTyounohane", // Butterfly Wing
+			"ItemUsaginosippo", // Rabbit's Tail
+			"ItemYawarakauru", // Lambswool
+
+			"ItemBuilderDama1", // Vocation Temple Blueprint Fragment
+			"ItemBuilderDama2", // Vocation Temple Blueprint Fragment
+			"ItemBuilderDama3", // Vocation Temple Blueprint Fragment
+			"ItemBuilderDama4", // Vocation Temple Blueprint Fragment
+			"ItemBuilderDama5", // Vocation Temple Blueprint Fragment
+			"ItemBuilderDama6", // Vocation Temple Blueprint Fragment
+			"ItemBuilderDama7", // Vocation Temple Blueprint Fragment
+			"ItemBuilderDama8", // Vocation Temple Blueprint Fragment
+			"ItemBuilderDama9", // Vocation Temple Blueprint Fragment
+		};
+		for (String pawnShopItemName : pawnShopItemNames)
+		{
+			Item pawnShopItem = FunctionsVN.getItemFromName((new StringBuilder()).append(ModObjects.DOM_DQR3).append(":").append(pawnShopItemName).toString());
+			if (pawnShopItem != null)
+			{
+				chestGenHooks.addItem(new WeightedRandomChestContent(new ItemStack(pawnShopItem), 1, 1, 1));
+			}
+		}
+		
+		
+		// === Growthcraft === //
+				
+		// --- Apiarist --- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.GC_APIARIST);
+		
+		// Number of stacks in a chest
+		stacks_min=3;
+		stacks_max=8;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+		
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		Item bee_Gc = FunctionsVN.getItemFromName(ModObjects.bee_Grc_Be);
+		Item emptyHoneycomb_Gc = FunctionsVN.getItemFromName(ModObjects.emptyHoneycomb_Grc_Be);
+		Item honeycomb_Gc = FunctionsVN.getItemFromName(ModObjects.honeycomb_Grc_Be);
+		Item honey_Gc = FunctionsVN.getItemFromName(ModObjects.honeyJar_Grc_Be);
+		Item beeBox_Gc = FunctionsVN.getItemFromName(ModObjects.beeBox_Grc_Be);
+		
+		for (Object[] chestItemObject : new Object[][]{
+			{bee_Gc==null ? null : new ItemStack(bee_Gc), 1, 2, 3},
+			{emptyHoneycomb_Gc==null ? null : new ItemStack(emptyHoneycomb_Gc), 1, 3, 5},
+			{honeycomb_Gc==null ? null : new ItemStack(honeycomb_Gc), 1, 3, 5},
+			{honey_Gc==null ? null : new ItemStack(honey_Gc), 1, 1, 10},
+			{beeBox_Gc==null ? null : new ItemStack(beeBox_Gc), 1, 2, 5},
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
+		
+		
+		// === Rats === //
+				
+		// --- Plague Doctor House --- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.RATS_PLAGUE_DOCTOR_HOUSE);
+		
+		// Number of stacks in a chest
+		stacks_min=1;
+		stacks_max=10;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		Item rabbit = FunctionsVN.getItemFromName(ModObjects.rabbitRawEF);
+		ItemStack mutton = ModObjects.chooseModRawMutton();
+		Item contaminatedFood_Rats = FunctionsVN.getItemFromName(ModObjects.contaminatedFood_Rats);
+		Block cheese_Rats = Block.getBlockFromName(ModObjects.cheese_Rats);
+		Item ratPelt_Rats = FunctionsVN.getItemFromName(ModObjects.ratPelt_Rats);
+		Item bundleOfSweetSmellingHerbs_Rats = FunctionsVN.getItemFromName(ModObjects.bundleOfSweetSmellingHerbs_Rats);
+		Item oldTreacle_Rats = FunctionsVN.getItemFromName(ModObjects.oldTreacle_Rats);
+		Block ratCage_Rats = Block.getBlockFromName(ModObjects.ratCage_Rats);
+		Item plaugeLeech_Rats = FunctionsVN.getItemFromName(ModObjects.plagueLeech_Rats);
+		Item plagueStew_Rats_Rats = FunctionsVN.getItemFromName(ModObjects.plagueStew_Rats);
+		Item purifyingLiquid_Rats_Rats = FunctionsVN.getItemFromName(ModObjects.purifyingLiquid_Rats);
+		
+		for (Object[] chestItemObject : new Object[][]{
+			{new ItemStack(Items.wheat_seeds), 1, 10, 45}, 
+			{new ItemStack(Items.pumpkin_seeds), 1, 10, 35}, 
+			{new ItemStack(Items.melon_seeds), 1, 10, 35}, 
+			{new ItemStack(Items.feather), 1, 4, 20}, 
+			{new ItemStack(Items.string), 1, 4, 20}, 
+			{new ItemStack(Items.bone), 1, 4, 10}, 
+			{new ItemStack(Items.egg), 1, 4, 5}, 
+			{new ItemStack(Items.porkchop), 1, 4, 5}, 
+			{new ItemStack(Items.beef), 1, 4, 5}, 
+			{new ItemStack(Items.chicken), 1, 4, 5}, 
+			{rabbit==null ? null : new ItemStack(rabbit), 1, 4, 5},
+			{mutton==null ? null : mutton, 1, 4, 5},
+			{new ItemStack(Items.sugar), 1, 2, 9}, 
+			{new ItemStack(Items.sign), 1, 3, 10}, 
+			{new ItemStack(Items.book), 1, 8, 30}, 
+			{contaminatedFood_Rats==null ? null : new ItemStack(contaminatedFood_Rats), 1, 8, 60},
+			{new ItemStack(Items.apple), 1, 2, 25},
+			{new ItemStack(Blocks.hay_block), 1, 1, 5},
+			{new ItemStack(Items.wheat), 1, 4, 45},
+			{cheese_Rats==null ? null : new ItemStack(cheese_Rats), 1, 2, 5},
+			{ratPelt_Rats==null ? null : new ItemStack(ratPelt_Rats), 1, 2, 15},
+			{bundleOfSweetSmellingHerbs_Rats==null ? null : new ItemStack(bundleOfSweetSmellingHerbs_Rats), 1, 3, 60},
+			{oldTreacle_Rats==null ? null : new ItemStack(oldTreacle_Rats), 1, 3, 50},
+			{ratCage_Rats==null ? null : new ItemStack(ratCage_Rats), 1, 2, 5},
+			{plaugeLeech_Rats==null ? null : new ItemStack(plaugeLeech_Rats), 1, 1, 50},
+			{plagueStew_Rats_Rats==null ? null : new ItemStack(plagueStew_Rats_Rats), 1, 1, 25},
+			{purifyingLiquid_Rats_Rats==null ? null : new ItemStack(purifyingLiquid_Rats_Rats), 1, 1, 15},
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
+		
+		
+		// === Thaumcraft === //
+		
+		// --- Wizard Tower --- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.THC_WIZARD_TOWER);
+		
+		// Number of stacks in a chest
+		stacks_min=4;
+		stacks_max=9;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+		
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		Item blockJar_Thc = FunctionsVN.getItemFromName(ModObjects.blockJar_Thc);
+		Item nugget_Thc = FunctionsVN.getItemFromName(ModObjects.ItemNugget_Thc);
+		Item resource_Thc = FunctionsVN.getItemFromName(ModObjects.ItemResource_Thc);
+		Item shard_Thc = FunctionsVN.getItemFromName(ModObjects.ItemShard_Thc);
+		Item thaumonomicon_Thc = FunctionsVN.getItemFromName(ModObjects.ItemThaumonomicon_Thc);
+		Item wandcap_Thc = FunctionsVN.getItemFromName(ModObjects.WandCap_Thc);
+		
+		for (Object[] chestItemObject : new Object[][]{
+			{new ItemStack(Items.glowstone_dust), 1, 3, 3},
+			{new ItemStack(Items.glass_bottle), 1, 5, 10},
+			{new ItemStack(Items.gold_nugget), 1, 3, 5},
+			{new ItemStack(Items.fire_charge), 1, 1, 5},
+			{new ItemStack(Items.skull), 1, 1, 3},
+			{resource_Thc==null ? null : new ItemStack(resource_Thc, DUMMY_STACK_SIZE, 9), 1, 3, 20}, // 9 is Knowledge Fragment
+			{resource_Thc==null ? null : new ItemStack(resource_Thc, DUMMY_STACK_SIZE, 0), 1, 1, 5}, // 0 is Alumentum
+			{resource_Thc==null ? null : new ItemStack(resource_Thc, DUMMY_STACK_SIZE, 1), 1, 1, 5}, // 1 is Nitor
+			{resource_Thc==null ? null : new ItemStack(resource_Thc, DUMMY_STACK_SIZE, 2), 1, 2, 5}, // 2 is Thaumium Ingot
+			{thaumonomicon_Thc==null ? null : new ItemStack(thaumonomicon_Thc), 1, 1, 20}, // Thaumonomicon
+			{nugget_Thc==null ? null : new ItemStack(nugget_Thc, DUMMY_STACK_SIZE, 5), 1, 1, 1}, // 5 is Quicksilver droplet
+			{resource_Thc==null ? null : new ItemStack(resource_Thc, DUMMY_STACK_SIZE, 3), 1, 1, 1}, // 3 is Quicksilver
+			{resource_Thc==null ? null : new ItemStack(resource_Thc, DUMMY_STACK_SIZE, 4), 1, 1, 4}, // 4 is Magic Tallow
+			{resource_Thc==null ? null : new ItemStack(resource_Thc, DUMMY_STACK_SIZE, 6), 1, 3, 2}, // 6 is Amber
+			{shard_Thc==null ? null : new ItemStack(shard_Thc, DUMMY_STACK_SIZE, 0), 1, 3, 2}, // 0 is Air Shard
+			{shard_Thc==null ? null : new ItemStack(shard_Thc, DUMMY_STACK_SIZE, 1), 1, 3, 2}, // 1 is Fire Shard
+			{shard_Thc==null ? null : new ItemStack(shard_Thc, DUMMY_STACK_SIZE, 2), 1, 3, 2}, // 2 is Water Shard
+			{shard_Thc==null ? null : new ItemStack(shard_Thc, DUMMY_STACK_SIZE, 3), 1, 3, 2}, // 3 is Earth Shard
+			{shard_Thc==null ? null : new ItemStack(shard_Thc, DUMMY_STACK_SIZE, 4), 1, 3, 2}, // 4 is Order Shard
+			{shard_Thc==null ? null : new ItemStack(shard_Thc, DUMMY_STACK_SIZE, 5), 1, 3, 2}, // 5 is Entropy Shard
+			{wandcap_Thc==null ? null : new ItemStack(wandcap_Thc, DUMMY_STACK_SIZE, 0), 2, 2, 10}, // 0 is Iron Cap
+			{blockJar_Thc==null ? null : new ItemStack(blockJar_Thc, DUMMY_STACK_SIZE, 0), 1, 1, 3}, // 0 is Warded Jar
+			{dustyBook_LB==null ? null : new ItemStack(dustyBook_LB), DEFAULT_LOOT_STACK_MINIMUM, DEFAULT_LOOT_STACK_MAXIMUM, 2}, // Lost Book
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
+		
+		// --- Special frog --- //
+		chestGenHooks = ChestGenHooks.getInfo(Reference.THC_WIZARD_TOWER_MIS_HOP);
+		
+		// Number of stacks in a chest
+		stacks_min=1;
+		stacks_max=1;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+		
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		Item frogRawHC = FunctionsVN.getItemFromName(ModObjects.frogRaw_HC);
+		
+		for (Object[] chestItemObject : new Object[][]{
+			{frogRawHC==null ? null : new ItemStack(frogRawHC), 1, 1, 1},
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
+		
+		
+		// --- Bank --- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.THC_BANK);
+		
+		// Number of stacks in a chest
+		stacks_min=3;
+		stacks_max=8;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+		
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		Item baubleBlanks_Thc = FunctionsVN.getItemFromName(ModObjects.ItemBaubleBlanks_Thc);
+		
+		for (Object[] chestItemObject : new Object[][]{
+			{ModObjects.chooseModIronNugget(), 1, 2, 2}, 
+			{new ItemStack(Items.iron_ingot), 1, 1, 4}, 
+			{new ItemStack(Items.gold_nugget), 1, 3, 5}, 
+			{new ItemStack(Items.gold_ingot), 1, 2, 6}, 
+//			{new ItemStack(Items.golden_apple), 1, 1, 1}, 
+//			{new ItemStack(Items.golden_carrot), 1, 1, 1}, 
+			{new ItemStack(Items.emerald), 1, 3, 6}, 
+			{new ItemStack(Items.diamond), 1, 1, 1}, 
+			{resource_Thc==null ? null : new ItemStack(resource_Thc, DUMMY_STACK_SIZE, 18), 1, 3, 15}, // 18 is Gold Coin
+			{nugget_Thc==null ? null : new ItemStack(nugget_Thc, DUMMY_STACK_SIZE, 6), 1, 2, 1}, // 6 is Thaumium Nugget
+			{baubleBlanks_Thc==null ? null : new ItemStack(baubleBlanks_Thc, DUMMY_STACK_SIZE, 1), 1, 1, 2}, // 1 is Mundane Ring
+//			{resource_Thc==null ? null : new ItemStack(baubleBlanks_Thc, DUMMY_STACK_SIZE, 2), 1, 1, 1}, // 2 is Mundane Belt
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
+		
+		
+		// === Witchery === //
+		
+		// --- Witch Shack --- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.WY_WITCH_SHACK);
+		
+		// Number of stacks in a chest
+		stacks_min=1;
+		stacks_max=3;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+		
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		Item ingredient_Wy = FunctionsVN.getItemFromName(ModObjects.ingredient_Wy);
+		
+		for (Object[] chestItemObject : new Object[][]{
+			{new ItemStack(Items.glass_bottle), 1, 1, 10}, 
+			{new ItemStack(Items.bread), 1, 3, 15},  
+			{new ItemStack(Items.apple), 1, 3, 15},  
+			{new ItemStack(Items.cooked_fished), 1, 3, 10},  
+			{new ItemStack(Blocks.sapling, DUMMY_STACK_SIZE, 1), 1, 1, 15},  
+			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 63), 1, 3, 15}, // 63 is Rowan Berries
+			{new ItemStack(Items.iron_shovel), 1, 1, 5},  
+			{new ItemStack(Items.iron_pickaxe), 1, 1, 5},  
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
+		
+		
+		// --- Apothecary --- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.WY_APOTHECARY);
+		
+		// Number of stacks in a chest
+		stacks_min=2;
+		stacks_max=5;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+		
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		Item waterDiviner_Wy = FunctionsVN.getItemFromName(ModObjects.waterDiviner_Wy);
+		Item poppet_Wy = FunctionsVN.getItemFromName(ModObjects.poppet_Wy);
+		for (Object[] chestItemObject : new Object[][]{
+			{new ItemStack(Items.diamond), 1, 2, 3},
+			{new ItemStack(Items.glass_bottle), 1, 10, 10},
+			{new ItemStack(Items.gold_ingot), 1, 3, 5},
+			{new ItemStack(Items.bread), 1, 3, 15},
+			{new ItemStack(Items.apple), 1, 3, 15},
+			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 14), 1, 5, 5}, // 14 is Mutandis
+			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 24), 1, 5, 5}, // 24 is Wool of Bat
+			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 25), 1, 5, 5}, // 25 is Tongue of Dog
+			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 63), 1, 5, 5}, // 63 is Rowan Berries
+			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 66), 1, 1, 3}, // 66 is Spectral Dust
+			{new ItemStack(Items.clay_ball), 4, 10, 6},
+			{new ItemStack(Items.skull), 1, 1, 1},
+			{new ItemStack(Blocks.sapling, DUMMY_STACK_SIZE, 0), 3, 7, 5},
+			{waterDiviner_Wy==null ? null : new ItemStack(waterDiviner_Wy, DUMMY_STACK_SIZE, 0), 1, 1, 1},
+			{poppet_Wy==null ? null : new ItemStack(poppet_Wy, DUMMY_STACK_SIZE, 3), 1, 1, 1}, // 3 = Fire Protection Poppet
+			{poppet_Wy==null ? null : new ItemStack(poppet_Wy, DUMMY_STACK_SIZE, 8), 1, 1, 1}, // 8 = Voodoo Poppet
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
+		
+		
+		// --- Book Store --- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.WY_BOOK_STORE);
+		
+		// Number of stacks in a chest
+		stacks_min=5;
+		stacks_max=10;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+		
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		for (Object[] chestItemObject : new Object[][]{
+			{new ItemStack(Items.book), 1, 1, 1},
+			{ingredient_Wy==null ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 160), 1, 1, 3}, // 160 is Torn Page
+			// Suppress Torn Page if this option is on
+			{ingredient_Wy==null || ModComponentConfigHandler.witcherySuppressVampireBook ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 160), 1, 1, 2}, // 160 is Torn Page
+			{ingredient_Wy==null || ModComponentConfigHandler.witcherySuppressVampireBook ? null : new ItemStack(ingredient_Wy, DUMMY_STACK_SIZE, 160), 1, 1, 1}, // 160 is Torn Page
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
+		
+		// Now, add all books from the configs
+		String[] townBooksStringList = ModConfigs.witcheryTownBooks;
+		if (townBooksStringList!=null)
+		{
+			for(int i = 0; i < townBooksStringList.length; i++)
+	        {
+	        	String townBookString = townBooksStringList[i].trim();
+
+				try
+				{
+					String parseBookString = townBookString;
+					int meta = 0;
+					
+					// If there is a comma, interpret this as a separator for the meta value
+					int comma_position = townBookString.lastIndexOf(44);
+					if(comma_position >= 0)
+					{
+						parseBookString = townBookString.substring(0, comma_position);
+						String item = townBookString.substring(comma_position + 1);
+						meta = Integer.parseInt(item);
+					}
+					
+					Item item = FunctionsVN.getItemFromName(parseBookString);
+					if(item != null) {chestGenHooks.addItem(new WeightedRandomChestContent(item, meta, 1, 1, 1));}
+				}
+				catch (Throwable throwable) {}
+	        }
+		}
+        
+		
+		// --- Keep --- //
+		
+		chestGenHooks = ChestGenHooks.getInfo(Reference.WY_KEEP);
+		
+		// Number of stacks in a chest
+		stacks_min=3;
+		stacks_max=8;
+		
+		chestGenHooks.setMin(stacks_min); chestGenHooks.setMax(stacks_max+1);
+				
+		// Register chest entries: ItemStack, stackMin, stackMax, weight
+		for (Object[] chestItemObject : new Object[][]{
+			{new ItemStack(Items.gold_ingot), 1, 6, 10}, 
+			{new ItemStack(Items.gold_nugget), 1, 15, 20}, 
+			{new ItemStack(Items.golden_axe), 1, 1, 5}, 
+			{new ItemStack(Items.golden_sword), 1, 1, 5}, 
+			{new ItemStack(Items.golden_chestplate), 1, 1, 5}, 
+			{new ItemStack(Items.golden_helmet), 1, 1, 5}, 
+			{new ItemStack(Items.golden_leggings), 1, 1, 5}, 
+			{new ItemStack(Items.golden_boots), 1, 1, 5}, 
+			{new ItemStack(Items.diamond_horse_armor), 1, 1, 1}, 
+			{new ItemStack(Items.golden_horse_armor), 1, 1, 1},
+		})
+		{
+			if (chestItemObject[0] != null) {chestGenHooks.addItem(new WeightedRandomChestContent((ItemStack)chestItemObject[0], (Integer)chestItemObject[1], (Integer)chestItemObject[2], (Integer)chestItemObject[3]));}
+		}
 	}
 	
 	public static String getGenericLootForVillageType(FunctionsVN.VillageType villageType)
@@ -666,6 +1155,7 @@ public class ChestLootHandler {
 		case SNOWY:   return Reference.VN_SNOWY_HOUSE;
 		case JUNGLE:  return Reference.VN_JUNGLE_HOUSE;
 		case SWAMP:   return Reference.VN_SWAMP_HOUSE;
+        case GROVE:   return Reference.VN_GROVE_HOUSE;
 		}
 	}
 }

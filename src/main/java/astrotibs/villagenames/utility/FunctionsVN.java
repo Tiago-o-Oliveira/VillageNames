@@ -4,16 +4,22 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Random;
 
 import javax.annotation.Nullable;
 
 import astrotibs.villagenames.VillageNames;
 import astrotibs.villagenames.config.GeneralConfig;
+import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.ieep.ExtendedVillager;
 import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.mixins.early.AccessorEntityVillager;
+import net.minecraft.block.Block;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -24,10 +30,13 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
@@ -36,13 +45,13 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
+import net.minecraftforge.common.ChestGenHooks;
 
 public class FunctionsVN
 {
-	// Represents the 1.14+ village types
 	public static enum VillageType
 	{
-		PLAINS, DESERT, TAIGA, SAVANNA, SNOWY, JUNGLE, SWAMP;
+		PLAINS, DESERT, TAIGA, SAVANNA, SNOWY, JUNGLE, SWAMP, GROVE;
 		
 		/**
 		 * Determine the biometype to generate village buildings
@@ -52,44 +61,77 @@ public class FunctionsVN
 			BiomeGenBase biome = world.getBiomeGenForCoords(posX, posZ);
 			return getVillageTypeFromBiome(biome);
 		}
+		
 		public static VillageType getVillageTypeFromBiome(WorldChunkManager worldChunkManager, int posX, int posZ)
 		{
 			BiomeGenBase biome = worldChunkManager.getBiomeGenAt(posX, posZ);
 			return getVillageTypeFromBiome(biome);
 		}
+		
 		public static VillageType getVillageTypeFromBiome(BiomeGenBase biome)
 		{
 			BiomeDictionary.Type[] typeTags = BiomeDictionary.getTypesForBiome(biome);
+			List<BiomeDictionary.Type> typeTagsList = Arrays.asList(typeTags);
+			
+			// For testing purposes
+//			if (true) {return GROVE;}
 			
 			// Ordered by personal priority. The first of these to be fulfilled gets returned
-			if (biome.biomeName.toLowerCase().contains("taiga")) {return TAIGA;}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.CONIFEROUS) {return TAIGA;}}
-			if (biome.biomeName.toLowerCase().contains("savanna")) {return SAVANNA;}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.SAVANNA) {return SAVANNA;}}
-			
-			// Snow is only returned if there are no trees and it's a wasteland:
-			boolean isSnowy = false;
-			boolean isWasteland = false;
-			for (BiomeDictionary.Type type : typeTags)
+			if (typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS) || biome.biomeName.toLowerCase().contains("taiga"))
 			{
-				if (type==BiomeDictionary.Type.SNOWY) {isSnowy=true;}
-				if (type==BiomeDictionary.Type.WASTELAND) {isWasteland=true;}
-				if (type==BiomeDictionary.Type.DENSE || type==BiomeDictionary.Type.FOREST || type==BiomeDictionary.Type.LUSH || type==BiomeDictionary.Type.SPARSE) {isSnowy=false; isWasteland=false; break;}
+				return TAIGA;
 			}
-			if (isSnowy && isWasteland) {return SNOWY;}
 			
-			if (biome.biomeName.toLowerCase().contains("desert")) {return DESERT;}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.SANDY) {return DESERT;}}
-			if (biome.biomeName.toLowerCase().contains("jungle")) {return JUNGLE;}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.JUNGLE) {return JUNGLE;}}
-			if (biome.biomeName.toLowerCase().contains("swamp")) {return SWAMP;}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.SWAMP) {return SWAMP;}}
+			if (typeTagsList.contains(BiomeDictionary.Type.SAVANNA) || biome.biomeName.toLowerCase().contains("savanna"))
+			{
+				return SAVANNA;
+			}
+			
+			// Snowy is only returned if it's snowy and there's no significant growth:
+			if (typeTagsList.contains(BiomeDictionary.Type.SNOWY)
+			        && !listContainsAny(typeTagsList, 
+			                BiomeDictionary.Type.HOT, 
+			                BiomeDictionary.Type.DENSE, 
+			                BiomeDictionary.Type.SAVANNA, 
+			                BiomeDictionary.Type.CONIFEROUS, 
+			                BiomeDictionary.Type.JUNGLE, 
+			                BiomeDictionary.Type.LUSH, 
+			                BiomeDictionary.Type.MUSHROOM, 
+			                BiomeDictionary.Type.FOREST
+			                )
+					)
+			{
+				return SNOWY;
+			}
+			
+			if ((typeTagsList.contains(BiomeDictionary.Type.JUNGLE) || biome.biomeName.toLowerCase().contains("jungle")) && !typeTagsList.contains(BiomeDictionary.Type.DRY))
+			{
+				return JUNGLE;
+			}
+			
+			if (typeTagsList.contains(BiomeDictionary.Type.SWAMP) || stringContainsAnySubstring(biome.biomeName.toLowerCase(), "swamp", "mangrove"))
+			{
+				return SWAMP;
+			}
+			
+			if (typeTagsList.contains(BiomeDictionary.Type.SANDY) || biome.biomeName.toLowerCase().contains("desert"))
+			{
+				return DESERT;
+			}
+			
+			if ((biome.biomeName.toLowerCase().contains("grove") && !biome.biomeName.toLowerCase().contains("mangrove")) 
+			        || stringContainsAnySubstring(biome.biomeName.toLowerCase(), "cherry", "sakura", "oriental", "japanese"))
+			{
+				return GROVE;
+			}
 			
 			// If none apply, send back Plains
 			return PLAINS;
 		}
+		
 		public static VillageType getVillageTypeFromName(String name, VillageType defaultType)
 		{
+//			if (true) {return GROVE;}
 			if (name.toUpperCase().equals("PLAINS"))       {return PLAINS;}
 			else if (name.toUpperCase().equals("DESERT"))  {return DESERT;}
 			else if (name.toUpperCase().equals("TAIGA"))   {return TAIGA;}
@@ -97,14 +139,47 @@ public class FunctionsVN
 			else if (name.toUpperCase().equals("SNOWY"))   {return SNOWY;}
 			else if (name.toUpperCase().equals("JUNGLE"))  {return JUNGLE;}
 			else if (name.toUpperCase().equals("SWAMP"))   {return SWAMP;}
+			else if (name.toUpperCase().equals("GROVE"))   {return GROVE;}
 			return defaultType;
+		}
+		
+		/**
+		 * Pass a village type and location through this method to return null if the input is PLAINS but a villager would not be flagged for the "plains" outfit,
+		 * indicating that PLAINS was set as the default rather than the village actually being in the plains.
+		 * Otherwise, this will return the input unmodified.
+		 */
+		public static VillageType changeVillageTypeToNullIfDefaultedPlains (VillageType villageType, World world, int x, int z)
+		{
+			if (
+	        		villageType == FunctionsVN.VillageType.PLAINS
+	        		&& FunctionsVN.biomeToSkinType(world.getBiomeGenForCoords(x, z)) != 0 // i.e., this would not result in a "plains" outfit for a villager spawning here
+	        		) {return null;}
+			
+			return villageType;
 		}
 	}
 	
 	public static enum MaterialType
 	{
-		OAK, SPRUCE, BIRCH, JUNGLE, ACACIA, DARK_OAK,
-		SAND, MESA, SNOW, MUSHROOM; // Added three more for special non-wood cases
+		OAK(0), 
+		SPRUCE(1), 
+		BIRCH(2), 
+		JUNGLE(3), 
+		ACACIA(4), 
+		DARK_OAK(5),
+		SAND(3), 
+		MESA(0), 
+		SNOW(1), 
+		MUSHROOM(0), 
+		BAMBOO(9),
+		CHERRY(10); 
+		
+		public final int woodMeta;
+		
+		private MaterialType(int woodMeta)
+		{
+			this.woodMeta = woodMeta;
+		}
 		
 		/**
 		 * Determine the wood type to return for a given biome
@@ -121,30 +196,80 @@ public class FunctionsVN
 		}
 		public static MaterialType getMaterialTemplateForBiome(BiomeGenBase biome)
 		{
-			if (biome.biomeName.toLowerCase().contains("birch")) {return BIRCH;}
-			if (biome.biomeName.toLowerCase().contains("roofed forest")) {return DARK_OAK;}
+			List<BiomeDictionary.Type> typeTagsList = Arrays.asList(BiomeDictionary.getTypesForBiome(biome));
 			
-			BiomeDictionary.Type[] typeTags = BiomeDictionary.getTypesForBiome(biome);
-			if (biome.biomeName.toLowerCase().contains("taiga")) {return SPRUCE;}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.CONIFEROUS) {return SPRUCE;}}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.JUNGLE) {return JUNGLE;}}
-			if (biome.biomeName.toLowerCase().contains("savanna")) {return ACACIA;}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.SAVANNA) {return ACACIA;}}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.MESA) {return MESA;}}
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.MUSHROOM) {return MUSHROOM;}}
+			// FORCE NEW TYPES FOR TESTING
+//			if (true)
+//			{
+//				return CHERRY;
+//			}
 			
-			// Snow is only returned if there are no trees and it's a wasteland:
-			boolean isSnowy = false;
-			boolean isWasteland = false;
-			for (BiomeDictionary.Type type : typeTags)
+			if (biome.biomeName.toLowerCase().contains("birch"))
 			{
-				if (type==BiomeDictionary.Type.SNOWY) {isSnowy=true;}
-				if (type==BiomeDictionary.Type.WASTELAND) {isWasteland=true;}
-				if (type==BiomeDictionary.Type.DENSE || type==BiomeDictionary.Type.FOREST || type==BiomeDictionary.Type.LUSH || type==BiomeDictionary.Type.SPARSE) {isSnowy=false; isWasteland=false; break;}
+				return BIRCH;
 			}
-			if (isSnowy && isWasteland) {return SNOW;}
 			
-			for (BiomeDictionary.Type type : typeTags) {if (type==BiomeDictionary.Type.SANDY) {return SAND;}}
+			if (biome.biomeName.toLowerCase().contains("bamboo"))
+			{
+				return BAMBOO;
+			}
+			
+			if (stringContainsAnySubstring(biome.biomeName.toLowerCase(), "cherry", "sakura"))
+            {
+                return CHERRY;
+            }
+			
+			if (stringContainsAnySubstring(lowercaseAlphanumericString(biome.biomeName), "roofedforest", "darkoak"))
+			{
+				return DARK_OAK;
+			}
+			
+			if (typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS) || biome.biomeName.toLowerCase().contains("taiga"))
+			{
+				return SPRUCE;
+			}
+            
+            if ((typeTagsList.contains(BiomeDictionary.Type.JUNGLE) || biome.biomeName.toLowerCase().contains("jungle")) && !typeTagsList.contains(BiomeDictionary.Type.DRY))
+			{
+				return JUNGLE;
+			}
+			
+			if (typeTagsList.contains(BiomeDictionary.Type.SAVANNA) || biome.biomeName.toLowerCase().contains("savanna"))
+			{
+				return ACACIA;
+			}
+			
+			if (typeTagsList.contains(BiomeDictionary.Type.MESA))
+			{
+				return MESA;
+			}
+			
+			if (typeTagsList.contains(BiomeDictionary.Type.MUSHROOM))
+			{
+				return MUSHROOM;
+			}
+			
+			// Snowy is only returned if it's snowy and there's no significant growth:
+			if (typeTagsList.contains(BiomeDictionary.Type.SNOWY)
+	                 && !listContainsAny(typeTagsList, 
+	                            BiomeDictionary.Type.HOT, 
+	                            BiomeDictionary.Type.DENSE, 
+	                            BiomeDictionary.Type.SAVANNA, 
+	                            BiomeDictionary.Type.CONIFEROUS, 
+	                            BiomeDictionary.Type.JUNGLE, 
+	                            BiomeDictionary.Type.LUSH, 
+	                            BiomeDictionary.Type.MUSHROOM, 
+	                            BiomeDictionary.Type.FOREST
+	                            )
+					)
+			{
+				return SNOW;
+			}
+			
+			if (typeTagsList.contains(BiomeDictionary.Type.SANDY))
+			{
+				return SAND;
+			}
 			
 			// If none apply, send back Oak
 			return OAK;
@@ -161,6 +286,8 @@ public class FunctionsVN
 			else if (name.toUpperCase().equals("MESA"))     {return MESA;}
 			else if (name.toUpperCase().equals("SNOW"))     {return SNOW;}
 			else if (name.toUpperCase().equals("MUSHROOM")) {return MUSHROOM;}
+			else if (name.toUpperCase().equals("BAMBOO"))   {return BAMBOO;}
+			else if (name.toUpperCase().equals("CHERRY"))   {return CHERRY;}
 			return defaultType;
 		}
 	}
@@ -181,81 +308,99 @@ public class FunctionsVN
 	{
 		// Get a list of tags for this biome
 		BiomeDictionary.Type[] typeTags = BiomeDictionary.getTypesForBiome(biome);
-		List typeList = Arrays.asList(typeTags);
+		List<BiomeDictionary.Type> typeTagsList = Arrays.asList(typeTags);
 		
 		// Now check the type list against a series of conditions to determine which biome skin int to return.
 		// These are arranged in priority order.
 		
-		// Nether type (13)
-		if(typeList.contains(BiomeDictionary.Type.NETHER)) {return 13;}
+		if (typeTagsList.contains(BiomeDictionary.Type.NETHER))
+		{
+		    return 13; // Nether
+		}
 				
-		// End type (12)
-		if(typeList.contains(BiomeDictionary.Type.END)) {return 12;}
+		if (typeTagsList.contains(BiomeDictionary.Type.END))
+		{
+		    return 12; // End
+		}
 				
-		// Snow type (11)
-		if(typeList.contains(BiomeDictionary.Type.SNOWY)) {return 11;}
+        if (typeTagsList.contains(BiomeDictionary.Type.MUSHROOM))
+        {
+            return 10; // Mushroom
+        }
 		
-		// Mushroom type (10)
-		if(typeList.contains(BiomeDictionary.Type.MUSHROOM)) {return 10;}
+        if ((biome.biomeName.toLowerCase().contains("grove") && !biome.biomeName.toLowerCase().contains("mangrove"))
+                || stringContainsAnySubstring(biome.biomeName.toLowerCase(), "cherry", "sakura", "oriental", "japanese"))
+        {
+            return 14; // Grove
+        }
 		
-		// Savanna type (9)
-		if(typeList.contains(BiomeDictionary.Type.HOT) && typeList.contains(BiomeDictionary.Type.MUSHROOM)) {return 9;}
+		if (typeTagsList.contains(BiomeDictionary.Type.SNOWY) && !typeTagsList.contains(BiomeDictionary.Type.HOT))
+		{
+		    return 11; // Snowy
+		}
 		
-		// Desert type (8)
-		if(
-				typeList.contains(BiomeDictionary.Type.SANDY)
+		if (typeTagsList.contains(BiomeDictionary.Type.SAVANNA) || biome.biomeName.toLowerCase().contains("savanna"))
+		{
+		    return 9; // Savanna
+		}
+		
+		if (
+				typeTagsList.contains(BiomeDictionary.Type.SANDY)
 				&& (
-						(typeList.contains(BiomeDictionary.Type.HOT) && typeList.contains(BiomeDictionary.Type.DRY))
-						|| (typeList.contains(BiomeDictionary.Type.MESA))
+						(typeTagsList.contains(BiomeDictionary.Type.HOT) && typeTagsList.contains(BiomeDictionary.Type.DRY))
+						|| (typeTagsList.contains(BiomeDictionary.Type.MESA))
 						)
 				)
 		{
-			return 8;
+			return 8; // Desert
 		}
 				
-		// Taiga type (7)
-		if(typeList.contains(BiomeDictionary.Type.CONIFEROUS)) {return 7;}
-		
-		// Swamp type (6)
-		if(typeList.contains(BiomeDictionary.Type.SWAMP)) {return 6;}
-		
-		// Jungle type (5)
-		if(
-				typeList.contains(BiomeDictionary.Type.JUNGLE)
-				&& (typeList.contains(BiomeDictionary.Type.WET) || typeList.contains(BiomeDictionary.Type.LUSH) || typeList.contains(BiomeDictionary.Type.DENSE))
-				&& !(typeList.contains(BiomeDictionary.Type.COLD) || typeList.contains(BiomeDictionary.Type.SPARSE) || typeList.contains(BiomeDictionary.Type.DEAD))
-				)
+		if (typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS) || biome.biomeName.toLowerCase().contains("taiga"))
 		{
-			return 5;
+		    return 7; // Taiga
 		}
 		
-		// Aquatic type (4)
-		if(typeList.contains(BiomeDictionary.Type.OCEAN) || typeList.contains(BiomeDictionary.Type.RIVER) || typeList.contains(BiomeDictionary.Type.BEACH)) {return 4;}
-		
-		// Magical type (1)
-		if(
-				typeList.contains(BiomeDictionary.Type.MAGICAL)
-				&& !(typeList.contains(BiomeDictionary.Type.DEAD) || typeList.contains(BiomeDictionary.Type.SPOOKY))
-				)
+		if (typeTagsList.contains(BiomeDictionary.Type.SWAMP) || stringContainsAnySubstring(biome.biomeName.toLowerCase(), "swamp", "mangrove"))
 		{
-			return 1;
+		    return 6; // Swamp
 		}
 		
-		// Highland type (2)
-		if(typeList.contains(BiomeDictionary.Type.MOUNTAIN)) {return 2;}
-				
-		// Forest type (3)
-		if(
-				typeList.contains(BiomeDictionary.Type.FOREST)
-				&& !(typeList.contains(BiomeDictionary.Type.DEAD))
-				&& (typeList.contains(BiomeDictionary.Type.DENSE) || !typeList.contains(BiomeDictionary.Type.SPARSE))
-				)
+		if ((typeTagsList.contains(BiomeDictionary.Type.JUNGLE) || biome.biomeName.toLowerCase().contains("jungle")) && !typeTagsList.contains(BiomeDictionary.Type.DRY))
 		{
-			return 3;
+			return 5; // Jungle
 		}
 		
-		// Plains type (0)
-		if(typeList.contains(BiomeDictionary.Type.PLAINS)) {return 0;}
+		if (listContainsAny(typeTagsList, BiomeDictionary.Type.OCEAN, BiomeDictionary.Type.RIVER, BiomeDictionary.Type.BEACH))
+		{
+		    return 4; // Aquatic
+		}
+		
+		if (
+				typeTagsList.contains(BiomeDictionary.Type.MAGICAL)
+				&& !listContainsAny(typeTagsList, BiomeDictionary.Type.DEAD, BiomeDictionary.Type.SPOOKY)
+				)
+		{
+			return 1; // Magical
+		}
+		
+		if (typeTagsList.contains(BiomeDictionary.Type.MOUNTAIN))
+		{
+		    return 2; // Highland
+		}
+		
+		if (
+				typeTagsList.contains(BiomeDictionary.Type.FOREST)
+				&& !typeTagsList.contains(BiomeDictionary.Type.DEAD)
+				&& (typeTagsList.contains(BiomeDictionary.Type.DENSE) || !typeTagsList.contains(BiomeDictionary.Type.SPARSE))
+				)
+		{
+			return 3; // Forest
+		}
+		
+		if (typeTagsList.contains(BiomeDictionary.Type.PLAINS))
+		{
+		    return 0; // Plains
+		}
 		
 		// In case none of these ticked off, return -1.
 		return -1;
@@ -816,7 +961,7 @@ public class FunctionsVN
         if (!nbttagcompound.hasKey("display", 10)) {nbttagcompound.setTag("display", tagcompounddisplay);}
         
         // Apply the color
-        tagcompounddisplay.setInteger("color", colorInt);
+        tagcompounddisplay.setInteger(Reference.KEY_color, colorInt);
         
         return colorizableitemstack;
     }
@@ -951,7 +1096,10 @@ public class FunctionsVN
      */
     public static Object weightedRandom(Object elementArray, double[] weightArray, Random random)
     {
-    	if (Array.getLength(elementArray) != weightArray.length) {return null;}
+    	if (Array.getLength(elementArray) != weightArray.length)
+    	{
+    		throw new IllegalArgumentException("FunctionsVN.weightedRandom() was called with an element array of length " + Array.getLength(elementArray) + " and a weightArray of length " + weightArray.length);
+    	}
     	else
     	{
     		// Compute the total weight of all items together
@@ -1000,71 +1148,78 @@ public class FunctionsVN
 	{
 		// Get a list of tags for this biome
 		BiomeDictionary.Type[] typeTags = BiomeDictionary.getTypesForBiome(biome);
-		List typeList = Arrays.asList(typeTags);
+		String biomeName = biome.biomeName;
+		List typeTagsList = Arrays.asList(typeTags);
 		
 		// Now check the type list, modifying the median for particular biomes.
 		int skin_mu = 0; // Center of the Gaussian distribution; start as 0 (default villager)
 		int skin_tags = 0; // How many skin-altering tags were counted
 		
 		// Cold, snowy, high-latitude values lighten skin:
-		if(typeList.contains(BiomeDictionary.Type.COLD))
+		if (typeTagsList.contains(BiomeDictionary.Type.COLD))
 		{
 			skin_mu += 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.WET))
+		if (typeTagsList.contains(BiomeDictionary.Type.WET))
 		{
 			skin_mu += 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.CONIFEROUS))
+		if (typeTagsList.contains(BiomeDictionary.Type.CONIFEROUS))
 		{
 			skin_mu += 2;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.NETHER))
+		if (typeTagsList.contains(BiomeDictionary.Type.NETHER))
 		{
 			skin_mu += 2;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.END))
+		if (typeTagsList.contains(BiomeDictionary.Type.END))
 		{
 			skin_mu += 2;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.MOUNTAIN))
+		if (typeTagsList.contains(BiomeDictionary.Type.MOUNTAIN))
 		{
 			skin_mu += 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.SNOWY))
+		if (typeTagsList.contains(BiomeDictionary.Type.SNOWY))
 		{
 			skin_mu += 2;
 			skin_tags++;
 		}
+		if ((biomeName.toLowerCase().contains("grove") && !biomeName.toLowerCase().contains("mangrove")) 
+                || stringContainsAnySubstring(biomeName.toLowerCase(), "cherry", "sakura", "oriental", "japanese"))
+        {
+            skin_mu += 1;
+            skin_tags++;
+        }
 		
 		// Hot, dry, low-latitude values darken skin:
-		if(typeList.contains(BiomeDictionary.Type.HOT))
+		if (typeTagsList.contains(BiomeDictionary.Type.HOT))
 		{
 			skin_mu -= 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.DRY))
+		if (typeTagsList.contains(BiomeDictionary.Type.DRY))
 		{
 			skin_mu -= 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.SAVANNA))
+		if (typeTagsList.contains(BiomeDictionary.Type.SAVANNA))
 		{
 			skin_mu -= 2;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.JUNGLE))
+		if (typeTagsList.contains(BiomeDictionary.Type.JUNGLE))
 		{
 			skin_mu -= 1;
 			skin_tags++;
 		}
-		if(typeList.contains(BiomeDictionary.Type.MESA))
+		if (typeTagsList.contains(BiomeDictionary.Type.MESA))
 		{
 			skin_mu -= 1;
 			skin_tags++;
@@ -1112,6 +1267,7 @@ public class FunctionsVN
 	 * Use this to adjust the villagers' trade when you talk to them.
 	 * It essentially scans for and removes all vanilla trades that aren't allowed by the new trade system.
 	 */
+    @SuppressWarnings("unchecked")
 	public static void monitorVillagerTrades(EntityVillager villager)
 	{
 		if (villager.getProfession()<0 || villager.getProfession()>5) {return;} // Don't modify non-vanilla villager trades
@@ -1325,8 +1481,8 @@ public class FunctionsVN
 								{
 									// This is a placeholder for an enchanted book, to allow multiples from the same librarian.
 									{
-										Enchantment enchantment = Enchantment.enchantmentsBookList[villager.worldObj.rand.nextInt(Enchantment.enchantmentsBookList.length)];
-										int enchLevel = MathHelper.getRandomIntegerInRange(villager.worldObj.rand, enchantment.getMinLevel(), enchantment.getMaxLevel());
+//										Enchantment enchantment = Enchantment.enchantmentsBookList[villager.worldObj.rand.nextInt(Enchantment.enchantmentsBookList.length)];
+//										int enchLevel = MathHelper.getRandomIntegerInRange(villager.worldObj.rand, enchantment.getMinLevel(), enchantment.getMaxLevel());
 										buyingList.set(i,
 												FunctionsVN.modernEnchantedBookTrade(villager.worldObj.rand)
 												/*new MerchantRecipe(
@@ -2037,24 +2193,80 @@ public class FunctionsVN
         return out_array;
 	}
 	
-	public static NBTTagCompound setItemValues(ItemStack stack, NBTTagCompound bannerTag) {
+	/**
+	 * Inputs two arrays and returns their element-wise sum.
+	 */
+	public static int[] sumTwoArraysElementWise(int[] array1, int[] array2)
+	{
+		if (array1.length != array2.length) {throw new IllegalArgumentException("Arrays must be of the same length.");}
 
-		if (stack.hasTagCompound() && stack.getTagCompound().hasKey("BlockEntityTag", 10)) {
-			NBTTagCompound nbttagcompound = stack.getTagCompound().getCompoundTag("BlockEntityTag");
+		int[] output = new int[array1.length];
+		for (int i=0; i< array1.length; i++) {output[i] = array1[i] + array2[i];}
+		return output;
+	}
+	public static double[] sumTwoArraysElementWise(double[] array1, double[] array2)
+	{
+        if (array1.length != array2.length) {throw new IllegalArgumentException("Arrays must be of the same length.");}
 
-			if (nbttagcompound.hasKey("Patterns"))
-				bannerTag.setTag("Patterns", (NBTTagList) nbttagcompound.getTagList("Patterns", 10).copy());
+		double[] output = new double[array1.length];
+		for (int i=0; i< array1.length; i++) {output[i] = array1[i] + array2[i];}
+		return output;
+	}
 
-			if (nbttagcompound.hasKey("Base", 99))
-				bannerTag.setInteger("Base", nbttagcompound.getInteger("Base"));
+	/**
+	 * Sum an array element-wise
+	 */
+	public static int sumArray(int[] arr)
+	{
+	    int sum = 0;
+	    for (int i = 0; i < arr.length; i++) {sum += arr[i];}
+	    return sum;
+	}
+    public static double sumArray(double[] arr)
+    {
+        int sum = 0;
+        for (int i = 0; i < arr.length; i++) {sum += arr[i];}
+        return sum;
+    }
+    
+    /**
+     * Extract all values at a given index across all double[]s in an ArrayList and return them as a new double[] 
+     */
+    public static double[] extractColumn(List<double[]> matrix, int columnIndex)
+    {
+        int size = matrix.size();
+        double[] doubleArrayFromColumn = new double[size];
+
+        for (int i = 0; i < size; i++){doubleArrayFromColumn[i] = matrix.get(i)[columnIndex];}
+
+        return doubleArrayFromColumn;
+    }
+
+	
+	/**
+	 * Generates an NBTTagCompound parsed from a banner item to then be set on a placed banner
+	 */
+	public static NBTTagCompound setBannerItemValues(ItemStack stack, NBTTagCompound bannerTag) {
+
+		if (stack.hasTagCompound() && stack.getTagCompound().hasKey(Reference.KEY_BlockEntityTag, 10)) {
+			NBTTagCompound nbttagcompound = stack.getTagCompound().getCompoundTag(Reference.KEY_BlockEntityTag);
+
+			if (nbttagcompound.hasKey(Reference.KEY_Patterns))
+				bannerTag.setTag(Reference.KEY_Patterns, (NBTTagList) nbttagcompound.getTagList(Reference.KEY_Patterns, 10).copy());
+
+			if (nbttagcompound.hasKey(Reference.KEY_Base, 99))
+				bannerTag.setInteger(Reference.KEY_Base, nbttagcompound.getInteger(Reference.KEY_Base));
 			else
-				bannerTag.setInteger("Base", stack.getItemDamage() & 15);
+				bannerTag.setInteger(Reference.KEY_Base, stack.getItemDamage() & 15);
 		} else
-			bannerTag.setInteger("Base", stack.getItemDamage() & 15);
+			bannerTag.setInteger(Reference.KEY_Base, stack.getItemDamage() & 15);
 		
 		return bannerTag;
 	}
 	
+	/**
+	 * Takes in a biome and determines whether a building should use cobblestone instead of dirt for an extended foundation
+	 */
 	public static boolean shouldUseCobblestoneFoundation(@Nullable BiomeGenBase biome)
 	{
 		if (biome==null)
@@ -2064,6 +2276,16 @@ public class FunctionsVN
 		else
 		{
 			List<Type> biomeList = Arrays.asList(BiomeDictionary.getTypesForBiome(biome));
+			
+			if (biomeList.contains(BiomeDictionary.Type.MOUNTAIN)
+					|| biomeList.contains(BiomeDictionary.Type.OCEAN)
+					|| biomeList.contains(BiomeDictionary.Type.RIVER)
+					|| biomeList.contains(BiomeDictionary.Type.BEACH)
+					|| biomeList.contains(BiomeDictionary.Type.MESA))
+			{
+				LogHelper.info("Biome " + biome + " will use cobblestone because it has tags " + biomeList);
+			}
+			
 			return (
 						biomeList.contains(BiomeDictionary.Type.MOUNTAIN)
 						|| biomeList.contains(BiomeDictionary.Type.OCEAN)
@@ -2073,4 +2295,360 @@ public class FunctionsVN
 						);
 		}
 	}
+	
+	/**
+	 * Takes in a double array and returns a copy of it where the Nth index has been multiplied by a value given by the user
+	 */
+	public static ArrayList<Double> copyDoubleArrayWithNthIndexChanged(ArrayList<Double> originalList, int index, double setTo)
+	{
+		if (index < 0 || index >= originalList.size()) {throw new IndexOutOfBoundsException(String.format("Index %d is out of bound for arraylist of size %d", index, originalList.size()));}
+		
+		ArrayList<Double> newList = new ArrayList<Double>(originalList);
+		newList.set(index, setTo);
+		return newList;
+	}
+		
+	/**
+	 * Generates and returns a list of U,W coordinates that will be referenced by the decor generator. They form a pile.
+	 * The pile mass, width, and height limit are all hard-coded, since they seem to be the same for all piles in vanilla.
+	 */
+	public static List<int[]>[] generatePileCoords(Random random)
+	{
+		int targetPileSize = 2 + random.nextInt(8) + random.nextInt(8); // Triangular distribution from 2 to 16, peak at 9
+		
+		Map<List<Integer>, Integer> UWCoordinateCountMap = new HashMap<List<Integer>, Integer>();
+		
+		int mapPileSize = 0;
+		while (mapPileSize < targetPileSize)
+		{
+			// Generate a new potential coordinate pair
+			ArrayList<Integer> newPotentialUW = new ArrayList<Integer>();
+			newPotentialUW.add(Math.round((float)(random.nextGaussian()*Reference.DECOR_PILE_RADIUS_STANDARD_DEVIATION)));
+			newPotentialUW.add(Math.round((float)(random.nextGaussian()*Reference.DECOR_PILE_RADIUS_STANDARD_DEVIATION)));
+			
+			// Check against the ongoing list
+			if (UWCoordinateCountMap.containsKey(newPotentialUW)) 
+			{
+				int currentKeyValue = UWCoordinateCountMap.get(newPotentialUW);
+				if (currentKeyValue < Reference.DECOR_PILE_STACK_HEIGHT_LIMIT) // We don't want an individual coordinate to have more than two blocks piled vertically 
+				{
+					UWCoordinateCountMap.put(newPotentialUW, currentKeyValue+1); // It already exists, so increment it
+				}
+				else {continue;}
+			}
+			else 
+			{
+				UWCoordinateCountMap.put(newPotentialUW, 1); // Add it as a new key
+			}
+			
+			// Evaluate the pile size implied by the map
+			mapPileSize = 0;
+			for (List<Integer> key : UWCoordinateCountMap.keySet()) 
+			{
+				mapPileSize += UWCoordinateCountMap.get(key);
+			}
+		}
+		
+		// Unpack the map into a list of coords
+		List<int[]> pileUVWList = new ArrayList<int[]>();
+		List<int[]> foundationUVWList = new ArrayList<int[]>();
+		for (List<Integer> key : UWCoordinateCountMap.keySet()) 
+		{
+			for (int i=0; i<UWCoordinateCountMap.get(key); i++)
+			{
+				pileUVWList.add(new int[] {key.get(0), i+1, key.get(1)});
+			}
+			foundationUVWList.add(new int[] {key.get(0), -1, key.get(1)});
+		}
+		
+		@SuppressWarnings("unchecked")
+		List<int[]>[] outputArrayOfLists = new List[2];
+		outputArrayOfLists[0] = pileUVWList;
+		outputArrayOfLists[1] = foundationUVWList;
+		
+		return outputArrayOfLists;
+	}
+	
+	/*
+	 * Put these in or near construction loops in village components to take stock of the UVW coordinates
+	 * to later be used to randomly convert some into other blocks.
+	 * testBlock - the block currently being placed
+	 * startsAs - proceed with the cataloging if the testBlock matches this
+	 * willBecome - skip with the cataloging if the startsAs matches this (because there would be no change)
+	 */
+	public static List<int[]> addSingleCoordinate(Block testBlock, Block startsAs, Block willBecome, List<int[]> coordList, int[] uvw)
+	{
+		return addSingleCoordinate(testBlock, startsAs, willBecome, coordList, uvw, 0);
+	}
+	public static List<int[]> addSingleCoordinate(Block testBlock, Block startsAs, Block willBecome, List<int[]> coordList, int[] uvw, int meta)
+	{
+    	if (uvw.length != 3)
+    	{
+    		throw new IllegalArgumentException("FunctionsVN.addSingleCoordinate() requires an int[] of length exactly 3, but got one of length " + uvw.length);
+    	}
+    	
+    	// Skip the entire procedure if the block in question doesn't match the one you want to swap in the end (i.e. if it was changed via getBiomeSpecificBlockObject), or the one to swap to is unchanged
+    	// Additionally, skip if this is a Block.stone_slab that is neither cobblestone nor stone brick
+    	if (startsAs!=willBecome && testBlock==startsAs && !(willBecome==Blocks.stone_slab && (meta!=3 || meta!=11 || meta!=5 || meta!=13)))
+		{
+    		coordList.add(new int[] {uvw[0], uvw[1], uvw[2], meta});
+		}
+		return coordList;
+	}
+	
+	public static List<int[]> addRangeOfCoordinates(Block testBlock, Block startsAs, Block willBecome, List<int[]> coordList, int[] uvwuvw)
+	{
+		return addRangeOfCoordinates(testBlock, startsAs, willBecome, coordList, uvwuvw, 0);
+	}
+	public static List<int[]> addRangeOfCoordinates(Block testBlock, Block startsAs, Block willBecome, List<int[]> coordList, int[] uvwuvw, int meta)
+	{
+    	if (uvwuvw.length != 6)
+    	{
+    		throw new IllegalArgumentException("FunctionsVN.addRangeOfCoordinates() requires an int[] of length exactly 6, but got one of length " + uvwuvw.length);
+    	}
+        
+        // Skip the entire procedure if the block in question doesn't match the one you want to swap in the end (i.e. if it was changed via getBiomeSpecificBlockObject), or the one to swap to is unchanged
+        // Additionally, skip if this is a Block.stone_slab that is neither cobblestone nor stone brick
+        if (startsAs!=willBecome && testBlock==startsAs && !(willBecome==Blocks.stone_slab && (meta!=3 || meta!=11 || meta!=5 || meta!=13)))
+        {
+			for (int u = uvwuvw[0]; u <= uvwuvw[3]; u++)
+			{
+				for (int v = uvwuvw[1]; v <= uvwuvw[4]; v++)
+				{
+					for (int w = uvwuvw[2]; w <= uvwuvw[5]; w++)
+					{
+						coordList.add(new int[] {u, v, w, meta});
+					}
+				}
+			}
+		}
+		return coordList;
+	}
+	
+	public static List<int[]> shuffleListAndTakeSubset(List<int[]> coordList, double fraction, Random random)
+	{
+		double fractionOfListSize = fraction * coordList.size();
+		int listSubsetSize = MathHelper.floor_double(fractionOfListSize) + (random.nextDouble() < fractionOfListSize%1 ? 1 : 0);
+		
+		Collections.shuffle(coordList, random);
+
+	    // Return a copy to avoid a CME
+	    return new ArrayList<int[]>(coordList.subList(0, listSubsetSize));
+	}
+	
+	public static LinkedHashMap<String, Double> parseStringListWithBarWeightsIntoMap(String[] stringListToParse)
+	{
+		LinkedHashMap<String, Double> map_to_export = new LinkedHashMap<String, Double>();
+		
+		for (String entry : stringListToParse)
+		{
+			String[] split_entry = entry.split(Reference.ESCAPED_PIPE);
+			map_to_export.put(split_entry[0].trim(), split_entry.length == 1 ? 1D : Math.max(0, Double.parseDouble(split_entry[1].trim())));
+		}
+		
+		return map_to_export;
+	}
+    
+    public static LinkedHashMap<String, double[]> parseStringListWithBarWeightsIntoListMap(String[] stringListToParse, int arraySize)
+    {
+        LinkedHashMap<String, double[]> map_to_export = new LinkedHashMap<String, double[]>();
+
+        for (String entry : stringListToParse) {
+            if (entry == null || entry.isEmpty()) {continue;}
+
+            String[] parts = entry.split("\\|");
+            String key = parts[0].trim();
+            double[] doubleValues = new double[arraySize];
+
+            if (parts.length == 1) {doubleValues[0] = 1;} // Assign 1 0 0 0 0 0
+            else if (parts.length == 2)
+            {
+                String postBarStringValues = parts[1].trim();
+                String[] splitPostBarValues = postBarStringValues.split(" +");
+                
+                int count = Math.min(splitPostBarValues.length, arraySize);
+                for (int i = 0; i < count; i++)
+                {
+                    doubleValues[i] = Double.parseDouble(splitPostBarValues[i]);
+                }
+            }
+            else
+            {
+                throw new IllegalArgumentException("Invalid entry format: " + entry);
+            }
+
+            map_to_export.put(key, doubleValues);
+        }
+
+        return map_to_export;
+    }
+	
+	public static NBTTagCompound getPlayerSkullNBT(NBTTagCompound NBTTagCompound, String userUUID, String userValue, String assignedName)
+	{
+		NBTTagCompound texturesTag = new NBTTagCompound();
+//		texturesTag.setString("Signature", "s54FN39iPbJaVG0it9zhWQn5eWalwe9Ojcm6RoE5zvWL/OCVTX2DFrwpk/QZH7kPAFBX57/V8L3uh1pIRnavYX9qGYyy9EqJ/mbAqvjdyElcx/OVMdrTEPE/PPfJQNNnIEYkhNF/KgmV7njBk1Fk/NGW4cdWYv179dt5Od4mpMnXgnt1yS3BtOeYtngE6a92GGXYaKOlmfIdst98P1mM5mnhl5y3fFkjjk7YLor4BqjaJWsj5mrzeFalGp4ZnE+Cy3SNGosg0FyeRZ7D5SMNdAylkXmgaomX3Z6xs/lkruuN0zHAi8/4ltfBftKjGk7CgzlDfPl4RHhz6rP2DD8GbRJ8qbIl6OGAswXj5HLBSSh68bU8iV1BothMNWn2cTuv2zg9qslgAL1P+JMm6gGxEvh1+X0m/t482G85JHMQ70RfDAMdLsJnpGN43hlHQqVYr2HKcg1cJfIufADdPygNITPePyLTjgUrQfWDeqB7Pvxx6iYv1vtUuyQjRifJlUO3TElqYW6KhKinYxvO9jlnpJl5W5Jq3tEbx1i9JHHCqUwfT3kirS9OJYltuLhFFW/Z4hdj0SeOP5gOStlQvAGRqgzcFzrEMnzzIAjkou9Tku2WopMajObbwzMdLXhROnDRRjwCx79VQcMzuoAjpwgMo3BXiAb8l2fHEaxQfFbeEYk=");
+		texturesTag.setString("Value", userValue);
+		NBTTagList texturesList = new NBTTagList();
+		texturesList.appendTag(texturesTag);
+		NBTTagCompound propertiesTag = new NBTTagCompound();
+		propertiesTag.setTag("textures", texturesList);
+		NBTTagCompound ownersTag = new NBTTagCompound();
+		ownersTag.setString("Id", userUUID);
+		ownersTag.setString("Name", assignedName);
+		ownersTag.setTag("Properties", propertiesTag);
+		NBTTagCompound.setTag("Owner", ownersTag);
+		
+		return NBTTagCompound;
+	}
+	
+	public static boolean isIInventoryEmpty(IInventory ie)
+	{
+		int inventorySize = ie.getSizeInventory();
+		boolean isEmpty = true;
+		for (int slot_id=0; slot_id < inventorySize; slot_id++)
+		{
+			if (ie.getStackInSlot(slot_id) != null)
+			{
+				isEmpty = false;
+				break;
+			}
+		}
+		
+		return isEmpty;
+	}
+	
+	/**
+	 * Alternate call for ChestGenHooks that yields a smaller number of chest items than specified,
+	 * in the event that you want to place multiple chests in a structure that should otherwise receive only one.
+	 */
+	public static int getSplitChestContentCount(ChestGenHooks chestGenHook, int reduceByN, Random random)
+	{
+		float countMinReducedFloat = (float)chestGenHook.getMin() / reduceByN;
+		float countMaxReducedFloat = (float)chestGenHook.getMax() / reduceByN;
+		int countMinProcedural = MathHelper.floor_float(countMinReducedFloat) + (random.nextFloat() < countMinReducedFloat%1 ? 1: 0);
+		int countMaxProcedural = MathHelper.floor_float(countMaxReducedFloat) + (random.nextFloat() < countMaxReducedFloat%1 ? 1: 0);
+		int countMin = Math.min(countMinProcedural, countMaxProcedural);
+		int countMax = Math.max(countMinProcedural, countMaxProcedural);
+		
+		return countMin < countMax ? countMin + random.nextInt(countMax - countMin) : countMin;
+	}
+	
+	public static class BlockMetaPair {
+		private Block block;
+		private int meta;
+		
+		public BlockMetaPair(Block block, int meta) {
+			this.block = block;
+			this.meta = meta;
+		}
+		
+		public Block getBlock() {return this.block;}
+		public int getMeta() {return this.meta;}
+	}
+	
+	public static class GroveRoofSet {
+		private BlockMetaPair blockMetaPair;
+		private Block stairBlock;
+		private BlockMetaPair upperSlabBlockMetaPair;
+		private BlockMetaPair lowerSlabBlockMetaPair;
+		
+		public GroveRoofSet(BlockMetaPair block, Block stair, BlockMetaPair upperSlab, BlockMetaPair lowerSlab) {
+			this.blockMetaPair = block;
+			this.stairBlock = stair;
+			this.upperSlabBlockMetaPair = upperSlab;
+			this.lowerSlabBlockMetaPair = lowerSlab;
+		}
+		
+		public BlockMetaPair getBlock() {return this.blockMetaPair;}
+		public Block getStair() {return this.stairBlock;}
+		public BlockMetaPair getUpperSlab() {return this.upperSlabBlockMetaPair;}
+		public BlockMetaPair getLowerSlab() {return this.lowerSlabBlockMetaPair;}
+	}
+	
+	// Used for biome name comparison
+	public static String lowercaseAlphanumericString(String inputString)
+	{
+	    return inputString.replaceAll("[^A-Za-z0-9]", "").toLowerCase();
+	}
+	
+	public static boolean stringContainsAnySubstring(String inputString, String... substring) {
+	    for (String n : substring) {if (inputString.contains(n)) {return true;}}
+	    return false;
+	}
+	
+    @SafeVarargs
+	public static <T> boolean listContainsAny(List<T> listInput, T... element) {
+	    for (T n : element) {if (listInput.contains(n)) {return true;}}
+	    return false;
+	}
+    
+    /**
+     * Returns true if any entry in "Disallow Block Subs From Biome Tag" config option
+     * appears in the biome's tags
+     */
+    public static boolean biomeTagIsInConfigList(BiomeGenBase biome)
+    {
+        try
+        {
+            for (String configBiomeTag : VillageGeneratorConfigHandler.disallowBlockSubsFromBiomeTag)
+            {
+                for (BiomeDictionary.Type biomeTag : BiomeDictionary.getTypesForBiome(biome))
+                {
+                    if (biomeTag.name().toLowerCase().equals(configBiomeTag.trim().toLowerCase()))
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        catch (Exception e) {}
+        
+        return false;
+    }
+    
+    /**
+     * Helper function to modify modded tile entities, since vanilla strictly rejects non-standard key values
+     */
+    public static TileEntity modifyTileEntityTag(
+            World world, int x, int y, int z, 
+            @Nullable TileEntity tileEntityIn, @Nullable String tileEntityID, 
+            String key, Object value, 
+            boolean setInWorld
+            )
+    {
+        TileEntity te = tileEntityIn==null ? world.getTileEntity(x, y, z) : tileEntityIn;
+        if (te==null) {throw new NoSuchElementException("No TileEntity at " + x + " " + y + " " + z);}
+        
+        NBTTagCompound nbttc = new NBTTagCompound();
+        te.writeToNBT(nbttc);
+        
+        if (tileEntityID!=null && !nbttc.getString(Reference.KEY_id).equals(tileEntityID))
+        {
+            throw new IllegalArgumentException(
+                "TileEntity at " + x + " " + y + " " + z + " is " + nbttc.getString(Reference.KEY_id) + ", which does not match " + tileEntityID);
+        }
+        
+        if (value instanceof NBTBase) {nbttc.setTag(key, (NBTBase) value);} // Mostly used to store tag lists
+        else if (value instanceof Byte) {nbttc.setByte(key, (Byte) value);}
+        else if (value instanceof Short) {nbttc.setShort(key, (Short) value);}
+        else if (value instanceof Integer) {nbttc.setInteger(key, (Integer) value);}
+        else if (value instanceof Long) {nbttc.setLong(key, (Long) value);}
+        else if (value instanceof Float) {nbttc.setFloat(key, (Float) value);}
+        else if (value instanceof Double) {nbttc.setDouble(key, (Double) value);}
+        else if (value instanceof String) {nbttc.setString(key, (String) value);}
+        else if (value instanceof byte[]) {nbttc.setByteArray(key, (byte[]) value);}
+        else if (value instanceof int[]) {nbttc.setIntArray(key, (int[]) value);}
+        else if (value instanceof Boolean) {nbttc.setBoolean(key, (Boolean) value);}
+        else {
+            throw new IllegalArgumentException(
+                "Unsupported NBT value type: " + value.getClass().getName());
+        }
+        
+        // Set the tile entity here
+        te.readFromNBT(nbttc);
+        te.markDirty();
+        if (setInWorld) {world.setTileEntity(x, y, z, te);}
+        
+        return te;
+    }
 }

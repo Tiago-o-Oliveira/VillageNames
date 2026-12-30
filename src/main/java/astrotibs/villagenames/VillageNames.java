@@ -8,6 +8,7 @@ import astrotibs.villagenames.command.CommandBanner;
 import astrotibs.villagenames.command.CommandName;
 import astrotibs.villagenames.config.ConfigInit;
 import astrotibs.villagenames.config.GeneralConfig;
+import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
 import astrotibs.villagenames.handler.ChestLootHandler;
 import astrotibs.villagenames.handler.EntityMonitorHandler;
@@ -45,12 +46,19 @@ import astrotibs.villagenames.village.MapGenVillageVN;
 import astrotibs.villagenames.village.StructureCreationHandlers;
 import astrotibs.villagenames.village.StructureVillageVN;
 import astrotibs.villagenames.village.biomestructures.DesertStructures;
+import astrotibs.villagenames.village.biomestructures.GroveStructures;
 import astrotibs.villagenames.village.biomestructures.JungleStructures;
 import astrotibs.villagenames.village.biomestructures.PlainsStructures;
 import astrotibs.villagenames.village.biomestructures.SavannaStructures;
 import astrotibs.villagenames.village.biomestructures.SnowyStructures;
 import astrotibs.villagenames.village.biomestructures.SwampStructures;
 import astrotibs.villagenames.village.biomestructures.TaigaStructures;
+import astrotibs.villagenames.village.modstructures.DragonQuestRespectMod;
+import astrotibs.villagenames.village.modstructures.Growthcraft;
+import astrotibs.villagenames.village.modstructures.ImmersiveEngineering;
+import astrotibs.villagenames.village.modstructures.Rats;
+import astrotibs.villagenames.village.modstructures.Thaumcraft;
+import astrotibs.villagenames.village.modstructures.Witchery;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
@@ -101,8 +109,8 @@ public final class VillageNames
 	@Instance(Reference.MOD_ID)
 	public static VillageNames instance;
 	
-	public static String currentConfigFolder = "VillageNames4";
-	public static String[] oldConfigFolders = new String[]{"VillageNames3", "VillageNames"};
+	public static String currentConfigFolder = "villagenames";
+	public static String[] oldConfigFolders = new String[]{"VillageNames4", "VillageNames3"};
 	
     // instantiate achievements
 	public static Achievement maxrep;
@@ -139,6 +147,18 @@ public final class VillageNames
     
 	public static ItemSpawnEggVN spawnEgg;
 	
+	// Loaded mods
+    public static boolean dragonQuestRespectModLoaded = false;
+	public static boolean growthcraftBeesLoaded = false;
+	public static boolean growthcraftCellarLoaded = false;
+	public static boolean growthcraftGrapesLoaded = false;
+	public static boolean growthcraftHopsLoaded = false;
+	public static boolean growthcraftRiceLoaded = false;
+	public static boolean immersiveEngineeringLoaded = false;
+	public static boolean ratsLoaded = false;
+	public static boolean thaumcraftLoaded = false;
+	public static boolean witcheryLoaded = false;
+	
 	// PRE-INIT
 	@EventHandler
 	public void preInit(FMLPreInitializationEvent event)
@@ -170,15 +190,12 @@ public final class VillageNames
 		ModItems.init();
 		ModBlocksVN.init();
 		
-		if (GeneralConfig.codexChestLoot) {
-			ChestLootHandler.init();
-		}
 		
 		if (GeneralConfig.addOceanMonuments)
 		{
 			// Register Ocean Monument stuff here
 			GameRegistry.registerWorldGenerator(new MonumentGeneratorIWG(), 0);
-			MapGenStructureIO.registerStructure(StructureOceanMonument.StartMonument.class, "Monument");
+			MapGenStructureIO.registerStructure(StructureOceanMonument.StartMonument.class, Reference.KEY_Monument);
 			StructureOceanMonumentPieces.registerOceanMonumentPieces();
 			
 			// Guardian registry has been moved to init()
@@ -197,7 +214,7 @@ public final class VillageNames
 		if (GeneralConfig.addIgloos)
 		{
 			GameRegistry.registerWorldGenerator(new IglooGeneratorIWG(), 0);
-			MapGenStructureIO.registerStructure(VNMapGenIgloo.Start.class, "Temple");
+			MapGenStructureIO.registerStructure(VNMapGenIgloo.Start.class, Reference.KEY_Temple);
 			VNComponentIglooPieces.registerScatteredFeaturePieces();
 			ChestLootHandler.iglooChest();
 			LogHelper.info("Registered Igloo generation");
@@ -238,6 +255,9 @@ public final class VillageNames
 	        MapGenStructureIO.func_143031_a(SwampStructures.SwampStatue.class, "VNSwSta"); // Swamp Statue
 	        MapGenStructureIO.func_143031_a(SwampStructures.SwampPavilion.class, "VNSwPav"); // Swamp Pavilion
 	        MapGenStructureIO.func_143031_a(SwampStructures.SwampMonolith.class, "VNSwMon"); // Swamp Monolith
+	        MapGenStructureIO.func_143031_a(GroveStructures.GroveTree.class, "VNGrTre"); // Grove Tree
+	        MapGenStructureIO.func_143031_a(GroveStructures.GroveStatue.class, "VNGrSta"); // Grove Statue
+	        MapGenStructureIO.func_143031_a(GroveStructures.GroveFountain.class, "VNGrFou"); // Grove Fountain
 	        
 	        // Village Structures
 	        registerVillageComponentBuilding(PlainsStructures.PlainsAccessory1.class, "VNPlAcc1", new StructureCreationHandlers.PlainsAccessory1_Handler());
@@ -254,6 +274,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(PlainsStructures.PlainsLargeFarm1.class, "VNPlLFa1", new StructureCreationHandlers.PlainsLargeFarm1_Handler());
 	        registerVillageComponentBuilding(PlainsStructures.PlainsLibrary1.class, "VNPlLib1", new StructureCreationHandlers.PlainsLibrary1_Handler());
 	        registerVillageComponentBuilding(PlainsStructures.PlainsLibrary2.class, "VNPlLib2", new StructureCreationHandlers.PlainsLibrary2_Handler());
+	        registerVillageComponentBuilding(PlainsStructures.PlainsMansion.class, "VNPlMans", new StructureCreationHandlers.PlainsMansion_Handler());
 	        registerVillageComponentBuilding(PlainsStructures.PlainsMasonsHouse1.class, "VNPlMas1", new StructureCreationHandlers.PlainsMasonsHouse1_Handler());
 	        registerVillageComponentBuilding(PlainsStructures.PlainsMediumHouse1.class, "VNPlMeH1", new StructureCreationHandlers.PlainsMediumHouse1_Handler());
 	        registerVillageComponentBuilding(PlainsStructures.PlainsMediumHouse2.class, "VNPlMeH2", new StructureCreationHandlers.PlainsMediumHouse2_Handler());
@@ -289,6 +310,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(DesertStructures.DesertFletcherHouse1.class, "VNDeFle1", new StructureCreationHandlers.DesertFletcherHouse1_Handler());
 	        registerVillageComponentBuilding(DesertStructures.DesertLargeFarm1.class, "VNDeLFa1", new StructureCreationHandlers.DesertLargeFarm1_Handler());
 	        registerVillageComponentBuilding(DesertStructures.DesertLibrary1.class, "VNDeLib1", new StructureCreationHandlers.DesertLibrary1_Handler());
+	        registerVillageComponentBuilding(DesertStructures.DesertMansion.class, "VNDeMans", new StructureCreationHandlers.DesertMansion_Handler());
 	        registerVillageComponentBuilding(DesertStructures.DesertMason1.class, "VNDeMas1", new StructureCreationHandlers.DesertMason1_Handler());
 	        registerVillageComponentBuilding(DesertStructures.DesertMediumHouse1.class, "VNDeMeH1", new StructureCreationHandlers.DesertMediumHouse1_Handler());
 	        registerVillageComponentBuilding(DesertStructures.DesertMediumHouse2.class, "VNDeMeH2", new StructureCreationHandlers.DesertMediumHouse2_Handler());
@@ -321,6 +343,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(TaigaStructures.TaigaLargeFarm1.class, "VNTaLFa1", new StructureCreationHandlers.TaigaLargeFarm1_Handler());
 	        registerVillageComponentBuilding(TaigaStructures.TaigaLargeFarm2.class, "VNTaLFa2", new StructureCreationHandlers.TaigaLargeFarm2_Handler());
 	        registerVillageComponentBuilding(TaigaStructures.TaigaLibrary1.class, "VNTaLib1", new StructureCreationHandlers.TaigaLibrary1_Handler());
+	        registerVillageComponentBuilding(TaigaStructures.TaigaMansion.class, "VNTaMans", new StructureCreationHandlers.TaigaMansion_Handler());
 	        registerVillageComponentBuilding(TaigaStructures.TaigaMasonsHouse1.class, "VNTaMas1", new StructureCreationHandlers.TaigaMasonsHouse1_Handler());
 	        registerVillageComponentBuilding(TaigaStructures.TaigaMediumHouse1.class, "VNTaMeH1", new StructureCreationHandlers.TaigaMediumHouse1_Handler());
 	        registerVillageComponentBuilding(TaigaStructures.TaigaMediumHouse2.class, "VNTaMeH2", new StructureCreationHandlers.TaigaMediumHouse2_Handler());
@@ -352,6 +375,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(SavannaStructures.SavannaLargeFarm1.class, "VNSaLFa1", new StructureCreationHandlers.SavannaLargeFarm1_Handler());
 	        registerVillageComponentBuilding(SavannaStructures.SavannaLargeFarm2.class, "VNSaLFa2", new StructureCreationHandlers.SavannaLargeFarm2_Handler());
 	        registerVillageComponentBuilding(SavannaStructures.SavannaLibrary1.class, "VNSaLib1", new StructureCreationHandlers.SavannaLibrary1_Handler());
+	        registerVillageComponentBuilding(SavannaStructures.SavannaMansion.class, "VNSaMans", new StructureCreationHandlers.SavannaMansion_Handler());
 	        registerVillageComponentBuilding(SavannaStructures.SavannaMason1.class, "VNSaMas1", new StructureCreationHandlers.SavannaMason1_Handler());
 	        registerVillageComponentBuilding(SavannaStructures.SavannaMediumHouse1.class, "VNSaMeH1", new StructureCreationHandlers.SavannaMediumHouse1_Handler());
 	        registerVillageComponentBuilding(SavannaStructures.SavannaMediumHouse2.class, "VNSaMeH2", new StructureCreationHandlers.SavannaMediumHouse2_Handler());
@@ -389,6 +413,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(SnowyStructures.SnowyFisherCottage.class, "VNSnFisC", new StructureCreationHandlers.SnowyFisherCottage_Handler());
 	        registerVillageComponentBuilding(SnowyStructures.SnowyFletcherHouse1.class, "VNSnFle1", new StructureCreationHandlers.SnowyFletcherHouse1_Handler());
 	        registerVillageComponentBuilding(SnowyStructures.SnowyLibrary1.class, "VNSnLib1", new StructureCreationHandlers.SnowyLibrary1_Handler());
+	        registerVillageComponentBuilding(SnowyStructures.SnowyMansion.class, "VNSnMans", new StructureCreationHandlers.SnowyMansion_Handler());
 	        registerVillageComponentBuilding(SnowyStructures.SnowyMasonsHouse1.class, "VNSnMas1", new StructureCreationHandlers.SnowyMasonsHouse1_Handler());
 	        registerVillageComponentBuilding(SnowyStructures.SnowyMasonsHouse2.class, "VNSnMas2", new StructureCreationHandlers.SnowyMasonsHouse2_Handler());
 	        registerVillageComponentBuilding(SnowyStructures.SnowyMediumHouse1.class, "VNSnMeH1", new StructureCreationHandlers.SnowyMediumHouse1_Handler());
@@ -418,6 +443,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(JungleStructures.JungleFletcherHouse2.class, "VNJuFlH2", new StructureCreationHandlers.JungleFletcherHouse2_Handler());
 	        registerVillageComponentBuilding(JungleStructures.JungleLargeHouse.class, "VNJuLaHo", new StructureCreationHandlers.JungleLargeHouse_Handler());
 	        registerVillageComponentBuilding(JungleStructures.JungleLibrary.class, "VNJuLibr", new StructureCreationHandlers.JungleLibrary_Handler());
+	        registerVillageComponentBuilding(JungleStructures.JungleMansion.class, "VNJuMans", new StructureCreationHandlers.JungleMansion_Handler());
 	        registerVillageComponentBuilding(JungleStructures.JungleMasonHouse.class, "VNJuMasH", new StructureCreationHandlers.JungleMasonHouse_Handler());
 	        registerVillageComponentBuilding(JungleStructures.JungleMediumHouse1.class, "VNJuMeH1", new StructureCreationHandlers.JungleMediumHouse1_Handler());
 	        registerVillageComponentBuilding(JungleStructures.JungleMediumHouse2.class, "VNJuMeH2", new StructureCreationHandlers.JungleMediumHouse2_Handler());
@@ -446,7 +472,7 @@ public final class VillageNames
 	        registerVillageComponentBuilding(JungleStructures.JungleWoodAnimalPen.class, "VNJuWdAP", new StructureCreationHandlers.JungleWoodAnimalPen_Handler());
 	        registerVillageComponentBuilding(JungleStructures.JungleStreetDecor.class, "VNJuStDe", new StructureCreationHandlers.JungleStreetDecor_Handler());
 	        registerVillageComponentBuilding(JungleStructures.JungleRoadAccent1.class, "VNJuRdA1", new StructureCreationHandlers.JungleRoadAccent1_Handler());
-	        registerVillageComponentBuilding(JungleStructures.JungleRoadAccent2.class, "VNJuRdA2", new StructureCreationHandlers.JungleRoadAccent2_Handler());
+//	        registerVillageComponentBuilding(JungleStructures.JungleRoadAccent2.class, "VNJuRdA2", new StructureCreationHandlers.JungleRoadAccent2_Handler());
 	        
 	        registerVillageComponentBuilding(SwampStructures.SwampAnimalPen1.class, "VNSwAnP1", new StructureCreationHandlers.SwampAnimalPen1_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampAnimalPen2.class, "VNSwAnP2", new StructureCreationHandlers.SwampAnimalPen2_Handler());
@@ -460,10 +486,11 @@ public final class VillageNames
 	        registerVillageComponentBuilding(SwampStructures.SwampHorribleSecret.class, "VNSwHoSe", new StructureCreationHandlers.SwampHorribleSecret_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampLargeHouse.class, "VNSwLaHo", new StructureCreationHandlers.SwampLargeHouse_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampLibrary.class, "VNSwLibr", new StructureCreationHandlers.SwampLibrary_Handler());
+	        registerVillageComponentBuilding(SwampStructures.SwampMansion.class, "VNSwMans", new StructureCreationHandlers.SwampMansion_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampMasonHouse.class, "VNSwMaHo", new StructureCreationHandlers.SwampMasonHouse_Handler());
-	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse1.class, "VNSwSmH1", new StructureCreationHandlers.SwampMediumHouse1_Handler());
-	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse1.class, "VNSwSmH1", new StructureCreationHandlers.SwampMediumHouse1_Handler());
-	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse2.class, "VNSwSmH2", new StructureCreationHandlers.SwampMediumHouse2_Handler());
+	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse1.class, "VNSwMeH1", new StructureCreationHandlers.SwampMediumHouse1_Handler());
+	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse1.class, "VNSwMeH1", new StructureCreationHandlers.SwampMediumHouse1_Handler());
+	        registerVillageComponentBuilding(SwampStructures.SwampMediumHouse2.class, "VNSwMeH2", new StructureCreationHandlers.SwampMediumHouse2_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampShepherdHouse1.class, "VNSwShH1", new StructureCreationHandlers.SwampShepherdHouse1_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampShepherdHouse2.class, "VNSwShH2", new StructureCreationHandlers.SwampShepherdHouse2_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampSmallHouse1.class, "VNSwSmH1", new StructureCreationHandlers.SwampSmallHouse1_Handler());
@@ -478,18 +505,288 @@ public final class VillageNames
 	        registerVillageComponentBuilding(SwampStructures.SwampWeaponSmithy.class, "VNSwWeSm", new StructureCreationHandlers.SwampWeaponSmithy_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampWildFarm.class, "VNSwWiFa", new StructureCreationHandlers.SwampWildFarm_Handler());
 	        registerVillageComponentBuilding(SwampStructures.SwampStreetDecor.class, "VNSwStDe", new StructureCreationHandlers.SwampStreetDecor_Handler());
-	        registerVillageComponentBuilding(SwampStructures.SwampRoadAccent.class, "VNSwRdAc", new StructureCreationHandlers.SwampRoadAccent_Handler());
 	        
-	        if (Loader.isModLoaded("signposts") && GeneralConfig.antiqueAtlasPlaceSignPosts) {
+	        registerVillageComponentBuilding(GroveStructures.GroveAnimalCoop.class, "VNGrAnCp", new StructureCreationHandlers.GroveAnimalCoop_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveArmorerHouse1.class, "VNGrArm1", new StructureCreationHandlers.GroveArmorerHouse1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveButcherShop1.class, "VNGrBut1", new StructureCreationHandlers.GroveButcherShop1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveButcherShop2.class, "VNGrBut2", new StructureCreationHandlers.GroveButcherShop2_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveCartographer1.class, "VNGrCar1", new StructureCreationHandlers.GroveCartographer1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveFisherCottage1.class, "VNGrFis1", new StructureCreationHandlers.GroveFisherCottage1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveFletcherHouse1.class, "VNGrFle1", new StructureCreationHandlers.GroveFletcherHouse1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveLibrary1.class, "VNGrLib1", new StructureCreationHandlers.GroveLibrary1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveLibrary2.class, "VNGrLib2", new StructureCreationHandlers.GroveLibrary2_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveMansion.class, "VNGrMans", new StructureCreationHandlers.GroveMansion_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveMasonsHouse1.class, "VNGrMas1", new StructureCreationHandlers.GroveMasonsHouse1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveMediumHouse1.class, "VNGrMeH1", new StructureCreationHandlers.GroveMediumHouse1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveMediumHouse2.class, "VNGrMeH2", new StructureCreationHandlers.GroveMediumHouse2_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveShepherdsHouse1.class, "VNGrShe1", new StructureCreationHandlers.GroveShepherdsHouse1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse1.class, "VNGrSmH1", new StructureCreationHandlers.GroveSmallHouse1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse2.class, "VNGrSmH2", new StructureCreationHandlers.GroveSmallHouse2_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse3.class, "VNGrSmH3", new StructureCreationHandlers.GroveSmallHouse3_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse4.class, "VNGrSmH4", new StructureCreationHandlers.GroveSmallHouse4_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse5.class, "VNGrSmH5", new StructureCreationHandlers.GroveSmallHouse5_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse6.class, "VNGrSmH6", new StructureCreationHandlers.GroveSmallHouse6_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse7.class, "VNGrSmH7", new StructureCreationHandlers.GroveSmallHouse7_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveSmallHouse8.class, "VNGrSmH8", new StructureCreationHandlers.GroveSmallHouse8_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveStable1.class, "VNGrSta1", new StructureCreationHandlers.GroveStable1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveStable2.class, "VNGrSta2", new StructureCreationHandlers.GroveStable2_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveTannery1.class, "VNGrTan2", new StructureCreationHandlers.GroveTannery1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveTemple1.class, "VNGrTem3", new StructureCreationHandlers.GroveTemple1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveTemple2.class, "VNGrTem4", new StructureCreationHandlers.GroveTemple2_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveToolSmith1.class, "VNGrTSm1", new StructureCreationHandlers.GroveToolSmith1_Handler());
+	        registerVillageComponentBuilding(GroveStructures.GroveWeaponsmith1.class, "VNGrWSm1", new StructureCreationHandlers.GroveWeaponsmith1_Handler());
+            registerVillageComponentBuilding(GroveStructures.GroveStreetDecor1.class, "VNGrStD1", new StructureCreationHandlers.GroveStreetDecor1_Handler());
+	        
+	        // === Mod components === //
+	        
+	        
+	        // DragonQuest Respect Mod
+	        
+	        dragonQuestRespectModLoaded = Loader.isModLoaded(ModObjects.DOM_DQR3);
+	        if (dragonQuestRespectModLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_DQR3);}
+	        
+	        MapGenStructureIO.func_143031_a(DragonQuestRespectMod.MiniMedalWell.class, "DQRMWell"); // Mini Medal Well
+
+	        if (dragonQuestRespectModLoaded || ModComponentConfigHandler.dragonQuestRespectModAlwaysAllowArmory) {
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.PlainsArmory.class, "DQRMPlAr", new StructureCreationHandlers.DragonQuestRespectModPlainsArmory_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.DesertArmory.class, "DQRMDeAr", new StructureCreationHandlers.DragonQuestRespectModDesertArmory_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.TaigaArmory.class, "DQRMTaAr", new StructureCreationHandlers.DragonQuestRespectModTaigaArmory_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SavannaArmory.class, "DQRMSaAr", new StructureCreationHandlers.DragonQuestRespectModSavannaArmory_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SnowyArmory.class, "DQRMSnAr", new StructureCreationHandlers.DragonQuestRespectModSnowyArmory_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.JungleArmory.class, "DQRMJuAr", new StructureCreationHandlers.DragonQuestRespectModJungleArmory_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SwampArmory.class, "DQRMSwAr", new StructureCreationHandlers.DragonQuestRespectModSwampArmory_Handler());
+                registerVillageComponentBuilding(DragonQuestRespectMod.GroveArmory.class, "DQRMGrAr", new StructureCreationHandlers.DragonQuestRespectModGroveArmory_Handler());
+	        }
+	        if (dragonQuestRespectModLoaded || ModComponentConfigHandler.dragonQuestRespectModAlwaysAllowBank) {
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.PlainsBank.class, "DQRMPlBa", new StructureCreationHandlers.DragonQuestRespectModPlainsBank_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.DesertBank.class, "DQRMDeBa", new StructureCreationHandlers.DragonQuestRespectModDesertBank_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.TaigaBank.class, "DQRMTaBa", new StructureCreationHandlers.DragonQuestRespectModTaigaBank_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SavannaBank.class, "DQRMSaBa", new StructureCreationHandlers.DragonQuestRespectModSavannaBank_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SnowyBank.class, "DQRMSnBa", new StructureCreationHandlers.DragonQuestRespectModSnowyBank_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.JungleBank.class, "DQRMJuBa", new StructureCreationHandlers.DragonQuestRespectModJungleBank_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SwampBank.class, "DQRMSwBa", new StructureCreationHandlers.DragonQuestRespectModSwampBank_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.GroveBank.class, "DQRMGrBa", new StructureCreationHandlers.DragonQuestRespectModGroveBank_Handler());
+	        }
+	        if (dragonQuestRespectModLoaded || ModComponentConfigHandler.dragonQuestRespectModAlwaysAllowInn) {
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.PlainsInn.class, "DQRMPlIn", new StructureCreationHandlers.DragonQuestRespectModPlainsInn_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.DesertInn.class, "DQRMDeIn", new StructureCreationHandlers.DragonQuestRespectModDesertInn_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.TaigaInn.class, "DQRMTaIn", new StructureCreationHandlers.DragonQuestRespectModTaigaInn_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SavannaInn.class, "DQRMSaIn", new StructureCreationHandlers.DragonQuestRespectModSavannaInn_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SnowyInn.class, "DQRMSnIn", new StructureCreationHandlers.DragonQuestRespectModSnowyInn_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.JungleInn.class, "DQRMJuIn", new StructureCreationHandlers.DragonQuestRespectModJungleInn_Handler());
+                registerVillageComponentBuilding(DragonQuestRespectMod.SwampInn.class, "DQRMSwIn", new StructureCreationHandlers.DragonQuestRespectModSwampInn_Handler());
+                registerVillageComponentBuilding(DragonQuestRespectMod.GroveInn.class, "DQRMGrIn", new StructureCreationHandlers.DragonQuestRespectModGroveInn_Handler());
+	        }
+	        if (dragonQuestRespectModLoaded || ModComponentConfigHandler.dragonQuestRespectModAlwaysAllowPawnShop) {
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.PlainsPawnShop.class, "DQRMPlPS", new StructureCreationHandlers.DragonQuestRespectModPlainsPawnShop_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.DesertPawnShop.class, "DQRMDePS", new StructureCreationHandlers.DragonQuestRespectModDesertPawnShop_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.TaigaPawnShop.class, "DQRMTaPS", new StructureCreationHandlers.DragonQuestRespectModTaigaPawnShop_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SavannaPawnShop.class, "DQRMSaPS", new StructureCreationHandlers.DragonQuestRespectModSavannaPawnShop_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SnowyPawnShop.class, "DQRMSnPS", new StructureCreationHandlers.DragonQuestRespectModSnowyPawnShop_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.JunglePawnShop.class, "DQRMJuPS", new StructureCreationHandlers.DragonQuestRespectModJunglePawnShop_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.SwampPawnShop.class, "DQRMSwPS", new StructureCreationHandlers.DragonQuestRespectModSwampPawnShop_Handler());
+	        	registerVillageComponentBuilding(DragonQuestRespectMod.GrovePawnShop.class, "DQRMGrPS", new StructureCreationHandlers.DragonQuestRespectModGrovePawnShop_Handler());
+	        }
+	        
+	        
+	        // Growthcraft
+	        
+	        growthcraftCellarLoaded = Loader.isModLoaded(ModObjects.DOM_GROWTHCRAFT_CELLAR);
+	        if (growthcraftCellarLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_GROWTHCRAFT_CELLAR);}
+	        if (growthcraftCellarLoaded || ModComponentConfigHandler.growthcraftAlwaysAllowTavern) {
+	        	registerVillageComponentBuilding(Growthcraft.PlainsTavern.class, "GCPlTvrn", new StructureCreationHandlers.GrowthcraftPlainsTavern_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.DesertTavern.class, "GCDeTvrn", new StructureCreationHandlers.GrowthcraftDesertTavern_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.TaigaTavern.class, "GCTaTvrn", new StructureCreationHandlers.GrowthcraftTaigaTavern_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SavannaTavern.class, "GCSaTvrn", new StructureCreationHandlers.GrowthcraftSavannaTavern_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SnowyTavern.class, "GCSnTvrn", new StructureCreationHandlers.GrowthcraftSnowyTavern_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.JungleTavern.class, "GCJuTvrn", new StructureCreationHandlers.GrowthcraftJungleTavern_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SwampTavern.class, "GCSwTvrn", new StructureCreationHandlers.GrowthcraftSwampTavern_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.GroveTavern.class, "GCGrTvrn", new StructureCreationHandlers.GrowthcraftGroveTavern_Handler());
+	        }
+	        
+	        growthcraftBeesLoaded = Loader.isModLoaded(ModObjects.DOM_GROWTHCRAFT_BEES);
+	        if (growthcraftBeesLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_GROWTHCRAFT_BEES);}
+	        if (growthcraftBeesLoaded || ModComponentConfigHandler.growthcraftAlwaysAllowApiary) {
+	        	registerVillageComponentBuilding(Growthcraft.PlainsApiary.class, "GCPlApry", new StructureCreationHandlers.GrowthcraftPlainsApiary_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.DesertApiary.class, "GCDeApry", new StructureCreationHandlers.GrowthcraftDesertApiary_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.TaigaApiary.class, "GCTaApry", new StructureCreationHandlers.GrowthcraftTaigaApiary_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SavannaApiary.class, "GCSaApry", new StructureCreationHandlers.GrowthcraftSavannaApiary_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SnowyApiary.class, "GCSnApry", new StructureCreationHandlers.GrowthcraftSnowyApiary_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.JungleApiary.class, "GCJuApry", new StructureCreationHandlers.GrowthcraftJungleApiary_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SwampApiary.class, "GCSwApry", new StructureCreationHandlers.GrowthcraftSwampApiary_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.GroveApiary.class, "GCGrApry", new StructureCreationHandlers.GrowthcraftGroveApiary_Handler());
+	        }
+	        
+	        growthcraftRiceLoaded = Loader.isModLoaded(ModObjects.DOM_GROWTHCRAFT_RICE);
+	        if (growthcraftRiceLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_GROWTHCRAFT_RICE);}
+	        if (growthcraftRiceLoaded || ModComponentConfigHandler.growthcraftAlwaysAllowRiceField) {
+	        	registerVillageComponentBuilding(Growthcraft.PlainsRiceField.class, "GCPlRcFd", new StructureCreationHandlers.GrowthcraftPlainsRiceField_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.DesertRiceField.class, "GCDeRcFd", new StructureCreationHandlers.GrowthcraftDesertRiceField_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.TaigaRiceField.class, "GCTaRcFd", new StructureCreationHandlers.GrowthcraftTaigaRiceField_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SavannaRiceField.class, "GCSaRcFd", new StructureCreationHandlers.GrowthcraftSavannaRiceField_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SnowyRiceField.class, "GCSnRcFd", new StructureCreationHandlers.GrowthcraftSnowyRiceField_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.JungleRiceField.class, "GCJuRcFd", new StructureCreationHandlers.GrowthcraftJungleRiceField_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SwampRiceField.class, "GCSwRcFd", new StructureCreationHandlers.GrowthcraftSwampRiceField_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.GroveRiceField.class, "GCGrRcFd", new StructureCreationHandlers.GrowthcraftGroveRiceField_Handler());
+	        }
+	        
+	        growthcraftGrapesLoaded = Loader.isModLoaded(ModObjects.DOM_GROWTHCRAFT_GRAPES);
+	        if (growthcraftGrapesLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_GROWTHCRAFT_GRAPES);}
+	        if (growthcraftGrapesLoaded || ModComponentConfigHandler.growthcraftAlwaysAllowGrapeVineyard) {
+	        	registerVillageComponentBuilding(Growthcraft.PlainsGrapeVineyard.class, "GCPlGrVd", new StructureCreationHandlers.GrowthcraftPlainsGrapeVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.DesertGrapeVineyard.class, "GCDeGrVd", new StructureCreationHandlers.GrowthcraftDesertGrapeVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.TaigaGrapeVineyard.class, "GCTaGrVd", new StructureCreationHandlers.GrowthcraftTaigaGrapeVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SavannaGrapeVineyard.class, "GCSaGrVd", new StructureCreationHandlers.GrowthcraftSavannaGrapeVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SnowyGrapeVineyard.class, "GCSnGrVd", new StructureCreationHandlers.GrowthcraftSnowyGrapeVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.JungleGrapeVineyard.class, "GCJuGrVd", new StructureCreationHandlers.GrowthcraftJungleGrapeVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SwampGrapeVineyard.class, "GCSwGrVd", new StructureCreationHandlers.GrowthcraftSwampGrapeVineyard_Handler());
+	        }
+	        
+	        growthcraftHopsLoaded = Loader.isModLoaded(ModObjects.DOM_GROWTHCRAFT_HOPS);
+	        if (growthcraftHopsLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_GROWTHCRAFT_HOPS);}
+	        if (growthcraftHopsLoaded || ModComponentConfigHandler.growthcraftAlwaysAllowHopVineyard) {
+	        	registerVillageComponentBuilding(Growthcraft.PlainsHopVineyard.class, "GCPlHpVd", new StructureCreationHandlers.GrowthcraftPlainsHopVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.DesertHopVineyard.class, "GCDeHpVd", new StructureCreationHandlers.GrowthcraftDesertHopVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.TaigaHopVineyard.class, "GCTaHpVd", new StructureCreationHandlers.GrowthcraftTaigaHopVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SavannaHopVineyard.class, "GCSaHpVd", new StructureCreationHandlers.GrowthcraftSavannaHopVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SnowyHopVineyard.class, "GCSnHpVd", new StructureCreationHandlers.GrowthcraftSnowyHopVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.JungleHopVineyard.class, "GCJuHpVd", new StructureCreationHandlers.GrowthcraftJungleHopVineyard_Handler());
+	        	registerVillageComponentBuilding(Growthcraft.SwampHopVineyard.class, "GCSwHpVd", new StructureCreationHandlers.GrowthcraftSwampHopVineyard_Handler());
+	        }
+	        
+	        
+	        // Immersive Engineering
+	        
+	        immersiveEngineeringLoaded = Loader.isModLoaded(ModObjects.DOM_IMMERSIVEENGINEERING);
+	        if (immersiveEngineeringLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_IMMERSIVEENGINEERING);}
+	        if (immersiveEngineeringLoaded || ModComponentConfigHandler.immersiveEngineeringAlwaysAllowEngineersHouse) {
+	        	registerVillageComponentBuilding(ImmersiveEngineering.PlainsEngineersHouse.class, "IEPlEngH", new StructureCreationHandlers.ImmersiveEngineeringPlainsEngineersHouse_Handler());
+	        	registerVillageComponentBuilding(ImmersiveEngineering.DesertEngineersHouse.class, "IEDeEngH", new StructureCreationHandlers.ImmersiveEngineeringDesertEngineersHouse_Handler());
+	        	registerVillageComponentBuilding(ImmersiveEngineering.TaigaEngineersHouse.class, "IETaEngH", new StructureCreationHandlers.ImmersiveEngineeringTaigaEngineersHouse_Handler());
+	        	registerVillageComponentBuilding(ImmersiveEngineering.SavannaEngineersHouse.class, "IESaEngH", new StructureCreationHandlers.ImmersiveEngineeringSavannaEngineersHouse_Handler());
+	        	registerVillageComponentBuilding(ImmersiveEngineering.SnowyEngineersHouse.class, "IESnEngH", new StructureCreationHandlers.ImmersiveEngineeringSnowyEngineersHouse_Handler());
+	        	registerVillageComponentBuilding(ImmersiveEngineering.JungleEngineersHouse.class, "IEJuEngH", new StructureCreationHandlers.ImmersiveEngineeringJungleEngineersHouse_Handler());
+	        	registerVillageComponentBuilding(ImmersiveEngineering.SwampEngineersHouse.class, "IESwEngH", new StructureCreationHandlers.ImmersiveEngineeringSwampEngineersHouse_Handler());
+	        	registerVillageComponentBuilding(ImmersiveEngineering.GroveEngineersHouse.class, "IEGrEngH", new StructureCreationHandlers.ImmersiveEngineeringGroveEngineersHouse_Handler());
+	        }
+	        
+	        
+	        // Rats
+	        
+	        ratsLoaded = Loader.isModLoaded(ModObjects.DOM_RATS);
+	        if (ratsLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_RATS);}
+	        if (ratsLoaded || ModComponentConfigHandler.ratsAlwaysAllowPlagueDoctorHouse) {
+	        	registerVillageComponentBuilding(Rats.PlainsPlagueDoctorHouse.class, "RatPlPDH", new StructureCreationHandlers.RatsPlainsPlagueDoctorHouse_Handler());
+	        	registerVillageComponentBuilding(Rats.DesertPlagueDoctorHouse.class, "RatDePDH", new StructureCreationHandlers.RatsDesertPlagueDoctorHouse_Handler());
+	        	registerVillageComponentBuilding(Rats.TaigaPlagueDoctorHouse.class, "RatTaPDH", new StructureCreationHandlers.RatsTaigaPlagueDoctorHouse_Handler());
+	        	registerVillageComponentBuilding(Rats.SavannaPlagueDoctorHouse.class, "RatSaPDH", new StructureCreationHandlers.RatsSavannaPlagueDoctorHouse_Handler());
+	        	registerVillageComponentBuilding(Rats.SnowyPlagueDoctorHouse.class, "RatSnPDH", new StructureCreationHandlers.RatsSnowyPlagueDoctorHouse_Handler());
+	        	registerVillageComponentBuilding(Rats.JunglePlagueDoctorHouse.class, "RatJuPDH", new StructureCreationHandlers.RatsJunglePlagueDoctorHouse_Handler());
+	        	registerVillageComponentBuilding(Rats.SwampPlagueDoctorHouse.class, "RatSwPDH", new StructureCreationHandlers.RatsSwampPlagueDoctorHouse_Handler());
+	        	registerVillageComponentBuilding(Rats.GrovePlagueDoctorHouse.class, "RatGrPDH", new StructureCreationHandlers.RatsGrovePlagueDoctorHouse_Handler());
+	        }
+	        int fart = 67;
+	        
+	        // SignPosts
+	        
+	        boolean signpostsLoaded = Loader.isModLoaded(ModObjects.DOM_SIGNPOSTS);
+	        if (signpostsLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_THAUMCRAFT);}
+	        if (signpostsLoaded && GeneralConfig.antiqueAtlasPlaceSignPosts) {
 	        	registerVillageComponentBuilding(SignPost.class, "VNPSgnPst", new StructureCreationHandlers.SignPost_Handler());
 	        }
+	        
+	        
+	        // Thaumcraft
+	        
+	        thaumcraftLoaded = Loader.isModLoaded(ModObjects.DOM_THAUMCRAFT);
+	        if (thaumcraftLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_THAUMCRAFT);}
+	        if (thaumcraftLoaded || ModComponentConfigHandler.thaumcraftAlwaysAllowWizardTower) {
+	        	registerVillageComponentBuilding(Thaumcraft.PlainsWizardTower.class, "ThcPlWzTwr", new StructureCreationHandlers.ThaumcraftPlainsWizardTower_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.DesertWizardTower.class, "ThcDeWzTwr", new StructureCreationHandlers.ThaumcraftDesertWizardTower_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.TaigaWizardTower.class, "ThcTaWzTwr", new StructureCreationHandlers.ThaumcraftTaigaWizardTower_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.SavannaWizardTower.class, "ThcSaWzTwr", new StructureCreationHandlers.ThaumcraftSavannaWizardTower_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.SnowyWizardTower.class, "ThcSnWzTwr", new StructureCreationHandlers.ThaumcraftSnowyWizardTower_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.JungleWizardTower.class, "ThcJuWzTwr", new StructureCreationHandlers.ThaumcraftJungleWizardTower_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.SwampWizardTower.class, "ThcSwWzTwr", new StructureCreationHandlers.ThaumcraftSwampWizardTower_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.GroveWizardTower.class, "ThcGrWzTwr", new StructureCreationHandlers.ThaumcraftGroveWizardTower_Handler());
+	        }
+	        if (thaumcraftLoaded || ModComponentConfigHandler.thaumcraftAlwaysAllowBank) {
+	        	registerVillageComponentBuilding(Thaumcraft.PlainsBank.class, "ThcPlBank", new StructureCreationHandlers.ThaumcraftPlainsBank_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.DesertBank.class, "ThcDeBank", new StructureCreationHandlers.ThaumcraftDesertBank_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.TaigaBank.class, "ThcTaBank", new StructureCreationHandlers.ThaumcraftTaigaBank_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.SavannaBank.class, "ThcSaBank", new StructureCreationHandlers.ThaumcraftSavannaBank_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.SnowyBank.class, "ThcSnBank", new StructureCreationHandlers.ThaumcraftSnowyBank_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.JungleBank.class, "ThcJuBank", new StructureCreationHandlers.ThaumcraftJungleBank_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.SwampBank.class, "ThcSwBank", new StructureCreationHandlers.ThaumcraftSwampBank_Handler());
+	        	registerVillageComponentBuilding(Thaumcraft.GroveBank.class, "ThcGrBank", new StructureCreationHandlers.ThaumcraftGroveBank_Handler());
+	        }
+	        
+	        
+	        // Witchery
+	        
+	        witcheryLoaded = Loader.isModLoaded(ModObjects.DOM_WITCHERY);
+	        if (witcheryLoaded) {LogHelper.info(Reference.DETECTED_MOD + ModObjects.DOM_WITCHERY);}
+	        if (witcheryLoaded || ModComponentConfigHandler.witcheryAlwaysAllowWitchHut) {
+	        	registerVillageComponentBuilding(Witchery.PlainsWitchHut.class, "WyPlWtHut", new StructureCreationHandlers.witcheryPlainsWitchHut_Handler());
+	        	registerVillageComponentBuilding(Witchery.DesertWitchHut.class, "WyDeWtHut", new StructureCreationHandlers.witcheryDesertWitchHut_Handler());
+	        	registerVillageComponentBuilding(Witchery.TaigaWitchHut.class, "WyTaWtHut", new StructureCreationHandlers.witcheryTaigaWitchHut_Handler());
+	        	registerVillageComponentBuilding(Witchery.SavannaWitchHut.class, "WySaWtHut", new StructureCreationHandlers.witcherySavannaWitchHut_Handler());
+	        	registerVillageComponentBuilding(Witchery.SnowyWitchHut.class, "WySnWtHut", new StructureCreationHandlers.witcherySnowyWitchHut_Handler());
+	        	registerVillageComponentBuilding(Witchery.JungleWitchHut.class, "WyJuWtHut", new StructureCreationHandlers.witcheryJungleWitchHut_Handler());
+	        	registerVillageComponentBuilding(Witchery.SwampWitchHut.class, "WySwWtHut", new StructureCreationHandlers.witcherySwampWitchHut_Handler());
+	        	registerVillageComponentBuilding(Witchery.GroveWitchHut.class, "WyGrWtHut", new StructureCreationHandlers.witcheryGroveWitchHut_Handler());
+	        }
+	        if (witcheryLoaded || ModComponentConfigHandler.witcheryAlwaysAllowApothecary) {
+	        	registerVillageComponentBuilding(Witchery.PlainsApothecary.class, "WyPlApot", new StructureCreationHandlers.witcheryPlainsApothecary_Handler());
+	        	registerVillageComponentBuilding(Witchery.DesertApothecary.class, "WyDeApot", new StructureCreationHandlers.witcheryDesertApothecary_Handler());
+	        	registerVillageComponentBuilding(Witchery.TaigaApothecary.class, "WyTaApot", new StructureCreationHandlers.witcheryTaigaApothecary_Handler());
+	        	registerVillageComponentBuilding(Witchery.SavannaApothecary.class, "WySaApot", new StructureCreationHandlers.witcherySavannaApothecary_Handler());
+	        	registerVillageComponentBuilding(Witchery.SnowyApothecary.class, "WySnApot", new StructureCreationHandlers.witcherySnowyApothecary_Handler());
+	        	registerVillageComponentBuilding(Witchery.JungleApothecary.class, "WyJuApot", new StructureCreationHandlers.witcheryJungleApothecary_Handler());
+	        	registerVillageComponentBuilding(Witchery.SwampApothecary.class, "WySwApot", new StructureCreationHandlers.witcherySwampApothecary_Handler());
+	        	registerVillageComponentBuilding(Witchery.GroveApothecary.class, "WyGrApot", new StructureCreationHandlers.witcheryGroveApothecary_Handler());
+	        }
+	        if (witcheryLoaded || ModComponentConfigHandler.witcheryAlwaysAllowBookShop) {
+	        	registerVillageComponentBuilding(Witchery.PlainsBookShop.class, "WyPlBkSh", new StructureCreationHandlers.witcheryPlainsBookShop_Handler());
+	        	registerVillageComponentBuilding(Witchery.DesertBookShop.class, "WyDeBkSh", new StructureCreationHandlers.witcheryDesertBookShop_Handler());
+	        	registerVillageComponentBuilding(Witchery.TaigaBookShop.class, "WyTaBkSh", new StructureCreationHandlers.witcheryTaigaBookShop_Handler());
+	        	registerVillageComponentBuilding(Witchery.SavannaBookShop.class, "WySaBkSh", new StructureCreationHandlers.witcherySavannaBookShop_Handler());
+	        	registerVillageComponentBuilding(Witchery.SnowyBookShop.class, "WySnBkSh", new StructureCreationHandlers.witcherySnowyBookShop_Handler());
+	        	registerVillageComponentBuilding(Witchery.JungleBookShop.class, "WyJuBkSh", new StructureCreationHandlers.witcheryJungleBookShop_Handler());
+	        	registerVillageComponentBuilding(Witchery.SwampBookShop.class, "WySwBkSh", new StructureCreationHandlers.witcherySwampBookShop_Handler());
+	        	registerVillageComponentBuilding(Witchery.GroveBookShop.class, "WyGrBkSh", new StructureCreationHandlers.witcheryGroveBookShop_Handler());
+	        }
+	        if (witcheryLoaded || ModComponentConfigHandler.witcheryAlwaysAllowGuardTower) {
+	        	registerVillageComponentBuilding(Witchery.PlainsGuardTower.class, "WyPlGdTw", new StructureCreationHandlers.witcheryPlainsGuardTower_Handler());
+	        	registerVillageComponentBuilding(Witchery.DesertGuardTower.class, "WyDeGdTw", new StructureCreationHandlers.witcheryDesertGuardTower_Handler());
+	        	registerVillageComponentBuilding(Witchery.TaigaGuardTower.class, "WyTaGdTw", new StructureCreationHandlers.witcheryTaigaGuardTower_Handler());
+	        	registerVillageComponentBuilding(Witchery.SavannaGuardTower.class, "WySaGdTw", new StructureCreationHandlers.witcherySavannaGuardTower_Handler());
+	        	registerVillageComponentBuilding(Witchery.SnowyGuardTower.class, "WySnGdTw", new StructureCreationHandlers.witcherySnowyGuardTower_Handler());
+	        	registerVillageComponentBuilding(Witchery.JungleGuardTower.class, "WyJuGdTw", new StructureCreationHandlers.witcheryJungleGuardTower_Handler());
+	        	registerVillageComponentBuilding(Witchery.SwampGuardTower.class, "WySwGdTw", new StructureCreationHandlers.witcherySwampGuardTower_Handler());
+                registerVillageComponentBuilding(Witchery.GroveGuardTower.class, "WyGrGdTw", new StructureCreationHandlers.witcheryGroveGuardTower_Handler());
+	        }
+	        if (witcheryLoaded || ModComponentConfigHandler.witcheryAlwaysAllowKeep) {
+	        	registerVillageComponentBuilding(Witchery.PlainsKeep.class, "WyPlKeep", new StructureCreationHandlers.witcheryPlainsKeep_Handler());
+	        	registerVillageComponentBuilding(Witchery.DesertKeep.class, "WyDeKeep", new StructureCreationHandlers.witcheryDesertKeep_Handler());
+	        	registerVillageComponentBuilding(Witchery.TaigaKeep.class, "WyTaKeep", new StructureCreationHandlers.witcheryTaigaKeep_Handler());
+	        	registerVillageComponentBuilding(Witchery.SavannaKeep.class, "WySaKeep", new StructureCreationHandlers.witcherySavannaKeep_Handler());
+	        	registerVillageComponentBuilding(Witchery.SnowyKeep.class, "WySnKeep", new StructureCreationHandlers.witcherySnowyKeep_Handler());
+	        	registerVillageComponentBuilding(Witchery.JungleKeep.class, "WyJuKeep", new StructureCreationHandlers.witcheryJungleKeep_Handler());
+                registerVillageComponentBuilding(Witchery.SwampKeep.class, "WySwKeep", new StructureCreationHandlers.witcherySwampKeep_Handler());
+                registerVillageComponentBuilding(Witchery.GroveKeep.class, "WyGrKeep", new StructureCreationHandlers.witcheryGroveKeep_Handler());
+	        }
+	        
+	        
+	        // Once other mods are detected, read their configs
+	        ConfigInit.detectOtherModsConfigs(configDirectory);
 	        
 	        
 	        // Listener that interrupts old village generation with the new one
 			MinecraftForge.TERRAIN_GEN_BUS.register(new MapGenVillageVN());
 			
 			// Chest hooks
-			ChestLootHandler.modernVillageChests();
+//			ChestLootHandler.modernVillageChests();
 			
 			LogHelper.info("Registered new Village generator");
 		}
@@ -621,6 +918,14 @@ public final class VillageNames
 	public void postInit(FMLPostInitializationEvent event)
 	{
 		SpawnEggRegistry.addAllSpawnEggs();
+		
+		// Chest hooks
+		ChestLootHandler.modernVillageChests();
+		if (GeneralConfig.codexChestLoot) {
+			ChestLootHandler.init();
+		}
+        // Mod crops
+        StructureVillageVN.registerModCrops();
 	}
 	
 	

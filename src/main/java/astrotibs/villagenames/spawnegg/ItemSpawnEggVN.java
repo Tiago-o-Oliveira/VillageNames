@@ -46,7 +46,7 @@ public class ItemSpawnEggVN extends Item
 	@Override
 	public String getItemStackDisplayName(ItemStack stack)
 	{
-		String name = ("" + StatCollector.translateToLocal("item.monsterPlacer.name")).trim();
+		String name = (Reference.EMPTYSTRING + StatCollector.translateToLocal("item.monsterPlacer.name")).trim();
 		SpawnEggInfo info = SpawnEggRegistry.getEggInfo((short) stack.getItemDamage());
 
 		if (info == null) {return name;}
@@ -63,11 +63,11 @@ public class ItemSpawnEggVN extends Item
 
 		if (displayName == null)
 		{
-			name += " " + attemptToTranslate("entity." + mobID + ".name", mobID);
+			name += Reference.SPACE_1 + attemptToTranslate("entity." + mobID + ".name", mobID);
 		}
 		else
 		{
-			name += " " + ("" + StatCollector.translateToLocal("eggdisplay." + Reference.MOD_ID + "." + displayName + ".name")).trim();
+			name += Reference.SPACE_1 + (Reference.EMPTYSTRING + StatCollector.translateToLocal("eggdisplay." + Reference.MOD_ID + "." + displayName + ".name")).trim();
 		}
 		
 		return name;

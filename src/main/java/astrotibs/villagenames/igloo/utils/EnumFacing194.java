@@ -13,6 +13,7 @@ import com.google.common.collect.Maps;
 import astrotibs.villagenames.prismarine.guardian.util.MathHelper1122;
 import astrotibs.villagenames.prismarine.minecraft.IStringSerializable;
 import astrotibs.villagenames.prismarine.minecraft.Vec3i;
+import astrotibs.villagenames.utility.Reference;
 
 public enum EnumFacing194 implements IStringSerializable
 {
@@ -322,7 +323,7 @@ public enum EnumFacing194 implements IStringSerializable
             }
         }
 
-        throw new IllegalArgumentException("No such direction: " + axisDirectionIn + " " + axisIn);
+        throw new IllegalArgumentException("No such direction: " + axisDirectionIn + Reference.SPACE_1 + axisIn);
     }
 
     /**

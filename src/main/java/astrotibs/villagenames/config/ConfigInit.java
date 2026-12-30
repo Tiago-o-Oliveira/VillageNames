@@ -20,7 +20,9 @@ import astrotibs.villagenames.config.pieces.StrongholdConfigHandler;
 import astrotibs.villagenames.config.pieces.TempleConfigHandler;
 import astrotibs.villagenames.config.pieces.VillageConfigHandler;
 import astrotibs.villagenames.config.pieces.VillagerConfigHandler;
+import astrotibs.villagenames.config.village.ModComponentConfigHandler;
 import astrotibs.villagenames.config.village.VillageGeneratorConfigHandler;
+import astrotibs.villagenames.integration.ModConfigs;
 import astrotibs.villagenames.utility.Reference;
 
 public class ConfigInit
@@ -52,5 +54,13 @@ public class ConfigInit
 		// New village stuff
 		VillageGeneratorConfigHandler.init(new File(configDirectory, Reference.FOLDER_NEWVILLAGES+"/village_gen.cfg"));
 
+		// Configs for replacement mod buildings
+		ModComponentConfigHandler.init(new File(configDirectory, Reference.FOLDER_NEWVILLAGES+"/mod_components.cfg"));
+	}
+	
+	public static void detectOtherModsConfigs(File configDirectory)
+	{
+		// For loading in other mods' configs
+		ModConfigs.init(configDirectory.getParentFile());
 	}
 }

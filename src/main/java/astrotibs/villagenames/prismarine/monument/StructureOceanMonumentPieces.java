@@ -1756,7 +1756,7 @@ public class StructureOceanMonumentPieces
                     //entityguardian.onInitialSpawn(worldIn.getDifficultyForLocation(new BlockPos(entityguardian)), (IEntityLivingData)null);
                     entityguardian.onSpawnWithEgg( (IEntityLivingData)null ); // Hopefully this will still allow a guardian to spawn.
                     worldIn.spawnEntityInWorld(entityguardian);
-                    //LogHelper.info("Elder spawned by StructureOceanMonument at: " + entityguardian.posX + " " + entityguardian.posY + " " + entityguardian.posZ);
+                    //LogHelper.info("Elder spawned by StructureOceanMonument at: " + entityguardian.posX + Reference.SPACE_1 + entityguardian.posY + Reference.SPACE_1 + entityguardian.posZ);
                     return true;
                 }
                 else

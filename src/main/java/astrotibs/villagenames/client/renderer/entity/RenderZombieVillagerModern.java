@@ -43,6 +43,7 @@ public class RenderZombieVillagerModern extends RenderBiped
 	
 	// Biome-based types
 	private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_DESERT  = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/desert.png").toString());
+    private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_GROVE   = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/grove.png").toString());
 	private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_JUNGLE  = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/jungle.png").toString());
 	private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_PLAINS  = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/plains.png").toString());
 	private static final ResourceLocation ZOMBIE_VILLAGER_TYPE_SAVANNA = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("type/savanna.png").toString());
@@ -298,6 +299,7 @@ public class RenderZombieVillagerModern extends RenderBiped
     		{ZOMBIE_VILLAGER_TYPE_SNOW.toString(), "sno"},
     		{ZOMBIE_VILLAGER_TYPE_END.toString(), "end"},
     		{ZOMBIE_VILLAGER_TYPE_NETHER.toString(), "net"},
+            {ZOMBIE_VILLAGER_TYPE_GROVE.toString(), "gro"},
     		};
     
     private static final String[][] careerTextures = new String[][] {
@@ -435,7 +437,7 @@ public class RenderZombieVillagerModern extends RenderBiped
             if ( 
             		extended_profession > (GeneralConfig.enableNitwit ? 5 : 4) // Is non-vanilla
             		& indexofmodprof > -1 // Has a skin asset mapping
-            		//&& !((String) (moddedVillagerCareerSkins.get("zombieCareerAsset")).get(indexofmodprof)).equals("") ) // That mapping isn't blank
+            		//&& !((String) (moddedVillagerCareerSkins.get("zombieCareerAsset")).get(indexofmodprof)).equals(Reference.EMPTYSTRING) ) // That mapping isn't blank
             		)
             {
             	// This is a modded profession ID with a supported skin -- possibly.
@@ -447,26 +449,26 @@ public class RenderZombieVillagerModern extends RenderBiped
             	// First check if there is an explicit zombie profession texture.
             	profRootName = ((String) (GeneralConfig.zombieCareerAsset_a).get(indexofmodprof));
             	
-            	if (profRootName.equals(""))
+            	if (profRootName.equals(Reference.EMPTYSTRING))
             	{
             		// There is none, so check the non-zombie version
             		profRootName = ((String) (GeneralConfig.careerAsset_a).get(indexofmodprof));
     	        	
-            		if (!profRootName.equals(""))
+            		if (!profRootName.equals(Reference.EMPTYSTRING))
             		{
             			// A non-zombie texture was found.
-                    	modCareerSkin = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append("textures/entity/villager/profession/").append(profRootName).append(".png").toString());
+                    	modCareerSkin = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append("textures/entity/villager/profession/").append(profRootName).append(Reference.RESOURCE_DOTPNG).toString());
                     	layeredTextureAddressArray[2] = modCareerSkin.toString();
             		}
             	}
             	else
             	{
             		// A zombie texture was found.
-            		modCareerSkin = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("profession/").append(profRootName).append(".png").toString());
+            		modCareerSkin = new ResourceLocation((Reference.MOD_ID).toLowerCase(), (new StringBuilder()).append(ZVAD).append("profession/").append(profRootName).append(Reference.RESOURCE_DOTPNG).toString());
             		layeredTextureAddressArray[2] = modCareerSkin.toString();
             	}
             	
-                skinComboHashKey.append("_").append(profRootName);
+                skinComboHashKey.append(Reference.UNDERSCORE).append(profRootName);
             }
             else if (extended_profession >= 0 & extended_profession <= (GeneralConfig.enableNitwit ? 5 : 4)) // This is vanilla skin or is otherwise unsupported
             {
@@ -535,11 +537,11 @@ public class RenderZombieVillagerModern extends RenderBiped
                 
                 // Set the career
                 layeredTextureAddressArray[2] = careerTextures[careerIndex][0]; // TODO - IOOB exception: careerIndex is -1?
-                skinComboHashKey.append("_").append(careerTextures[careerIndex][1]);
+                skinComboHashKey.append(Reference.UNDERSCORE).append(careerTextures[careerIndex][1]);
             }
 	        else
 	        {
-	        	skinComboHashKey.append("_non");
+	        	skinComboHashKey.append(Reference.RESOURCE__NON);
 	        }
         }
         
@@ -550,7 +552,7 @@ public class RenderZombieVillagerModern extends RenderBiped
         // ---------------------------------------- //
         
         layeredTextureAddressArray[3] = null;//profLevelTextures[proflevel][0]; // Left off for now: no need to see prof level
-        skinComboHashKey.append("_").append(profLevelTextures[proflevel][1]);
+        skinComboHashKey.append(Reference.UNDERSCORE).append(profLevelTextures[proflevel][1]);
         
         //return skinComboHashKey;
         return new Object[] {layeredTextureAddressArray, skinComboHashKey.toString()};

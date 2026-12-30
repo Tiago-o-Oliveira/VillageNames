@@ -9,6 +9,7 @@ import java.util.Map.Entry;
 import java.util.Random;
 
 import astrotibs.villagenames.config.GeneralConfig;
+import astrotibs.villagenames.utility.Reference;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -52,7 +53,7 @@ public class VNMapGenIgloo extends MapGenStructure
 
     public String func_143025_a()
     {
-        return "Temple";
+        return Reference.KEY_Temple;
     }
     
 	@Override
