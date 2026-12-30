@@ -1,0 +1,190 @@
+# Witching Gadgets photographer's workshop, plains village: a shop with a big display window, a dark room behind and a gallery upstairs
+ground 1
+
+key p path
+key C cobble
+key P planks
+key L log
+key R brick
+key A door:front
+key B ladder:front
+key D cauldron:3
+key E table
+key F bookshelf
+key H glass
+key I clay:0
+key J pot:poppy
+key K pot:dandelion
+key M pot:mushroom
+key N torch:front
+key O lantern:hang
+key Q slab:wood
+key U log:u
+key W log:w
+key S carpet:town2:14
+key T chest:front:WG:PHOTOWORKSHOP
+key G pane
+key V painting:right
+key X painting:left
+key Y frame:front
+key Z torch:back
+key a torch:right
+key b torch:left
+key c stairs:wood:right
+key d stairs:wood:left
+
+layer
+_________
+_CCCCCCC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CCCCCCC_
+______p__
+
+layer
+_________
+_LCCCCCL_
+_CD.EF.C_
+_C.....C_
+_CPAPPPC_
+_C....BC_
+_C.....C_
+_CPPP..C_
+_LRRRLAL_
+_________
+
+layer
+_________
+_LIIIIIL_
+_I...M.I_
+_I.....I_
+_IP.PPPI_
+_I....BI_
+_I.....I_
+_IJ.K..I_
+_LHHHL.L_
+_________
+
+layer
+_________
+_LIIIIIL_
+_I.....I_
+_I..O..I_
+_IPPPPPI_
+_I....BI_
+_I..O..I_
+_I.....I_
+_LHHHLPL_
+_____N_N_
+
+layer
+_________
+_LUUUUUL_
+_WPPPPPW_
+_WPPPPPW_
+_WPPPPPW_
+_WPPPPBW_
+_WPPPPPW_
+_WPPPPPW_
+_LUUUUUL_
+__QQQ____
+
+layer
+_________
+_LIIIIIL_
+_IT....I_
+_I.....I_
+_I.SSS.I_
+_I.SSS.I_
+_I.SSS.I_
+_IF....I_
+_LIIIIIL_
+_________
+
+layer
+_________
+_LIIIIIL_
+_I.YYY.I_
+_IV...XI_
+_G.....G_
+_G.....G_
+_IV....I_
+_I.....I_
+_LIGGGIL_
+_________
+
+layer
+_________
+_LIIIIIL_
+_I.....I_
+_I.....I_
+_I.....I_
+_Ia...bI_
+_I.....I_
+_I..Z..I_
+_LIIIIIL_
+_________
+
+layer
+c_______d
+cWUUUUUWd
+cW_____Wd
+cW_____Wd
+cW_____Wd
+cW_____Wd
+cW_____Wd
+cW_____Wd
+cWUUUUUWd
+c_______d
+
+layer
+_c_____d_
+_cIIGIId_
+_c_____d_
+_c_____d_
+_c_____d_
+_c_____d_
+_c_____d_
+_c_____d_
+_cIIGIId_
+_c_____d_
+
+layer
+__c___d__
+__cIIId__
+__c___d__
+__c___d__
+__c___d__
+__c___d__
+__c___d__
+__c___d__
+__cIIId__
+__c___d__
+
+layer
+___c_d___
+___cId___
+___c_d___
+___c_d___
+___c_d___
+___c_d___
+___c_d___
+___c_d___
+___cId___
+___c_d___
+
+layer
+____Q____
+____Q____
+____Q____
+____Q____
+____Q____
+____Q____
+____Q____
+____Q____
+____Q____
+____Q____

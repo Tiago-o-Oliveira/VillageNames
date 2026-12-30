@@ -1,0 +1,164 @@
+# Tinkers' Construct smeltery, snowy village: a squat stone house with a glazed front and two warm chimneys
+ground 1
+
+key p path
+key C cobble
+key B stonebrick
+key A mod:TConstruct.Smeltery:2
+key L log
+key D door:front
+key E table
+key v villager
+key F anvil:left
+key H modfacing:TConstruct.Smeltery:0:front
+key I mod:TConstruct.LavaTank:0
+key J mod:TConstruct.SearedBlock:0
+key K mod:TConstruct.SearedBlock:2
+key M furnace:front
+key G pane
+key N modfacing:TConstruct.SearedBlock:1:left
+key O modfacing:TConstruct.Smeltery:1:left
+key Q modfacing:TConstruct.Smeltery:1:right
+key R modfacing:TConstruct.SearedBlock:1:right
+key S torch:front
+key U log:u
+key T torch:right
+key V torch:left
+key P planks
+key W snowlayer
+key X snow
+key Y packedice
+key Z slab:cobble
+key a bars
+
+layer
+CCCCCCCCCCC
+CBBAAAAABBC
+CBBAAAAABBC
+CBBAAAAABBC
+CBBAAAAABBC
+CBBAAAAABBC
+CBBBBBBBBBC
+CBBBBBBBBBC
+CCCCCCCCCCC
+_____p_____
+
+layer
+LBBBBBBBBBL
+BC.AAAAA.CB
+BM.A...A.MB
+B.JA...AK.B
+B..A...A..B
+B..AAHIA..B
+BvvvvvvvvvB
+BEvvvvvvvFB
+LCCCLDLCCCL
+___________
+
+layer
+LBBBBBBBBBL
+BC.AAAAA.CB
+B..A...A..B
+G.NO...QR.G
+B..A...A..B
+G..AAAAA..G
+B.........B
+B.........B
+LBGGL.LGGBL
+___________
+
+layer
+LBBGBBBGBBL
+BC.......CB
+B.........B
+B.........B
+B.........B
+B.........B
+BT.......VB
+B.........B
+LBGGUUUGGBL
+____S_S____
+
+layer
+LBBBBBBBBBL
+BC.......CB
+B.........B
+B.........B
+B.........B
+B.........B
+B.........B
+B.........B
+LBBBBBBBBBL
+___________
+
+layer
+CCCCCCCCCCC
+CCPCCCCCPCC
+CPPC...CPPC
+CPPC...CPPC
+CPPC...CPPC
+CPPCCCCCPPC
+CPPPPPPPPPC
+CPPPPPPPPPC
+CCCCCCCCCCC
+___________
+
+layer
+WWWWWWWWWWW
+WCXCCCCCXCW
+WXYC...CYXW
+WXYC...CYXW
+WXYC...CYXW
+WXYCCCCCYXW
+WXYYYYYYYXW
+WXXXXXXXXXW
+WWWWWWWWWWW
+___________
+
+layer
+___________
+_CWCCCCCWC_
+_WXC...CXW_
+_WXC...CXW_
+_WXC...CXW_
+_WXCCCCCXW_
+_WXXXXXXXW_
+_WWWWWWWWW_
+___________
+___________
+
+layer
+___________
+_C_ZZZZZ_C_
+___ZaaaZ___
+___ZaaaZ___
+___ZaaaZ___
+___ZZZZZ___
+___________
+___________
+___________
+___________
+
+layer
+___________
+_C_______C_
+___________
+___________
+___________
+___________
+___________
+___________
+___________
+___________
+
+layer
+___________
+_Z_______Z_
+___________
+___________
+___________
+___________
+___________
+___________
+___________
+___________

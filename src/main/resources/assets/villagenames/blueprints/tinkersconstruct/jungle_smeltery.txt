@@ -1,0 +1,174 @@
+# Tinkers' Construct smeltery, jungle village: a stepped stone terrace with the basin on top, half overgrown
+ground 1
+
+key C cobble
+key A stairs:cobble:back
+key D leaves
+key w wall
+key B stonebrick
+key E vine:left
+key F vine:right
+key G mod:TConstruct.Smeltery:2
+key t torch
+key v villager
+key H modfacing:TConstruct.Smeltery:0:front
+key I mod:TConstruct.LavaTank:0
+key J mod:TConstruct.SearedBlock:2
+key K mod:TConstruct.SearedBlock:0
+key L anvil:front
+key M cauldron:3
+key N modfacing:TConstruct.SearedBlock:1:left
+key O modfacing:TConstruct.Smeltery:1:left
+key P modfacing:TConstruct.Smeltery:1:right
+key Q modfacing:TConstruct.SearedBlock:1:right
+key R torch:right
+key S torch:left
+key T stairs:wood:right
+key V stairs:wood:left
+key U log:u
+key W log:w
+key f fence
+key X slab:wood
+
+layer
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+
+layer
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCCCCCCCC
+CCCCAAACCCC
+
+layer
+___________
+_CCCCCCCCC_
+FCBGGGGGBCE
+_CBGGGGGBC_
+_CBGGGGGBCE
+FCBGGGGGBC_
+FCBGGGGGBC_
+_CBBBBBBBCE
+_CBBBBBBBC_
+_CCCAAACCC_
+D__w___w__D
+
+layer
+___________
+_B_______BE
+__LGGGGGM__
+___G...G___
+__JG...GK__
+___G...G___
+___GGHIG___
+__vvvvvvv__
+FBvvvvvvvB_
+___w___w___
+___t___t___
+
+layer
+___________
+_B_______BE
+___GGGGG___
+___G...G___
+__NO...PQ__
+___G...G___
+___GGGGG___
+___________
+FB_______B_
+___________
+___________
+
+layer
+___________
+_BR_____SBE
+___________
+___________
+___________
+___________
+___________
+___________
+FBR_____SB_
+___________
+___________
+
+layer
+___________
+_B_______B_
+___________
+___________
+___________
+___________
+___________
+___________
+_B_______B_
+___________
+___________
+
+layer
+T_________V
+TUUUUUUUUUV
+TW_______WV
+TW_______WV
+TW_______WV
+TW_______WV
+TW_______WV
+TW_______WV
+TUUUUUUUUUV
+T_________V
+___________
+
+layer
+_T_______V_
+_TfffffffV_
+_T_______V_
+_T_______V_
+_T_______V_
+_T_______V_
+_T_______V_
+_T_______V_
+_TfffffffV_
+_T_______V_
+___________
+
+layer
+__T_____V__
+__TfffffV__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__TfffffV__
+__T_____V__
+___________
+
+layer
+___X___X___
+___X___X___
+___X___X___
+___X___X___
+___X___X___
+___X___X___
+___X___X___
+___X___X___
+___X___X___
+___X___X___
+___________

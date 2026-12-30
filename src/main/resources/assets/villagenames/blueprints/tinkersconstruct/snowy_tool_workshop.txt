@@ -1,0 +1,120 @@
+# Tinkers' Construct tool workshop, snowy village: a low longhouse with a hearth in the middle and snow on the roof
+ground 1
+
+key p path
+key A dirt
+key C cobble
+key P planks
+key B stonebrick
+key D snow
+key E snowlayer
+key L log
+key F door:front
+key v villager
+key H mod:TConstruct.ToolStationBlock:5:table
+key I mod:TConstruct.CraftingStation:0:table
+key J chest:front:TinkerHouse
+key K chest:front:TinkerPatterns
+key M furnace:front
+key N anvil:front
+key O mod:TConstruct.ToolStationBlock:0:table
+key Q mod:TConstruct.ToolStationBlock:2:table
+key R mod:TConstruct.ToolStationBlock:11:table
+key G pane
+key S torch:back
+key T torch:front
+key V stairs:wood:back
+key U log:u
+key W log:w
+key X stairs:wood:front
+key Y slab:cobble
+
+layer
+_____________
+_CCCCCCCCCCC_
+_CPPPPPPPPPC_
+_CPPPPBPPPPC_
+_CPPPPBPPPPC_
+_CPPPPPPPPPC_
+_CCCCCCCCCCC_
+___p_AAA__AA_
+
+layer
+_____________
+_LBBLBCBLBBL_
+_BJ.K.MNOQRB_
+_B.vvv.vvv.B_
+_B.vvvvvvvIB_
+_B.vvvvvvvHB_
+_LBFLBBBLBBL_
+_____DDE__ED_
+
+layer
+_____________
+_LPGLPCPLGPL_
+_P....C....P_
+_G.........G_
+_G.........G_
+_P.........P_
+_LP.LGGGLGGL_
+_____________
+
+layer
+_____________
+_LPPLPCPLPPL_
+_P..T.C.T..P_
+_P.........P_
+_P.........P_
+_P..S...S..P_
+_LPPLPPPLPPL_
+_____________
+
+layer
+XXXXXXXXXXXXX
+_LUUUUCUUUUL_
+_W____C____W_
+_W_________W_
+_W_________W_
+_W_________W_
+_LUUUUUUUUUL_
+VVVVVVVVVVVVV
+
+layer
+_____________
+XXXXXXCXXXXXX
+_P____C____P_
+_G_________G_
+_G_________G_
+_P_________P_
+VVVVVVVVVVVVV
+_____________
+
+layer
+_____________
+______C______
+XXXXXXCXXXXXX
+_P_________P_
+_P_________P_
+VVVVVVVVVVVVV
+_____________
+_____________
+
+layer
+_____________
+______C______
+______C______
+XXXXXXXXXXXXX
+VVVVVVVVVVVVV
+_____________
+_____________
+_____________
+
+layer
+_____________
+______Y______
+______Y______
+_____________
+_____________
+_____________
+_____________
+_____________

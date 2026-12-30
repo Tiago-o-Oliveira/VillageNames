@@ -3,6 +3,7 @@ package astrotibs.villagenames.config.gui;
 import java.util.ArrayList;
 import java.util.List;
 
+import astrotibs.villagenames.village.modstructures.blueprint.BlueprintBuildings;
 import astrotibs.villagenames.VillageNames;
 import astrotibs.villagenames.config.ConfigReloader;
 import astrotibs.villagenames.config.GeneralConfig;
@@ -168,6 +169,15 @@ public class VNGuiConfig extends GuiConfig
 		cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
 		subCats.add( new ConfigElement(cc) );
 
+		for (String[] category : BlueprintBuildings.configCategories())
+		{
+			cc = ModComponentConfigHandler.config.getCategory(category[0]);
+			cc.setComment(category[1] + " building control");
+			cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running
+			cc.setRequiresMcRestart(true); // This category needs Minecraft to be restarted to take effect
+			subCats.add( new ConfigElement(cc) );
+		}
+		
 		cc = ModComponentConfigHandler.config.getCategory(ModObjects.DOM_WITCHERY);
 		cc.setComment("Witchery building control");
 		cc.setRequiresWorldRestart(true); // This category can't be edited while a world is running

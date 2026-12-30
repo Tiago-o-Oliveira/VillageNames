@@ -1,0 +1,188 @@
+# Tinkers' Construct smeltery, taiga village: a stone hall with a steep split roof and a tall chimney
+ground 1
+
+key p path
+key C cobble
+key B stonebrick
+key A mod:TConstruct.Smeltery:2
+key L log
+key D anvil:front
+key v villager
+key E table
+key F modfacing:TConstruct.Smeltery:0:front
+key G mod:TConstruct.LavaTank:0
+key H mod:TConstruct.SearedBlock:2
+key I mod:TConstruct.SearedBlock:0
+key W log:w
+key J bars
+key K modfacing:TConstruct.SearedBlock:1:left
+key M modfacing:TConstruct.Smeltery:1:left
+key N modfacing:TConstruct.Smeltery:1:right
+key O modfacing:TConstruct.SearedBlock:1:right
+key Q torch:front
+key R stairs:cobble:left:top
+key S stairs:cobble:right:top
+key T torch:right
+key V torch:left
+key U log:u
+key X stairs:cobble:right
+key Y stairs:cobble:left
+key P planks
+key f fence
+key Z slab:cobble
+
+layer
+___________
+_CCCCCCCCC_
+_CBAAAAABC_
+_CBAAAAABC_
+_CBAAAAABC_
+_CBAAAAABC_
+_CBAAAAABC_
+_CBBBBBBBC_
+_CBBBBBBBC_
+_CCCCCCCCC_
+____ppp____
+
+layer
+___________
+_LCCCCCCCL_
+_CWAAAAAWC_
+_C.A...A.C_
+_CHA...AIC_
+_C.A...A.C_
+_C.AAFGA.C_
+_C.......C_
+_CDvvvvvEC_
+_LCL...LCL_
+___________
+
+layer
+___________
+_LCCCCCCCL_
+_CWAAAAA.C_
+_J.A...A.J_
+_CKM...NOC_
+_C.A...A.C_
+_C.AAAAA.C_
+_J.......J_
+_C.......C_
+_LCL...LCL_
+___________
+
+layer
+___________
+_LCCCCCCCL_
+_CT.....VC_
+_C.......C_
+_C.......C_
+_C.......C_
+_CT.....VC_
+_C.......C_
+_C.......C_
+_LCLR.SLCL_
+___Q___Q___
+
+layer
+___________
+_LUUUUUUUL_
+_W_______W_
+_W_______W_
+_W_______W_
+_W_______W_
+_W_______W_
+_W_______W_
+_W_______W_
+_LUUUUUUUL_
+___________
+
+layer
+X_________Y
+XPPPPPPPPPY
+X_________Y
+X_________Y
+X_________Y
+X_________Y
+X_________Y
+X_________Y
+X_________Y
+XPPPPPPPPPY
+X_________Y
+
+layer
+_X_______Y_
+_XPPJJJPPY_
+_X_______Y_
+_X_______Y_
+_X_______Y_
+_X_______Y_
+_X_______Y_
+_X_______Y_
+_X_______Y_
+_XPPJJJPPY_
+_X_______Y_
+
+layer
+__X_____Y__
+__XPPPPPY__
+__X_____Y__
+__X_____Y__
+__X_____Y__
+__X_____Y__
+__X_____Y__
+__X_____Y__
+__X_____Y__
+__XPPPPPY__
+__X_____Y__
+
+layer
+___X___Y___
+___XPPPY___
+___X___Y___
+___X___Y___
+___X___Y___
+___X___Y___
+___X___Y___
+___X___Y___
+___X___Y___
+___XPPPY___
+___X___Y___
+
+layer
+____X_Y____
+____XPY____
+____X_Y____
+____X_Y____
+____f.f____
+____...____
+____f.f____
+____X_Y____
+____X_Y____
+____XPY____
+____X_Y____
+
+layer
+_____Z_____
+_____Z_____
+_____Z_____
+_____Z_____
+____f.f____
+____...____
+____f.f____
+_____Z_____
+_____Z_____
+_____Z_____
+_____Z_____
+
+layer
+___________
+___________
+___________
+___________
+____ZZZ____
+____ZZZ____
+____ZZZ____
+___________
+___________
+___________
+___________

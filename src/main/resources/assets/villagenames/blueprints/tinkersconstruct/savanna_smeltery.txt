@@ -1,0 +1,118 @@
+# Tinkers' Construct smeltery, savanna village: a clay kiln on a round platform between four shaded posts
+ground 1
+
+key A clay:12
+key B clay:town1:1
+key C clay:1
+key D mod:TConstruct.Smeltery:2
+key v villager
+key L log
+key E clay:14
+key F modfacing:TConstruct.Smeltery:0:front
+key G mod:TConstruct.LavaTank:0
+key H mod:TConstruct.SearedBlock:0
+key I mod:TConstruct.SearedBlock:2
+key J hay
+key K cauldron:3
+key M anvil:front
+key N modfacing:TConstruct.SearedBlock:1:left
+key O modfacing:TConstruct.Smeltery:1:left
+key Q modfacing:TConstruct.Smeltery:1:right
+key R modfacing:TConstruct.SearedBlock:1:right
+key S torch:back
+key T torch:front
+key U slab:brick
+key V slab:wood
+key P planks
+key f fence
+
+layer
+___AAAAA___
+__ABCBCBA__
+_ABCBCBCBA_
+ABCDDDDDCBA
+ACBDDDDDBCA
+ABCDDDDDCBA
+ACBDDDDDBCA
+ABCDDDDDCBA
+_ABCBCBCBA_
+__ABCBCBA__
+___AAAAA___
+
+layer
+___________
+___JJK_M___
+_L_______L_
+___EDDDE___
+___D...D___
+__HD...DI__
+___D...D___
+___EDFGE___
+_L_vvvvv_L_
+___vvvvv___
+___________
+
+layer
+___________
+___________
+_L_______L_
+___EDDDE___
+___D...D___
+__NO...QR__
+___D...D___
+___EDDDE___
+_L_______L_
+___________
+___________
+
+layer
+___________
+___________
+_L_______L_
+_T_EDDDE_T_
+___D...D___
+___D...D___
+___D...D___
+_S_EDDDE_S_
+_L_______L_
+___________
+___________
+
+layer
+___________
+___________
+_L_______L_
+___UUUUU___
+___U...U___
+___U...U___
+___U...U___
+___UUUUU___
+_L_______L_
+___________
+___________
+
+layer
+___________
+VVV_____VVV
+VPVfffffVPV
+VVV_____VVV
+_f_______f_
+_f_______f_
+_f_______f_
+VVV_____VVV
+VPVfffffVPV
+VVV_____VVV
+___________
+
+layer
+___________
+___________
+_V_______V_
+___________
+___________
+___________
+___________
+___________
+_V_______V_
+___________
+___________

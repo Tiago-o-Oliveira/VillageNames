@@ -1,0 +1,124 @@
+# Witching Gadgets photographer's workshop, desert village: a flat-roofed studio with a striped awning and a raised skylight
+ground 1
+
+key p path
+key C cobble
+key P planks
+key f fence
+key L log
+key A door:front
+key D table
+key E cauldron:3
+key F carpet:town1:14
+key H chest:right:WG:PHOTOWORKSHOP
+key I bookshelf
+key G pane
+key J painting:right
+key K painting:left
+key M frame:front
+key N pot:cactus
+key O wool:town1:14
+key Q wool:0
+key R torch:back
+key S torch:front
+key B stonebrick
+key T clay:town1:14
+key U slab:cobble
+key V clay:0
+key W glass
+
+layer
+_CCCCCCCCC
+_CPPPPPPPC
+_CPPPPPPPC
+_CPPPPPPPC
+_CPPPPPPPC
+_CPPPPPPPC
+_CPPPPPPPC
+_CCCCCCCCC
+_____p____
+_____p____
+
+layer
+_LCCCCCCCL
+_CH.....IC
+_C..FFF..C
+_C..FFF..C
+_C..FFF..C
+_C.......C
+_CD.....EC
+_LCCCACCCL
+_f_______f
+__________
+
+layer
+_LCCCCCCCL
+_C.M.M.MNC
+_C.......C
+_C.......C
+_CJ.....KC
+_C.......C
+_C.......C
+_LGGC.CGGL
+_f_______f
+__________
+
+layer
+_LCCCCCCCL
+_C..S.S..C
+_C.......C
+_C.......C
+_C.......C
+_C.......C
+_C.R...R.C
+_LCCCCCCCL
+_OQOQOQOQO
+__________
+
+layer
+_LBBBBBBBL
+_BCCCCCCCB
+_BCCCCCCCB
+_BCC...CCB
+_BCC...CCB
+_BCCCCCCCB
+_BCCCCCCCB
+_LBTBTBTBL
+__________
+__________
+
+layer
+_CUCUCUCUC
+_C_______C
+_U_LVVVL_U
+_C_V...V_C
+_U_V...V_U
+_C_LVVVL_C
+_U_______U
+_CUCUCUCUC
+__________
+__________
+
+layer
+__________
+__________
+___LGGGL__
+___G...G__
+___G...G__
+___LGGGL__
+__________
+__________
+__________
+__________
+
+layer
+__________
+__________
+___UUUUU__
+___UWWWU__
+___UWWWU__
+___UUUUU__
+__________
+__________
+__________
+__________

@@ -1,0 +1,188 @@
+# Witching Gadgets photographer's workshop, jungle village: an airy pavilion on a stone foot, open at the front, with a room behind
+ground 1
+
+key C cobble
+key A stairs:cobble:back
+key P planks
+key L log
+key f fence
+key B stairs:wood:back
+key D door:front
+key E bookshelf
+key F carpet:town2:5
+key H table
+key I chest:right:WG:PHOTOWORKSHOP
+key J cauldron:3
+key K vine:right
+key M carpet:15
+key N painting:front
+key G pane
+key O vine:left
+key Q pot:fern
+key R frame:front
+key S torch:front
+key T torch:back
+key V torch:right
+key X torch:left
+key U log:u
+key W log:w
+key Y stairs:wood:right
+key Z stairs:wood:left
+key a stairs:wood:front
+key b slab:wood
+
+layer
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+____CCC____
+
+layer
+_CCCCCCCCC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CCCCCCCCC_
+____AAA____
+
+layer
+_LPPPPPPPL_
+_PI.....JP_
+_P..FFF.HP_
+_P..FFF..P_
+_PE.....EP_
+_LPPPDPPPL_
+_f____BBBf_
+_f_______f_
+_f_f_____f_
+_Lff___ffL_
+___________
+
+layer
+_LPPPPPPPLO
+_P..RRR..P_
+_G.......G_
+_G.......G_
+_PQ......P_
+_LPGP.PGPLO
+__N_____N__
+___________
+___M_______
+KL_______L_
+___________
+
+layer
+_LPPPPPPPLO
+_P.......P_
+_PV.....XP_
+_P.......P_
+_P...T...P_
+_LPPPPPPPLO
+____S_S____
+___________
+___________
+KL_______L_
+___________
+
+layer
+_LUUUUUUUL_
+_WPPPPPPPW_
+_WPPPPPPPW_
+_WPPPPPPPW_
+_WPPPPPPPW_
+_WUUUUUUUW_
+_W.......W_
+_W.......W_
+_W.......W_
+_LUUUUUUUL_
+___________
+
+layer
+aaaaaaaaaaa
+Y_________Z
+Y_________Z
+Y_________Z
+Y_________Z
+Y_________Z
+Y_________Z
+Y_________Z
+Y_________Z
+Y_________Z
+BBBBBBBBBBB
+
+layer
+___________
+_aaaaaaaaa_
+_Y_______Z_
+_Y_______Z_
+_Y_______Z_
+_Y_______Z_
+_Y_______Z_
+_Y_______Z_
+_Y_______Z_
+_BBBBBBBBB_
+___________
+
+layer
+___________
+___________
+__aaaaaaa__
+__Y_____Z__
+__Y_____Z__
+__Y_____Z__
+__Y_____Z__
+__Y_____Z__
+__BBBBBBB__
+___________
+___________
+
+layer
+___________
+___________
+___________
+___aaaaa___
+___Y___Z___
+___Y___Z___
+___Y___Z___
+___BBBBB___
+___________
+___________
+___________
+
+layer
+___________
+___________
+___________
+___________
+____aaa____
+____Y_Z____
+____BBB____
+___________
+___________
+___________
+___________
+
+layer
+___________
+___________
+___________
+___________
+___________
+_____b_____
+___________
+___________
+___________
+___________
+___________

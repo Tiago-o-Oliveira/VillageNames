@@ -1,0 +1,152 @@
+# Tinkers' Construct tool workshop, taiga village: a steep-roofed log cabin with a loft and a wood pile
+ground 1
+
+key p path
+key C cobble
+key P planks
+key W log:w
+key L log
+key A door:front
+key B chest:right:TinkerHouse
+key D chest:left:TinkerPatterns
+key v villager
+key E mod:TConstruct.CraftingStation:0:table
+key F anvil:left
+key H mod:TConstruct.ToolStationBlock:0:table
+key I mod:TConstruct.ToolStationBlock:2:table
+key J mod:TConstruct.ToolStationBlock:11:table
+key K mod:TConstruct.ToolStationBlock:5:table
+key M ladder:front
+key N furnace:left
+key G pane
+key O torch:front
+key Q torch:back
+key R torch:left
+key S torch:right
+key T stairs:cobble:right
+key V stairs:cobble:left
+key U log:u
+key X slab:wood
+key Y hay
+key Z bookshelf
+key a slab:cobble
+
+layer
+_CCCCCCCCC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CCCCCCCCC_
+_____p_____
+_____p_____
+
+layer
+_LCCCCCCCL_
+_CHIJKM.NC_
+_C.vvvvvFC_
+_C.vvvvv.C_
+_CEvvvvv.C_
+_C.vvvvv.C_
+_CB.....DC_
+_LCCCACCCL_
+__WW___WW__
+___________
+
+layer
+_LPPPPPPPL_
+_P....M.CP_
+_G.......G_
+_P.......P_
+_P.......C_
+_G.......G_
+_P.......P_
+_LPGP.PGPL_
+__W________
+___________
+
+layer
+_LPPPPPPPL_
+_P....M.CP_
+_P.......P_
+_PS......P_
+_P......RC_
+_P.......P_
+_P...Q...P_
+_LPPPPPPPL_
+____O_O____
+___________
+
+layer
+TLUUUUUUULV
+TWXXXXMXCWV
+TWXXXXXXXWV
+TWXXXXXXXWV
+TW_______WV
+TW_______WV
+TW_______WV
+TLUUUUUUULV
+T_________V
+___________
+
+layer
+_TPPPPPPPV_
+_T_YZ._._V_
+_T_Y_____V_
+_T_______V_
+_T_______V_
+_T_______V_
+_T_______V_
+_TPPPPPPPV_
+_T_______V_
+___________
+
+layer
+__TPPGPPV__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__TPGGGPV__
+__T_____V__
+___________
+
+layer
+___TPPPV___
+___T___V___
+___T___V___
+___T___V___
+___T___V___
+___T___V___
+___T___V___
+___TPPPV___
+___T___V___
+___________
+
+layer
+____TPV____
+____T_V____
+____T_V____
+____T_V____
+____T_V____
+____T_V____
+____T_V____
+____TPV____
+____T_V____
+___________
+
+layer
+_____a_____
+_____a_____
+_____a_____
+_____a_____
+_____a_____
+_____a_____
+_____a_____
+_____a_____
+_____a_____
+___________

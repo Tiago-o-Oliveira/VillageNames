@@ -1,0 +1,149 @@
+# Tinkers' Construct smeltery, swamp village: a brick platform out of the mud with a crooked lean-to roof
+ground 1
+
+key p path
+key C cobble
+key A stairs:brick:back
+key R brick
+key B stonebrick
+key D mod:TConstruct.Smeltery:2
+key L log
+key f fence
+key E anvil:right
+key v villager
+key F cauldron:3
+key G modfacing:TConstruct.Smeltery:0:front
+key H mod:TConstruct.LavaTank:0
+key P planks
+key I mod:TConstruct.SearedBlock:0
+key J mod:TConstruct.SearedBlock:2
+key K table
+key W log:w
+key M vine:right
+key N modfacing:TConstruct.SearedBlock:1:left
+key O modfacing:TConstruct.Smeltery:1:left
+key Q modfacing:TConstruct.Smeltery:1:right
+key S modfacing:TConstruct.SearedBlock:1:right
+key T bars
+key V vine:left
+key X torch:front
+key U log:u
+key Y slab:wood
+key Z slab:wood:top
+
+layer
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+____CCC____
+_____p_____
+
+layer
+_RRRRRRRRR_
+_RBDDDDDBR_
+_RBDDDDDBR_
+_RBDDDDDBR_
+_RBDDDDDBR_
+_RBDDDDDBR_
+_RBBBBBBBR_
+_RBBBBBBBR_
+_RRRRRRRRR_
+____AAA____
+___________
+
+layer
+_LPPPPPPPL_
+_PKDDDDDWP_
+_P_D...D_P_
+_PID...DJP_
+_L_D...D_L_
+_f_DDGHD_f_
+_f_vvvvv_f_
+_fEvvvvvFf_
+_L_______L_
+___________
+___________
+
+layer
+_LPPTTTPPLV
+_P_DDDDD_P_
+_P_D...D_P_
+_PNO...QSP_
+ML_D...D_L_
+___DDDDD___
+___________
+___________
+_L_______L_
+___________
+___________
+
+layer
+_LPPPPPPPLV
+__X_____X__
+___________
+___________
+ML_______L_
+___________
+___________
+___________
+_L_______L_
+_X_______X_
+___________
+
+layer
+_L_______LV
+___________
+___________
+___________
+ML_______L_
+___________
+___________
+___________
+_LUUUUUUUL_
+___________
+___________
+
+layer
+_L_______L_
+___________
+___________
+___________
+_L_______L_
+___________
+ZZZZZZZZZZZ
+ZZZZZZZZZZZ
+YYYYYYYYYYY
+YYYYYYYYYYY
+___________
+
+layer
+_L_______L_
+___________
+ZZZZ...ZZZZ
+ZZZZ...ZZZZ
+YYYY...YYYY
+YYYYYYYYYYY
+___________
+___________
+___________
+___________
+___________
+
+layer
+YYYYYYYYYYY
+YYYYYYYYYYY
+____...____
+____...____
+____...____
+___________
+___________
+___________
+___________
+___________
+___________

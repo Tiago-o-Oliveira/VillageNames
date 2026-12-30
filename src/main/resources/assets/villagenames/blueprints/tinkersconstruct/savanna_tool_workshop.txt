@@ -1,0 +1,107 @@
+# Tinkers' Construct tool workshop, savanna village: a clay house under a wide low roof with an open work veranda
+ground 1
+
+key p path
+key C cobble
+key P planks
+key A wool:town2:4
+key B wool:town1:1
+key L log
+key D clay:12
+key E door:front
+key F chest:right:TinkerPatterns
+key H chest:left:TinkerHouse
+key I hay
+key f fence
+key v villager
+key J mod:TConstruct.ToolStationBlock:0:table
+key K mod:TConstruct.ToolStationBlock:1:table
+key M mod:TConstruct.ToolStationBlock:10:table
+key N mod:TConstruct.ToolStationBlock:5:table
+key O furnace:front
+key Q mod:TConstruct.CraftingStation:0:table
+key R anvil:front
+key G pane
+key S clay:town1:1
+key T clay:0
+key U torch:back
+key V torch:right
+key W torch:front
+key X slab:wood
+
+layer
+_____________
+_CCCCCCCCCCC_
+_CPPPPPCPPPC_
+_CPABAPCPPPC_
+_CPBBBPCPPPC_
+_CPABAPCPPPC_
+_CPPPPPCPPPC_
+_CCCCCCCCCCC_
+____p________
+
+layer
+_____________
+_LDDDDDLfffL_
+_DJKM.NDOQRf_
+_D.vvv.Dvv_f_
+_D.vvv..vv_f_
+_D.vvv.DvvIf_
+_DF...HD__If_
+_LDDEDDL___L_
+_____________
+
+layer
+_____________
+_LSGSGSL___L_
+_S.....S_____
+_G.....S_____
+_S......_____
+_G.....S_____
+_S.....S__I__
+_LGS.SGL___L_
+_____________
+
+layer
+_____________
+_LTTTTTLfffL_
+_T..W..T___f_
+_T.....T___f_
+_T.....TV__f_
+_T.....T___f_
+_T..U..T___f_
+_LTTTTTLfffL_
+_____________
+
+layer
+XXXXXXXXXXXXX
+XPPPPPPPPPPPX
+XPPPPPPPPPPPX
+XPPPPPPPPPPPX
+XPPPPPPPPPPPX
+XPPPPPPPPPPPX
+XPPPPPPPPPPPX
+XPPPPPPPPPPPX
+XXXXXXXXXXXXX
+
+layer
+_____________
+_____________
+__XXXXXXXXX__
+__XXPPPPPXX__
+__XXPPPPPXX__
+__XXPPPPPXX__
+__XXXXXXXXX__
+_____________
+_____________
+
+layer
+_____________
+_____________
+_____________
+_____________
+_____XXX_____
+_____________
+_____________
+_____________
+_____________

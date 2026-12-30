@@ -1,0 +1,200 @@
+# Witching Gadgets photographer's workshop, swamp village: a leaning two-storey house whose upper room hangs over the path
+ground 1
+
+key p path
+key C cobble
+key L log
+key A stairs:cobble:back
+key P planks
+key f fence
+key R brick
+key B door:front
+key D bookshelf
+key E cauldron:3
+key F table
+key H ladder:front
+key I vine:right
+key G pane
+key J pot:mushroom
+key K torch:front
+key M lantern:hang
+key U log:u
+key W log:w
+key N carpet:town2:12
+key O chest:front:WG:PHOTOWORKSHOP
+key Q vine:left
+key S painting:right
+key T painting:left
+key V frame:front
+key X torch:back
+key Y torch:right
+key Z stairs:wood:back
+key a stairs:wood:front
+
+layer
+_________
+_CCCCCCC_
+_CCCCCCC_
+_CCCCCCC_
+_CCCCCCC_
+_CCCCCCC_
+_CCCCCCC_
+___C_____
+_C_p___C_
+___p_____
+
+layer
+_________
+_CCCCCCC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CCCCCCC_
+___A_____
+_L_____L_
+_________
+
+layer
+_________
+_LRRRRRL_
+_REFD.HR_
+_R.....R_
+_RD....R_
+_R.....R_
+_LRBRRRL_
+_________
+_f_____f_
+_________
+
+layer
+_________
+_LRRGRRL_
+_R....HR_
+_G.....R_
+_GJ....G_
+_R.....R_
+ILR.RGGL_
+_________
+_f_____f_
+_________
+
+layer
+_________
+_LRRRRRL_
+_R....HR_
+_R.....R_
+_R..M..R_
+_R.....R_
+ILRRRRRL_
+____K____
+_f_____f_
+_________
+
+layer
+_________
+_LUUUUUL_
+_WPPPPHW_
+_WPPPPPW_
+_WPPPPPW_
+_WPPPPPW_
+IWPPPPPW_
+_WPPPPPW_
+_LUUUUUL_
+_________
+
+layer
+_________
+_LPPPPPLQ
+_PO....P_
+_P.....P_
+_P.NNN.P_
+_P.NNN.P_
+_P.NNN.P_
+_PD...DP_
+_LPPPPPL_
+_________
+
+layer
+_________
+_LPPPPPLQ
+_P.VVV.P_
+_P.....P_
+_G.....G_
+_G.....G_
+_PS...TP_
+_P.....P_
+_LPGGGPL_
+_________
+
+layer
+_________
+_LPPPPPLQ
+_P..K..P_
+_PY....P_
+_P.....P_
+_P.....P_
+_P.....P_
+_P..X..P_
+_LPPPPPL_
+_________
+
+layer
+aaaaaaaaa
+_P_____P_
+_P_____P_
+_P_____P_
+_P_____P_
+_P_____P_
+_P_____P_
+_P_____P_
+_P_____P_
+ZZZZZZZZZ
+
+layer
+_________
+aaaaaaaaa
+_P_____P_
+_P_____P_
+_G_____G_
+_G_____G_
+_P_____P_
+_P_____P_
+ZZZZZZZZZ
+_________
+
+layer
+_________
+_________
+aaaaaaaaa
+_P_____P_
+_P_____P_
+_P_____P_
+_P_____P_
+ZZZZZZZZZ
+_________
+_________
+
+layer
+_________
+_________
+_________
+aaaaaaaaa
+_P_____P_
+_P_____P_
+ZZZZZZZZZ
+_________
+_________
+_________
+
+layer
+_________
+_________
+_________
+_________
+aaaaaaaaa
+ZZZZZZZZZ
+_________
+_________
+_________
+_________

@@ -1,0 +1,97 @@
+# Witching Gadgets photographer's workshop, savanna village: a long clay house with a glass wall and a sitting stage under an awning
+ground 1
+
+key p path
+key C cobble
+key P planks
+key L log
+key A clay:12
+key B door:front
+key f fence
+key D bookshelf
+key E carpet:town2:1
+key F door:right
+key H stairs:wood:back
+key I chest:right:WG:PHOTOWORKSHOP
+key J table
+key K cauldron:3
+key M wool:town2:11
+key N clay:town1:4
+key O glass
+key Q pot:sapling
+key R painting:left
+key S carpet:15
+key G pane
+key T frame:front
+key U torch:front
+key V torch:right
+key W torch:left
+key X slab:wood
+key Y wool:town1:1
+key Z wool:0
+
+layer
+_____________
+_CCCCCCCCCCC_
+_CPPPPPPCPPP_
+_CPPPPPPCPPP_
+_CPPPPPPCPPP_
+_CPPPPPPCPPP_
+_CPPPPPPCPPP_
+_CCCCCCCCCCC_
+___p_________
+
+layer
+_____________
+_LAAAAAAL____
+_AI...JKAMMM_
+_A..EEE.AHHH_
+_A..EEE.F____
+_A..EEE.A____
+_AD.....A_f__
+_LABAAAALf_f_
+_____________
+
+layer
+_____________
+_LNNNNNNL____
+_N.TTT..NMMM_
+_G......N____
+_N.......____
+_G......N____
+_NQ....RN_S__
+_LN.NOOOLf_f_
+_____________
+
+layer
+_____________
+_LNNNNNNL____
+_N......NMMM_
+_NV....WN____
+_N......NV___
+_NV.....N____
+_N......N____
+_LNNNOOOLf_f_
+__U_U________
+
+layer
+XXXXXXXXXX___
+XPPPPPPPPYYY_
+XPPPPPPPPZZZ_
+XPP....PPYYY_
+XPP....PPZZZ_
+XPP....PPYYY_
+XPPPPPPPPZZZ_
+XPPPPPPPPYYY_
+XXXXXXXXXX___
+
+layer
+_____________
+_XXXXXXXX____
+_XXXXXXXX____
+_XXOOOOXX____
+_XXOOOOXX____
+_XXOOOOXX____
+_XXXXXXXX____
+_XXXXXXXX____
+_____________

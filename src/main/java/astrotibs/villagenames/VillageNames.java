@@ -59,6 +59,7 @@ import astrotibs.villagenames.village.modstructures.ImmersiveEngineering;
 import astrotibs.villagenames.village.modstructures.Rats;
 import astrotibs.villagenames.village.modstructures.Thaumcraft;
 import astrotibs.villagenames.village.modstructures.Witchery;
+import astrotibs.villagenames.village.modstructures.blueprint.BlueprintBuildings;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
@@ -776,6 +777,11 @@ public final class VillageNames
                 registerVillageComponentBuilding(Witchery.SwampKeep.class, "WySwKeep", new StructureCreationHandlers.witcherySwampKeep_Handler());
                 registerVillageComponentBuilding(Witchery.GroveKeep.class, "WyGrKeep", new StructureCreationHandlers.witcheryGroveKeep_Handler());
 	        }
+	        
+	        
+	        // Tinkers' Construct, Witching Gadgets
+	        
+	        BlueprintBuildings.register();
 	        
 	        
 	        // Once other mods are detected, read their configs

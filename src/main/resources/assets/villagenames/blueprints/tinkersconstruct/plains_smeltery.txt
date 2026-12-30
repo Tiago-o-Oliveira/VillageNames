@@ -1,0 +1,171 @@
+# Tinkers' Construct smeltery, plains village: an open brick forge hall under a tiled roof with a smoke vent
+ground 1
+
+key p path
+key B stonebrick
+key A mod:TConstruct.Smeltery:2
+key R brick
+key v villager
+key D modfacing:TConstruct.Smeltery:0:front
+key E mod:TConstruct.LavaTank:0
+key F mod:TConstruct.SearedBlock:0
+key G mod:TConstruct.SearedBlock:2
+key H table
+key I cauldron:3
+key J torch:front
+key K modfacing:TConstruct.SearedBlock:1:left
+key L modfacing:TConstruct.Smeltery:1:left
+key M modfacing:TConstruct.Smeltery:1:right
+key N modfacing:TConstruct.SearedBlock:1:right
+key O bars
+key P torch:right
+key Q torch:left
+key U log:u
+key W log:w
+key S stairs:brick:right
+key T stairs:brick:left
+key C cobble
+key V slab:brick
+
+layer
+___________
+_BBBBBBBBB_
+_BBAAAAABB_
+_BBAAAAABB_
+_BBAAAAABB_
+_BBAAAAABB_
+_BBAAAAABB_
+_BBBBBBBBB_
+_BBBBBBBBB_
+_BBBBBBBBB_
+_____p_____
+
+layer
+___________
+_RRRRRRRRR_
+_RHAAAAAIR_
+_R_A...A_R_
+_RFA...AGR_
+_R_A...A_R_
+_R_AADEA_R_
+_R_______R_
+_RvvvvvvvR_
+_R_______R_
+___________
+
+layer
+___________
+_RRROOORRR_
+___AAAAA___
+___A...A___
+__KL...MN__
+_R_A...A_R_
+___AAAAA___
+___________
+___________
+_R_______R_
+_J_______J_
+
+layer
+___________
+_RRRORORRR_
+___J___J___
+___________
+___________
+_RP_____QR_
+___________
+___________
+___________
+_R_______R_
+___________
+
+layer
+___________
+_RUUUUUUUR_
+_W_______W_
+_W_______W_
+_W_______W_
+_W_______W_
+_W_______W_
+_W_______W_
+_W_______W_
+_RUUUUUUUR_
+___________
+
+layer
+S_________T
+SCCCCCCCCCT
+S_________T
+S_________T
+S_________T
+S_________T
+S_________T
+S_________T
+S_________T
+SCCCCCCCCCT
+S_________T
+
+layer
+_S_______T_
+_SCCCCCCCT_
+_S_______T_
+_S_______T_
+_S_______T_
+_S_______T_
+_S_______T_
+_S_______T_
+_S_______T_
+_SCCCCCCCT_
+_S_______T_
+
+layer
+__S_____T__
+__SCCOCCT__
+__S_____T__
+__S_____T__
+__S_____T__
+__S_____T__
+__S_____T__
+__S_____T__
+__S_____T__
+__SCCOCCT__
+__S_____T__
+
+layer
+___S___T___
+___SCCCT___
+___S___T___
+___S___T___
+___S___T___
+___S___T___
+___S___T___
+___S___T___
+___S___T___
+___SCCCT___
+___S___T___
+
+layer
+____S_T____
+____SCT____
+____S_T____
+____O.O____
+____O.O____
+____O.O____
+____O.O____
+____S_T____
+____S_T____
+____SCT____
+____S_T____
+
+layer
+_____V_____
+_____V_____
+_____V_____
+____VVV____
+____VVV____
+____VVV____
+____VVV____
+_____V_____
+_____V_____
+_____V_____
+_____V_____

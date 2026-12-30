@@ -1,0 +1,113 @@
+# Tinkers' Construct tool workshop, desert village: two flat-roofed blocks with a roof terrace and an awning
+ground 1
+
+key p path
+key C cobble
+key P planks
+key f fence
+key L log
+key A door:front
+key D slab:cobble:top
+key E chest:right:TinkerHouse
+key v villager
+key F anvil:left
+key H mod:TConstruct.CraftingStation:0:table
+key I furnace:left
+key J mod:TConstruct.ToolStationBlock:0:table
+key K mod:TConstruct.ToolStationBlock:1:table
+key M mod:TConstruct.ToolStationBlock:10:table
+key N ladder:front
+key O mod:TConstruct.ToolStationBlock:5:table
+key Q chest:left:TinkerPatterns
+key G pane
+key R wool:town1:1
+key S wool:0
+key T torch:front
+key U torch:back
+key V torch:right
+key B stonebrick
+key W clay:town1:1
+key X stonebrick:3
+key Y slab:cobble
+key Z carpet:town1:1
+key a carpet:0
+key b hay
+key c pot:cactus
+key t torch
+
+layer
+CCCCCCCCCCC
+CPPPPPCPPPC
+CPPPPPCPPPC
+CPPPPPCPPPC
+CPPPPPCPPPC
+CPPPPPCPPPC
+CCCCCCCCCCC
+___p_______
+___p_______
+
+layer
+LCCCCCLCCCC
+CJKM.NCO.QC
+C.vvv.Cvv.C
+CHvvv..vvIC
+C.vvv.CvvFC
+CE....C...C
+LCCACCLCDDC
+___________
+_______f__f
+
+layer
+LCCGCCLCGCC
+C....NC...C
+G.....C...C
+C.........G
+G.....C...C
+C.....C...C
+LGC.CGLC..C
+___________
+_______f__f
+
+layer
+LCCCCCLCCCC
+C....NC.T.C
+C.....C...C
+CV....C...C
+C.....C...C
+C..U..C...C
+LCCCCCLCCCC
+__T_T__RSRS
+_______RSRS
+
+layer
+LBBBBBLBBBB
+BPPPPNBBBBB
+BPPPPPBBBBB
+BPPPPPBBBBB
+BPPPPPBBBBB
+BPPPPPBBBBB
+LBWXWBLBXBB
+___________
+___________
+
+layer
+CYCYCYCYCYC
+Y____.._bcY
+C_____.__ZC
+Y_____.__aY
+C_____.__ZC
+Y_____.___Y
+CYCYCYCYCYC
+___________
+___________
+
+layer
+______t____
+___________
+___________
+___________
+___________
+___________
+t__________
+___________
+___________

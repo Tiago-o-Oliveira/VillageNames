@@ -1,0 +1,135 @@
+# Witching Gadgets photographer's workshop, snowy village: a log cabin with a glazed daylight studio at its side
+ground 1
+
+key A dirt
+key p path
+key C cobble
+key P planks
+key D wool:0
+key E snow
+key F snowlayer
+key L log
+key B stonebrick
+key H door:front
+key I bookshelf
+key J furnace:left
+key f fence
+key K carpet:town2:3
+key M chest:right:WG:PHOTOWORKSHOP
+key N table
+key O cauldron:3
+key Q stairs:wood:back
+key G pane
+key R glass
+key S pot:mushroom
+key T carpet:15
+key V frame:left
+key X frame:front
+key Y torch:back
+key Z torch:right
+key a torch:left
+key b stairs:wood:right
+key c stairs:wood:left
+key W log:w
+key U log:u
+key d slab:stonebrick:top
+key e slab:wood
+
+layer
+_____________
+_CCCCCCCCCCC_
+_CPPPPPCDDDC_
+_CPPPPPCDDDC_
+_CPPPPPCDDDC_
+_CPPPPPCDDDC_
+_CPPPPPCDDDC_
+_CCCCCCCCCCC_
+_AA_p__AAA___
+
+layer
+_____________
+_LBBBBBLBBBB_
+_BM..NOB.QQB_
+_B.....B...B_
+_B.KKK.....B_
+_B.KKK.B...B_
+_BI...JB.f.B_
+_LBBHBBLBBBB_
+_EF____FEF___
+
+layer
+_____________
+_LPPPGPLRRRL_
+_P.XX..P...R_
+_G.....P...R_
+_P.........R_
+_G....VP...R_
+_PS....P.T.R_
+_LGP.PGLRRRL_
+_____________
+
+layer
+_____________
+_LPPPPPLRRRL_
+_P.....P...R_
+_P....aPZ..R_
+_PZ....P...R_
+_P.....PZ..R_
+_P..Y..P...R_
+_LPPPPPLRRRL_
+_____________
+
+layer
+b_______c____
+bWUUUUUWcUUd_
+bW_____WcRRd_
+bW_____WcRRd_
+bW_____WcRRd_
+bW_____WcRRd_
+bW_____WcRRd_
+bWUUUUUWcUUd_
+b_______c____
+
+layer
+_b_____c_____
+_bPPPPPc_____
+_b_____c_____
+_b_____c_____
+_b_____c_____
+_b_____c_____
+_b_____c_____
+_bPPPPPc_____
+_b_____c_____
+
+layer
+__b___c______
+__bPGPc______
+__b___c______
+__b___c______
+__b___c______
+__b___c______
+__b___c______
+__bPGPc______
+__b___c______
+
+layer
+___b_c_______
+___bPc_______
+___b_c_______
+___b_c_______
+___b_c_______
+___b_c_______
+___b_c_______
+___bPc_______
+___b_c_______
+
+layer
+____e________
+____e________
+____e________
+____e________
+____e________
+____e________
+____e________
+____e________
+____e________

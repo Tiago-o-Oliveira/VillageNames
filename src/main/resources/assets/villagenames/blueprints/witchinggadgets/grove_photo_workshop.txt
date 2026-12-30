@@ -1,0 +1,149 @@
+# Witching Gadgets photographer's workshop, grove village: four short wings around a glass-roofed middle
+ground 1
+
+key p path
+key A grass
+key C cobble
+key P planks
+key L log
+key B door:front
+key D leaves
+key E bookshelf
+key F carpet:town2:10
+key H table
+key I chest:right:WG:PHOTOWORKSHOP
+key J cauldron:3
+key G pane
+key K pot:poppy
+key M painting:right
+key N painting:left
+key O frame:front
+key Q torch:front
+key R torch:back
+key S torch:right
+key T torch:left
+key V stairs:wood:right
+key X stairs:wood:left
+key U log:u
+key Y stairs:wood:back
+key W log:w
+key Z stairs:wood:front
+key a slab:wood
+key b glass
+
+layer
+___________
+_A_CCCCC_A_
+__ACPPPCA__
+_CCCPPPCCC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CCCPPPCCC_
+__ACPPPCA__
+_A_CCCCC_A_
+_____p_____
+
+layer
+___________
+___LCCCL___
+__DC...CD__
+_LCL...LCL_
+_CI.FFF.JC_
+_C..FFF..C_
+_CE.FFF.HC_
+_LCL...LCL_
+__DC...CD__
+___LCBCL___
+___________
+
+layer
+___________
+___LPPPL___
+___POOOP___
+_LPL...LPL_
+_G.......G_
+_PM.....NP_
+_GK......G_
+_LPL...LPL_
+___P...P___
+___LG.GL___
+___________
+
+layer
+___________
+___LPPPL___
+___PQ.QP___
+_LPL...LPL_
+_P.......P_
+_PS.....TP_
+_P.......P_
+_LPL...LPL_
+___PR.RP___
+___LPPPL___
+____Q_Q____
+
+layer
+__V_____X__
+__VLUUULX__
+ZZZ_PPP_ZZZ
+_L_LUUUL_L_
+_WPW...WPW_
+_WPW...WPW_
+_WPW...WPW_
+_L_LUUUL_L_
+YYY_PPP_YYY
+__VLUUULX__
+__V_____X__
+
+layer
+___V___X___
+___VPGPX___
+___V___X___
+ZZZLPPPLZZZ
+_P_P...P_P_
+_G_P...P_G_
+_P_P...P_P_
+YYYLPPPLYYY
+___V___X___
+___VPGPX___
+___V___X___
+
+layer
+____V_X____
+____VPX____
+____V_X____
+___LPPPL___
+ZZZP...PZZZ
+_P_P...P_P_
+YYYP...PYYY
+___LPPPL___
+____V_X____
+____VPX____
+____V_X____
+
+layer
+_____a_____
+_____a_____
+_____a_____
+___LbbbL___
+___b...b___
+aaab...baaa
+___b...b___
+___LbbbL___
+_____a_____
+_____a_____
+_____a_____
+
+layer
+___________
+___________
+___________
+___aaaaa___
+___abbba___
+___abbba___
+___abbba___
+___aaaaa___
+___________
+___________
+___________
