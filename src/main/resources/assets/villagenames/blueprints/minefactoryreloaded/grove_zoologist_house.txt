@@ -1,0 +1,121 @@
+# MineFactory Reloaded zoologist's house, grove village: a leaf-roofed hut whose pen grows between four trees
+ground 1
+
+key p path
+key A mod:MineFactoryReloaded.stone:7
+key B grass
+key C dirt
+key P planks
+key D mod:MineFactoryReloaded.rubberwood.log:12
+key E door:front
+key L log
+key f fence
+key F bookshelf
+key G special:bench
+key H flower
+key I cauldron:3
+key v villager
+key J door:right
+key K gate:right
+key M chest:right:mfr:villageZoolologist
+key N stairs:wood:back
+key O hay
+key Q mod:MineFactoryReloaded.stainedglass.pane:6
+key R pot:poppy
+key S carpet:12
+key T torch:front
+key U torch:right
+key V torch:left
+key W leaves
+key X mod:MineFactoryReloaded.brick:1
+
+layer
+_______________
+_______BCBBBBC_
+_AAAAAABBBBBBB_
+_APPPPABBBBBBB_
+_APPPPABBBBBBB_
+_APPPPABBBBBBB_
+_APPPPApppBBBB_
+_APPPPABBBBBBB_
+_APPPPABBBBBBB_
+_AAAAAABCBBBBC_
+___p___________
+
+layer
+_______________
+________LffffL_
+_DAAAAD_fH_OOf_
+_AMNNNA_f____f_
+_A....A_f_H__f_
+_A..f.A_f_vvHf_
+_A.vv.J_K_vv_f_
+_A.vv.A_f_vv_f_
+_AF..GA_fH__If_
+_DAEAAD_LffffL_
+_______________
+
+layer
+_______________
+________L____L_
+_DPQQPD_____O__
+_P....P________
+_P....Q________
+_Q..S.P________
+_P.....________
+_Q....P________
+_PR...P________
+_DP.PQD_L____L_
+_______________
+
+layer
+_______________
+________L___VL_
+_DPPPPD________
+_P.FF.P________
+_P....P________
+_PU..VP________
+_P....P________
+_P....P________
+_P....P________
+_DPPPPD_LU___L_
+__T_T__________
+
+layer
+_______________
+__WWWW__L____L_
+_PPPPPP________
+WPPPPPPW_______
+WPPXXPPW_______
+WPPPPPPW_______
+WPPPPPPW_______
+WPPXXPPW_______
+WPPPPPPW_______
+_PPPPPP_L____L_
+__WWWW_________
+
+layer
+_______WWW__WWW
+_______WLW__WLW
+__WWWW_WWW__WWW
+_WWWWWW________
+_WWWWWW________
+_WWWWWW________
+_WWWWWW________
+_WWWWWW________
+_WWWWWWWWW__WWW
+__WWWW_WLW__WLW
+_______WWW__WWW
+
+layer
+________W____W_
+_______WWW__WWW
+________W____W_
+___WW__________
+__WWWW_________
+__WWWW_________
+__WWWW_________
+__WWWW_________
+___WW___W____W_
+_______WWW__WWW
+________W____W_

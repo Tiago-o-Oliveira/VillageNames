@@ -1,0 +1,143 @@
+# MineFactory Reloaded zoologist's house, plains village: a farmhouse of white brick with an open stable and a paddock
+ground 1
+
+key p path
+key A mod:MineFactoryReloaded.stone:5
+key B grass
+key P planks
+key C dirt
+key D mod:MineFactoryReloaded.rubberwood.log:12
+key E door:front
+key L log
+key f fence
+key F gate:front
+key G bookshelf
+key H special:bench
+key v villager
+key I door:right
+key J chest:right:mfr:villageZoolologist
+key K stairs:wood:back
+key M hay
+key N cauldron:3
+key O mod:MineFactoryReloaded.stainedglass.pane:5
+key t torch
+key Q pot:dandelion
+key R carpet:12
+key S torch:front
+key T torch:right
+key V torch:left
+key X stairs:wood:right
+key Y stairs:wood:left
+key U log:u
+key W log:w
+key Z slab:wood
+key a slab:wood:top
+key b mod:MineFactoryReloaded.brick:1
+
+layer
+_______________
+_AAAAAAACCCCCC_
+_APPPPPACCCCCC_
+_APPPPPACCCCCC_
+_APPPPPABBBBBB_
+_APPPPPABBBBBB_
+_APPPPPABBBBBB_
+_APPPPPABBBBBB_
+_AAAAAAABBBBBB_
+____p______p___
+
+layer
+_______________
+_DAAAAADPPLPPL_
+_AJKKK.A_MfNMP_
+_A.....A__f__L_
+_A..f..A_____f_
+_A.vvv.A_vvv_f_
+_A.vvv.I_vvv_f_
+_AG...HA_____f_
+_DAAEAADLffFfL_
+_______________
+
+layer
+_______________
+_DPOPOPDPPLPPL_
+_P.....P_____O_
+_O.....P__f__L_
+_P..R..P_______
+_O.....P_______
+_O......_______
+_PQ....P_______
+_DOP.PODt____t_
+_______________
+
+layer
+_______________
+_DPPPPPDPPLPPL_
+_P.GGG.P___S_P_
+_P.....P__L__L_
+_PT...VP_______
+_P.....P_______
+_P.....P_______
+_P.....P_______
+_DPPPPPD_______
+___S_S_________
+
+layer
+X_______Yaaaaaa
+XUUUUUUUYaaaaaa
+XW_____WYaaaaaa
+XW_____WYZZZZZZ
+XW_____WYZZZZZZ
+XW_____WY______
+XW_____WY______
+XW_____WY______
+XUUUUUUUY______
+X_______Y______
+
+layer
+_X_____Y_______
+_XPOOOPY_______
+_X_____Y_______
+_X_____Y_______
+_X_____Y_______
+_X_____Y_______
+_X_____Y_______
+_X_____Y_______
+_XPOOOPY_______
+_X_____Y_______
+
+layer
+__X___Y________
+__XPPPY________
+__X___Y________
+__XUbUY________
+__X___Y________
+__X___Y________
+__XUbUY________
+__X___Y________
+__XPPPY________
+__X___Y________
+
+layer
+___X_Y_________
+___XPY_________
+___X_Y_________
+___X_Y_________
+___X_Y_________
+___X_Y_________
+___X_Y_________
+___X_Y_________
+___XPY_________
+___X_Y_________
+
+layer
+____Z__________
+____Z__________
+____Z__________
+____Z__________
+____Z__________
+____Z__________
+____Z__________
+____Z__________
+____Z__________
+____Z__________

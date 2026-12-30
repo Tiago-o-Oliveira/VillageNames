@@ -1,0 +1,154 @@
+# RFTools dimlet trader's house, grove village: a leaf-covered hut inside a ring of glowing standing stones
+ground 1
+
+key p path
+key B stonebrick
+key A grass
+key C cobble
+key D mod:rftools.dimensionalBlankBlock:0
+key E flower
+key L log
+key F door:front
+key H bookshelf
+key I table
+key v villager
+key J special:sequencer:right
+key K mod:minecraft.redstone_lamp:0
+key M mod:rftools.dimensionalPattern1Block:0
+key N special:sequencer:left
+key O mod:rftools.dimensionalCross2Block:0
+key G pane
+key P planks
+key Q pot:poppy
+key R torch:front
+key S torch:back
+key T slab:stonebrick
+key U leaves
+
+layer
+____B_____B____
+_______________
+_B___________B_
+____CCCCCCC____
+__A_CDDDDDC_A__
+____CDDDDDC____
+_B__CDDDDDC__B_
+____CDDDDDC____
+__A_CDDDDDC_A__
+____CCCCCCC____
+_B_____p_____B_
+_____A_p_A_____
+____B__p__B____
+_______p_______
+
+layer
+____B_____B____
+_______________
+_B___________B_
+____LBBBBBL____
+__E_BJKMKNB_E__
+____B.vvv.B____
+_B__BHvvvHB__B_
+____B.vvv.B____
+__E_BH...IB_E__
+____LBBFBBL____
+_B___________B_
+_____E___E_____
+____B_____B____
+_______________
+
+layer
+____O_____O____
+_______________
+_O___________O_
+____LPGPGPL____
+____P.....P____
+____G.....G____
+_B__PQ....P__B_
+____G.....G____
+____P.....P____
+____LGP.PGL____
+_O___________O_
+_______________
+____O_____O____
+_______________
+
+layer
+____B_____B____
+_______________
+_B___________B_
+____LPPPPPL____
+____P.R.R.P____
+____P.....P____
+_O__P.....P__O_
+____P.....P____
+____P.S.S.P____
+____LPPPPPL____
+_B____R_R____B_
+_______________
+____B_____B____
+_______________
+
+layer
+_______________
+_______________
+_____UUUUU_____
+____UUUUUUU____
+___UUPPPPPUU___
+___UUPPPPPUU___
+_B_UUPPPPPUU_B_
+___UUPPPPPUU___
+___UUPPPPPUU___
+____UUUUUUU____
+_____UUUUU_____
+_______________
+____T_____T____
+_______________
+
+layer
+_______________
+_______________
+_______________
+_____UUUUU_____
+____UUUUUUU____
+____UUUUUUU____
+____UUUUUUU____
+____UUUUUUU____
+____UUUUUUU____
+_____UUUUU_____
+_______________
+_______________
+_______________
+_______________
+
+layer
+_______________
+_______________
+_______________
+_______________
+______UUU______
+_____UUUUU_____
+_____UULUU_____
+_____UUUUU_____
+______UUU______
+_______________
+_______________
+_______________
+_______________
+_______________
+
+layer
+_______________
+_______________
+_______________
+_______________
+_______________
+_______________
+_______L_______
+_______________
+_______________
+_______________
+_______________
+_______________
+_______________
+_______________

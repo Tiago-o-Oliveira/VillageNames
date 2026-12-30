@@ -1,0 +1,121 @@
+# MineFactory Reloaded zoologist's house, snowy village: a dome of snow brick with a glowing crown and a sheltered pen
+ground 1
+
+key A mod:MineFactoryReloaded.brick:11
+key p path
+key P planks
+key C cobble
+key B gravel
+key D door:front
+key f fence
+key E gate:front
+key F mod:MineFactoryReloaded.rubberwood.log:12
+key G furnace:right
+key v villager
+key H special:bench
+key I carpet:3
+key J door:right
+key K chest:right:mfr:villageZoolologist
+key L bookshelf
+key M cauldron:3
+key N hay
+key O stairs:wood:back
+key Q mod:MineFactoryReloaded.stainedglass.pane:3
+key t torch
+key R carpet:12
+key S pot:mushroom
+key T slab:stonebrick
+key U torch:back
+key V slab:wood
+key W mod:MineFactoryReloaded.brick:7
+
+layer
+______________
+____AAA_______
+__AAPPPAACCCCC
+__APPPPPACBBBC
+_APPPPPPPCBBBC
+_APPPPPPPCBBBC
+_APPPPPPPCBBBC
+__APPPPPACBBBC
+__AAPPPAACCCCC
+____AAA_______
+____ApA_______
+
+layer
+______________
+____AAA_______
+__AAOOOAAAAAAF
+__AK...LAfMNNf
+_A...f...A__ff
+_A..III..J___f
+_A..vvv..A___f
+__AGvvvHAf___f
+__AA...AAffEfF
+____ADA_______
+____A.A_______
+
+layer
+______________
+____AQA_______
+__QA...AA_AAAt
+__A....SA_____
+_A...R...A__f_
+_Q........____
+_A.......A____
+__A.....A_____
+__QA...AA____t
+____A.A_______
+____A.A_______
+
+layer
+______________
+____AAA_______
+__AALLLAA_VVV_
+__A.....A_VVV_
+_A.......AVVV_
+_A.......A____
+_A.......A____
+__A.....A_____
+__AA.U.AA_____
+____AAA_______
+____TTT_______
+
+layer
+______________
+______________
+___AA.AA______
+__A.....A_____
+__A.....A_____
+__......._____
+__A.....A_____
+__A.....A_____
+___AA.AA______
+______________
+______________
+
+layer
+______________
+______________
+_____A________
+___AA.AA______
+___A...A______
+__A.....A_____
+___A...A______
+___AA.AA______
+_____A________
+______________
+______________
+
+layer
+______________
+______________
+______________
+_____A________
+____AWA_______
+___AWWWA______
+____AWA_______
+_____A________
+______________
+______________
+______________
