@@ -1,0 +1,119 @@
+# Forestry bee house, plains village: a cottage with a hedged flower garden at its side
+ground 1
+
+key p path
+key C cobble
+key A grass
+key P planks
+key L log
+key B door:front
+key f fence
+key D leaves
+key E gate:front
+key F bookshelf
+key H table
+key I flower
+key v villager
+key J special:escritoire:right
+key K door:right
+key M chest:right:naturalistChest
+key N special:apiary
+key O clay:0
+key G pane
+key t torch
+key Q pot:dandelion
+key R torch:front
+key S torch:right
+key T torch:left
+key V stairs:wood:right
+key X stairs:wood:left
+key U log:u
+key W log:w
+
+layer
+______________
+_CCCCCCAAAAAA_
+_CPPPPCAAAAAA_
+_CPPPPCAAAAAA_
+_CPPPPCppppAA_
+_CPPPPCAApAAA_
+_CPPPPCAApAAA_
+_CCCCCCAApAAA_
+___p_____p____
+
+layer
+______________
+_LCCCCLfDDDDf_
+_CM..FCININID_
+_C.vv.C____ID_
+_CJvv.K_vv__D_
+_C.vv.CI___ID_
+_CF..HCII_IID_
+_LCBCCLfDEDDf_
+______________
+
+layer
+______________
+_LOGGOL_____t_
+_O....G_______
+_G....O_______
+_O....._______
+_G....O_______
+_OQ...O_______
+_LO.OGL_____t_
+______________
+
+layer
+______________
+_LOOOOL_______
+_O....O_______
+_O...TO_______
+_OS...O_______
+_O....OS______
+_O....O_______
+_LOOOOL_______
+__R_R_________
+
+layer
+V______X______
+VLUUUULX______
+VW____WX______
+VW____WX______
+VW____WX______
+VW____WX______
+VW____WX______
+VLUUUULX______
+V______X______
+
+layer
+_V____X_______
+_VOGGOX_______
+_V____X_______
+_V____X_______
+_V____X_______
+_V____X_______
+_V____X_______
+_VOGGOX_______
+_V____X_______
+
+layer
+__V__X________
+__VOOX________
+__V__X________
+__V__X________
+__V__X________
+__V__X________
+__V__X________
+__VOOX________
+__V__X________
+
+layer
+___VX_________
+___VX_________
+___VX_________
+___VX_________
+___VX_________
+___VX_________
+___VX_________
+___VX_________
+___VX_________

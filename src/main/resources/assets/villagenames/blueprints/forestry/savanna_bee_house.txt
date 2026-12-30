@@ -1,0 +1,137 @@
+# Forestry bee house, savanna village: a round clay hut and a hive stand inside a thorn fence
+ground 1
+
+key p path
+key C cobble
+key P planks
+key A grass
+key B clay:town1:4
+key D door:front
+key f fence
+key L log
+key E flower
+key F table
+key H hay
+key I special:apiary
+key v villager
+key J bookshelf
+key K door:right
+key M cauldron:3
+key N chest:right:naturalistChest
+key O special:escritoire:front
+key Q clay:12
+key t torch
+key G pane
+key R pot:sapling
+key S torch:front
+key T torch:back
+key U torch:right
+key V slab:wood
+
+layer
+___CCC_________
+_CCCPCCC_AAAAA_
+_CPPPPPC_AAAAA_
+CCPPPPPCCAAAAA_
+CPPPPPPPCpppCA_
+CCPPPPPCCAAAAA_
+_CPPPPPC_AAAAA_
+_CCCPCCC_AAAAA_
+___CCC_________
+____p__________
+
+layer
+___BBB__ffffffL
+_BB.O.BB__EEEEf
+_BN...JB____IEf
+B..vvv..B____Ef
+BJ.vvv..K_v_MEf
+B..vvv..B____Ef
+_BF...HB____IEf
+_BB...BB__EEEEf
+___BDB__ffffffL
+_______________
+
+layer
+___QGQ________t
+_QQ...QQ_______
+_Q....RQ_______
+Q.......Q______
+G........______
+Q.......Q______
+_Q.....Q_______
+_GQ...QQ_______
+___Q.Q________t
+_______________
+
+layer
+___QQQ_________
+_QQ.S.QQ_______
+_Q.....Q_______
+Q.......Q______
+QU......Q______
+Q.......Q______
+_Q.....Q_______
+_QQ.T.QQ_______
+___QQQ_________
+____S__________
+
+layer
+_VVPPPVV_______
+VPPP.PPPV______
+VP.....PV______
+PP.....PPV_____
+P.......PV_____
+PP.....PPV_____
+VP.....PV______
+VPPP.PPPV______
+_VVPPPVV_______
+___VVV_________
+
+layer
+___VVV_________
+_VPPPPPV_______
+_PP...PP_______
+VP.....PV______
+VP.....PV______
+VP.....PV______
+_PP...PP_______
+_VPPPPPV_______
+___VVV_________
+_______________
+
+layer
+_______________
+__VVVVV________
+_VVPPPVV_______
+_VPPPPPV_______
+_VPPPPPV_______
+_VPPPPPV_______
+_VVPPPVV_______
+__VVVVV________
+_______________
+_______________
+
+layer
+_______________
+_______________
+___VVV_________
+__VVPVV________
+__VPPPV________
+__VVPVV________
+___VVV_________
+_______________
+_______________
+_______________
+
+layer
+_______________
+_______________
+_______________
+_______________
+____L__________
+_______________
+_______________
+_______________
+_______________
+_______________

@@ -1,0 +1,121 @@
+# Forestry bee house, snowy village: a log cabin with a glasshouse that keeps the bees and their flowers warm
+ground 1
+
+key p path
+key C cobble
+key P planks
+key A grass
+key D dirt
+key E gravel
+key F snow
+key H snowlayer
+key L log
+key I door:front
+key B stonebrick
+key J bookshelf
+key K table
+key M flower
+key N special:apiary
+key v villager
+key O special:escritoire:right
+key Q door:right
+key R chest:right:naturalistChest
+key S furnace:front
+key G pane
+key T glass
+key V pot:mushroom
+key W torch:front
+key X torch:right
+key Y torch:left
+key Z stairs:wood:right
+key U log:u
+key a slab:stonebrick
+key b stairs:wood:left
+
+layer
+______________
+_CCCCCCCCCCCC_
+_CPPPPCADAAAC_
+_CPPPPCDDDDAC_
+_CPPPPCEEEEEC_
+_CPPPPCDDDDAC_
+_CPPPPCAAADAC_
+_CCCCCCCCCCCC_
+___p__________
+
+layer
+______________
+_LCCCCLBBBBBB_
+_CR.LSCMNMMMB_
+_C.vv.C....MB_
+_COvv.Q.vvv.B_
+_C.vv.C....MB_
+_CJ..KCMMMNMB_
+_LCICCLBBBBBB_
+________FH_HF_
+
+layer
+______________
+_LPGGPLTTTTTL_
+_P....P.....T_
+_G....P.....T_
+_P..........T_
+_G....P.....T_
+_PV...P.....T_
+_LP.PGLTTTTTL_
+______________
+
+layer
+______________
+_LPPPPLTTTTTL_
+_P....P.....T_
+_P...YP.....T_
+_PX...P.....T_
+_P....PX....T_
+_P....P.....T_
+_LPPPPLTTTTTL_
+__W_W_________
+
+layer
+Z______b______
+ZPUUUUPaaaaaa_
+Z______TTTTTT_
+Z______.....T_
+Z______.....T_
+Z______.....T_
+Z______TTTTTT_
+ZPUUUUPaaaaaa_
+Z_____________
+
+layer
+_Z____b_______
+_ZPGGPb_______
+_Z____b_______
+_Z____bTTTTTT_
+_Z____bTTTTTT_
+_Z____bTTTTTT_
+_Z____b_______
+_ZPGGPb_______
+_Z____b_______
+
+layer
+__Z__b________
+__ZPPb________
+__Z__b________
+__Z__b________
+__Z__b________
+__Z__b________
+__Z__b________
+__ZPPb________
+__Z__b________
+
+layer
+___Zb_________
+___Zb_________
+___Zb_________
+___Zb_________
+___Zb_________
+___Zb_________
+___Zb_________
+___Zb_________
+___Zb_________

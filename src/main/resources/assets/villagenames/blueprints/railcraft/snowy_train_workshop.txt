@@ -1,0 +1,214 @@
+# Railcraft train workshop, snowy village: a heated stone shed with a turf-high snow roof, big gates and a chimney
+ground 1
+
+key p path
+key A gravel
+key C cobble
+key B stonebrick
+key f fence
+key D special:buffer:front
+key L log
+key E rail:w
+key F snowlayer
+key H table
+key I snow
+key J cauldron:3
+key v villager
+key K special:rollingmachine
+key M special:engine:front
+key N anvil:left
+key O chest:right:railcraft:workshop
+key Q furnace:left
+key R bookshelf
+key S special:buffer:back
+key G pane
+key T torch:front
+key P planks
+key V torch:back
+key W torch:right
+key X torch:left
+key Y slab:wood
+key Z stairs:wood:right
+key a stairs:wood:left
+key U log:u
+key b slab:stonebrick
+
+layer
+_CCCCCCCCCC_
+_CBBABBBBBC_
+_CBBABBBBBC_
+_CBBABBBBBC_
+_CBBABBBBBC_
+_CBBABBBBBC_
+_CBBABBBBBC_
+_CBBABBBBBC_
+_CBBABBBBBC_
+_CBBABBBBBC_
+_CCCACCCCCC_
+___pAp______
+___ppp______
+
+layer
+_LCCCCCCCCL_
+FCR.S..LL.C_
+_C..E....QB_
+_COvE.vv.QB_
+_C.vE.vv..CF
+_L.vE.vv.NL_
+_C.vE.vv..C_
+_C.vE.vv.MC_
+FCJvE.vv.KCI
+FC..E....HCI
+_LL.E.LCCCL_
+__f_D_f_____
+____________
+
+layer
+_LCCGGCCCCL_
+_C......L.C_
+_G.......BB_
+_G.......BB_
+_C........C_
+_L........L_
+_C........C_
+_G........G_
+_G........G_
+_C........CF
+_LL...LCGCL_
+__f___f_____
+____________
+
+layer
+_LPPPPPPPPL_
+_P...T....P_
+_P.......BB_
+_P.......BB_
+_P........P_
+_L.......XL_
+_PW.......P_
+_P........P_
+_P........P_
+_P....V...P_
+_LL...LPPPL_
+_Tf___f_T___
+____________
+
+layer
+_LPPPPPPPPL_
+_P........P_
+_P.......BB_
+_P.......BB_
+_P........P_
+_L........L_
+_P........P_
+_P........P_
+_P........P_
+_P........P_
+_LL...LPPPL_
+__YYYYY_____
+____________
+
+layer
+ZPUUUUUUUUPa
+Z__________a
+Z________BBa
+Z________BBa
+Z__________a
+Z__________a
+Z__________a
+Z__________a
+Z__________a
+Z__________a
+ZPUUUUUUUUPa
+Z__________a
+____________
+
+layer
+_ZPPPPPPPPa_
+_Z________a_
+_Z_______BB_
+_Z_______BB_
+_Z________a_
+_Z________a_
+_Z________a_
+_Z________a_
+_Z________a_
+_Z________a_
+_ZPPPPPPPPa_
+_Z________a_
+____________
+
+layer
+__ZPGGGGPa__
+__Z______a__
+__Z______BB_
+__Z______BB_
+__Z______a__
+__Z______a__
+__Z______a__
+__Z______a__
+__Z______a__
+__Z______a__
+__ZPGGGGPa__
+__Z______a__
+____________
+
+layer
+___ZPPPPa___
+___Z____a___
+___Z____aBB_
+___Z____aBB_
+___Z____a___
+___Z____a___
+___Z____a___
+___Z____a___
+___Z____a___
+___Z____a___
+___ZPPPPa___
+___Z____a___
+____________
+
+layer
+____ZPPa____
+____Z__a____
+____Z__a_BB_
+____Z__a_BB_
+____Z__a____
+____Z__a____
+____Z__a____
+____Z__a____
+____Z__a____
+____Z__a____
+____ZPPa____
+____Z__a____
+____________
+
+layer
+_____Za_____
+_____Za_____
+_____Za__BB_
+_____Za__BB_
+_____Za_____
+_____Za_____
+_____Za_____
+_____Za_____
+_____Za_____
+_____Za_____
+_____Za_____
+_____Za_____
+____________
+
+layer
+____________
+____________
+_________bb_
+_________bb_
+____________
+____________
+____________
+____________
+____________
+____________
+____________
+____________
+____________

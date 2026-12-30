@@ -1,0 +1,165 @@
+# Railcraft train workshop, taiga village: a timber barn that the track runs straight through, with an attic store
+ground 1
+
+key p path
+key C cobble
+key B stonebrick
+key A gravel
+key L log
+key D door:front
+key E door:front:right
+key F cauldron:3
+key H ladder:back
+key v villager
+key I special:buffer:left
+key J rail:u
+key K special:buffer:right
+key M furnace:front
+key N anvil:front
+key O table
+key Q special:rollingmachine
+key R special:engine:left
+key G pane
+key P planks
+key S torch:front
+key T torch:back
+key V stairs:cobble:back
+key U log:u
+key W log:w
+key X stairs:cobble:front
+key f fence
+key Y hay
+key Z chest:left:railcraft:workshop
+key a bookshelf
+key b torch:left
+key c torch:right
+
+layer
+______________
+_CCCCCCCCCCCC_
+_CBBBBBBBBBBC_
+_CBBBBBBBBBBC_
+AAAAAAAAAAAAAA
+_CBBBBBBBBBBC_
+_CBBBBBBBBBBC_
+_CBBBBBBBBBBC_
+_CCCCCCCCCCCC_
+______pp______
+______pp______
+
+layer
+______________
+__LCCLCCLCCL__
+__LMN.O..QRL__
+__..........__
+IJJJJJJJJJJJJK
+__.vvvvvvvv.__
+__L......H.L__
+__CLL....LFC__
+__LCCLDELCCL__
+______________
+______________
+
+layer
+______________
+__LGGLGGLGGL__
+__L........L__
+__..........__
+__..........__
+__..........__
+__L......H.L__
+__PL.....L.P__
+__LGGL..LGGL__
+______________
+______________
+
+layer
+______________
+__LPPLPPLPPL__
+__L..S..S..L__
+__..........__
+__..........__
+__..........__
+__L......H.L__
+__P..T..TL.P__
+__LPPLPPLPPL__
+_____S__S_____
+______________
+
+layer
+______________
+__LPPLPPLPPL__
+__L........L__
+__..........__
+__..........__
+__..........__
+__L......H.L__
+__P......L.P__
+__LPPLPPLPPL__
+______________
+______________
+
+layer
+_XXXXXXXXXXXX_
+__LUUUUUUUUL__
+__WPPPPPPPPW__
+__WPPPPPPPPW__
+__WP.....PPW__
+__WP.....PPW__
+__WPPPPPPHPW__
+__WPPPPPPPPW__
+__LUUUUUUUUL__
+_VVVVVVVVVVVV_
+______________
+
+layer
+______________
+_XXXXXXXXXXXX_
+__P________P__
+__Pafffff_LP__
+__PY______ZP__
+__PY_______P__
+__P_fffff__P__
+__P________P__
+_VVVVVVVVVVVV_
+______________
+______________
+
+layer
+______________
+______________
+_XXXXXXXXXXXX_
+__Pc_______P__
+__G________G__
+__G________G__
+__P_______bP__
+_VVVVVVVVVVVV_
+______________
+______________
+______________
+
+layer
+______________
+______________
+______________
+_XXXXXXXXXXXX_
+__P________P__
+__P________P__
+_VVVVVVVVVVVV_
+______________
+______________
+______________
+______________
+
+layer
+______________
+______________
+______________
+______________
+_XXXXXXXXXXXX_
+_VVVVVVVVVVVV_
+______________
+______________
+______________
+______________
+______________

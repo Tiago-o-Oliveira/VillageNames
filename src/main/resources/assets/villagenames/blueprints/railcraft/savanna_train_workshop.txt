@@ -1,0 +1,147 @@
+# Railcraft train workshop, savanna village: two raised clay platforms with the track between them, under one wide roof
+ground 1
+
+key p path
+key A gravel
+key C cobble
+key B stairs:wood:back
+key D special:buffer:front
+key L log
+key E clay:town1:4
+key v villager
+key F rail:w
+key P planks
+key H stairs:wood:left
+key I stairs:wood:right
+key J special:buffer:back
+key f fence
+key K cauldron:3
+key U log:u
+key M hay
+key N clay:12
+key O carpet:town2:1
+key Q anvil:right
+key R table
+key S bookshelf
+key T special:rollingmachine
+key V special:engine:left
+key W chest:left:railcraft:workshop
+key G pane
+key X torch:back
+key Y torch:right
+key Z torch:left
+key a torch:front
+key b slab:wood
+key c glass
+
+layer
+______A______
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+_CCCCCACCCCC_
+__pp_pAp_____
+
+layer
+______J______
+_LEELvF.LEEL_
+_EPPEvF.EPPE_
+_EPPEvF.EPPE_
+_EPPEvF.EPPE_
+_EPPHvF.IPPE_
+_EPPHvF.IPPE_
+_EPPEvF.EPPE_
+_EPPEvF.EPPE_
+_EPPEvF.EPPE_
+_LEELvF.LEEL_
+__BB__D______
+
+layer
+_____________
+_LNNL___LNNN_
+_NTV______WN_
+_N_________N_
+_NR______OSN_
+_NQ______O_N_
+_Lvv_____O_L_
+_Nvv______Mf_
+_fvv______Mf_
+_f_______KUf_
+_L__L___L__L_
+_____________
+
+layer
+_____________
+_LNGL___NGNN_
+_N_________N_
+_G_________G_
+_G_________G_
+_N_________N_
+_L_________L_
+_N___________
+__________M__
+_____________
+_L__L___L__L_
+_____________
+
+layer
+_____________
+_LNNL___NNNN_
+_N__a___a__N_
+_NY_______ZN_
+_N_________N_
+_N_________N_
+_L_________L_
+_N___________
+_____________
+____X___X____
+_L__L___L__L_
+_____________
+
+layer
+bbbbbbbbbbbbb
+bPPPPPPPPPPPb
+bPPPPPPPPPPPb
+bPPPP...PPPPb
+bPPPP...PPPPb
+bPPPP...PPPPb
+bPPPP...PPPPb
+bPPPP...PPPPb
+bPPPP...PPPPb
+bPPPPPPPPPPPb
+bPPPPPPPPPPPb
+bbbbbbbbbbbbb
+
+layer
+_____________
+_bbbbbbbbbbb_
+_bbPPPPPPPbb_
+_bbPP...PPbb_
+_bbPP...PPbb_
+_bbPP...PPbb_
+_bbPP...PPbb_
+_bbPP...PPbb_
+_bbPP...PPbb_
+_bbPPPPPPPbb_
+_bbbbbbbbbbb_
+_____________
+
+layer
+_____________
+_____________
+___bbbbbbb___
+___bbcccbb___
+___bbcccbb___
+___bbcccbb___
+___bbcccbb___
+___bbcccbb___
+___bbcccbb___
+___bbbbbbb___
+_____________
+_____________

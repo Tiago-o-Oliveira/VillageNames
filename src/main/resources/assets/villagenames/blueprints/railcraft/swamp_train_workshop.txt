@@ -1,0 +1,160 @@
+# Railcraft train workshop, swamp village: a hut on posts beside a raised siding
+ground 1
+
+key p path
+key L log
+key A stairs:cobble:back
+key P planks
+key C cobble
+key B special:buffer:front
+key f fence
+key D rail:w
+key v villager
+key E cauldron:3
+key R brick
+key F door:front
+key H bookshelf
+key I chest:left:railcraft:workshop
+key J anvil:left
+key W log:w
+key K table
+key M special:engine:right
+key N special:rollingmachine
+key O special:buffer:back
+key G pane
+key Q pot:mushroom
+key S vine:left
+key T torch:front
+key V torch:left
+key X torch:right
+key Y slab:wood
+key Z slab:wood:top
+key a stairs:wood:right
+key b stairs:wood:left
+key U log:u
+
+layer
+_____________
+_L___LL____L_
+_____________
+_____________
+_____________
+_L___LL____L_
+_____________
+_____________
+_____________
+_____________
+_L___LL____L_
+________pp___
+
+layer
+_____________
+_LPCPLLPPPPL_
+_PPCPPPPPPPP_
+_PPCPPPPPPPP_
+_PPCPPPPPPPP_
+_LPCPLLPPPPL_
+_PPCPPPPPPPP_
+_PPCPPPPPPPP_
+_PPCPPPPPPPP_
+_PPCPPPPPPPP_
+_LPCPLLPPPPL_
+________AA___
+
+layer
+_____________
+_L_O_WLRRRRL_
+_f_D_WRK.MNR_
+_f_Dv_R.vv.R_
+_f_Dv_..vvJR_
+_L_Dv_..vv.R_
+_f_Dv_R.vv.R_
+_f_Dv_RH..IR_
+_f_DvELRFRRL_
+_f_D_______f_
+_L_B_f____ff_
+_____________
+
+layer
+_____________
+_L___WLPGGPL_
+______P....PS
+______P....G_
+______.....P_
+_L____.....G_
+______P....G_
+______PQ...P_
+______LG.PGL_
+_____________
+_L___f_______
+_____________
+
+layer
+_____________
+_L____LPPPPL_
+______P....PS
+______PX...P_
+______P....P_
+_LX___P....P_
+_____VP...VP_
+______P....P_
+______LPPPPL_
+_______T_T___
+_L___f_______
+_____________
+
+layer
+YYZZ_a______b
+YYZZ_aUUUUUUb
+YYZZ_aW____Wb
+YYZZ_aW____Wb
+YYZZ_aW____Wb
+YYZZ_aW____Wb
+YYZZ_aW____Wb
+YYZZ_aW____Wb
+YYZZ_aUUUUUUb
+YYZZ_a______b
+YYZZ_f_______
+YYZZ_________
+
+layer
+____YYa____b_
+____YYaPPPPb_
+____YYa____b_
+____YYa____b_
+____YYa____b_
+____YYa____b_
+____YYa____b_
+____YYa____b_
+____YYaPPPPb_
+____YYa____b_
+____YY_______
+____YY_______
+
+layer
+_______a__b__
+_______aGGb__
+_______a__b__
+_______a__b__
+_______a__b__
+_______a__b__
+_______a__b__
+_______a__b__
+_______aGGb__
+_______a__b__
+_____________
+_____________
+
+layer
+________ab___
+________ab___
+________ab___
+________ab___
+________ab___
+________ab___
+________ab___
+________ab___
+________ab___
+________ab___
+_____________
+_____________

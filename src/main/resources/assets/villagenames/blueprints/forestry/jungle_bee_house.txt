@@ -1,0 +1,160 @@
+# Forestry bee house, jungle village: a stilt-footed house with the bee garden on its roof
+ground 1
+
+key p path
+key C cobble
+key L log
+key A door:front
+key B bookshelf
+key v villager
+key D special:escritoire:right
+key E chest:right:naturalistChest
+key F table
+key H ladder:front
+key P planks
+key G pane
+key I vine:left
+key J pot:fern
+key K vine:right
+key M pot:sapling
+key N torch:front
+key O torch:back
+key U log:u
+key W log:w
+key Q grass
+key f fence
+key R flower
+key S special:apiary
+key T leaves
+key t torch
+key V slab:wood
+
+layer
+___________
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_CCCCCCCCC_
+_____p_____
+
+layer
+___________
+_LCCCCCCCL_
+_CE.BF..HC_
+_C..vvv..C_
+_CD.vvv..C_
+_C..vvv..C_
+_CB.....BC_
+_LCCCACCCL_
+___________
+_L_______L_
+___________
+
+layer
+___________
+_LPGPGPPPL_
+_P..M...HP_
+_G.......P_
+_P.......P_
+KG.......G_
+_P......JP_
+_LPGP.PGPLI
+___________
+_L_______L_
+___________
+
+layer
+___________
+_LPPPPPPPL_
+_P..N...HP_
+_P.......P_
+_P.......P_
+KP.......P_
+_P..O.O..P_
+_LPPPPPPPLI
+___N___N___
+_L_______L_
+___________
+
+layer
+___________
+_LUUUUUUUL_
+_WPPPPPPHW_
+_WPPPPPPPW_
+_WPPPPPPPW_
+KWPPPPPPPW_
+_WPPPPPPPW_
+_WPPPPPPPWI
+_WPPPPPPPW_
+_LUUUUUUUL_
+___________
+
+layer
+___________
+_LPPPPPPPL_
+_PQQQQQQHP_
+_PQQQQQQQP_
+_PQQQQQQQP_
+_PQQQQQQQP_
+_PQQQQQQQP_
+_PQQQQQQQP_
+_PQQQQQQQP_
+_LPPPPPPPL_
+___________
+
+layer
+___________
+_ffffffLPL_
+_fRRRR__.P_
+_fRSvvv__L_
+_fR_vvv__f_
+_fR__RT__f_
+_fR__R__Tf_
+_fRS____Rf_
+_fRRRRRRRf_
+_fffffffff_
+___________
+
+layer
+___________
+_t_____LPL_
+_________P_
+________.L_
+___________
+___________
+___________
+___________
+___________
+_t_______t_
+___________
+
+layer
+___________
+_______LUL_
+_________W_
+_________L_
+___________
+___________
+___________
+___________
+___________
+___________
+___________
+
+layer
+___________
+_______VVV_
+_______VVV_
+_______VVV_
+___________
+___________
+___________
+___________
+___________
+___________
+___________

@@ -1,0 +1,133 @@
+# Railcraft train workshop, grove village: a halt grown over by four trees, with a small round-cornered hut
+ground 1
+
+key p path
+key A dirt
+key D grass
+key C cobble
+key E gravel
+key P planks
+key L log
+key F flower
+key v villager
+key H special:buffer:left
+key I rail:u
+key J special:buffer:right
+key K leaves
+key B stonebrick
+key M door:front
+key N door:front:right
+key O bookshelf
+key Q chest:left:railcraft:workshop
+key R table
+key S anvil:front
+key T special:rollingmachine
+key U special:engine:left
+key G pane
+key V pot:poppy
+key W torch:back
+key X torch:front
+
+layer
+____DCCCCCCD__
+____CPPPPPPC__
+____CPPPPPPC__
+____CPPPPPPC__
+_A__CPPPPPPCA_
+____DCCCCCCD__
+DCCCCCCCCCCCCD
+EEEEEEEEEEEEEE
+DCCCCCCCCCCCCD
+_AD_pp__DDD_A_
+____pp________
+
+layer
+____KLBBBBLK__
+____LRS..TUL__
+____B.vvvv.B__
+____B.vvvv.B__
+_L__LO....QLL_
+____KLBMNBLK__
+______________
+HIIIIIIIIIIIIJ
+___v__vvvv____
+_LF_____FFF_L_
+______________
+
+layer
+_____LPGGPL___
+____L......L__
+____G......G__
+____G......G__
+_L__LV.....LL_
+_____LG..GL___
+______________
+______________
+______________
+_L__________L_
+______________
+
+layer
+_____LPPPPL___
+____L.X..X.L__
+____P......P__
+____P......P__
+_L__L.W..W.LL_
+_____LPPPPL___
+_____X____X___
+______________
+_W__________W_
+_L__________L_
+______________
+
+layer
+_____KKKKKK___
+____KPPPPPPK__
+___KKPPPPPPKK_
+___KKPPPPPPKK_
+_L_KKPPPPPPKL_
+____KKKKKKKK__
+_____KKKKKK___
+______________
+______________
+_L__________L_
+______________
+
+layer
+______KKKK____
+_____KKKKKK___
+____KKKKKKKK__
+_KK_KKKKKKKKK_
+KLKK_KKKKKKKLK
+KKKK__KKKKKKKK
+KKKK______KKKK
+KKKK______KKKK
+KKKK______KKKK
+KLKK______KKLK
+_KK________KK_
+
+layer
+______________
+_______KK_____
+______KKKK____
+KKKK__KKKKKKKK
+KLKK___KK_KKLK
+KKKK_KK_KKKKKK
+KKKKK_KK_KKKKK
+KKKKKK_KK_KKKK
+KKKK_KK_KKKKKK
+KLKK______KKLK
+KKKK______KKKK
+
+layer
+______________
+______________
+______________
+______________
+_KK________KK_
+_KK________KK_
+_KKKK_KK_KKKK_
+_KK_KK_KK_KKK_
+_KKK_KK_KK_KK_
+_KK________KK_
+______________

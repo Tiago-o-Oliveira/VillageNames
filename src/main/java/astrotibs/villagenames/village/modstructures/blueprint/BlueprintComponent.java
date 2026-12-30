@@ -48,11 +48,14 @@ import net.minecraftforge.common.ChestGenHooks;
  *   trapdoor:DIR[:top][:open]     hinged on the block in DIR
  *   torch[:DIR]                   points to DIR, or stands on the floor
  *   furnace:DIR, anvil:DIR, lantern[:hang], pot:PLANT, carpet:COLOR, wool:COLOR, clay:COLOR, stainedglass:COLOR, stainedpane:COLOR
+ *   rail:u|w                      track along the road (u) or away from it (w)
+ *   flower, cactus                flower is a random one and needs grass or dirt below. cactus needs sand
  *   chest:DIR:POOL                filled from the ChestGenHooks pool
  *   villager                      air where the building's villager may appear (one of these cells is picked)
  *   painting:DIR, frame:DIR       hang on the block behind them and face DIR
  *   mod:NAME:META[:FALLBACK]      another mod's block. NAME uses a dot in place of the colon. FALLBACK is a vanilla token kind
  *   modfacing:NAME:META:DIR       the same for a block that keeps its facing in the "Direction" tag of its tile entity
+ *   special:NAME[:ARGS]           left to the building's own placeSpecial
  */
 public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 {
@@ -68,6 +71,8 @@ public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 	protected int villagerCareer() {return 0;}
 	/** What an item frame shows. Null leaves it empty. */
 	protected ItemStack framedItem(World world, Random random) {return null;}
+	/** Places a "special" token. token.args[0] is its name. */
+	protected void placeSpecial(World world, Token token, int x, int y, int z) {throw new IllegalArgumentException(this.blueprintName() + ": unknown special block " + token.args[0]);}
 	/** Whether to place this token, for parts that can be turned off in the config */
 	protected Token adjustToken(Token token) {return token;}
 	
@@ -171,6 +176,7 @@ public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 		{
 			case "torch": case "ladder": case "vine": case "door": case "trapdoor": case "lantern": case "pot": case "carpet":
 			case "painting": case "frame": case "chest": case "modfacing":
+			case "rail": case "flower": case "cactus": case "special":
 				return true;
 			default:
 				return false;
@@ -254,6 +260,10 @@ public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 			case "chest":      this.placeChest(world, token, x, y, z); return;
 			case "painting":
 			case "frame":      this.hang(world, token, x, y, z); return;
+			case "rail":       world.setBlock(x, y, z, Blocks.rail, this.side(token.args[0].equals("u") ? "right" : "back") < 4 ? 0 : 1, 2); return;
+			case "flower":     this.placeFlower(world, x, y, z); return;
+			case "cactus":     world.setBlock(x, y, z, Blocks.cactus, 0, 2); return;
+			case "special":    this.placeSpecial(world, token, x, y, z); return;
 			case "mod":
 			case "modfacing":  this.placeModBlock(world, token, x, y, z); return;
 			default: throw new IllegalArgumentException(this.blueprintName() + ": unknown block " + token.kind);
@@ -332,6 +342,13 @@ public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 		world.setBlock(x, y, z, (Block)lantern[0], lantern[0]==Blocks.torch ? 5 : (Integer)lantern[1], 2);
 	}
 	
+	private void placeFlower(World world, int x, int y, int z)
+	{
+		int flower = this.randomAt(world, x, y, z).nextInt(10); // Nine red flowers, and the dandelion
+		if (flower == 9) {world.setBlock(x, y, z, Blocks.yellow_flower, 0, 2);}
+		else {world.setBlock(x, y, z, Blocks.red_flower, flower, 2);}
+	}
+	
 	private void placePot(World world, StructureBoundingBox structureBB, String plant, int x, int y, int z)
 	{
 		Block block; int meta = 0;
@@ -365,7 +382,9 @@ public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 		Random random = this.randomAt(world, x, y, z);
 		ChestGenHooks loot = ChestGenHooks.getInfo(pool.toString());
 		WeightedRandomChestContent[] items = loot.getItems(random);
-		if (items.length > 0) {WeightedRandomChestContent.generateChestContents(random, items, (IInventory)tileEntity, loot.getCount(random));}
+		// Some mods fill a pool but leave its count at zero, because their own building rolls for it. This is Forestry's roll.
+		int count = loot.getMax() > 0 ? loot.getCount(random) : 5 + random.nextInt(4) + random.nextInt(4);
+		if (items.length > 0) {WeightedRandomChestContent.generateChestContents(random, items, (IInventory)tileEntity, count);}
 	}
 	
 	private void placeModBlock(World world, Token token, int x, int y, int z)
@@ -442,7 +461,8 @@ public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 		world.spawnEntityInWorld(villager);
 	}
 	
-	private Random randomAt(World world, int x, int y, int z)
+	/** The same random numbers for the same spot, however the chunks around it load */
+	protected Random randomAt(World world, int x, int y, int z)
 	{
 		return new Random(world.getSeed() + FunctionsVN.getUniqueLongForXYZ(x, y, z));
 	}

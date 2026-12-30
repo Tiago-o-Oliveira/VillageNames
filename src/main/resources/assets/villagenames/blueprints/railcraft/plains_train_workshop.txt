@@ -1,0 +1,191 @@
+# Railcraft train workshop, plains village: a brick engine shed with a smoke vent and a lean-to office
+ground 1
+
+key p path
+key B stonebrick
+key A gravel
+key C cobble
+key P planks
+key R brick
+key D special:buffer:front
+key E cauldron:3
+key F rail:w
+key v villager
+key H door:front
+key L log
+key I table
+key J anvil:right
+key K door:right
+key M carpet:town1:14
+key N bookshelf
+key O chest:left:railcraft:workshop
+key Q special:rollingmachine
+key S special:engine:front
+key T special:buffer:back
+key U slab:stonebrick:top
+key G pane
+key V pot:poppy
+key W torch:front
+key X slab:stonebrick
+key Y torch:left
+key Z torch:right
+key a stairs:brick:left:top
+key b slab:brick:top
+key c stairs:brick:right:top
+key d stairs:stonebrick:right
+key e stairs:stonebrick:left
+key f fence
+
+layer
+_BBBBBBB_____
+_BBBABBB_____
+_BBBABBB_____
+_BBBABBBCCCC_
+_BBBABBBPPPC_
+_BBBABBBPPPC_
+_BBBABBBPPPC_
+_BBBABBBPPPC_
+_BBBABBBCCCC_
+_BBBABBB_p___
+_BBBABBB_p___
+___ppp___p___
+
+layer
+_BRRRRRB_____
+_R..T.LR_____
+_RS.F..R_____
+_RQvFv.RRRRL_
+_R.vFv.RN.OR_
+_B.vFv.RMM.R_
+_RJvFv.KMM.R_
+_RIvFv.R.vPR_
+_R.vFv.RRHRL_
+_RE.F..R_____
+_BR.D.RB_____
+_____________
+
+layer
+_BRGGGRB_____
+_R....LG_____
+_G.....R____U
+_G.....RRGRLU
+_R.....R...RU
+_B.....R...GU
+_R.........GU
+_G.....R..VRU
+_G.....RR.GLU
+_R.....R____U
+_BR...RB_____
+_____________
+
+layer
+_BRGGGRB_____
+_R.....G_____
+_G.....R__UX_
+_G....YRRRUX_
+_R.....R..UX_
+_BZ....RZ.UX_
+_R.....R..UX_
+_G.....R..UX_
+_G....YRRRUX_
+_R.....R__UX_
+_BR...RB_____
+__W___W______
+
+layer
+_BRRRRRB_____
+_R.....R_____
+_R.....RUX___
+_R.....RUX___
+_R.....RUX___
+_B.....RUX___
+_R.....RUX___
+_R.....RUX___
+_R.....RUX___
+_R.....RUX___
+_BRabcRB_____
+_____________
+
+layer
+dRRRRRRRe____
+d_....._e____
+d_....._e____
+d_....._e____
+d_....._e____
+d_....._e____
+d_....._e____
+d_....._e____
+d_....._e____
+d_....._e____
+dRRRRRRRe____
+d_______e____
+
+layer
+_dRRGRRe_____
+_d_____e_____
+_d_____e_____
+_d_____e_____
+_d_____e_____
+_d_____e_____
+_d_____e_____
+_d_____e_____
+_d_____e_____
+_d_____e_____
+_dRRGRRe_____
+_d_____e_____
+
+layer
+__dRRRe______
+__d___e______
+__d___e______
+__d___e______
+__d___e______
+__d___e______
+__d___e______
+__d___e______
+__d___e______
+__d___e______
+__dRRRe______
+__d___e______
+
+layer
+___dRe_______
+___d_e_______
+___dBe_______
+___B.B_______
+___B.B_______
+___B.B_______
+___B.B_______
+___B.B_______
+___dBe_______
+___d_e_______
+___dRe_______
+___d_e_______
+
+layer
+____X________
+____X________
+____X________
+___fff_______
+___..._______
+___f.f_______
+___..._______
+___fff_______
+____X________
+____X________
+____X________
+____X________
+
+layer
+_____________
+_____________
+___XXX_______
+___XXX_______
+___XXX_______
+___XXX_______
+___XXX_______
+___XXX_______
+___XXX_______
+_____________
+_____________
+_____________
