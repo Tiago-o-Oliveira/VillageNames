@@ -1,0 +1,143 @@
+# Tinkers' Construct tool workshop, grove village: an eight-sided workshop under a roof of leaves
+ground 1
+
+key A grass
+key p path
+key C cobble
+key P planks
+key B leaves
+key L log
+key D door:front
+key E mod:TConstruct.ToolStationBlock:5:table
+key v villager
+key F mod:TConstruct.CraftingStation:0:table
+key H chest:right:TinkerPatterns
+key I chest:left:TinkerHouse
+key J bookshelf
+key K anvil:left
+key M mod:TConstruct.ToolStationBlock:0:table
+key N mod:TConstruct.ToolStationBlock:3:table
+key O mod:TConstruct.ToolStationBlock:12:table
+key G pane
+key Q pot:poppy
+key R torch:back
+key S torch:right
+key T torch:left
+key U lantern:hang
+
+layer
+___________
+___CCCCC___
+__CPPPPPC__
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+_CPPPPPPPC_
+__CPPPPPC__
+___CCCCC___
+___AApAA___
+
+layer
+___________
+___LCCCL___
+__C.MNO.C__
+_L.......L_
+_CJ.vvv.KC_
+_CH.vvv.IC_
+_CE.vvv.FC_
+_L.......L_
+__C.....C__
+___LCDCL___
+____B_B____
+
+layer
+___________
+___LGGGL___
+__P.....P__
+_L.......L_
+_GQ......G_
+_G.......G_
+_G.......G_
+_L.......L_
+__P.....P__
+___LG.GL___
+___________
+
+layer
+___________
+___LPPPL___
+__P.....P__
+_L......TL_
+_P.......P_
+_P.......P_
+_P.......P_
+_LS......L_
+__P..R..P__
+___LPPPL___
+___________
+
+layer
+__BBBBBBB__
+_BBLLLLLBB_
+BBL.....LBB
+BL.......LB
+BL.......LB
+BL...U...LB
+BL.......LB
+BL.......LB
+BBL.....LBB
+_BBLLLLLBB_
+__BBBBBBB__
+
+layer
+___________
+___BBBBB___
+__BPPPPPB__
+_BPPPPPPPB_
+_BPPPPPPPB_
+_BPPPPPPPB_
+_BPPPPPPPB_
+_BPPPPPPPB_
+__BPPPPPB__
+___BBBBB___
+___________
+
+layer
+___________
+___________
+___BBBBB___
+__BBBBBBB__
+__BBBBBBB__
+__BBBBBBB__
+__BBBBBBB__
+__BBBBBBB__
+___BBBBB___
+___________
+___________
+
+layer
+___________
+___________
+___________
+____BBB____
+___BBBBB___
+___BBBBB___
+___BBBBB___
+____BBB____
+___________
+___________
+___________
+
+layer
+___________
+___________
+___________
+___________
+____BBB____
+____BBB____
+____BBB____
+___________
+___________
+___________
+___________

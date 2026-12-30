@@ -1,0 +1,133 @@
+# Tinkers' Construct tool workshop, plains village: a timber-framed cottage with an open work shed
+ground 1
+
+key p path
+key C cobble
+key P planks
+key A gravel
+key L log
+key D door:front
+key E chest:right:TinkerPatterns
+key v villager
+key F chest:left:TinkerHouse
+key f fence
+key H mod:TConstruct.CraftingStation:0:table
+key I door:right
+key W log:w
+key J mod:TConstruct.ToolStationBlock:0:table
+key K mod:TConstruct.ToolStationBlock:1:table
+key M mod:TConstruct.ToolStationBlock:10:table
+key N mod:TConstruct.ToolStationBlock:5:table
+key O furnace:front
+key Q anvil:front
+key R table
+key G pane
+key S clay:0
+key B stonebrick
+key T slab:wood:top
+key V slab:wood
+key X torch:back
+key Y torch:right
+key Z torch:front
+key a stairs:wood:right
+key b stairs:wood:left
+key U log:u
+
+layer
+____________
+_CCCCCCC____
+_CPPPPPCCCCC
+_CPPPPPCAAAC
+_CPPPPPCAAAC
+_CPPPPPCAAAC
+_CPPPPPCCCCC
+_CCCCCCC____
+____p_______
+
+layer
+____________
+_LCCCCCL____
+_CJKMN.COQRf
+_C.vvv.C___W
+_CHvvvvI___W
+_C.vvv.C____
+_CE.v.FC___f
+_LCCDCCL____
+____________
+
+layer
+____________
+_LSGSGSL____
+_S.....SB__f
+_G.....S___W
+_G......____
+_G.....S____
+_S.....S___f
+_LGS.SGL____
+____________
+
+layer
+____________
+_LSSSSSLTVVV
+_S..Z..STVVV
+_S.....STVVV
+_SY....STVVV
+_S.....STVVV
+_S..X..STVVV
+_LSSSSSLTVVV
+____________
+
+layer
+a_______b___
+aLUUUUULb___
+aW_____Wb___
+aW_____Wb___
+aW_____Wb___
+aW_____Wb___
+aW_____Wb___
+aLUUUUULb___
+a_______b___
+
+layer
+_a_____b____
+_aSSGSSb____
+_a_____b____
+_a_____b____
+_a_____b____
+_a_____b____
+_a_____b____
+_aSSGSSb____
+_a_____b____
+
+layer
+__a___b_____
+__aSSSb_____
+__a___b_____
+__a___b_____
+__a___b_____
+__a___b_____
+__a___b_____
+__aSSSb_____
+__a___b_____
+
+layer
+___a_b______
+___aSb______
+___a_b______
+___a_b______
+___a_b______
+___a_b______
+___a_b______
+___aSb______
+___a_b______
+
+layer
+____V_______
+____V_______
+____V_______
+____V_______
+____V_______
+____V_______
+____V_______
+____V_______
+____V_______

@@ -1,0 +1,161 @@
+# Tinkers' Construct tool workshop, swamp village: a hut on low stilts with a deck around it
+ground 1
+
+key C cobble
+key L log
+key A stairs:cobble:back
+key B stairs:wood:back
+key D slab:wood:top
+key P planks
+key f fence
+key v villager
+key E door:front
+key F chest:right:TinkerPatterns
+key H chest:left:TinkerHouse
+key I anvil:front
+key J mod:TConstruct.ToolStationBlock:0:table
+key K mod:TConstruct.ToolStationBlock:1:table
+key M mod:TConstruct.ToolStationBlock:10:table
+key N mod:TConstruct.ToolStationBlock:5:table
+key O mod:TConstruct.CraftingStation:0:table
+key W log:w
+key Q cauldron:3
+key G pane
+key R vine:left
+key S vine:right
+key T torch:front
+key V torch:back
+key X stairs:wood:right
+key U log:u
+key Y stairs:wood:left
+key Z stairs:wood:front
+
+layer
+_L___L___L_
+___________
+___________
+___________
+_L___L___L_
+___________
+___________
+_L___L___L_
+___________
+_____C_____
+_____C_____
+
+layer
+_L___L___L_
+___________
+___________
+___________
+_L_______L_
+___________
+___________
+_L___L___L_
+___________
+_____C_____
+_____A_____
+
+layer
+DDDDDDDDDDD
+DDPPPPPPPDD
+DDPPPPPPPDD
+DDPPPPPPPDD
+DDPPPPPPPDD
+DDPPPPPPPDD
+DDPPPPPPPDD
+DLDDDDDDDLD
+DDDDDDDDDDD
+_____B_____
+___________
+
+layer
+fffffffffff
+fQLPPPPPLWf
+f_PJKMNOPWf
+fIP.vvv.P_f
+f_P.vvv.P_f
+f_PF.v.HP_f
+f_LPPEPPL_f
+f__vvvvv__f
+ffff___ffff
+___________
+___________
+
+layer
+___________
+__LPGPGPLW_
+__P.....P__
+__G.....G__
+_SG.....G__
+__P.....PR_
+__LGP.PGL__
+___________
+f_________f
+___________
+___________
+
+layer
+___________
+__LPPPPPL__
+__P..T..P__
+__P.....P__
+_SP.....P__
+__P..V..PR_
+__LPPPPPL__
+____T_T____
+___________
+___________
+___________
+
+layer
+_ZZZZZZZZZ_
+_XLUUUUULY_
+_XW_____WY_
+_XW_____WY_
+_XW_____WY_
+_XW_____WY_
+_XLUUUUULY_
+_BBBBBBBBB_
+___________
+___________
+___________
+
+layer
+___________
+__ZZZZZZZ__
+__X_____Y__
+__X_____Y__
+__X_____Y__
+__X_____Y__
+__BBBBBBB__
+___________
+___________
+___________
+___________
+
+layer
+___________
+___________
+___ZZZZZ___
+___X___Y___
+___X___Y___
+___BBBBB___
+___________
+___________
+___________
+___________
+___________
+
+layer
+___________
+___________
+___________
+____ZZZ____
+____BBB____
+___________
+___________
+___________
+___________
+___________
+___________

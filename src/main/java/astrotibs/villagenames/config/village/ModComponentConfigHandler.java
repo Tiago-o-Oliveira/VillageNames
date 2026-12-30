@@ -9,6 +9,7 @@ import astrotibs.villagenames.integration.ModObjects;
 import astrotibs.villagenames.utility.FunctionsVN;
 import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.StructureVillageVN;
+import astrotibs.villagenames.village.modstructures.blueprint.BlueprintBuildings;
 
 public class ModComponentConfigHandler
 {
@@ -1493,6 +1494,8 @@ public class ModComponentConfigHandler
         witcheryGroveKeepStats_string = config.getString((new StringBuilder()).append(SPAWN_STATS).append(VillageGeneratorConfigHandler.groveSpace).append(componentName).toString(), ModObjects.DOM_WITCHERY, VillageGeneratorConfigHandler.convertDoubleArrayToString(modifiedDefaults), (new StringBuilder()).append(VillageGeneratorConfigHandler.Class_COLON).append(modernModComponentVillageType).append(NEWLINE_ORIGINAL_MOD_SPAWN_STATS).append(originalModSpawnStats).append(NEWLINE_WITCHERY_AUXILIARY_SPAWN_STATS).append("15, 0, 1, 0, 3").append(VillageGeneratorConfigHandler.NEWLINE).toString());
         witcheryGroveKeepStats_vals = VillageGeneratorConfigHandler.parseDoubleArray(witcheryGroveKeepStats_string, modifiedDefaults);
 		
+		
+		BlueprintBuildings.loadConfig(config);
 		
 		if (config.hasChanged()) config.save();
 	}

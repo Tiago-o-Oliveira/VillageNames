@@ -1,0 +1,106 @@
+# Tinkers' Construct smeltery, desert village: a walled yard with the basin open to the sky and a shaded casting bench
+ground 1
+
+key p path
+key C cobble
+key B stonebrick
+key A mod:TConstruct.Smeltery:2
+key L log
+key v villager
+key f fence
+key D pot:cactus
+key E mod:TConstruct.SearedBlock:0
+key F mod:TConstruct.SearedBlock:2
+key G modfacing:TConstruct.Smeltery:0:left
+key H cauldron:3
+key I mod:TConstruct.LavaTank:0
+key J anvil:right
+key K table
+key M modfacing:TConstruct.SearedBlock:1:front
+key N modfacing:TConstruct.Smeltery:1:front
+key O torch:front
+key P slab:cobble
+key Q clay:town1:1
+key R torch:right
+key S torch:left
+key T stonebrick:3
+key U wool:0
+key V wool:town1:1
+
+layer
+CCCCCCCCCCCC
+CBBBBBBBBBBC
+CBBBBAAAAABC
+CBBBBAAAAABC
+CBBBBAAAAABC
+CBBBBAAAAABC
+CBBBBAAAAABC
+CBBBBBBBBBBC
+CBBBBBBBBBBC
+CCCCCCCCCCCC
+___pp_______
+
+layer
+LCCCCCCCCCCL
+CJK________C
+C____AAAAA_C
+CHvv_I...A_C
+C_vv_G...A_C
+C_vv_A...A_C
+C_vv_AAAAA_C
+CDvvv_E_F__C
+C_vvv_f___fC
+LCL..LCCCCCL
+____________
+
+layer
+LCCCCCCCCCCL
+C__________C
+C____AAAAA_C
+C____A...A_C
+C____A...A_C
+C____A...A_C
+C____ANANA_C
+C_____M_M__C
+C_____f___fC
+LCL..LCCCCCL
+____________
+
+layer
+LBBBQBBBBBBL
+B__O_______B
+B____AAAAA_B
+Q____A...A_Q
+B____A...A_B
+BR___A...ASB
+Q____AAAAA_Q
+B__________B
+B_____f___fB
+LBLBBLPPPPPL
+__O__O______
+
+layer
+L__________L
+____________
+____________
+____________
+____________
+____________
+____________
+______VUVUV_
+______UVUVU_
+LPLTTL_____L
+____________
+
+layer
+P__________P
+____________
+____________
+____________
+____________
+____________
+____________
+____________
+____________
+P_PPPP_____P
+____________

@@ -1,0 +1,179 @@
+# Tinkers' Construct smeltery, grove village: the basin in a clearing of trees whose branches meet above it
+ground 1
+
+key p path
+key C cobble
+key A dirt
+key B stonebrick
+key D mod:TConstruct.Smeltery:2
+key v villager
+key L log
+key E modfacing:TConstruct.Smeltery:0:front
+key F mod:TConstruct.LavaTank:0
+key G mod:TConstruct.SearedBlock:2
+key H mod:TConstruct.SearedBlock:0
+key I table
+key J cauldron:3
+key K anvil:front
+key M pot:poppy
+key N modfacing:TConstruct.SearedBlock:1:left
+key O modfacing:TConstruct.Smeltery:1:left
+key P modfacing:TConstruct.Smeltery:1:right
+key Q modfacing:TConstruct.SearedBlock:1:right
+key R pot:fern
+key S torch:back
+key T torch:front
+key V leaves
+key X lantern:hang
+key U log:u
+key W log:w
+
+layer
+_____________
+___CCCCCCC___
+__ACBBBBBCA__
+_CCBBBBBBBCC_
+_CBBDDDDDBBC_
+_CBBDDDDDBBC_
+_CBBDDDDDBBC_
+_CBBDDDDDBBC_
+_CBBDDDDDBBC_
+_CCBBBBBBBCC_
+__ACBBBBBCA__
+___CCCCCCC___
+______p______
+
+layer
+_____________
+_____________
+__LI__J__KL__
+_____________
+____DDDDD____
+_L__D...D__L_
+___GD...DH___
+_L__D...D__L_
+____DDEFD____
+____vvvvv____
+__L_vvvvv_L__
+_____vvv_____
+_____________
+
+layer
+_____________
+_____________
+__L_______L__
+_____________
+____DDDDD____
+____D...D__R_
+___NO...PQ___
+_M__D...D____
+____DDDDD____
+_____________
+__L_______L__
+_____________
+_____________
+
+layer
+_____________
+_____________
+__L_______L__
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
+__L_______L__
+_____________
+_____________
+
+layer
+_____________
+_____________
+__L_______L__
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
+__L_______L__
+_____________
+_____________
+
+layer
+_____________
+_____________
+__L_______L__
+__T_______T__
+_____________
+_____________
+_____________
+_____________
+_____________
+__S_______S__
+__L_______L__
+_____________
+_____________
+
+layer
+___VVVVVVV___
+__VVVVVVVVV__
+_VLV__X__VLV_
+VVV_______VVV
+VV_________VV
+VV_________VV
+VVX_______XVV
+VV_________VV
+VV_________VV
+VVV_______VVV
+_VLV__X__VLV_
+__VVVVVVVVV__
+___VVVVVVV___
+
+layer
+____VVVVV____
+___VVVVVVV___
+__LUUUUUUUL__
+_VWVV___VVWV_
+VVWV_____VWVV
+VVW_______WVV
+VVW_______WVV
+VVW_______WVV
+VVWV_____VWVV
+_VWVV___VVWV_
+__LUUUUUUUL__
+___VVVVVVV___
+____VVVVV____
+
+layer
+_____________
+_____VVV_____
+___VVVVVVV___
+__VVVVVVVVV__
+__VVV___VVV__
+_VVV_____VVV_
+_VVV_____VVV_
+_VVV_____VVV_
+__VVV___VVV__
+__VVVVVVVVV__
+___VVVVVVV___
+_____VVV_____
+_____________
+
+layer
+_____________
+_____________
+_____________
+____VVVVV____
+___VV___VV___
+___V_____V___
+___V_____V___
+___V_____V___
+___VV___VV___
+____VVVVV____
+_____________
+_____________
+_____________

@@ -1,0 +1,161 @@
+# Witching Gadgets photographer's workshop, taiga village: a tall house with a bay window, the gallery under the steep roof
+ground 1
+
+key p path
+key C cobble
+key P planks
+key L log
+key A door:front
+key B ladder:front
+key D bookshelf
+key E table
+key F cauldron:3
+key H glass
+key I pot:sapling
+key G pane
+key J painting:left
+key K painting:right
+key M torch:front
+key N lantern:hang
+key O slab:cobble
+key U log:u
+key W log:w
+key Q hay
+key R carpet:town2:13
+key t torch
+key S chest:front:WG:PHOTOWORKSHOP
+key T stairs:cobble:right
+key V stairs:cobble:left
+key X frame:front
+
+layer
+_________
+_CCCCCCC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CPPPPPC_
+_CCCCCCC_
+__p_CCC__
+__p______
+
+layer
+_________
+_LCCCCCL_
+_CBDDEFC_
+_C.....C_
+_C.....C_
+_C.....C_
+_C.....C_
+_LALPPPL_
+____CCC__
+_________
+
+layer
+_________
+_LPPGPPL_
+_PB....P_
+_G.....P_
+_PK....G_
+_G....JP_
+_P.....P_
+_L.L.I.L_
+____HHH__
+_________
+
+layer
+_________
+_LPPPPPL_
+_PB....P_
+_P.....P_
+_P..N..P_
+_P.....P_
+_P.....P_
+_LPL...L_
+___MHHH__
+_________
+
+layer
+_________
+_LUUUUUL_
+_WBPPPPW_
+_WPPPPPW_
+_WPPPPPW_
+_WPPPPPW_
+_WPPPPPW_
+_LUUUUUL_
+____OOO__
+_________
+
+layer
+_________
+_LPPPPPL_
+_P....SP_
+_P.RRR.P_
+_PtRRRtP_
+_P.RRR.P_
+_PQ...DP_
+_LPPPPPL_
+_________
+_________
+
+layer
+T_______V
+TPPPPPPPV
+T__XXX__V
+T_______V
+T_______V
+T_______V
+T_______V
+TPPPPPPPV
+T_______V
+_________
+
+layer
+_T_____V_
+_TPPPPPV_
+_T__M__V_
+_T_____V_
+_T_____V_
+_T_____V_
+_T_____V_
+_TPGGGPV_
+_T_____V_
+_________
+
+layer
+__T___V__
+__TPGPV__
+__T___V__
+__T___V__
+__T___V__
+__T___V__
+__T___V__
+__TPPPV__
+__T___V__
+_________
+
+layer
+___T_V___
+___TPV___
+___T_V___
+___T_V___
+___T_V___
+___T_V___
+___T_V___
+___TPV___
+___T_V___
+_________
+
+layer
+____O____
+____O____
+____O____
+____O____
+____O____
+____O____
+____O____
+____O____
+____O____
+_________

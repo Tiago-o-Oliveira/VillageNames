@@ -1,0 +1,203 @@
+# Tinkers' Construct tool workshop, jungle village: open benches below and a room on stilts above
+ground 1
+
+key p path
+key C cobble
+key A gravel
+key L log
+key B ladder:left
+key D anvil:right
+key v villager
+key E furnace:left
+key F mod:TConstruct.ToolStationBlock:0:table
+key H mod:TConstruct.ToolStationBlock:4:table
+key I mod:TConstruct.ToolStationBlock:13:table
+key J mod:TConstruct.CraftingStation:0:table
+key K vine:right
+key M torch:right
+key N torch:left
+key O vine:left
+key Q torch:front
+key U log:u
+key W log:w
+key P planks
+key f fence
+key R door:front
+key S bookshelf
+key T chest:front:TinkerHouse
+key V mod:TConstruct.ToolStationBlock:5:table
+key X chest:front:TinkerPatterns
+key G pane
+key Y pot:sapling
+key Z torch:back
+key a stairs:wood:right
+key b stairs:wood:left
+key c slab:wood
+
+layer
+_________
+_CCCCCCC_
+_CAAAAAC_
+_CAAAAAC_
+_CAAAAAC_
+_CAAAAAC_
+_CAAAAAC_
+_CCCCCCC_
+____p____
+____p____
+
+layer
+_________
+_LCCLCCL_
+_CFH_IJC_
+_C_vvv_C_
+_L_vvv_L_
+___vvvE__
+__D______
+_L__._BL_
+_________
+_________
+
+layer
+_________
+_L__L__L_
+_________
+_________
+_L_____L_
+_________
+_________
+_L__._BL_
+_________
+_________
+
+layer
+_________
+KL_.L__L_
+____Q____
+_________
+_LM___NLO
+_________
+_________
+KL__._BL_
+_________
+_________
+
+layer
+_________
+KLUULUUL_
+_W_____W_
+_W_____W_
+_W_____WO
+_W_____W_
+_W_____W_
+KLUUUUBL_
+_________
+_________
+
+layer
+PPPPPPPPP
+PPPPPPPPP
+PPPPPPPPP
+PPPPPPPPP
+PPPPPPPPP
+PPPPPPPPP
+PPPPPPPPP
+PPPPPPBPP
+PPPPPPPPP
+_________
+
+layer
+fffffffff
+fLPPPPPLf
+fPT.V.XPf
+fP.vvv.Pf
+fP.vvv.Pf
+fPS....Pf
+fLPPRPPLf
+f_______f
+fffffffff
+_________
+
+layer
+_________
+_LPGPGPL_
+_P.....P_
+_G.....G_
+_G.....G_
+_PY....P_
+_LGP.PGL_
+_________
+_________
+_________
+
+layer
+_________
+_LPPPPPL_
+_P..Q..P_
+_P.....P_
+_P.....P_
+_P..Z..P_
+_LPPPPPL_
+___Q_Q___
+_________
+_________
+
+layer
+a_______b
+aLUUUUULb
+aW_____Wb
+aW_____Wb
+aW_____Wb
+aW_____Wb
+aLUUUUULb
+a_______b
+_________
+_________
+
+layer
+_a_____b_
+_aPPGPPb_
+_a_____b_
+_a_____b_
+_a_____b_
+_a_____b_
+_aPPGPPb_
+_a_____b_
+_________
+_________
+
+layer
+__a___b__
+__aPPPb__
+__a___b__
+__a___b__
+__a___b__
+__a___b__
+__aPPPb__
+__a___b__
+_________
+_________
+
+layer
+___a_b___
+___aPb___
+___a_b___
+___a_b___
+___a_b___
+___a_b___
+___aPb___
+___a_b___
+_________
+_________
+
+layer
+____c____
+____c____
+____c____
+____c____
+____c____
+____c____
+____c____
+____c____
+_________
+_________
