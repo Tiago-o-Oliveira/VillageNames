@@ -1,0 +1,109 @@
+# MineFactory Reloaded zoologist's house, desert village: a flat-roofed house around a barred sand pit
+ground 1
+
+key p path
+key C cobble
+key P planks
+key A sand
+key D mod:MineFactoryReloaded.rubberwood.log:12
+key E door:front
+key F bookshelf
+key G special:bench
+key H cauldron:3
+key v villager
+key I cactus
+key f fence
+key J hay
+key L log
+key K chest:right:mfr:villageZoolologist
+key M stairs:wood:back
+key N door:right
+key O mod:MineFactoryReloaded.stainedglass.pane:1
+key Q bars
+key R pot:cactus
+key S carpet:12
+key T torch:front
+key U torch:back
+key V torch:left
+key B stonebrick
+key W mod:MineFactoryReloaded.brick:9
+key X slab:cobble
+key Y mod:MineFactoryReloaded.brick:7
+
+layer
+_CCCCCCCCCCC_
+_CPPPPPCAAAA_
+_CPPPPPCAAAA_
+_CPPPPPCAAAA_
+_CPPPPPCAAAA_
+_CPPPPPCAAAA_
+_CPPPPPCAAAA_
+_CPPPPPCAAAA_
+_CCCCCCCCCCC_
+____p________
+____p________
+
+layer
+_DCCCCCDCCCC_
+_CKMMM.N...C_
+_C.....CJ..C_
+_C..f..CJ.LC_
+_C....FC...C_
+_C.vvv.C.I.C_
+_C.vvv.C...C_
+_CF...GC.H.C_
+_DCCECCDCCCC_
+_____________
+_____________
+
+layer
+_DCOCOCDQQQC_
+_C.........Q_
+_O.....O...Q_
+_C..S..O...Q_
+_O.....C...C_
+_C.....O...Q_
+_O.....O...Q_
+_CR....C...Q_
+_DOC.CODQQQC_
+_____________
+_____________
+
+layer
+_DCCCCCDQQQC_
+_C.FFF.C...Q_
+_C.....C...Q_
+_C.....C...Q_
+_C....VC...C_
+_C.....C...Q_
+_C.....C...Q_
+_C.U.U.C...Q_
+_DCCCCCDQQQC_
+___T_T_______
+_____________
+
+layer
+_DBBBBBDXXXC_
+_BPPPPPB___X_
+_WPPPPPB___X_
+_BPPYPPB___X_
+_WPPPPPB___C_
+_BPPYPPB___X_
+_WPPPPPB___X_
+_BPPPPPB___X_
+_DBWBWBDXXXC_
+_____________
+_____________
+
+layer
+_CXCXCXC_____
+_X_____X_____
+_C_____C_____
+_X_____X_____
+_C_____C_____
+_X_____X_____
+_C_____C_____
+_X_____X_____
+_CXCXCXC_____
+_____________
+_____________

@@ -278,7 +278,7 @@ public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 		return StructureVillageVN.getBiomeSpecificBlockObject(block, meta, this.materialType, this.biome, this.disallowModSubs);
 	}
 	
-	private void setBiomeBlock(World world, Block block, int meta, int x, int y, int z)
+	protected void setBiomeBlock(World world, Block block, int meta, int x, int y, int z)
 	{
 		Object[] blockObject = this.substitute(block, meta);
 		world.setBlock(x, y, z, (Block)blockObject[0], (Integer)blockObject[1], 2);
@@ -457,7 +457,8 @@ public abstract class BlueprintComponent extends StructureVillageVN.VNComponent
 		if (!structureBB.isVecInside(x, y, z)) {return;}
 		
 		EntityVillager villager = StructureVillageVN.makeVillagerWithProfession(world, random, profession, this.villagerCareer(), 0);
-		villager.setLocationAndAngles(x + 0.5D, y + 0.5D, z + 0.5D, random.nextFloat()*360F, 0F);
+		// Hardly above the floor: half a block up, the head would be in the ceiling of a room two blocks high
+		villager.setLocationAndAngles(x + 0.5D, y + 0.1D, z + 0.5D, random.nextFloat()*360F, 0F);
 		world.spawnEntityInWorld(villager);
 	}
 	

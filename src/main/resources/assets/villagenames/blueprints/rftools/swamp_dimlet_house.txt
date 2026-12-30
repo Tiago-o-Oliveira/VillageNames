@@ -1,0 +1,242 @@
+# RFTools dimlet trader's house, swamp village: a leaning tower house on posts, wider at every floor
+ground 1
+
+key p path
+key C cobble
+key L log
+key A stairs:cobble:back
+key P planks
+key B mod:rftools.dimensionalBlankBlock:0
+key R brick
+key D door:front
+key E mod:rftools.dimensionalCross2Block:0
+key F bookshelf
+key v villager
+key H special:sequencer:right
+key I mod:minecraft.redstone_lamp:0
+key J ladder:front
+key G pane
+key K vine:left
+key M torch:front
+key N torch:left
+key U log:u
+key W log:w
+key O table
+key Q cauldron:3
+key S vine:right
+key T pot:mushroom
+key V torch:right
+key X stairs:wood:back
+key Y stairs:wood:right
+key Z stairs:wood:left
+key a stairs:wood:front
+
+layer
+____________
+____________
+____________
+___L____L___
+____________
+____________
+____________
+____________
+___L____L___
+_____C______
+_____p______
+_____p______
+
+layer
+____________
+____________
+____________
+___LPPPPL___
+___PBBBBP___
+___PBBBBP___
+___PBBBBP___
+___PBBBBP___
+___LPPPPL___
+_____A______
+____________
+____________
+
+layer
+____________
+____________
+____________
+___LRRRRL___
+___RHI.JR___
+___R.vv.R___
+___R.vv.R___
+___RE..FR___
+___LRDRRL___
+____________
+____________
+____________
+
+layer
+____________
+____________
+____________
+___LRGRRL___
+___R...JRK__
+___G....R___
+___G....G___
+___RE...R___
+___LR.RGL___
+____________
+____________
+____________
+
+layer
+____________
+____________
+____________
+___LRRRRL___
+___R...JRK__
+___R....R___
+___R...NR___
+___RE...R___
+___LRRRRL___
+____M_M_____
+____________
+____________
+
+layer
+____________
+____________
+__LUUUUUUL__
+__WPPPPPPW__
+__WPPPPJPW__
+__WPPPPPPW__
+__WPPPPPPW__
+__WPPPPPPW__
+__WPPPPPPW__
+__LUUUUUUL__
+____________
+____________
+
+layer
+____________
+____________
+__LPPPPPPL__
+_SPFF....P__
+__P......P__
+__P..vv..P__
+__PQ.vv..P__
+__P......P__
+__PHIE..OP__
+__LPPPPPPL__
+____________
+____________
+
+layer
+____________
+____________
+__LPPGGPPL__
+_SPT.....P__
+__P......P__
+__G......G__
+__G......G__
+__P......P__
+__P......P__
+__LPGGGGPL__
+____________
+____________
+
+layer
+____________
+____________
+__LPPPPPPL__
+_SP......P__
+__P......P__
+__P......P__
+__P......P__
+__PV....NP__
+__P......P__
+__LPPPPPPL__
+____________
+____________
+
+layer
+____________
+____________
+__LUUUUUUL__
+__W......W__
+__W......W__
+__W......W__
+__W......W__
+__W......W__
+__W......W__
+__LUUUUUUL__
+____________
+____________
+
+layer
+____________
+_aaaaaaaaaa_
+_Y________Z_
+_Y________Z_
+_Y________Z_
+_Y________Z_
+_Y________Z_
+_Y________Z_
+_Y________Z_
+_Y________Z_
+_XXXXXXXXXX_
+____________
+
+layer
+____________
+____________
+__aaaaaaaa__
+__Y______Z__
+__Y______Z__
+__Y______Z__
+__Y______Z__
+__Y______Z__
+__Y______Z__
+__XXXXXXXX__
+____________
+____________
+
+layer
+____________
+____________
+____________
+___aaaaaa___
+___Y____Z___
+___Y____Z___
+___Y____Z___
+___Y____Z___
+___XXXXXX___
+____________
+____________
+____________
+
+layer
+____________
+____________
+____________
+____________
+____aaaa____
+____Y__Z____
+____Y__Z____
+____XXXX____
+____________
+____________
+____________
+____________
+
+layer
+____________
+____________
+____________
+____________
+____________
+_____aa_____
+_____XX_____
+____________
+____________
+____________
+____________
+____________

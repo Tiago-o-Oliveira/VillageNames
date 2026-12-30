@@ -1,0 +1,150 @@
+# MineFactory Reloaded zoologist's house, swamp village: a house on posts with a fenced pond for its larger guests
+ground 1
+
+key p path
+key C cobble
+key A mod:MineFactoryReloaded.rubberwood.log:12
+key B dirt
+key D stairs:cobble:back
+key P planks
+key E mod:MineFactoryReloaded.brick:3
+key F water
+key G door:front
+key f fence
+key L log
+key H bookshelf
+key I special:bench
+key v villager
+key J door:right
+key K stairs:wood:back
+key M chest:left:mfr:villageZoolologist
+key N mod:MineFactoryReloaded.stainedglass.pane:9
+key t torch
+key O pot:mushroom
+key Q carpet:12
+key R vine:right
+key S torch:front
+key T torch:right
+key V torch:left
+key X stairs:wood:right
+key Y stairs:wood:left
+key U log:u
+key W log:w
+key Z mod:MineFactoryReloaded.brick:1
+
+layer
+______________
+_A____ACCCCCC_
+_______CBBBBC_
+_______CBBBBC_
+_______CBBBBC_
+_______CBBBBC_
+_______CBBBBC_
+_A____ACCCCCC_
+___C__________
+___p__________
+___p__________
+
+layer
+______________
+_APPPPAPEEEEE_
+_PPPPPPPFFFFE_
+_PPPPPPPFFFFE_
+_PPPPPPPFFFFE_
+_PPPPPPPPPFFE_
+_PPPPPPPFFFFE_
+_APPPPAPEEEEE_
+___D__________
+______________
+______________
+
+layer
+______________
+_AEEEEAfffffL_
+_EKK.ME_____f_
+_E....E_____f_
+_Efvv.E_____f_
+_E.vv.J_v___f_
+_EH..IE_____f_
+_AEGEEAfffffL_
+______________
+______________
+______________
+
+layer
+______________
+_APNNPA_____t_
+RP....N_______
+_N....N_______
+_PQ...P_______
+_N....._______
+_PO...P_______
+_AP.PNA_____t_
+______________
+______________
+______________
+
+layer
+______________
+_APPPPA_______
+RPHHH.P_______
+_P....P_______
+_PT..VPT______
+_P....P_______
+_P....P_______
+_APPPPA_______
+__S_S_________
+______________
+______________
+
+layer
+X______Y______
+XUUUUUUY______
+XW____WY______
+XW____WY______
+XWUZZUWY______
+XW____WY______
+XW____WY______
+XUUUUUUY______
+X______Y______
+______________
+______________
+
+layer
+_X____Y_______
+_XPNNPY_______
+_X____Y_______
+_X____Y_______
+_X____Y_______
+_X____Y_______
+_X____Y_______
+_XPNNPY_______
+_X____Y_______
+______________
+______________
+
+layer
+__X__Y________
+__XPPY________
+__X__Y________
+__X__Y________
+__X__Y________
+__X__Y________
+__X__Y________
+__XPPY________
+__X__Y________
+______________
+______________
+
+layer
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+___XY_________
+______________
+______________

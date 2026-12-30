@@ -1,0 +1,207 @@
+# RFTools dimlet trader's house, taiga village: a square stone tower with a study under its steep roof
+ground 1
+
+key p path
+key C cobble
+key A mod:rftools.dimensionalBlankBlock:0
+key L log
+key B door:front
+key D mod:rftools.dimensionalCross2Block:0
+key W log:w
+key v villager
+key E bookshelf
+key F special:sequencer:right
+key H mod:minecraft.redstone_lamp:0
+key I mod:rftools.dimensionalPattern1Block:0
+key J ladder:front
+key G pane
+key K torch:front
+key M torch:back
+key U log:u
+key P planks
+key N table
+key O pot:sapling
+key Q stairs:cobble:back
+key R stairs:cobble:right
+key S stairs:cobble:left
+key T stairs:cobble:front
+
+layer
+__________
+__________
+_CCCCCCC__
+_CAAAAAC__
+_CAAAAAC__
+_CAAAAACC_
+_CAAAAACC_
+_CAAAAACC_
+_CCCCCCC__
+____p_____
+
+layer
+__________
+__________
+_LCCCCCL__
+_CFHI.JC__
+_C.....C__
+_CEvvv.CW_
+_C.vvv.CW_
+_CD...DCW_
+_LCCBCCL__
+__________
+
+layer
+__________
+__________
+_LCCCCCL__
+_C....JC__
+_C.....C__
+_G.....G__
+_C.....CW_
+_CD...DCW_
+_LCC.CCL__
+__________
+
+layer
+__________
+__________
+_LCCCCCL__
+_C....JC__
+_C.....C__
+_G.....G__
+_C.....C__
+_CD...DC__
+_LCCCCCL__
+___K_K____
+
+layer
+__________
+__________
+_LCCCCCL__
+_C....JC__
+_C.....C__
+_C.....C__
+_C.....C__
+_C..M..C__
+_LDCCCDL__
+__________
+
+layer
+__________
+__________
+_LUUUUUL__
+_WPPPPJW__
+_WPPPPPW__
+_WPPPPPW__
+_WPPPPPW__
+_WPPPPPW__
+_LUUUUUL__
+__________
+
+layer
+__________
+__________
+_LPPPPPL__
+_PEE...P__
+_P..vv.P__
+_PE.vv.P__
+_P.....P__
+_PFHD.NP__
+_LPPPPPL__
+__________
+
+layer
+__________
+__________
+_LPGGGPL__
+_PEO...P__
+_G.....G__
+_G.....G__
+_G.....G__
+_P.....P__
+_LPGGGPL__
+__________
+
+layer
+__________
+__________
+_LPPPPPL__
+_P..K..P__
+_P.....P__
+_P.....P__
+_P.....P__
+_P..M..P__
+_LPPPPPL__
+__________
+
+layer
+__________
+__________
+_LUUUUUL__
+_W.....W__
+_W.....W__
+_W.....W__
+_W.....W__
+_W.....W__
+_LUUUUUL__
+__________
+
+layer
+__________
+TTTTTTTTT_
+R_______S_
+R_______S_
+R_______S_
+R_______S_
+R_______S_
+R_______S_
+R_______S_
+QQQQQQQQQ_
+
+layer
+__________
+__________
+_TTTTTTT__
+_R_____S__
+_R_____S__
+_R_____S__
+_R_____S__
+_R_____S__
+_QQQQQQQ__
+__________
+
+layer
+__________
+__________
+__________
+__TTTTT___
+__R___S___
+__R___S___
+__R___S___
+__QQQQQ___
+__________
+__________
+
+layer
+__________
+__________
+__________
+__________
+___TTT____
+___R_S____
+___QQQ____
+__________
+__________
+__________
+
+layer
+__________
+__________
+__________
+__________
+__________
+____D_____
+__________
+__________
+__________
+__________

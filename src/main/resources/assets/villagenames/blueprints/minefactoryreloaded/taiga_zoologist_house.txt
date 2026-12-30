@@ -1,0 +1,152 @@
+# MineFactory Reloaded zoologist's house, taiga village: a stone lodge with a row of kennels along its side
+ground 1
+
+key p path
+key A mod:MineFactoryReloaded.brick:10
+key C cobble
+key P planks
+key B mod:MineFactoryReloaded.rubberwood.log:12
+key D door:front
+key E door:front:right
+key L log
+key F bookshelf
+key G special:bench
+key H gate:left
+key v villager
+key I hay
+key J door:right
+key f fence
+key K chest:right:mfr:villageZoolologist
+key M stairs:wood:back
+key N furnace:left
+key O mod:MineFactoryReloaded.stainedglass.pane:13
+key Q pot:sapling
+key R bars
+key S carpet:12
+key T torch:front
+key V torch:back
+key X torch:right
+key Y stairs:cobble:right
+key Z stairs:cobble:left
+key a slab:cobble:top
+key b slab:cobble
+key U log:u
+key W log:w
+key c mod:MineFactoryReloaded.brick:1
+
+layer
+______________
+_AAAAAAAACCCC_
+_APPPPPPACCCC_
+_APPPPPPACCCC_
+_APPPPPPACCCC_
+_APPPPPPACCCC_
+_APPPPPPACCCC_
+_APPPPPPACCCC_
+_APPPPPPACCCC_
+_AAAAAAAACCCC_
+____pp___p____
+
+layer
+______________
+_BAAAAAABPLPL_
+_AKMMMMNA_HIP_
+_A......A_LPL_
+_A..ff..A_H.P_
+_A......J_LPL_
+_A.vvvv.A_HIP_
+_A.vvvv.A_LPL_
+_AF....GA_H.P_
+_BAADEAAB_LPP_
+______________
+
+layer
+______________
+_BAOOOOABPLPL_
+_A......A_R_P_
+_O......A_LPL_
+_O..SS..A_R_P_
+_A......._LPL_
+_O......A_R_P_
+_O......A_LPL_
+_AQ.....A_R_P_
+_BOA..AOB_LPP_
+______________
+
+layer
+______________
+_BPPPPPPBPLPL_
+_P.FFFF.P_R_P_
+_P......PXLPL_
+_PX.....P_R_P_
+_P......P_LPL_
+_P......P_R_P_
+_P......PXLPL_
+_P.V..V.P_R_P_
+_BPPPPPPB_LPP_
+___T__T_______
+
+layer
+Y________Zaabb
+YUUUUUUUUZaabb
+YW______WZaabb
+YW______WZaabb
+YW______WZaabb
+YW______WZaabb
+YW______WZaabb
+YW______WZaabb
+YW______WZaabb
+YUUUUUUUUZaabb
+Y________Zaabb
+
+layer
+_Y______Z_____
+_YPPPPPPZ_____
+_Y______Z_____
+_Y______Z_____
+_Y______Z_____
+_Y______Z_____
+_Y______Z_____
+_Y______Z_____
+_Y______Z_____
+_YPPPPPPZ_____
+_Y______Z_____
+
+layer
+__Y____Z______
+__YPOOPZ______
+__Y____Z______
+__Y____Z______
+__Y____Z______
+__YUccUZ______
+__Y____Z______
+__Y____Z______
+__Y____Z______
+__YPOOPZ______
+__Y____Z______
+
+layer
+___Y__Z_______
+___YPPZ_______
+___Y__Z_______
+___Y__Z_______
+___Y__Z_______
+___Y__Z_______
+___Y__Z_______
+___Y__Z_______
+___Y__Z_______
+___YPPZ_______
+___Y__Z_______
+
+layer
+____YZ________
+____YZ________
+____YZ________
+____YZ________
+____YZ________
+____YZ________
+____YZ________
+____YZ________
+____YZ________
+____YZ________
+____YZ________

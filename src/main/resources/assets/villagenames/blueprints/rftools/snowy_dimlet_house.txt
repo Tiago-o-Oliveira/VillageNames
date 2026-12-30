@@ -1,0 +1,149 @@
+# RFTools dimlet trader's house, snowy village: a steep-roofed hut with a glowing ridge and gable lights
+ground 1
+
+key p path
+key C cobble
+key A mod:rftools.dimensionalBlankBlock:0
+key L log
+key B stonebrick
+key D door:front
+key E bookshelf
+key F table
+key H snowlayer
+key v villager
+key I snow
+key J furnace:left
+key K special:sequencer:right
+key M mod:minecraft.redstone_lamp:0
+key N mod:rftools.dimensionalCross2Block:0
+key O mod:rftools.dimensionalPattern1Block:0
+key P planks
+key G pane
+key Q pot:mushroom
+key R torch:front
+key S torch:back
+key T stairs:wood:right
+key V stairs:wood:left
+key U log:u
+key W log:w
+key X glass
+
+layer
+___________
+_CCCCCCCCC_
+_CAAAAAAAC_
+_CAAAAAAAC_
+_CAAAAAAAC_
+_CAAAAAAAC_
+_CAAAAAAAC_
+_CAAAAAAAC_
+_CCCCCCCCC_
+_____p_____
+
+layer
+___________
+_LBBNONBBL_
+_BEEKMN.EBI
+_B.......BH
+HB.vvvv..B_
+IB.vvvv.JB_
+HB.vvvv..B_
+_BE.....FB_
+_LBBBDBBBL_
+___________
+
+layer
+___________
+_LPGNONGPL_
+_PE......P_
+_G.......P_
+_P.......G_
+_G.......P_
+_G.......G_
+_PQ......P_
+_LPGP.PGPL_
+___________
+
+layer
+___________
+_LPPNONPPL_
+_P.R...R.P_
+_P.......P_
+_P.......P_
+_P.......P_
+_P.......P_
+_P.S...S.P_
+_LPPPPPPPL_
+____R_R____
+
+layer
+T_________V
+TUUUUUUUUUV
+TW_______WV
+TW_______WV
+TWUUUUUUUWV
+TW_______WV
+TW_______WV
+TW_______WV
+TUUUUUUUUUV
+T_________V
+
+layer
+_T_______V_
+_TPPXXXPPV_
+_T_______V_
+_T_______V_
+_T_______V_
+_T_______V_
+_T_______V_
+_T_______V_
+_TPPXXXPPV_
+_T_______V_
+
+layer
+__T_____V__
+__TPXXXPV__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__T_____V__
+__TPXXXPV__
+__T_____V__
+
+layer
+___T___V___
+___TPNPV___
+___T___V___
+___T___V___
+___T___V___
+___T___V___
+___T___V___
+___T___V___
+___TPNPV___
+___T___V___
+
+layer
+____T_V____
+____TPV____
+____T_V____
+____T_V____
+____T_V____
+____T_V____
+____T_V____
+____T_V____
+____TPV____
+____T_V____
+
+layer
+_____N_____
+_____N_____
+_____N_____
+_____N_____
+_____N_____
+_____N_____
+_____N_____
+_____N_____
+_____N_____
+_____N_____

@@ -1,0 +1,186 @@
+# MineFactory Reloaded zoologist's house, savanna village: a safari lodge with a veranda and a lookout
+ground 1
+
+key p path
+key P planks
+key C cobble
+key L log
+key f fence
+key A stairs:wood:right
+key B mod:MineFactoryReloaded.rubberwood.log:12
+key D clay:town1:4
+key E door:front
+key F bookshelf
+key G special:bench
+key H ladder:left
+key v villager
+key I chest:right:mfr:villageZoolologist
+key J stairs:wood:back
+key K hay
+key M mod:MineFactoryReloaded.stainedglass.pane:4
+key N clay:12
+key O pot:sapling
+key Q carpet:12
+key R torch:front
+key S torch:back
+key T slab:wood
+key U log:u
+key W log:w
+key V mod:MineFactoryReloaded.brick:7
+key X torch:right
+
+layer
+______________
+_CCCCCCCC_____
+_CPPPPPPC_____
+_CPPPPPPC_____
+_CPPPPPPCCCCC_
+_CPPPPPPCCCCC_
+_CPPPPPPCCCCC_
+_CCCCCCCCCCCC_
+_PPPPPPPP_____
+_PPPPPPPP_____
+____p_________
+
+layer
+______________
+_BDDDDDDBKKK__
+_DIJJJJFDKKK__
+_D......D_____
+_D..f...DL__L_
+_D.vvvv.D_____
+_DF....GD__HP_
+_BDDEDDDBL__L_
+_f_____A______
+_Lff__ffL_____
+______________
+
+layer
+______________
+_BNNMMNNBK____
+_N......N_____
+_M......N_____
+_N..Q...NL__L_
+_M......N_____
+_NO.....N__HP_
+_BMM.NMMBL__L_
+______________
+_L______L_____
+______________
+
+layer
+______________
+_BNNNNNNB_____
+_N.FFFF.N_____
+_N......N_____
+_N......NL__L_
+_N......N_____
+_N.S..S.N__HP_
+_BNNNNNNBL__L_
+___R__R_______
+_L______L_____
+______________
+
+layer
+TTTTTTTTTT____
+TPPPPPPPPT____
+TPPPPPPPPT____
+TPPPPPPPPT____
+TPPPVVPPPLUUL_
+TPPPPPPPPW__W_
+TPPPPPPPPW_HP_
+TPPPPPPPPLUUL_
+TPPPPPPPPT____
+TPPPPPPPPT____
+TTTTTTTTTT____
+
+layer
+______________
+_TTTTTTTT_____
+_TPPPPPPT_____
+_TPPPPPPT_____
+_TPPPPPPTL__L_
+_TPPPPPPT_____
+_TPPPPPPT__HP_
+_TPPPPPPTL__L_
+_TPPPPPPT_____
+_TTTTTTTT_____
+______________
+
+layer
+______________
+______________
+__TTTTTT______
+__TTTTTT______
+__TTTTTT_L__L_
+__TTTTTT______
+__TTTTTT___HP_
+__TTTTTT_L__L_
+__TTTTTT______
+______________
+______________
+
+layer
+______________
+______________
+______________
+______________
+_________PPPP_
+_________PPPP_
+_________PPHP_
+_________PPPP_
+______________
+______________
+______________
+
+layer
+______________
+______________
+______________
+______________
+_________LffL_
+_________fv_f_
+_________fv_f_
+_________LffL_
+______________
+______________
+______________
+
+layer
+______________
+______________
+______________
+______________
+_________L__L_
+______________
+__________.___
+_________LX_L_
+______________
+______________
+______________
+
+layer
+______________
+______________
+______________
+________TTTTTT
+________TPPPPT
+________TPPPPT
+________TPPPPT
+________TPPPPT
+________TTTTTT
+______________
+______________
+
+layer
+______________
+______________
+______________
+______________
+_________TTTT_
+_________TPPT_
+_________TPPT_
+_________TTTT_
+______________
+______________
+______________

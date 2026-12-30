@@ -1,0 +1,115 @@
+# RFTools dimlet trader's house, savanna village: a clay pavilion beside a dormant gate
+ground 1
+
+key p path
+key C cobble
+key A mod:rftools.dimensionalBlankBlock:0
+key P planks
+key L log
+key B clay:12
+key D door:front
+key f fence
+key E bookshelf
+key F table
+key H special:sequencer:back
+key I mod:rftools.dimensionalCross2Block:0
+key J slab:cobble
+key v villager
+key K mod:minecraft.redstone_lamp:0
+key M carpet:town1:9
+key N door:right
+key O special:sequencer:right
+key Q special:sequencer:front
+key G pane
+key R clay:town1:9
+key S pot:sapling
+key T torch:front
+key U torch:back
+key V torch:right
+key W slab:wood
+key X glass
+key Y mod:rftools.dimensionalPattern1Block:0
+
+layer
+______________
+_CCCCCCCCCCCCC
+_CAAAAAACCCCCC
+_CAAAAAACCCCCC
+_CAAAAAACPPPPP
+_CAAAAAACPPPPP
+_CAAAAAACPPPPP
+_CAAAAAACCCCCC
+_CCCCCCCCCCCCC
+____p_________
+
+layer
+______________
+_LBBBBBBLffff_
+_BOKIEE.B__QIJ
+_B......B__KJ_
+_B.vMMv.B___J_
+_B.vMMv.Nvv_J_
+_B.vvvv.B__KJ_
+_BE....FB__HIJ
+_LBBDBBBLffff_
+______________
+
+layer
+______________
+_LRGRRGRL_____
+_R......R___I_
+_G......R_____
+_R......R_____
+_G......._____
+_G......R_____
+_RS.....R___I_
+_LGR.RGGL_____
+______________
+
+layer
+______________
+_LRRRRRRL_____
+_R...T..R___I_
+_R......R_____
+_RV.....R_____
+_R......R_____
+_R......RV____
+_R.U....R___I_
+_LRRRRRRL_____
+___T_T________
+
+layer
+WWWWWWWWWW____
+WPPPPPPPPW____
+WPPPPPPPPW__I_
+WPP....PPW____
+WPP....PPW____
+WPP....PPW____
+WPP....PPW____
+WPPPPPPPPW__I_
+WPPPPPPPPW____
+WWWWWWWWWW____
+
+layer
+______________
+_WWWWWWWW_____
+_WWWWWWWW___I_
+_WWXXXXWW___I_
+_WWXXXXWW___Y_
+_WWXXXXWW___Y_
+_WWXXXXWW___I_
+_WWWWWWWW___I_
+_WWWWWWWW_____
+______________
+
+layer
+______________
+______________
+____________J_
+______________
+____________J_
+____________J_
+______________
+____________J_
+______________
+______________

@@ -1,0 +1,180 @@
+# MineFactory Reloaded zoologist's house, jungle village: a house on posts beside a tall glass-walled aviary
+ground 1
+
+key p path
+key A mod:MineFactoryReloaded.rubberwood.log:12
+key C cobble
+key B grass
+key L log
+key D door:front
+key E vine:left
+key v villager
+key F flower
+key G hay
+key H ladder:front
+key I glass
+key J torch:right
+key K torch:left
+key P planks
+key f fence
+key M mod:MineFactoryReloaded.brick:4
+key N bookshelf
+key O special:bench
+key Q stairs:wood:right
+key R vine:right
+key S chest:right:mfr:villageZoolologist
+key T mod:MineFactoryReloaded.stainedglass.pane:5
+key U log:u
+key V pot:fern
+key W log:w
+key X leaves
+key Y carpet:12
+key Z torch:front
+key a torch:back
+key b stairs:wood:left
+key c slab:wood
+key d mod:MineFactoryReloaded.brick:1
+
+layer
+_______________
+_A__L__ABBBBBB_
+__CCCCC_BBBBBB_
+__CCCCC_BBBBBB_
+_ACCCCCABBBBBB_
+__CCCCC_BBBBBB_
+__CCCCC_BBBBBB_
+__CCCCC_BBBBBB_
+_A__p__A__p____
+____p_____p____
+
+layer
+_______________
+_A__L__ALCCCCL_
+__GGH___CF..FC_
+________C.F..C_
+_A_____AC..L.C_
+___vvv__C....C_
+___vvv__CF..FC_
+________LCDCCLE
+_A_____A_______
+_______________
+
+layer
+_______________
+_A__L__ALIIIIL_
+____H___I....I_
+________I....I_
+_AJ___KAI..L.I_
+________I....I_
+________I....I_
+________LI.IILE
+_A_____A_______
+_______________
+
+layer
+_______________
+_PPPLPPPLIIIIL_
+_PPPHPPPI....I_
+_PPPPPPPI....I_
+_PPPPPPPI..L.I_
+_PPPPPPPI....I_
+_PPPPPPPI....I_
+_PPPPPPPLIIIILE
+_PPPPPPP_______
+_______________
+
+layer
+_______________
+_AMMMMMALIIIIL_
+RMS...QMI....I_
+_M...fQMI....I_
+_M.vvv.MI..L.I_
+_M.vvv.MI....I_
+_MN...OMI....I_
+_AMMDMMALIIIIL_
+_fffffff_______
+_______________
+
+layer
+_______________
+_APTPTPALUUUUL_
+RP.....PW....W_
+_T...Y.TW..XXW_
+_P.....PW.XLXW_
+_T.....TW.XX.W_
+_PV....PW....W_
+_ATP.PTALUUUUL_
+_______________
+_______________
+
+layer
+_______________
+_APPPPPALIIIIL_
+RPNN.NNPI....I_
+_P.....PI....I_
+_P.....PI..X.I_
+_P.....PI....I_
+_P.a.a.PI....I_
+_APPPPPALIIIIL_
+___Z_Z_________
+_______________
+
+layer
+Q_______b______
+QPPPPPPPLIIIIL_
+Q_______I....I_
+Q_______I....I_
+Q_______I....I_
+Q_______I....I_
+Q_______I....I_
+QPPPPPPPLIIIIL_
+Q_______b______
+Q_______b______
+
+layer
+_Q_____b_______
+_QPPTPPbLIIIIL_
+_Q_____bI....I_
+_Q_____bI....I_
+_Q_____bI....I_
+_Q_____bI....I_
+_Q_____bI....I_
+_QPTTTPbLIIIIL_
+_Q_____b_______
+_Q_____b_______
+
+layer
+__Q___b________
+__QPPPb_cccccc_
+__Q___b_cIIIIc_
+__Q___b_cIIIIc_
+__QUdUb_cIIIIc_
+__Q___b_cIIIIc_
+__Q___b_cIIIIc_
+__QPPPb_cccccc_
+__Q___b________
+__Q___b________
+
+layer
+___Q_b_________
+___QPb_________
+___Q_b_________
+___Q_b_________
+___Q_b_________
+___Q_b_________
+___Q_b_________
+___QPb_________
+___Q_b_________
+___Q_b_________
+
+layer
+____c__________
+____c__________
+____c__________
+____c__________
+____c__________
+____c__________
+____c__________
+____c__________
+____c__________
+____c__________

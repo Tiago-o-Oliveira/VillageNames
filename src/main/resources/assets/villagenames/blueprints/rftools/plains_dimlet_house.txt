@@ -1,0 +1,163 @@
+# RFTools dimlet trader's house, plains village: a cottage with a small observatory tower
+ground 1
+
+key p path
+key C cobble
+key A mod:rftools.dimensionalBlankBlock:0
+key L log
+key D door:front
+key E table
+key v villager
+key F mod:rftools.dimensionalCross2Block:0
+key B stonebrick
+key H bookshelf
+key I ladder:front
+key J special:sequencer:right
+key K mod:minecraft.redstone_lamp:0
+key P planks
+key G pane
+key M pot:dandelion
+key N torch:front
+key O torch:left
+key Q torch:back
+key R torch:right
+key S stairs:wood:right
+key T stairs:wood:left
+key U log:u
+key W log:w
+key V glass
+key X pot:mushroom
+key Y slab:wood
+key Z slab:stonebrick
+
+layer
+_____________
+_CCCCCCC_____
+_CAAAAACCCCCC
+_CAAAAACAAAAC
+_CAAAAACAAAAC
+_CAAAAACAAAAC
+_CAAAAACCCCCC
+_CAAAAAC_____
+_CCCCCCC_____
+___p_________
+
+layer
+_____________
+_LCCCCCL_____
+_CJKFHHCFBBBF
+_C.....CB..IB
+_C.vvv......B
+_CHvvv.CB...B
+_C.vvv.CFBBBF
+_C....EC_____
+_LCDCCCL_____
+_____________
+
+layer
+_____________
+_LPGGPPL_____
+_P.....PFBGBF
+_P.....PB..IB
+_G..........G
+_PM....PB...B
+_G.....PFBGBF
+_P.....P_____
+_LP.PGGL_____
+_____________
+
+layer
+_____________
+_LPPPPPL_____
+_P.....PFBBBF
+_P.....PB..IB
+_PR....PB...B
+_P.....PB.Q.B
+_P....OPFBBBF
+_P.....P_____
+_LPPPPPL_____
+__N_N________
+
+layer
+S_______T____
+SUUUUUUUT____
+SW_____WFUUUF
+SW_____WUPPIU
+SW_____WUPPPU
+SW_____WUPPPU
+SW_____WFUUUF
+SW_____WT____
+SUUUUUUUT____
+S_______T____
+
+layer
+_S_____T_____
+_SPGGGPT_____
+_S_____TFBBBF
+_S_____TBH..B
+_S_____TB.v.B
+_S_____TBJKFB
+_S_____TFBBBF
+_S_____T_____
+_SPGGGPT_____
+_S_____T_____
+
+layer
+__S___T______
+__SPPPT______
+__S___T_FBVBF
+__S___T_BX..B
+__S___T_V...V
+__S___T_B...B
+__S___T_FBVBF
+__S___T______
+__SPPPT______
+__S___T______
+
+layer
+___S_T_______
+___SPT_______
+___S_T__FBVBF
+___S_T__B...B
+___S_T__V...V
+___S_T__B...B
+___S_T__FBVBF
+___S_T_______
+___SPT_______
+___S_T_______
+
+layer
+____Y________
+____Y________
+____Y___FBBBF
+____Y___B...B
+____Y___B...B
+____Y___B...B
+____Y___FBBBF
+____Y________
+____Y________
+____Y________
+
+layer
+_____________
+_____________
+________ZZZZZ
+________ZBBBZ
+________ZBVBZ
+________ZBBBZ
+________ZZZZZ
+_____________
+_____________
+_____________
+
+layer
+_____________
+_____________
+_____________
+_________Z_Z_
+_____________
+_________Z_Z_
+_____________
+_____________
+_____________
+_____________

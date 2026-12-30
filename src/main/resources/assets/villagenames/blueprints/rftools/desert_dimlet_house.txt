@@ -1,0 +1,158 @@
+# RFTools dimlet trader's house, desert village: a stepped pyramid with a glowing capstone
+ground 1
+
+key p path
+key C cobble
+key A mod:rftools.dimensionalBlankBlock:0
+key B sandstone:2
+key D door:front
+key E mod:rftools.dimensionalCross2Block:0
+key v villager
+key F bookshelf
+key H table
+key I special:sequencer:right
+key J mod:minecraft.redstone_lamp:0
+key K mod:rftools.dimensionalPattern1Block:0
+key L special:sequencer:left
+key M torch:front
+key G pane
+key N pot:cactus
+key O slab:cobble
+key P clay:town1:9
+key Q stonebrick:3
+key R torch:back
+
+layer
+CCCCCCCCCCCCC
+CCCCCCCCCCCCC
+CCAAAAAAAAACC
+CCAAAAAAAAACC
+CCAAAAAAAAACC
+CCAAAAAAAAACC
+CCAAAAAAAAACC
+CCAAAAAAAAACC
+CCAAAAAAAAACC
+CCAAAAAAAAACC
+CCCCCCCCCCCCC
+CCCCCCpCCCCCC
+______p______
+
+layer
+BCCCCCCCCCCCB
+CCCCCCCCCCCCC
+CC..IJKJL..CC
+CC.E.....E.CC
+CC...vvv...CC
+CCF..vvv..FCC
+CCF..vvv..HCC
+CC...vvv...CC
+CC.E.....E.CC
+CC.........CC
+CCCCCCDCCCCCC
+BCCCCC.CCCCCB
+_____________
+
+layer
+_____________
+_CCCCCCCCCCC_
+_C...OOO...C_
+_C.E.....E.C_
+_C.........C_
+_GN........G_
+_G.........G_
+_C.........C_
+_C.E.....E.C_
+_C.........C_
+_CCCCC.CCCCC_
+____CC.CC____
+_____M_M_____
+
+layer
+_____________
+_QCCCCCCCCCQ_
+_C.........C_
+_C.E.....E.C_
+_C.........C_
+_C.........C_
+_C.........C_
+_C.........C_
+_C.E.....E.C_
+_C....R....C_
+_QCCCCCCCCCQ_
+____CCPCC____
+_____________
+
+layer
+_____________
+_____________
+__QCCCCCCCQ__
+__C.......C__
+__C.......C__
+__C.......C__
+__C.......C__
+__C.......C__
+__C.......C__
+__QCCCCCCCQ__
+_____OOO_____
+_____OOO_____
+_____________
+
+layer
+_____________
+_____________
+_____________
+___QCCCCCQ___
+___C.....C___
+___C.....C___
+___C.....C___
+___C.....C___
+___QCCCCCQ___
+_____________
+_____________
+_____________
+_____________
+
+layer
+_____________
+_____________
+_____________
+_____________
+____QCCCQ____
+____C...C____
+____C...C____
+____QCCCQ____
+_____________
+_____________
+_____________
+_____________
+_____________
+
+layer
+_____________
+_____________
+_____________
+_____________
+_____________
+_____CEC_____
+_____CEC_____
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
+
+layer
+_____________
+_____________
+_____________
+_____________
+_____________
+_____OEO_____
+_____OEO_____
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________

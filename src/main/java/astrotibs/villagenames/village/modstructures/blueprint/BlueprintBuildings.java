@@ -14,6 +14,8 @@ import astrotibs.villagenames.utility.Reference;
 import astrotibs.villagenames.village.StructureVillageVN;
 import astrotibs.villagenames.village.StructureVillageVN.StartVN;
 import astrotibs.villagenames.village.modstructures.Forestry;
+import astrotibs.villagenames.village.modstructures.MineFactoryReloaded;
+import astrotibs.villagenames.village.modstructures.RFTools;
 import astrotibs.villagenames.village.modstructures.Railcraft;
 import astrotibs.villagenames.village.modstructures.TinkersConstruct;
 import astrotibs.villagenames.village.modstructures.WitchingGadgets;
@@ -143,6 +145,8 @@ public class BlueprintBuildings
 		ALL.addAll(WitchingGadgets.BUILDINGS);
 		ALL.addAll(Railcraft.BUILDINGS);
 		ALL.addAll(Forestry.BUILDINGS);
+		ALL.addAll(MineFactoryReloaded.BUILDINGS);
+		ALL.addAll(RFTools.BUILDINGS);
 	}
 	
 	public static void loadConfig(Configuration config)
@@ -150,6 +154,8 @@ public class BlueprintBuildings
 		for (Building building : ALL) {building.loadConfig(config);}
 		TinkersConstruct.loadConfig(config);
 		Forestry.loadConfig(config);
+		MineFactoryReloaded.loadConfig(config);
+		RFTools.loadConfig(config);
 	}
 	
 	/** The config category and the display name of each mod, for the config screen */
@@ -160,6 +166,8 @@ public class BlueprintBuildings
 		categories.add(new String[]{WitchingGadgets.CATEGORY, "Witching Gadgets"});
 		categories.add(new String[]{Railcraft.CATEGORY, "Railcraft"});
 		categories.add(new String[]{Forestry.CATEGORY, "Forestry"});
+		categories.add(new String[]{MineFactoryReloaded.CATEGORY, "MineFactory Reloaded"});
+		categories.add(new String[]{RFTools.CATEGORY, "RFTools"});
 		return categories;
 	}
 	

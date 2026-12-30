@@ -1,0 +1,197 @@
+# RFTools dimlet trader's house, jungle village: an overgrown stepped temple with a glowing altar room
+ground 1
+
+key p path
+key C cobble
+key A stairs:cobble:back
+key t torch
+key w wall
+key D mod:rftools.dimensionalBlankBlock:0
+key E leaves
+key L log
+key B stonebrick
+key F mod:rftools.dimensionalCross2Block:0
+key G door:front
+key H bookshelf
+key I table
+key v villager
+key J special:sequencer:right
+key K mod:minecraft.redstone_lamp:0
+key M mod:rftools.dimensionalPattern1Block:0
+key N special:sequencer:left
+key O vine:right
+key P bars
+key Q pot:sapling
+key R vine:left
+key S pot:fern
+key T torch:front
+key U torch:back
+key V torch:right
+key W torch:left
+key X slab:cobble
+key Y slab:stonebrick:top
+
+layer
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_____ppp_____
+
+layer
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+____CCCCC____
+____CAAAC____
+_____________
+
+layer
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+_CCDDDDDDDCC_
+_CCDDDDDDDCC_
+_CCDDDDDDDCC_
+_CCDDDDDDDCC_
+_CCDDDDDDDCC_
+_CCDDDDDDDCC_
+_CCCCCCCCCCC_
+_CCCCCCCCCCC_
+____wAAAw____
+____t___t____
+_____________
+
+layer
+_EE__________
+__LBBBBBBBL__
+__B.JKMKN.B__
+__B.......B__
+__BH.vvv.HB__
+__B..vvv..B__
+__B..vvv..B__
+__BH.....IB__
+__LBBFGFBBL__
+___________E_
+_____________
+_____________
+_____________
+
+layer
+_E___________
+__LBPBBBPBL__
+__B...S...B__
+__P.......PR_
+__BQ......B__
+__B.......B__
+_OP.......P__
+__B.......B__
+__LBBF.FBBL__
+_____________
+_____________
+_____________
+_____________
+
+layer
+_____________
+__LBBBBBBBL__
+__B.......B__
+__B.......BR_
+__B.......B__
+__BV.....WB__
+_OB.......B__
+__B..U.U..BR_
+__LBBFMFBBL__
+____T___T____
+_____________
+_____________
+_____________
+
+layer
+_____________
+__LBBBBBBBL__
+__B.......B__
+__B.......BR_
+__B.......B__
+__B.......B__
+_OB.......B__
+__B.......BR_
+__LBBBBBBBL__
+_____________
+_____________
+_____________
+_____________
+
+layer
+_____________
+__CCCCCCCCC__
+__C.......C__
+__C.......C__
+__C.......C__
+__C.......C__
+__C.......C__
+__C.......C__
+__CCCCCCCCC__
+_____________
+_____________
+_____________
+_____________
+
+layer
+_____________
+__E__________
+___CCCCCCCE__
+___CYYYYYC___
+___CYYYYYC___
+___CYYYYYC___
+___CYYYYYC___
+___CCCCCCC___
+__X_w_w_w_X__
+_____________
+_____________
+_____________
+_____________
+
+layer
+_____________
+_____________
+_____________
+_____________
+_____CFC_____
+_____CFC_____
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
+
+layer
+_____________
+_____________
+_____________
+_____________
+______X______
+______X______
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
+_____________
